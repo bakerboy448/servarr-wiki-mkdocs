@@ -6,7 +6,10 @@ body:
   - type: markdown
     attributes:
       value: |
-        Content additions that belong in the canonical wiki should usually be proposed in [Servarr/Wiki](https://github.com/Servarr/Wiki). Use this repo for MkDocs presentation, conversion, sync, and deploy improvements — or to track content that should be mirrored here after upstream lands.
+        Content additions that belong in the canonical wiki should usually be proposed in
+        [Servarr/Wiki](https://github.com/Servarr/Wiki). Use this repo for MkDocs presentation,
+        conversion, sync, and deploy improvements — or to track content that should be mirrored here
+        after upstream lands.
   - type: dropdown
     id: scope
     attributes:
