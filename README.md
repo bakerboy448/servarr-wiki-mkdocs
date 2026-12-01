@@ -59,3 +59,10 @@ A GitHub App token cannot change visibility. A repo admin should flip **Settings
 ## License
 
 Build tooling and repository configuration are MIT — see [LICENSE](LICENSE). Wiki page content is mirrored from Servarr/Wiki.
+
+## Development
+
+- Run `pre-commit install` once per clone; it installs the commit and push hooks.
+- Commit-stage hooks run the same lint, format, and check hooks CI runs, so a local commit fails the way CI would.
+- Pre-push also runs `mkdocs build`, the same build CI runs before deploy.
+- Run everything with `pre-commit run --all-files --hook-stage pre-push`.

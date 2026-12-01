@@ -12,6 +12,11 @@ Use this repo for:
 
 ## Development setup
 
+- Run `pre-commit install` once per clone; it installs the commit and push hooks.
+- Commit-stage hooks run the same lint, format, and check hooks CI runs, so a local commit fails the way CI would.
+- Pre-push also runs `mkdocs build`, the same build CI runs before deploy.
+- Run everything with `pre-commit run --all-files --hook-stage pre-push`.
+
 1. Install Python 3.10+ and pip
 2. `make install` (creates `.venv/`, installs `requirements.txt`)
 3. `make serve` — starts the local dev server
