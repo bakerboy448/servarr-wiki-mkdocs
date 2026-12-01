@@ -1,5 +1,7 @@
 name: Build MkDocs site
-description: Install Python deps and run mkdocs build. Shared by pr-preview, gh-pages, and cloudflare-pages workflows. Caller must checkout first (local composite actions resolve from the already-checked-out workspace).
+description: >-
+  Install Python deps and run mkdocs build. Shared by pr-preview, gh-pages, and cloudflare-pages
+  workflows. Caller must checkout first (local composite actions resolve from the already-checked-out workspace).
 
 runs:
   using: composite

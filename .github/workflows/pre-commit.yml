@@ -26,26 +26,17 @@ jobs:
         with:
           node-version: "24"
 
+      - name: Install shfmt
+        run: sudo apt-get install -y --no-install-recommends shfmt
+
       - name: Run pre-commit
         id: pre-commit
         uses: pre-commit/action@2c7b3805fd2a0fd8c1884dcaebf91fc102a13ecd # v3.0.1
         with:
           extra_args: --all-files
-        env:
-          # Skip hooks that fail on upstream/substantive content that doesn't auto-fix:
-          # - markdownlint: MD025 multi-H1 on *arr troubleshooting pages (upstream style)
-          # - typos: SVG/locale false positives
-          # - check-yaml: mkdocs.yml uses custom Python tags (mkdocs-material emoji extension)
-          # - actionlint, shellcheck, shfmt: upstream-wiki shell scripts style preferences
-          # - yamllint: upstream docs with legitimate long-lines
-          # - no-commit-to-branch: guards local/interactive commits onto main (PR workflow);
-          #   CI always runs on the post-merge tip of main, so it would always (correctly)
-          #   fire here for the wrong reason — skip it in CI, keep it for local pre-commit runs
-          SKIP: markdownlint,typos,check-yaml,actionlint,shellcheck,shfmt,yamllint,no-commit-to-branch
-        continue-on-error: true
 
       - name: Push auto-fixes
-        if: steps.pre-commit.outcome == 'failure' && github.event_name == 'pull_request'
+        if: failure() && steps.pre-commit.outcome == 'failure' && github.event_name == 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -56,7 +47,5 @@ jobs:
           git add -A
           git commit -m "style: auto-fix pre-commit issues"
           git push
-
-      - name: Fail if pre-commit failed on push to main
-        if: steps.pre-commit.outcome == 'failure' && github.event_name == 'push'
-        run: exit 1
+          echo "Auto-fixes pushed; re-run this check on the new commit."
+          exit 1
