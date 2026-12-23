@@ -23,11 +23,6 @@
       "description": "Group non-major updates per manager; automerge",
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
       "automerge": true
-    },
-    {
-      "description": "Major updates: separate, manual review",
-      "matchUpdateTypes": ["major"],
-      "automerge": false
     }
   ]
 }
