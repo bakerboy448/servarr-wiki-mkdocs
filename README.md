@@ -2,6 +2,8 @@
 
 MkDocs Material build of the [Servarr Wiki](https://github.com/Servarr/Wiki) (Lidarr, Radarr, Readarr, Sonarr, Whisparr, Prowlarr).
 
+This is an unofficial preview. The official wiki is [wiki.servarr.com](https://wiki.servarr.com). Every page carries a banner that says so, and `robots.txt` and a robots meta tag keep the preview out of search engines.
+
 Upstream WikiJS markdown is converted to MkDocs Material (admonitions, icons, relative links, tabsets) and published from this repository.
 
 > **Upstream sync:** Servarr/Wiki `16017b74` (2026-11-21)
@@ -44,17 +46,7 @@ Issue and PR templates live under [`.github/`](.github/). Use **Content bug** vs
 | GitHub Pages | Primary, active | `.github/workflows/gh-pages.yml` deploys `main` on every push; `pr-preview.yml` deploys PR previews to `pr-preview/pr-N/` |
 | Cloudflare Pages | Optional, gated | `wrangler.toml` + `.github/workflows/cloudflare-pages.yml`; off by default |
 
-GitHub Pages needs no secrets beyond the default `GITHUB_TOKEN` — this is what makes the repo trivially self-hostable on a fork. Cloudflare is opt-in, gated behind repository secrets/`CF_PAGES_DEPLOY`. Setup steps: [CONTRIBUTING.md § Cloudflare Pages deployment](CONTRIBUTING.md#cloudflare-pages-deployment).
-
-## Making this repository public
-
-The repository is prepared for public visibility:
-
-- Deploy secrets are optional and only needed if you enable Cloudflare
-- `LICENSE` and `SECURITY.md` are present
-- `detect-secrets` baseline is enforced via pre-commit
-
-A GitHub App token cannot change visibility. A repo admin should flip **Settings → General → Danger Zone → Change repository visibility → Public**.
+GitHub Pages needs no secrets beyond the default `GITHUB_TOKEN`, so a fork can host the site as is. Set `site_url` in `mkdocs.yml` to your own address. Cloudflare is opt-in, gated behind repository secrets/`CF_PAGES_DEPLOY`. Setup steps: [CONTRIBUTING.md § Cloudflare Pages deployment](CONTRIBUTING.md#cloudflare-pages-deployment).
 
 ## License
 
