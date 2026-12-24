@@ -46,7 +46,7 @@ Issue and PR templates live under [`.github/`](.github/). Use **Content bug** vs
 | GitHub Pages | Primary, active | `.github/workflows/gh-pages.yml` deploys `main` on every push; `pr-preview.yml` deploys PR previews to `pr-preview/pr-N/` |
 | Cloudflare Pages | Optional, gated | `wrangler.toml` + `.github/workflows/cloudflare-pages.yml`; off by default |
 
-GitHub Pages needs no secrets beyond the default `GITHUB_TOKEN`, so a fork can host the site as is. Set `site_url` in `mkdocs.yml` to your own address. Cloudflare is opt-in, gated behind repository secrets/`CF_PAGES_DEPLOY`. Setup steps: [CONTRIBUTING.md § Cloudflare Pages deployment](CONTRIBUTING.md#cloudflare-pages-deployment).
+GitHub Pages needs no secrets beyond the default `GITHUB_TOKEN`, so a fork needs no extra secret to host the site. Set `site_url` in `mkdocs.yml` to your own address. Cloudflare is opt-in, gated behind repository secrets/`CF_PAGES_DEPLOY`. Setup steps: [CONTRIBUTING.md § Cloudflare Pages deployment](CONTRIBUTING.md#cloudflare-pages-deployment).
 
 ## License
 
