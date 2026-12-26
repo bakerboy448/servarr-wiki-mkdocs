@@ -4,7 +4,6 @@
     "config:best-practices",
     "github>baker-scripts/.github:renovate-automerge",
     "customManagers:githubActionsVersions",
-    "schedule:weekly",
     ":automergePr",
     ":automergeDigest",
     ":automergeLinters",
@@ -17,6 +16,12 @@
   "minimumReleaseAge": "3 days",
   "pre-commit": {
     "enabled": true
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "at any time"
+    ]
   },
   "packageRules": [
     {
