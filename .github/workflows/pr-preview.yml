@@ -47,7 +47,7 @@ jobs:
           destination_dir: pr-preview/pr-${{ github.event.pull_request.number }}
 
       - name: Comment PR
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v4.0.2
         with:
           header: preview
           message: |
