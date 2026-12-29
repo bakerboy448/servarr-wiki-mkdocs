@@ -352,7 +352,7 @@ Note: you will also need to add the websocket directive to your radarr configura
 
 #### Completed Download Handling is disabled
 
-- (This warning is only generated for existing users before when the Completed Download Handling feature was implemented. This feature is disabled by default to ensure the system continued to operate as expected for current configurations.)
+- This warning appears when Completed Download Handling is disabled. The setting is enabled by default.
 - It’s recommended to use Completed Download Handling since it provides better compatibility for the unpacking and post-processing logic of various download clients. With it, Radarr will only import a download once the download client reports it as ready.
 - If you wish to enable Completed Download Handling you should verify the following: * Warning: Completed Download Handling only works properly if the download client and Radarr are on the same machine since it gets the path to be imported directly from the download client otherwise a remote map is needed.
 
@@ -427,8 +427,8 @@ Note: you will also need to add the websocket directive to your radarr configura
 ##### Movies Custom Filter
 
 1. Create a custom filter with the old root folder path
-1. Select mass edit on the top bar and from the Root Paths drop down select the new root path that you want these movie to be moved to.
-1. Next you will receive a pop-up that states "Would you like to move the Movie folders to 'root path'?" This will also state This will also rename the Movie folder per the Movie folder format in settings. Simply select No if the you do not want Radarr to move your files
+1. Select `Edit Movies` on the top bar, select the movies, then select `Edit`. From the `Root Folder` drop down select the new root folder that you want these movies to be moved to, then select `Apply Changes`.
+1. Next you will receive a pop-up that states "Would you like to move the movie folders to 'root path'?" It also states that this will rename the movie folder per the movie folder format in settings. Select `No, I'll Move the Files Myself` if you do not want Radarr to move your files
 1. Run the Check Health Task in System => Tasks
 
 #### Collections Custom Filter
@@ -509,21 +509,22 @@ A mount containing a movie path is read only and is not writable by the user Rad
 
 - This section lists all scheduled tasks that Radarr runs
 
-- Application Check Update - This will run every on the displayed schedule in the UI, checking to see if Radarr is on the most current version then triggering the update script to update Radarr. Settings=> Update
+- Application Check Update - This will run every on the displayed schedule in the UI, checking to see if Radarr is on the most current version. It installs an update only if automatic updates are enabled or you run the task manually. Settings => General => Updates
 
 !!! warning
     Note: If on Docker this will not update your container as a new image will need to be downloaded.
 
-- Backup - This will run a backup of your Radarr's database on a set schedule more details on this can be found here. More information about backups can be found System => Backups.
+- Backup - This will run a backup of your Radarr's database on a set schedule more details on this can be found here. More information about backups can be found System => Backup.
+- Clear Expired Cache - This removes expired entries from Radarr's internal cache
 - Check Health - Check Health will run on the displayed schedule in the UI checking the overall health of your Radarr. To see a list of possible health related issues see the Wiki Entry on Health Checks.
-- Clean Up Recycle Bin - The recycling bin will be cleared out on the displayed schedule in the UI. This will only be used if the recycling bin is set in File Management
+- Clean Up Recycle Bin - The recycling bin will be cleared out on the displayed schedule in the UI. This will only be used if the recycling bin is set in Media Management
 - Housekeeping - On the displayed schedule in the UI this will dust out all the cobwebs, sweeps and vacuums the floors, mops, shines, and even makes nice neat little folded notes just for you. But does not take out the trash. That it just was not paid enough for.
-- Import List Sync - On the displayed schedule in the UI this will run your Lists and import any possible new movies. More info about lists can be found Settings => Lists.
+- Import List Sync - On the displayed schedule in the UI this will run your Lists and import any possible new movies. More info about lists can be found Settings => Import Lists.
 - Messaging Cleanup - On the displayed schedule in the UI this cleans up those messages that appear in the bottom left corner of Radarr
 - Refresh Collections - This goes through and refreshes all the metadata for all collections.
 - Refresh Monitored Downloads - This goes through and refreshes the downloads queue located under Activity. Essentially pinging your download client to check for finished downloads.
 - Refresh Movie - This goes through and refreshes all the metadata for all monitored and unmonitored movies
-- RSS Sync - This will run the RSS Sync. This can be changed in settings => options. More information on the RSS function can be found on our FAQ
+- RSS Sync - This will run the RSS Sync. This can be changed in Settings => Indexers => Options. More information on the RSS function can be found on our FAQ
 
 !!! info
     All these tasks can be ran manually outside their scheduled times by hitting the icon to the far right of each of the tasks.
@@ -584,10 +585,10 @@ A mount containing a movie path is read only and is not writable by the user Rad
     If you're on docker this will be empty as you should be updating by downloading a new docker image
 
 - Refresh - This will refresh the current page and display any newly created logs
-- Delete - This will clear all logs allowing you to start from fresh
-- File Name - This will display the file name associated with the log
-- Last Written - This is the local time that this particular log file was written to.
-    - Radarr uses rolling log files limited to 1MB each. The current log file is always radarr.txt, for the the other files radarr.0.txt is the next newest (the higher the number the older it is) up to 51 log files total. This log file contains `fatal`, `error`, `warn`, and `info` entries.
+- Clear - This will clear all logs allowing you to start from fresh
+- Filename - This will display the file name associated with the log
+- Last Write Time - This is the local time that this particular log file was written to.
+    - Radarr uses rolling log files limited to 1MB each by default (the `Log Size Limit` setting). The current log file is always radarr.txt, for the the other files radarr.0.txt is the next newest (the higher the number the older it is) up to 51 log files total. This log file contains `fatal`, `error`, `warn`, and `info` entries.
     - When Debug log level is enabled, additional radarr.debug.txt rolling log files will be present, up to 51 files. This log files contains `fatal`, `error`, `warn`, `info`, and `debug` entries. It usually covers a ~40h period.
     - When Trace log level is enabled, additional radarr.trace.txt rolling log files will be present, up to 51 files. This log files contains `fatal`, `error`, `warn`, `info`, `debug`, and `trace` entries. Due to trace verbosity it only covers a couple of hours at most.
 

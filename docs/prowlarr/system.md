@@ -35,7 +35,7 @@ tags:
             - [Indexers are Obsolete](#indexers-are-obsolete)
                 - [Obsolete due to Code Changes](#obsolete-due-to-code-changes)
                 - [Obsolete due to Site Removals](#obsolete-due-to-site-removals)
-            - [No indexers are enabled](#no-indexers-are-enabled)
+            - [No indexers are enabled](#no-indexers-enabled-prowlarr-will-not-return-search-results)
             - [Indexers are unavailable due to failures](#indexers-are-unavailable-due-to-failures)
             - [Indexers are unavailable due to failures for more than 6 hours](#indexers-are-unavailable-due-to-failures-for-more-than-6-hours)
             - [Indexer VIP Expiring](#indexer-vip-expiring)
@@ -73,7 +73,7 @@ This page contains a list of health checks errors. These health checks are perio
 
 #### New update is available
 
-- Rejoice, the developers have released a new update. This generally means awesome new features and squashed piles of bugs (right?). Apparently you don’t have Auto-Updating enabled, so you’ll have to figure out how to update on your platform. Pressing the Install button on the System => Updates page is probably a good starting point.
+- Rejoice, the developers have released a new update. This generally means awesome new features and squashed piles of bugs (right?). If you don’t have Auto-Updating enabled, you’ll have to figure out how to update on your platform. Pressing the Install button on the System => Updates page is probably a good starting point.
 
 !!! info
     This warning will not appear if your current version is less than 14 days old
@@ -86,6 +86,9 @@ This page contains a list of health checks errors. These health checks are perio
 - macOS Gatekeeper moved Prowlarr's app bundle into a randomized App Translocation folder because it was launched from an unapproved location. Prowlarr cannot write to its own Startup folder from there, so updates fail. Move the app to a stable location such as /Applications and relaunch it to resolve this.
 
 #### Cannot install update because startup folder is not writable by the user
+
+!!! info
+    The three "Cannot install update" checks only run when Automatic is enabled, the update Mechanism is Built-in, and Prowlarr is not running in Docker.
 
 - This means Prowlarr will be unable to update itself. You’ll have to update Prowlarr manually or set the permissions on Prowlarr’s Startup directory (the installation directory) to allow Prowlarr to update itself.
 
@@ -171,7 +174,7 @@ If Prowlarr is not running on the same machine as your reverse proxy. Replace 12
 
 #### Allowed Hosts Not Configured
 
-- Allowed Hosts is not configured, so Prowlarr will accept requests for any hostname. Set [Allowed Hosts](settings.md#host) to a comma-separated list of the hostnames and IP addresses Prowlarr should answer to; use `*.` as a wildcard for subdomains (for example `*.example.com`). When Authentication Required is not `Enabled`, at least one host is required and Prowlarr rejects a blank value on save; a blank value is accepted only when Authentication Required is `Enabled`.
+- Allowed Hosts is not configured, so Prowlarr will accept requests for any hostname. A value of `*` counts as not configured. Set [Allowed Hosts](settings.md#host) to a comma-separated list of the hostnames and IP addresses Prowlarr should answer to; use `*.` as a wildcard for subdomains (for example `*.example.com`). When Authentication Required is not `Enabled`, at least one host is required and Prowlarr rejects a blank value on save; a blank value is accepted only when Authentication Required is `Enabled`.
 - This warning only appears when Authentication Required is not set to `Enabled`, because restricting hostnames adds no protection once every request must authenticate. The check runs at startup and whenever the config is saved.
 
 ### Download Clients
@@ -207,6 +210,8 @@ If Prowlarr is not running on the same machine as your reverse proxy. Replace 12
     - Audiobookbay has requested that Prowlarr not access their API
     - Ebookbay has requested that Prowlarr not access their API
     - Rarbg has [shutdown effective 2023-05-31](https://torrentfreak.com/iconic-torrent-site-rarbg-shuts-down-all-content-releases-stop-230531/)
+
+<div id="no-indexers-enabled-prowlarr-will-not-return-search-results"></div>
 
 #### No indexers are enabled
 
@@ -245,8 +250,8 @@ If Prowlarr is not running on the same machine as your reverse proxy. Replace 12
 
 #### Indexer proxies are unavailable due to failures
 
-- One or more of your configured indexer proxies is failing its test. Check Settings => Indexer Proxies and verify that the proxy configuration is correct and the proxy is reachable.
-- You can prevent the warning by disabling the affected proxy.
+- One or more of your configured indexer proxies is failing its test. Check Settings => Indexers and verify that the proxy configuration is correct and the proxy is reachable.
+- You can prevent the warning by removing the tags from the affected proxy (a proxy with no tags is not used), or by deleting it.
 
 ### Applications
 
@@ -272,7 +277,7 @@ If Prowlarr is not running on the same machine as your reverse proxy. Replace 12
 
 - One or more of your configured notifications is failing. Prowlarr will temporarily back off sending notifications to the affected notification provider(s).
 - Please inspect the logs to determine what kind of error causes the problem.
-- You can prevent the warning by disabling the affected notification.
+- You can prevent the warning by turning off all triggers on the affected notification, or by deleting it.
 
 ## Disk Space
 
@@ -300,18 +305,19 @@ Feature Requests: Got a great idea drop it here
 
 This page lists all scheduled tasks that Prowlarr runs
 
-- Application Check Update - This will run every on the displayed schedule in the UI, checking to see if Prowlarr is on the most current version then triggering the update script to update Prowlarr. Settings=> Update
+- Application Update Check - This will run every on the displayed schedule in the UI, checking to see if Prowlarr is on the most current version. If Automatic updates are enabled, it then installs the update. Settings => General => Updates
 
 !!! warning
     Note: If on Docker this will not update your container as a new image will need to be downloaded.
 
 - Backup - This will run a backup of your Prowlarr's database on a set schedule more details on this can be found here. More information about backups can be found System => Backups.
 - Check Health - Check Health will run on the displayed schedule in the UI checking the overall health of your Prowlarr. To see a list of possible health related issues see the Wiki Entry on Health Checks.
-- Clean Up History - This will clean up history records on the configured schedule. History retention is configured in Settings => General.
+- Clean Up History - This will clean up history records on the configured schedule. History retention is configured in History => Options (default: 30 days, `0` disables the cleanup).
+- Clear Expired Cache - On the displayed schedule in the UI this removes expired entries from Prowlarr's internal cache.
 - Housekeeping - On the displayed schedule in the UI this will dust out all the cobwebs, sweeps and vacuums the floors, mops, shines, and even makes nice neat little folded notes just for you. But does not take out the trash. That it just was not paid enough for.
 - Messaging Cleanup - On the displayed schedule in the UI this cleans up those messages that appear in the bottom left corner of Prowlarr
-- Refresh Indexer Definitions - Downloads and refreshes Cardigann/YML indexer definitions from the Prowlarr Indexers repository.
-- Sync Application Indexers - Syncs the indexer list in Prowlarr to all configured applications (e.g. Sonarr, Radarr, Lidarr).
+- Indexer Definition Update - Downloads and refreshes Cardigann/YML indexer definitions from the Prowlarr Indexers repository.
+- Application Indexer Sync - Syncs the indexer list in Prowlarr to all configured applications (e.g. Sonarr, Radarr, Lidarr).
 
 !!! info
     All these tasks can be ran manually outside their scheduled times by hitting the icon to the far right of each of the tasks.
@@ -375,8 +381,8 @@ On the top row there are several options to allow you to control your log files.
 - Refresh - This will refresh the current page and display any newly created logs
 - Delete - This will clear all logs allowing you to start from fresh
 - File Name - This will display the file name associated with the log
-- Last Written - This is the local time that this particular log file was written to.
-    - Prowlarr uses rolling log files limited to 1MB each. The current log file is always prowlarr.txt, for the the other files prowlarr.0.txt is the next newest (the higher the number the older it is) up to 51 log files total. This log file contains `fatal`, `error`, `warn`, and `info` entries.
+- Last Write Time - This is the local time that this particular log file was written to.
+    - Prowlarr uses rolling log files limited to 1MB each by default (see Log Size Limit). The current log file is always prowlarr.txt, for the the other files prowlarr.0.txt is the next newest (the higher the number the older it is) up to 51 log files total. This log file contains `fatal`, `error`, `warn`, and `info` entries.
     - When Debug log level is enabled, additional prowlarr.debug.txt rolling log files will be present, up to 51 files. This log files contains `fatal`, `error`, `warn`, `info`, and `debug` entries. It usually covers a ~40h period.
     - When Trace log level is enabled, additional prowlarr.trace.txt rolling log files will be present, up to 51 files. This log files contains `fatal`, `error`, `warn`, `info`, `debug`, and `trace` entries. Due to trace verbosity it only covers a couple of hours at most.
 

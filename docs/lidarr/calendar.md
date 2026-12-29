@@ -13,7 +13,7 @@ tags:
 
 # Calendar
 
-The Calendar page shows album releases from artists in your library, laid out week by week. It's useful for seeing what's coming up and checking whether Lidarr already has files for a recent release.
+The Calendar page shows album releases from artists in your library. It opens in Week view, or Day view on small screens. Month, Forecast, and Agenda views are also available. It's useful for seeing what's coming up and checking whether Lidarr already has files for a recent release.
 
 ## Color coding
 
@@ -30,7 +30,7 @@ Each release tile is color-coded to show its current status:
 
 ## Navigation
 
-Use the **<** and **>** arrows to move backward or forward one week at a time. The **Today** button returns to the current week.
+Use the **<** and **>** arrows to move backward or forward. The **Today** button returns to today.
 
 Clicking a release tile takes you to the album's detail page, where you can trigger a manual search or adjust monitoring.
 
@@ -38,7 +38,7 @@ Clicking a release tile takes you to the album's detail page, where you can trig
 
 Lidarr can expose your calendar as an iCal feed that any calendar client supporting the webcal or iCal format can subscribe to. Outlook, Google Calendar, and Apple Calendar all support this.
 
-Click the **iCal Feed** button on the Calendar page to open the feed configuration dialog. The options available are:
+Click the **iCal Link** button on the Calendar page to open the feed configuration dialog. The options available are:
 
 | Field | Default | Description |
 |---|---|---|

@@ -121,7 +121,7 @@ Click the new artist when it appears.
 
 ## Trigger your first download
 
-On the artist page, pick a `Release` to download and click the **Manual Search** (human) icon next to it.
+On the artist page, pick a `Release` to download and click the **Interactive Search** (person) icon next to it.
 
 ![lidarr_qs_dylanrelease.png](../assets/lidarr/quick-start-guide/lidarr_qs_dylanrelease.png)
 

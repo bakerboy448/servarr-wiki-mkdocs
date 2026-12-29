@@ -101,7 +101,7 @@ tags:
 
 ## How do I access Radarr from another computer
 
-- By default Radarr doesn't listen to requests from all systems (when not run as administrator), it will only listen on localhost, this is due to how the Web Server Radarr uses integrates with Windows (this also applies for current alternatives). If Radarr is run as an administrator it will correctly register itself with Windows as well as open the Firewall port so it can be accessed from other systems on your network. Running as admin only needs to happen once (if you change the port it will need to be re-run).
+- By default Radarr listens on all interfaces (Bind Address `*`). On Windows, if Radarr is run as an administrator it will open the Windows Firewall port so it can be accessed from other systems on your network. Running as admin only needs to happen once (if you change the port it will need to be re-run).
 
 ## Forced Authentication
 
@@ -157,7 +157,7 @@ If Radarr is exposed so that the UI can be accessed from outside your local netw
     This ranking applies to both releases that would be Quality and/or Custom  Format upgrades.
 
 !!! warning
-    \*REPACKS and PROPERs are v2 of Qualities and thus rank above a non-repack of the same quality. [Set Media Management => File Management `Download Proper & Repacks` "Do Not Prefer"](settings.md#file-management) and use the [Repack/Proper Custom Format](https://trash-guides.info/Radarr/Radarr-collection-of-custom-formats/#repack-proper).
+    \*REPACKS and PROPERs are v2 of Qualities and thus rank above a non-repack of the same quality. [Set Media Management => File Management `Propers and Repacks` "Do Not Prefer"](settings.md#file-management) and use the [Repack/Proper Custom Format](https://trash-guides.info/Radarr/Radarr-collection-of-custom-formats/#repack-proper).
 
 ## What are Lists and what can they do for me
 
@@ -226,7 +226,7 @@ If Radarr is exposed so that the UI can be accessed from outside your local netw
 #### Native
 
 1. Go to System and then the Updates tab
-1. Newer versions that are not yet installed will have an update button next to them, clicking that button will install the update.
+1. If a newer version is available, click the `Install Latest` button to install it.
 
 #### Docker
 
@@ -251,13 +251,13 @@ If Radarr is exposed so that the UI can be accessed from outside your local netw
 #### Using built-in backup
 
 - Go to System => Backup in the Radarr UI
-- Click the Backup button
+- Click the `Backup Now` button
 - Download the zip after the backup is created for safekeeping
 
 #### Using file system directly
 
 - Find the location of the AppData directory for Radarr
-    - Via the Radarr UI go to System => About
+    - Via the Radarr UI go to System => Status
     - [Radarr Appdata Directory](appdata-directory.md)
 - Stop Radarr - This will prevent the database from being corrupted
 - Copy the contents to a safe location
@@ -281,7 +281,7 @@ If Radarr is exposed so that the UI can be accessed from outside your local netw
 
 - Re-install Radarr (if applicable / not already installed)
 - Find the location of the AppData directory for Radarr
-    - Running Radarr once and via the UI go to System => About
+    - Running Radarr once and via the UI go to System => Status
     - [Radarr Appdata Directory](appdata-directory.md)
 - Stop Radarr
 - Delete the contents of the AppData directory **(Including the .db-wal/.db-journal files if they exist)**
@@ -296,7 +296,7 @@ If Radarr is exposed so that the UI can be accessed from outside your local netw
 
 - Re-install Radarr (if applicable / not already installed)
 - Find the location of the AppData directory for Radarr
-    - Running Radarr once and via the UI go to System => About
+    - Running Radarr once and via the UI go to System => Status
     - [Radarr Appdata Directory](appdata-directory.md)
 - Stop Radarr
 - Connect to the Synology NAS through SSH and log in as root
@@ -355,14 +355,15 @@ If Radarr is exposed so that the UI can be accessed from outside your local netw
 ## How can I rename my movie folders
 
 !!! info
-    The same process applies for moving/changing Movie paths as well. If you're just updating paths in Radarr and do not need to move the files, then do not select "Yes Move files" in Step 5.
+    The same process applies for moving/changing Movie paths as well. If you're just updating paths in Radarr and do not need to move the files, then do not select "Yes, Move the Files" in Step 7.
 
 1. Movies
 1. Click on "Edit Movies"
 1. Select what movies need their folder renamed
 1. Click on "Edit"
 1. Change Root Folder to the same Root Folder that the movies currently exist in
-1. Select "Yes, move the files"
+1. Click "Apply Changes"
+1. Select "Yes, Move the Files"
 
 !!! warning
     If you are using Plex, this will trigger re-detection of intros, thumbnails, chapters, and preview metadata.
@@ -400,7 +401,7 @@ If Radarr is exposed so that the UI can be accessed from outside your local netw
 
 - No, nor should you through any SQL hackery. The refresh movies task queries the upstream Servarr proxy and checks to see if the metadata for each movie (ids, cast, summary, rating, translations, alt titles, etc.) has updated compared to what is currently in Radarr. If necessary, it will then update the applicable movies.
 - A common complaint is the Refresh task causes heavy I/O usage.
-- The main setting is "Rescan Movie Folder after Refresh". If your disk I/O usage spikes during a Refresh then you may want to change the Rescan setting to `Manual`.
+- The main setting is "Rescan Movie Folder after Refresh". If your disk I/O usage spikes during a Refresh then you may want to change the Rescan setting to `After Manual Refresh`.
     - Do not change this to `Never` unless all changes to your library (new movies, upgrades, deletions etc) are done through Radarr.
     - If you delete movie files manually or via Plex or another third party program, do not set this to `Never`.
 - The other setting that can be changed is "Analyze video files" which is advised to be enabled if you use tdarr or otherwise externally modify your files. If you do not you can safely disable "Analyze video files" to reduce some I/O.
@@ -418,7 +419,7 @@ This could be because your indexer poorly matched it, or the uploader didn't nam
 ## Help, My Mac says Radarr cannot be opened because the developer cannot be verified
 
 - This is simple, please see this link for more information [in the Mac help documentation](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac)
-- Alternatively, you may need to self-sign Radarr `codesign --force --deep -s - /Applications/Radarr.app && xattr -rd com.apple.quarantine`
+- Alternatively, you may need to self-sign Radarr `codesign --force --deep -s - /Applications/Radarr.app && xattr -rd com.apple.quarantine /Applications/Radarr.app`
 
 ## Help, My Mac says Radarr.app is damaged and can’t be opened
 
@@ -543,7 +544,7 @@ To disable authentication (to reset your forgotten username or password) you wil
 1. Stop Radarr
 1. Open config.xml in a text editor
 1. Find the authentication method line - will be
-    `<AuthenticationMethod>Basic</AuthenticationMethod>` or `<AuthenticationMethod>Forms</AuthenticationMethod>`
+    `<AuthenticationMethod>Basic</AuthenticationMethod>`, `<AuthenticationMethod>Forms</AuthenticationMethod>`, or `<AuthenticationMethod>Oidc</AuthenticationMethod>`
     ***(Be sure you do not have two AuthenticationMethod entries in your file!)***
 1. Remove the entire `AuthenticationMethod` line
 1. Start Radarr
@@ -582,7 +583,7 @@ Depending on your OS, there are multiple possible ways.
 
 ## I got a pop-up that said config.xml was corrupt, what now
 
-- Radarr was unable to read your config file on start-up as it became corrupted somehow. In order to get back online, you will need to delete `.xml` in your [appdata-directory](appdata-directory.md), once deleted start and it will start on the default port (7878), you should now re-configure any settings you configured on the General Settings page.
+- Radarr was unable to read your config file on start-up as it became corrupted somehow. In order to get back online, you will need to delete `config.xml` in your [appdata-directory](appdata-directory.md), once deleted start and it will start on the default port (7878), you should now re-configure any settings you configured on the General Settings page.
 
 ## Invalid Certificate and other HTTPS or SSL issues
 
@@ -732,7 +733,7 @@ This is expected. With a setup that supports [hardlinks](https://trash-guides.in
 1. Radarr will send a download request to your client, and associate it with a label or category name that you have configured in the download client settings. Examples: movies, tv, series, music, etc.
 1. Radarr will monitor your download clients active downloads that use that category name. This monitoring occurs via your download client's API.
 1. Completed files are left in their original location to allow you to seed the file (ratio or time can be adjusted in the download client or from within under the specific download client). When files are imported to your media folder will hardlinkthe file if supported by your setup or copy if not hard links are not supported.
-1. If the "Completed Download Handling - Remove Completed" option is enabled in Radarr's settings, Radarr will delete the original file and torrent from your download client, but only if the download client reports that seeding is complete and torrent is stopped (i.e. paused). See [TRaSH's Download Client Guides](https://trash-guides.info/Downloaders/) for how to configure your download client optimally.
+1. If the "Remove Completed" option is enabled in the download client's settings in Radarr, Radarr will delete the original file and torrent from your download client, but only if the download client reports that seeding is complete and torrent is stopped (i.e. paused). See [TRaSH's Download Client Guides](https://trash-guides.info/Downloaders/) for how to configure your download client optimally.
 
 !!! info
     Hard links are enabled by default. [A hard link will allow not use any additional disk space.](https://trash-guides.info/Hardlinks/Hardlinks-and-Instant-Moves/) The file system and mounts must be the same for your completed download directory and your media library. If the hard link creation fails or your setup does not support hard links then will fall back and copy the file.

@@ -38,7 +38,7 @@ To provide good and useful logs for sharing:
     Ensure a spammy task is NOT running such as an RSS refresh
 
 1. [Turn Logging up to Trace (Settings => General => Log Level or Edit The Config File)](#tracedebug-logs)
-2. [Clear Logs (System => Logs => Clear Logs or Delete all the Logs in the Log Folder)](#clearing-logs)
+2. [Clear Logs (System => Log Files => Clear or Delete all the Logs in the Log Folder)](#clearing-logs)
 3. Reproduce the Issue (Redo what is breaking things)
 4. [Open the trace log file (radarr.trace.txt) via the UI or the log file](#standard-logs-location) on the filesystem and find the relevant context
 5. Copy a big chunk before the issue, the issue itself, and a big chunk after the issue.
@@ -59,7 +59,7 @@ To provide good and useful logs for sharing:
 - When using [0bin](https://0bin.net/), be sure to disable colorization and do not burn after reading.
 
 - Alternatively If you're looking for a specific entry in an old log file but aren't sure which one you can use N++. You can use the Notepad++ "Find in Files" function to search old log files as needed.
-- **Unix Only:** Alternatively If you're looking for a specific entry in an old log file but aren't sure which one you can use grep. For example if you want to find information about the movie/show/book/song/indexer "Shooter" you can run the following command `grep -inr -C 100 -e 'Shooter' /path/to/logs/*.trace*.txt` If your [Appdata Directory](appdata-directory.md) is in your home folder then you'd run: `grep -inr -C 100 -e 'Shooter' /home/$User/.config/logs/*.trace*.txt`
+- **Unix Only:** Alternatively If you're looking for a specific entry in an old log file but aren't sure which one you can use grep. For example if you want to find information about the movie/show/book/song/indexer "Shooter" you can run the following command `grep -inr -C 100 -e 'Shooter' /path/to/logs/*.trace*.txt` If your [Appdata Directory](appdata-directory.md) is in your home folder then you'd run: `grep -inr -C 100 -e 'Shooter' /home/$User/.config/Radarr/logs/*.trace*.txt`
 
 ```none
 
@@ -74,7 +74,7 @@ To provide good and useful logs for sharing:
 
 ## Standard Logs Location
 
-The log files are located in Radarr's [Appdata Directory](appdata-directory.md), inside the logs/ folder. You can also access the log files from the UI at System => Logs => Files.
+The log files are located in Radarr's [Appdata Directory](appdata-directory.md), inside the logs/ folder. You can also access the log files from the UI at System => Log Files.
 
 !!! info
     Note: The Logs ("Events") Table in the UI is not the same as the log files and isn't as useful. If you're asked for logs, please copy/paste from the log files and not the table.
@@ -103,11 +103,11 @@ If you're unable to access the UI to set the logging level you can do so by edit
 
 ## Clearing Logs
 
-You can clear log files and the logs database directly from the UI, under System => Logs => Files and System => Logs => Delete (Trash Can Icon)
+You can clear log files and the logs database directly from the UI, under System => Log Files => Clear and System => Events => Clear
 
 # Multiple Log Files
 
-Radarr uses rolling log files limited to 1MB each. The current log file is always ,`radarr.txt`, for the the other files `radarr.0.txt` is the next newest (the higher the number the older it is). This log file contains `fatal`, `error`, `warn`, and `info` entries.
+Radarr uses rolling log files limited to 1MB each by default. The current log file is always ,`radarr.txt`, for the the other files `radarr.0.txt` is the next newest (the higher the number the older it is). This log file contains `fatal`, `error`, `warn`, and `info` entries.
 
 When Debug log level is enabled, additional `radarr.debug.txt` rolling log files will be present. This log files contains `fatal`, `error`, `warn`, `info`, and `debug` entries. It usually covers a 40h period.
 
@@ -332,7 +332,7 @@ This may also be due to the fact that the download never actually imports and th
 
 ### Usenet download misses import
 
-Radarr only looks at the 60 most recent downloads in SABnzbd and NZBGet, so if you *keep* your history this means that during large queues with import issues, downloads can be silently missed and not imported. The best way to avoid that is to keep your history clear, so that any items that still appear need investigating. You can achieve this by enabling Remove under Completed and Failed Download Handler. In NZBGet, this will move items to the *hidden* history which is great. Unfortunately, SABnzbd does not have a similar feature. The best you can achieve there is to use the nzb backup folder.
+Radarr only looks at the 60 most recent downloads in SABnzbd and NZBGet, so if you *keep* your history this means that during large queues with import issues, downloads can be silently missed and not imported. The best way to avoid that is to keep your history clear, so that any items that still appear need investigating. You can achieve this by enabling Remove Completed in the download client's settings in Radarr. In NZBGet, this will move items to the *hidden* history which is great. Unfortunately, SABnzbd does not have a similar feature. The best you can achieve there is to use the nzb backup folder.
 
 ### Download client clearing items
 
@@ -342,7 +342,7 @@ For SABnzbd, this is handled with the History Retention setting.
 
 ### Download cannot be matched to a library item
 
-For various reasons, releases cannot be parsed once grabbed and sent to the download client. Activity => Options => Show Unknown (this is now enabled by default in recent builds) will display all items not otherwise ignored / already imported within \*Arr's download client category. These will typically need to be manually mapped and imported.
+For various reasons, releases cannot be parsed once grabbed and sent to the download client. Activity => Queue => Options => Show Unknown Movie Items (this is now enabled by default in recent builds) will display all items not otherwise ignored / already imported within \*Arr's download client category. These will typically need to be manually mapped and imported.
 
 Reasons Include:
 
@@ -532,7 +532,7 @@ Some indexers don't return results with the year for the search.  There is an In
 
 ### Query Successful - No Results returned
 
-You receive a message similar to `Query successful, but no results were returned from your indexer. This may be an issue with the indexer or your indexer category settings.`
+You receive a message similar to `Query successful, but no results in the configured categories were returned from your indexer. This may be an issue with the indexer or your indexer category settings.`
 
 This is caused by your Indexer failing to return any results that are within the categories you configured for the Indexer.
 

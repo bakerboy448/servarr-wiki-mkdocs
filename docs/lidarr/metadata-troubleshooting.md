@@ -96,7 +96,9 @@ If you notice this pattern for a specific artist, spot-check their MusicBrainz d
 
 ## An artist or album vanishes with "not found in metadata and is being deleted"
 
-This warning means exactly what it says, and it isn't limited to the database entry. When a scheduled or manual refresh asks the metadata server for an artist or album and gets nothing back, Lidarr deletes that entity from its library, including the track files on disk. Files go to the [Recycle Bin](settings.md#recycling-bin) if you have one configured; otherwise they're deleted permanently.
+This warning means what it says. When a scheduled or manual refresh asks the metadata server for an artist or album and gets nothing back, Lidarr removes it from the library if it has no track files. An album you added yourself is also kept. When Lidarr removes an artist this way, it deletes the artist folder, including any files in it that Lidarr doesn't track. Those files go to the [Recycle Bin](settings.md#recycling-bin) if you have one configured; otherwise they're deleted permanently.
+
+An artist or album that has track files stays in the library, and Lidarr logs that it `was not found, it may have been removed from Metadata sources.`
 
 The trigger is upstream, not a Lidarr bug: the artist or release group is no longer resolvable at the metadata server, most commonly because it was merged, split, or deleted on MusicBrainz itself. It can also fire on a transient metadata-server hiccup, which is why keeping the Recycle Bin enabled matters here specifically, it's the only safety net if a temporary lookup failure triggers this on something you didn't actually want removed.
 
@@ -131,9 +133,9 @@ The Servarr metadata server occasionally holds onto stale data past the normal r
 
 <div id="refresh-releases-task"></div>
 
-## About the refresh releases task
+## About the Refresh Artist task
 
-Refresh Releases is the task that keeps Lidarr's local view of metadata in sync with the metadata server. You can't disable it, and you shouldn't try through database edits or other workarounds. Lidarr relies on it to catch upstream corrections (ID changes, alt titles, ratings, summaries, translations) that affect matching and organisation.
+**Refresh Artist** is the task that keeps Lidarr's local view of metadata in sync with the metadata server. You can't disable it, and you shouldn't try through database edits or other workarounds. Lidarr relies on it to catch upstream corrections (ID changes, alt titles, ratings, summaries, translations) that affect matching and organisation.
 
 If the refresh is causing heavy disk I/O, the setting to look at is **Rescan Artist Folder after Refresh**:
 

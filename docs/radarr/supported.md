@@ -121,7 +121,7 @@ This page is the disambiguation page for all `supported` wiki links (i.e. typica
 - <span id="discord"></span>Discord
     - By far one of the most common ways to push notifications of actions happening on your Radarr
 - <span id="email"></span>Email
-    - Simply send yourself or somebody you want to annoy with email. If you're using Gmail, you need to enable less secure apps. If you're using Gmail and have 2-factor authentication enabled you need to use an App Specific password.
+    - Simply send yourself or somebody you want to annoy with email. If you're using Gmail, turn on 2-Step Verification and use an App Password.
 
 !!! info
     You can use a "pretty address" like `SomePrettyName <email@example.org>`
@@ -148,6 +148,7 @@ This page is the disambiguation page for all `supported` wiki links (i.e. typica
 - <span id="pushsafer"></span>Pushsafer
 - <span id="sendgrid"></span>SendGrid
 - <span id="signal"></span>Signal
+    - Needs a [signal-cli REST API](https://github.com/bbernhard/signal-cli-rest-api) server.
 - <span id="simplepush"></span>Simplepush
 - <span id="slack"></span>Slack
 - <span id="synologyindexer"></span>Synology Indexer
@@ -166,11 +167,11 @@ This page is the disambiguation page for all `supported` wiki links (i.e. typica
 - <span id="imdblistimport"></span>IMDb Lists
     - The List/User ID field accepts `top250` (IMDb Top 250), `popular` (IMDb Most Popular), or an IMDb user ID of the form `ur12345678` (imports that user's public lists).
     - Custom IMDb lists and watchlists (the `ls`-number lists) are no longer supported. IMDb changed how those lists are served, so Radarr can no longer read them.
-- <span id="plex"></span>Plex Watchlist
+- <span id="pleximport"></span>Plex Watchlist
     - Requires: v4.1.0.6176+
     - Simply add a Plex watchlist for the authenticated Plex user to Radarr. Note that it's required that your list contain movies on it.
     - To have multiple user's watchlists you'll need to add each user's lists and authenticate with their Plex user.
-- <span id="plexrss"></span>Plex Watchlist RSS
+- <span id="plexrssimport"></span>Plex Watchlist RSS
     - Add a Plex watchlist via an RSS feed URL.
 - <span id="radarrimport"></span>Radarr
     - TRaSH has [a guide](https://trash-guides.info/Radarr/Tips/Sync-2-radarr-sonarr/) for syncing two instances
@@ -199,7 +200,7 @@ This page is the disambiguation page for all `supported` wiki links (i.e. typica
         </rss>
         ```
 
-- <span id="simkl"></span>Simkl User Watchlist
+- <span id="simkluserimport"></span>Simkl User Watchlist
     - Add movies from your Simkl watchlist.
 - <span id="stevenluimport"></span>StevenLu Custom
     - Allows you to create custom movies lists in json format.
@@ -245,6 +246,7 @@ This page is the disambiguation page for all `supported` wiki links (i.e. typica
         - Username: `some-user-name`
         - List: `trakt-list-name`
 - <span id="traktpopularimport"></span>Trakt Popular List
+- <span id="traktsmartlistimport"></span>Trakt Smart List
 - <span id="traktuserimport"></span>Trakt User
     - This type should be used when using your own watchlist
 
@@ -252,21 +254,21 @@ This page is the disambiguation page for all `supported` wiki links (i.e. typica
 
 - <span id="mediabrowsermetadata"></span>Emby (Legacy)
     - Enable - Enable metadata file creation for this metadata type
-    - Movie Metadata - Enable metadata file creation for this metadata type
+    - Movie Metadata - Create a `movie.xml` file with the movie metadata
 - <span id="kometametadata"></span>Kometa
-    - Deprecated - This metadata consumer has been deprecated
+    - Removed - Radarr no longer has this metadata consumer
 - <span id="xbmcmetadata"></span>Kodi (XBMC) / Emby
     - Enable - Enable metadata file creation for this metadata type
     - Movie Metadata - Create a `<filename>.nfo` with the movie metadata
-    - (Advanced Option) Movie Metadata URL - Create `movie.nfo` with TMDb and IMDb movie URLs
+    - (Advanced Option) Movie Metadata URL - Include TMDb and IMDb movie URLs in the .nfo
     - Metadata Language - Select the language Radarr should use to write the metadata if available in that language
     - Movie Images - Create movie images such as `fanart.jpg` and `poster.jpg`
-    - Use Movie.nfo - Write the nfo file as `movie.nfo` rather than the default
-    - Collection Name - Radarr will write the collection name to the .nfo file
+    - Use movie.nfo - Write the nfo file as `movie.nfo` rather than the default
+    - (Advanced Option) Movie Collection Name - Radarr will write the collection name to the .nfo file
 - <span id="roksboxmetadata"></span>Roksbox
     - Enable - Enable metadata file creation for this metadata type
     - Movie Metadata - Create xml file for each movie
-    - Movie Images - Create `Movie.jpg`
+    - Movie Images - Create `<filename>.jpg` for each movie
 - <span id="wdtvmetadata"></span>WDTV
     - Enable - Enable metadata file creation for this metadata type
     - Movie Metadata - Create `<filename>.xml` for each movie

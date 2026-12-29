@@ -22,8 +22,8 @@ Radarr can execute a custom script when movies are imported or renamed. Dependin
 Note that the following will only be logged for custom scripts:
 
 - Script `stdout` output will be logged as `Debug`
-- Script `stderr` output will be logged as `Info`
-- The trigger of the script will be logged in `Trace`
+- Script `stderr` output will be logged as `Error`
+- The trigger of the script will be logged as `Debug`
 
 # Environment Variables
 
@@ -39,7 +39,7 @@ Note that the following will only be logged for custom scripts:
 | `radarr_movie_year`                  | Release year of the movie                                                                    |
 | `radarr_movie_originallanguage`      | Original language of the movie (ISO 639-2 three-letter code)                                 |
 | `radarr_movie_genres`                | \|-delimited list of genres for the movie                                                    |
-| `radarr_movie_tags`                  | Tags set for the movie                                                                       |
+| `radarr_movie_tags`                  | \|-delimited list of tags set for the movie                                                                       |
 | `radarr_movie_imdbid`                | IMDb ID for the movie (empty if unknown)                                                     |
 | `radarr_movie_tmdbid`                | TMDb ID for the movie                                                                        |
 | `radarr_movie_in_cinemas_date`       | Cinema release date (empty if unknown)                                                       |
@@ -71,7 +71,7 @@ Note that the following will only be logged for custom scripts:
 | `radarr_movie_year`                           | Release year of the movie                                                                    |
 | `radarr_movie_originallanguage`               | Original language of the movie (ISO 639-2 three-letter code)                                 |
 | `radarr_movie_genres`                         | \|-delimited list of genres for the movie                                                    |
-| `radarr_movie_tags`                           | Tags set for the movie                                                                       |
+| `radarr_movie_tags`                           | \|-delimited list of tags set for the movie                                                                       |
 | `radarr_movie_path`                           | Full path to the movie                                                                       |
 | `radarr_movie_imdbid`                         | IMDb ID for the movie (empty if unknown)                                                     |
 | `radarr_movie_tmdbid`                         | TMDb ID for the movie                                                                        |
@@ -121,7 +121,7 @@ Note that the following will only be logged for custom scripts:
 | `radarr_movie_year`                      | Release year of the movie                      |
 | `radarr_movie_originallanguage`          | Original language of the movie (ISO 639-2 three-letter code) |
 | `radarr_movie_genres`                    | \|-delimited list of genres for the movie      |
-| `radarr_movie_tags`                      | Tags set for the movie                         |
+| `radarr_movie_tags`                      | \|-delimited list of tags set for the movie                         |
 | `radarr_movie_path`                      | Full path to the movie                         |
 | `radarr_movie_imdbid`                    | IMDb ID for the movie (empty if unknown)       |
 | `radarr_movie_tmdbid`                    | TMDb ID for the movie                          |
@@ -145,11 +145,11 @@ Note that the following will only be logged for custom scripts:
 | `radarr_movie_year`             | Release year of the movie                                    |
 | `radarr_movie_originallanguage` | Original language of the movie (ISO 639-2 three-letter code) |
 | `radarr_movie_genres`           | \|-delimited list of genres for the movie                    |
-| `radarr_movie_tags`             | Tags set for the movie                                       |
+| `radarr_movie_tags`             | \|-delimited list of tags set for the movie                                       |
 | `radarr_movie_path`             | Full path to the movie                                       |
 | `radarr_movie_imdbid`           | IMDb ID for the movie (empty if unknown)                     |
 | `radarr_movie_tmdbid`           | TMDb ID for the movie                                        |
-| `radarr_movie_addmethod`        | Method used to add the movie (e.g. `Manual`, `List`, `Api`)  |
+| `radarr_movie_addmethod`        | Method used to add the movie (`Manual`, `List`, or `Collection`)  |
 
 ## On Movie Delete
 
@@ -163,7 +163,7 @@ Note that the following will only be logged for custom scripts:
 | `radarr_movie_year`             | Release year of the movie                                    |
 | `radarr_movie_originallanguage` | Original language of the movie (ISO 639-2 three-letter code) |
 | `radarr_movie_genres`           | \|-delimited list of genres for the movie                    |
-| `radarr_movie_tags`             | Tags set for the movie                                       |
+| `radarr_movie_tags`             | \|-delimited list of tags set for the movie                                       |
 | `radarr_movie_path`             | Full path to the movie                                       |
 | `radarr_movie_imdbid`           | IMDb ID for the movie (empty if unknown)                     |
 | `radarr_movie_tmdbid`           | TMDb ID for the movie                                        |
@@ -184,7 +184,7 @@ Note that the following will only be logged for custom scripts:
 | `radarr_movie_year`             | Release year of the movie                                    |
 | `radarr_movie_originallanguage` | Original language of the movie (ISO 639-2 three-letter code) |
 | `radarr_movie_genres`           | \|-delimited list of genres for the movie                    |
-| `radarr_movie_tags`             | Tags set for the movie                                       |
+| `radarr_movie_tags`             | \|-delimited list of tags set for the movie                                       |
 | `radarr_movie_path`             | Full path to the movie                                       |
 | `radarr_movie_imdbid`           | IMDb ID for the movie (empty if unknown)                     |
 | `radarr_movie_tmdbid`           | TMDb ID for the movie                                        |
@@ -245,7 +245,7 @@ Note that the following will only be logged for custom scripts:
 | `radarr_movie_year`             | Release year of the movie                                    |
 | `radarr_movie_originallanguage` | Original language of the movie (ISO 639-2 three-letter code) |
 | `radarr_movie_genres`           | \|-delimited list of genres for the movie                    |
-| `radarr_movie_tags`             | Tags set for the movie                                       |
+| `radarr_movie_tags`             | \|-delimited list of tags set for the movie                                       |
 | `radarr_movie_path`             | Full path to the movie                                       |
 | `radarr_movie_imdbid`           | IMDb ID for the movie (empty if unknown)                     |
 | `radarr_movie_tmdbid`           | TMDb ID for the movie                                        |

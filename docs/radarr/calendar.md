@@ -12,7 +12,7 @@ tags:
 
 # Calendar
 
-The calendar tab allows you to see any upcoming films (or recently released) that is presently monitored in your library.
+The calendar tab allows you to see any upcoming films (or recently released) in your library. By default only monitored movies are shown; choose the `All` filter to include unmonitored movies.
 
 ## Views
 

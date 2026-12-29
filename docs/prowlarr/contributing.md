@@ -19,19 +19,20 @@ Setup guides, [FAQ](faq.md), the more information we have on the [wiki](https://
 
 # Development
 
-Prowlarr is written in C# (backend) and JS (frontend). The backend is built on the .NET8 framework, while the frontend utilizes Reactjs.
+Prowlarr is written in C# (backend) and JS (frontend). The backend is built on the .NET 10 framework, while the frontend utilizes Reactjs.
 
 ## Tools required
 
-- Visual Studio 2022 or higher is recommended (<https://www.visualstudio.com/vs/>). The community version is free and works (<https://www.visualstudio.com/downloads/>).
+- Visual Studio 2026 or higher is recommended (<https://www.visualstudio.com/vs/>). The community version is free and works (<https://www.visualstudio.com/downloads/>).
 
 !!! info
-    VS 2022 V17.8 or higher is recommended as it includes the .NET8 SDK
+    VS 2026 18.0 or higher is required to build against the .NET 10 SDK
 
 - HTML/Javascript editor of choice (VS Code/Sublime Text/Webstorm/Atom/etc)
 - [Git](https://git-scm.com/downloads)
 - The [Node.js](https://nodejs.org/) runtime is required. The following versions are supported:
     - **20** (any minor or patch version within this)
+    - **24** (used by the build pipeline)
 {.grid-list}
 
 !!! warning
@@ -72,7 +73,7 @@ The backend solution is most easily built and ran in Visual Studio or Rider, how
 #### Visual Studio
 
 !!! info
-    Ensure startup project is set to `Prowlarr.Console` and framework to `net8.0`
+    Ensure startup project is set to `Prowlarr.Console` and framework to `net10.0`
 
 1. First `Build` the solution in Visual Studio, this will ensure all projects are correctly built and dependencies restored
 1. Next `Debug/Run` the project in Visual Studio to start Prowlarr

@@ -22,8 +22,8 @@ Prowlarr can execute a custom script when a grab occurs or a health/application 
 Note that the following will only be logged for custom scripts:
 
 - Script `stdout` output will be logged as `Debug`
-- Script `stderr` output will be logged as `Info`
-- The trigger of the script will be logged in `Trace`
+- Script `stderr` output will be logged as `Error`
+- The trigger of the script will be logged in `Debug`
 
 # Environment Variables
 

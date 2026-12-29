@@ -12,7 +12,7 @@ tags:
 # MacOS (OSX)
 
 !!! warning
-    Radarr is not compatible with OSX versions < 10.15 (Catalina) due to .NET incompatibilities.
+    Radarr is not compatible with OSX versions < 10.15 (Catalina) due to .NET incompatibilities. Radarr v7 uses .NET 10, which Microsoft supports on macOS 15 and newer.
 
 1. Download the [MacOS App](https://radarr.servarr.com/v1/update/master/updatefile?os=osx&runtime=netcore&arch=x64&installer=true) or  the [MacOS M1 App](https://radarr.servarr.com/v1/update/master/updatefile?os=osx&runtime=netcore&arch=arm64&installer=true) depending on your system architecture.
 1. Open the archive and drag the Radarr icon to your Application folder.

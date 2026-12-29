@@ -31,6 +31,8 @@ Prowlarr can automatically sync indexers with various applications
     - [Refer to the Settings Page](settings.md#applications)
 - <span id="sonarr"></span>Sonarr
     - [Refer to the Settings Page](settings.md#applications)
+- <span id="whisparr"></span>Whisparr
+    - [Refer to the Settings Page](settings.md#applications)
 
 <div id="downloadclient"></div>
 
@@ -101,7 +103,7 @@ Prowlarr can automatically sync indexers with various applications
 - <span id="discord"></span>Discord
     - By far one of the most common ways to push notifications of actions happening on your Prowlarr
 - <span id="email"></span>Email
-    - Simply send yourself or somebody you want to annoy with email. If you're using Gmail, you need to enable less secure apps. If you're using Gmail and have 2-factor authentication enabled you need to use an App Specific password.
+    - Simply send yourself or somebody you want to annoy with email. If you're using Gmail, turn on 2-Step Verification and use an App Password.
     !!! info
         - > You can use a "pretty address" like `SomePrettyName <email@example.org>`
 - <span id="gotify"></span>Gotify

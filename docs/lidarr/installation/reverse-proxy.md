@@ -45,7 +45,7 @@ server {
 
   # more configuration
 
-  include subfolders-enabled/*.conf
+  include subfolders-enabled/*.conf;
 }
 ```
 

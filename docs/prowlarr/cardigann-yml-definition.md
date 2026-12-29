@@ -274,7 +274,7 @@ id: thepiratebay
 # [OPTIONAL] This is an administrative function which should not be used by the end user.
 # It is used to maintain backward compatibility when renaming the id of an indexer
 # (the id is used in the torznab/download/search urls and in the indexer configuration file)
-# Prowlarr note: the v11 schema allows this key, but Prowlarr does not read it.
+# Prowlarr note: the v12 schema allows this key, but Prowlarr does not read it.
 replaces:
   - tpb-original
 
@@ -298,7 +298,7 @@ type: public
 
 # [REQUIRED] Website encoding used by the tracker
 # usually you get this from the sites html <meta charset=utf-8"> tag.
-# Prowlarr uses UTF-8 if this is omitted, but the v11 schema requires it.
+# Prowlarr uses UTF-8 if this is omitted, but the v12 schema requires it.
 encoding: UTF-8
 
 # [OPTIONAL] Can be true or false (default is false)
@@ -311,7 +311,7 @@ followredirect: false
 # that support fallback downloading need true). Some web sites do not allow performing two
 # GET requests for the same .torrent in sequence so setting this to false will avoid an error.
 # Prowlarr note: Prowlarr reads this key as testLinkTorrent (case-sensitive). The lowercase
-# spelling that the v11 schema allows is ignored, so the test stays enabled.
+# spelling that the v12 schema allows is ignored, so the test stays enabled.
 # See the Top Level Keys table in the Key Reference.
 testlinktorrent: false
 
@@ -549,6 +549,7 @@ If the tracker requires a login, you've to include a login block. First, you've 
 - post: The input values are transmitted as a HTTP POST request. This will work for many trackers which require only static login information (username, password, ...).
 - get: Same as post but HTTP GET is used. The inputs are sent as the query string of `path`.
 - form: The input values are transmitted as a HTTP POST request. But instead of sending them directly, the specified path is retrieved first and the corresponding HTML form is extracted. This allows login to most trackers which require dynamic login information (e.g. CAPTCHAS or CSRF tokens). In case the tracker is using "simplecaptcha" (Messages like "click on the Bug" and "Click on the "X") it's automatically solved. Prowlarr has no automatic handling for Google reCAPTCHA. This is the default when `method` is omitted.
+- oneurl: a HTTP GET request to `path` with the value of the input named `oneurl` added to the end of it. Other inputs are not sent.
 - cookie: the cookies provided via the `cookie` setting will be used. Prowlarr reads the setting named `cookie` directly, so the setting must use that name. The `inputs` of the login block are not used by this method.
 
 After sending the actual login request the resulting HTML document is checked for error messages (`error` section). If one of the specified selectors matches the login is considered as failed and the matching text is returned as error message. For all methods except `cookie`, a HTTP 401 response is always treated as a failed login.
@@ -985,7 +986,7 @@ Prowlarr specifics:
 - The parsed value of each field is stored as `.Result.<fieldname>` for the fields that follow. For typed fields this is the converted value, for example `.Result.size` holds the size in bytes.
 - A field name can carry a modifier after a `|`. `title|append` and `description|append` add to the previous value instead of replacing it. `|optional` makes any field optional. `category|noappend` is deprecated, see below.
 - These fields are always optional: `imdb`, `imdbid`, `tmdbid`, `rageid`, `tvdbid`, `tvmazeid`, `traktid`, `doubanid`, `poster`, `banner`, `description`, `genre`.
-- `default` is only used for optional fields, when the selector returns nothing. The v11 schema requires `optional: true` next to `default`.
+- `default` is only used for optional fields, when the selector returns nothing. The v12 schema requires `optional: true` next to `default`.
 - If a non-optional field fails in an HTML or XML response, that field is skipped and parsing continues with the next field. In a JSON response the same failure stops parsing of the whole response.
 - A release whose `description` starts with `Internal` gets the Internal indexer flag.
 - See [Search Fields Keys](#search-fields-keys) for every field name Prowlarr reads.
@@ -1426,7 +1427,7 @@ download:
 
 ## Key Reference
 
-These tables list every key that Prowlarr reads from a definition, with its type, default, and effect. They reflect the Prowlarr source (`src/NzbDrone.Core/Indexers/Definitions/Cardigann/`) and the v11 `schema.json` in the [Prowlarr/Indexers repository](https://github.com/Prowlarr/Indexers). Keys are case-sensitive. Prowlarr ignores keys it does not know, but the schema rejects them, so a definition must pass both.
+These tables list every key that Prowlarr reads from a definition, with its type, default, and effect. They reflect the Prowlarr source (`src/NzbDrone.Core/Indexers/Definitions/Cardigann/`) and the v12 `schema.json` in the [Prowlarr/Indexers repository](https://github.com/Prowlarr/Indexers). Keys are case-sensitive. Prowlarr ignores keys it does not know, but the schema rejects them, so a definition must pass both.
 
 ### Top Level Keys
 
@@ -1451,7 +1452,7 @@ These tables list every key that Prowlarr reads from a definition, with its type
 | `search` | block | none | How to search and parse results. Required by the schema. |
 | `download` | block | none | Special handling for downloads. |
 
-Note on `testLinkTorrent`: Prowlarr reads YAML keys in camelCase and matches them case-sensitively, so the property `TestLinkTorrent` is read from `testLinkTorrent`. The v11 schema only allows the lowercase `testlinktorrent`, which Prowlarr ignores. As a result, `testlinktorrent: false` in a v11 definition has no effect and the link test stays on.
+Note on `testLinkTorrent`: Prowlarr reads YAML keys in camelCase and matches them case-sensitively, so the property `TestLinkTorrent` is read from `testLinkTorrent`. The v12 schema only allows the lowercase `testlinktorrent`, which Prowlarr ignores. As a result, `testlinktorrent: false` in a v12 definition has no effect and the link test stays on.
 
 ### Caps Keys
 
@@ -1472,7 +1473,7 @@ Search mode parameters that Prowlarr accepts:
 | `music-search` | `q`, `album`, `artist`, `label`, `year`, `genre`, `track` |
 | `book-search` | `q`, `title`, `author`, `publisher`, `genre`, `year` |
 
-The v11 schema does not allow `rid` for `tv-search` or `imdbtitle` and `imdbyear` for `movie-search`.
+The v12 schema does not allow `rid` for `tv-search` or `imdbtitle` and `imdbyear` for `movie-search`.
 
 ### Settings Keys
 
@@ -1499,7 +1500,7 @@ The v11 schema does not allow `rid` for `tv-search` or `imdbtitle` and `imdbyear
 
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
-| `method` | string | `form` | `form`, `post`, `get` or `cookie`. See [Login](#login). |
+| `method` | string | `form` | `form`, `post`, `get`, `oneurl` or `cookie`. See [Login](#login). |
 | `path` | string | none | Login page (`form`) or login target (`post`, `get`). Templates are applied. |
 | `submitpath` | string | form `action` | `form` only. Target of the POST, if different from the form action. |
 | `form` | string | `form` | `form` only. CSS selector of the login form. |
@@ -1879,7 +1880,7 @@ For example:
       text: "{{ .Result._subcat }} {{ .Result.year }} {{ .Result._quality }}"
 ```
 
-Temporary variables used to help build release results should contain an underscore in their variable names, such as `title_phase1` or `_quality`. The v11 schema enforces this: a field name must either start with `_`, or be a known field name optionally followed by `_` and a suffix.
+Temporary variables used to help build release results should contain an underscore in their variable names, such as `title_phase1` or `_quality`. The v12 schema enforces this: a field name must either start with `_`, or be a known field name optionally followed by `_` and a suffix.
 
 ## Download Variables
 
@@ -2120,7 +2121,7 @@ For a full breakdown of the format specifiers see <https://learn.microsoft.com/e
 
 Prowlarr specifics:
 
-- The format is tried as a .NET format if it contains `y`, `h` or `d` (any case). Otherwise, or if that fails, it is read as a Go reference layout (for example `2006-01-02 15:04:05`). The v11 schema rejects `dateparse` arguments that contain digits, so use .NET formats in definitions.
+- The format is tried as a .NET format if it contains `y`, `h` or `d` (any case). Otherwise, or if that fails, it is read as a Go reference layout (for example `2006-01-02 15:04:05`). The v12 schema rejects `dateparse` arguments that contain digits, so use .NET formats in definitions.
 - If the date cannot be parsed, the value is left unchanged and a debug message is logged.
 
 Here are the more common format specifiers used by Jackett
@@ -2377,7 +2378,7 @@ Example:
 ## hexdump
 
 Dump the current value to the log with the HEX code of each character (for debugging purposes).
-You will need to have *Enhanced Logging* enabled to view the results. The log line is labelled `strdump`.
+The result is logged at `Debug` level. The log line is labelled `strdump`.
 
 Example:
 
@@ -2393,7 +2394,7 @@ filters:
 ## strdump
 
 Dump the HTML of each row or field to the log (for debugging purposes).
-You will need to have *Enhanced Logging* enabled to view the results.
+The result is logged at `Debug` level.
 If you are using strdump to debug multiple field selectors, you can use the Optional args so that you can uniquely tag the results in the enhanced log.
 
 Example:

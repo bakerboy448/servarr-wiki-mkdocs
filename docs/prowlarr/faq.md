@@ -92,7 +92,7 @@ As of Prowlarr v1, Authentication is Mandatory.
 
 ## Can I add any (generic) Torrent RSS Feed
 
-Yes. Use "TorrentRSS".
+Yes. Use the "Torrent RSS Feed" indexer.
 
 The following attributes are mandatory:
 
@@ -141,17 +141,18 @@ The following attributes are optional, but recommended:
 
 ## Prowlarr will not sync to Sonarr
 
-- Prowlarr only supports Sonarr v3+
+- Prowlarr only supports Sonarr v3.0.5 or newer
 - Sonarr v2 (fka nzbdrone) is not supported by Prowlarr nor supported in general and has been end-of-life since March 2021
 
 ## Prowlarr will not sync X Indexer to App
 
 - Prowlarr only syncs if Add and Remove or Full Sync is enabled for the app.
-- Only in instances where an App and Indexer have matching tags or no tags at all will an indexer be synced to an app
+- An indexer is only synced to an App if the App has no tags, or the App and Indexer have a matching tag
 - Indexers are synced based on the capabilities/categories they claim to support.
     - If an indexer supports only TV categories it will not be synced to Lidarr, Radarr, and Readarr.
-- A given indexer will only be synced to Sonarr if "Supported" Categories can be selected as an advanced setting on a per app basis.
-- Indexers will not be attempted to be synced if the specific Categories supported by the Indexer are not selected in Settings => Application => {App} => Sync Categories (Advanced Settings) and logs will not show any indication of a sync attempt.
+    - It will only be synced to Sonarr.
+- Sync Categories can be selected as an advanced setting on a per app basis.
+- Indexers will not be attempted to be synced if the specific Categories supported by the Indexer are not selected in Settings => Apps => {App} => Sync Categories (Advanced Settings) and logs will not show any indication of a sync attempt.
 - The most common cause for this is that the \*Arrs only accept indexers whose test queries return results containing at least one of the configured categories. In other words, if you're syncing to an App and your indexer's empty query does not return results with any release within the categories configured for the App then it will be unable to add the indexer to \*Arr.
 - The specific error will be an HTTP 400 from \*Arr stating `Query successful, but no results in the configured categories were returned from your indexer. This may be an issue with the indexer or your indexer category settings.`
     - Possibly that indexer simply cannot be used with that \*Arr. This is common for attempting to use public trackers or usenet indexers with Readarr and Lidarr.
@@ -224,6 +225,12 @@ When Full Sync is enabled, Prowlarr compares the following settings between the 
 | **Seed Time** | Minimum seed time for torrents | `LidarrIndexer.cs:46-48` |
 | **Discography Seed Time** | Seed time for discography downloads | `LidarrIndexer.cs:50-52` |
 | **Reject Blocklisted Torrent Hashes** | Whether to reject blocklisted torrent hashes while grabbing | `LidarrIndexer.cs:58-60` |
+
+### Other Apps
+
+- Readarr compares the same settings as Lidarr.
+- Whisparr compares the same settings as Sonarr, except Anime Categories and Anime Standard Format Search.
+- LazyLibrarian and Mylar compare the address, API key, name, categories, and enabled state. LazyLibrarian also compares priority, seed ratio, seed time, and minimum seeders.
 
 With Full Sync enabled, if any of the above settings differ between the \*Arr app and Prowlarr, the indexer will be synced and updated in the \*Arr app.
 
@@ -386,13 +393,13 @@ After creating the symlink, restart Prowlarr. It will now use the system's SQLit
 #### Using built-in backup
 
 - Go to System => Backup in the Prowlarr UI
-- Click the Backup button
+- Click the Backup Now button
 - Download the zip after the backup is created for safekeeping
 
 #### Using file system directly
 
 - Find the location of the AppData directory for Prowlarr
-    - Via the Prowlarr UI go to System => About
+    - Via the Prowlarr UI go to System => Status
     - [Prowlarr Appdata Directory](appdata-directory.md)
 - Stop Prowlarr - This will prevent the database from being corrupted
 - Copy the contents to a safe location
@@ -416,7 +423,7 @@ After creating the symlink, restart Prowlarr. It will now use the system's SQLit
 
 - Re-install Prowlarr (if applicable / not already installed)
 - Find the location of the AppData directory for Prowlarr
-    - Running Prowlarr once and via the UI go to System => About
+    - Running Prowlarr once and via the UI go to System => Status
     - [Prowlarr Appdata Directory](appdata-directory.md)
 - Stop Prowlarr
 - Delete the contents of the AppData directory **(Including the .db-wal/.db-journal files if they exist)**
@@ -431,7 +438,7 @@ After creating the symlink, restart Prowlarr. It will now use the system's SQLit
 
 - Re-install Prowlarr (if applicable / not already installed)
 - Find the location of the AppData directory for Prowlarr
-    - Running Prowlarr once and via the UI go to System => About
+    - Running Prowlarr once and via the UI go to System => Status
     - [Prowlarr Appdata Directory](appdata-directory.md)
 - Stop Prowlarr
 - Connect to the Synology NAS through SSH and log in as root
@@ -442,7 +449,7 @@ After creating the symlink, restart Prowlarr. It will now use the system's SQLit
 - Execute the following commands:
 
     ```shell
-        rm -r /usr/local/Prowlarr/var/.config/Prowlarr/Prowlarr.db
+        rm -r /usr/local/Prowlarr/var/.config/Prowlarr/prowlarr.db
         cp -f /tmp/Prowlarr_backup/* /usr/local/Prowlarr/var/.config/Prowlarr/
     ```
 
@@ -466,7 +473,7 @@ Some sites cannot be logged into automatically and require you to login manually
 
 ## I got a pop-up that said config.xml was corrupt, what now
 
-Prowlarr was unable to read your config file on start-up as it became corrupted somehow. In order to get Prowlarr back online, you will need to delete `.xml` in your AppData Folder, once deleted start Prowlarr and it will start on the default port (9696), you should now re-configure any settings you configured on the General Settings page.
+Prowlarr was unable to read your config file on start-up as it became corrupted somehow. In order to get Prowlarr back online, you will need to delete `config.xml` in your AppData Folder, once deleted start Prowlarr and it will start on the default port (9696), you should now re-configure any settings you configured on the General Settings page.
 
 ## Invalid Certificate and other HTTPS or SSL issues
 
@@ -474,7 +481,7 @@ Your download client stopped working and you're getting an error like `Localhost
 
 Prowlarr validates SSL certificates. If there is no SSL certificate set in the download client, or you're using a self-signed https certificate without the CA certificate added to your local certificate store, then Prowlarr will refuse to connect. Free properly signed certificates are available from let's encrypt.
 
-If your download client and Prowlarr are on the same machine there is no reason to use HTTPS, so the easiest solution is to disable SSL for the connection. Most would agree it's not required on a local network either. It is possible to disable certificate validation in advanced settings if you want to keep an insecure SSL setup.
+If your download client and Prowlarr are on the same machine there is no reason to use HTTPS, so the easiest solution is to disable SSL for the connection. Most would agree it's not required on a local network either. It is possible to disable certificate validation in [Settings => General => Security](settings.md#security) if you want to keep an insecure SSL setup.
 
 <div id="help-i-have-forgotten-my-password"></div>
 

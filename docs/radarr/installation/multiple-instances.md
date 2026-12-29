@@ -163,7 +163,7 @@ may have to change your paths here.
 ################################################################################################
 ### Keeps multiple Radarr Instances up by checking the port                                  ###
 ### Please use Radarr´s Discord or Reddit for support!                                       ###
-### https://wiki.servarr.com/radarr/installation#windows-multi                               ###
+### https://wiki.servarr.com/radarr/installation/multiple-instances#windows-multi            ###
 ################################################################################################
 ### Version: 1.1                                                                             ###
 ### Updated: 2020-10-22                                                                      ###

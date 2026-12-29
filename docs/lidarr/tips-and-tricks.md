@@ -75,7 +75,7 @@ If an artist is showing no image or a wrong image:
 
 1. Check the artist's page on [fanart.tv](https://fanart.tv/) and [TheAudioDB](https://www.theaudiodb.com/) directly. If neither has artwork for that artist, there's nothing for the metadata server to serve, and nothing for Lidarr to render. Both sites accept community-submitted artwork if you want to fix it at the source.
 2. Wait for the metadata refresh to propagate. Lidarr's copy of metadata refreshes hourly from the Servarr metadata server; the metadata server's own cache of fanart.tv / TheAudioDB results has its own propagation window measured in hours, sometimes longer.
-3. Trigger an artist refresh in Lidarr once you believe upstream has updated (Artist page → Refresh button, or Library → Artist Editor → Update).
+3. Trigger an artist refresh in Lidarr once you believe upstream has updated (Artist page → **Refresh & Scan**, or on the Library page select the artists and click **Update Selected**).
 
 !!! info
     Lidarr has no "upload an image locally" option. Everything it displays has to exist upstream at fanart.tv or TheAudioDB — uploading art to MusicBrainz's Cover Art Archive won't fix a missing artist image, since that only feeds album cover art (see [Missing album images](#missing-album-images) below).
@@ -92,15 +92,15 @@ Lidarr picks up covers uploaded directly to the Cover Art Archive faster than ot
 
 ### Mass delete artists
 
-Use **Library → Artist Editor** (formerly "Mass Editor"):
+On the Library page, click **Select Artists**:
 
 1. Select the artists to remove (Shift-click for ranges; Ctrl/Cmd-click for individual additions).
 2. Click **Delete** at the bottom of the screen.
 3. Choose whether to also delete files on disk.
-    - *Remove from Lidarr only* keeps your files; use this when you added the artist by mistake but want to keep the music.
-    - *Remove from Lidarr and delete files* is destructive and irreversible. Make sure you have a backup first if in doubt.
+    - Leaving **Delete Artist Folder** unchecked keeps your files; use this when you added the artist by mistake but want to keep the music.
+    - Checking it deletes the artist folders and all their contents. This is destructive and irreversible. Make sure you have a backup first if in doubt.
 
-The same flow works for bulk changes that aren't deletion — root folder moves, quality profile swaps, monitoring toggles — via the other bulk-action buttons at the bottom of Artist Editor.
+The same flow works for bulk changes that aren't deletion — root folder moves, quality profile swaps, monitoring toggles — via the other bulk-action buttons in the same footer.
 
 <div id="renaming-moving-outside-lidarr"></div>
 
@@ -123,7 +123,7 @@ _trackService.SetFileIds(orphanedTracks);
 
 Anything at the old path is gone from the database. The tracks that referenced those files have their `TrackFileId` reset to zero, which means they are now unmatched. From Lidarr's perspective, those tracks are missing and unimported.
 
-If the album is monitored and Lidarr finds a release for it during an RSS sync, `DeletedTrackFileSpecification` checks whether track files that exist in the database are present on disk. If **Unmonitor Deleted Tracks** is enabled in **Settings → Media Management**, Lidarr treats the absence as a deletion and skips the release until the next disk scan clears the stale records. After that scan, the tracks appear missing and Lidarr may queue a search for them:
+If the album is monitored and Lidarr finds a release for it during an RSS sync, `DeletedTrackFileSpecification` checks whether track files that exist in the database are present on disk. If the `autoUnmonitorPreviouslyDownloadedTracks` setting is enabled (off by default, and only available through the API), Lidarr treats the absence as a deletion and skips the release until the next disk scan clears the stale records. After that scan, the tracks appear missing and Lidarr may queue a search for them:
 
 ```csharp
 // src/NzbDrone.Core/DecisionEngine/Specifications/RssSync/DeletedTrackFileSpecification.cs
@@ -156,9 +156,9 @@ None of this happens when the move is done outside Lidarr.
 
 #### How to rename and move safely
 
-To rename files: go to **Settings → Media Management**, enable **Rename Tracks**, and set your naming format. Then open the artist page, click the rename button (or use **Library → Artist Editor** for bulk operations). Lidarr renames the files and updates the database in one step.
+To rename files: go to **Settings → Media Management**, enable **Rename Tracks**, and set your naming format. Then open the artist page and click **Preview Rename** (or, for bulk operations, use **Select Artists** on the Library page and click **Rename Files**). Lidarr renames the files and updates the database in one step.
 
-To move an artist folder to a different root folder: go to **Library → Artist Editor**, select the artists, and use the **Root Folder** bulk action. Choose **Yes, move the files** when prompted.
+To move an artist folder to a different root folder: on the Library page click **Select Artists**, select the artists, click **Edit**, and set **Root Folder**. Choose **Yes, Move the Files** when prompted.
 
 To move a file to a different location on the same volume without a UI option: use the recycle bin and re-import. Delete the track file record in Lidarr (from the album page, track file menu) so the track is marked missing, move the file where you want it, then use **Manual Import** to re-import it from the new location.
 
@@ -167,13 +167,13 @@ To move a file to a different location on the same volume without a UI option: u
 If the rename has already happened and the next disk scan has not yet run, you can sometimes recover by renaming back before the scan fires. If the scan has already run and the records are gone:
 
 1. Make sure the files are in a location Lidarr can see (inside a configured root folder or accessible via the file browser).
-2. Go to **Activity → Manual Import** and point it at the folder containing the renamed files.
+2. Go to **Wanted → Missing**, click **Manual Import**, and point it at the folder containing the renamed files.
 3. Lidarr will attempt to match the files to albums and re-import them. If automatic matching fails, use the manual match controls to assign the correct album and release.
 
 After a successful manual import, Lidarr creates new track file records at the current path and the tracks are no longer considered missing.
 
 !!! info
-    **If you have a large library and renamed many folders outside Lidarr**, running a full disk scan before manual import may be faster than importing folder by folder. Go to **System → Tasks** and trigger **Rescan Artist Folders**, or use **Library → Artist Editor → Update** to run a rescan across all artists. Lidarr will discard the stale records and then re-match any files it finds at the new paths that still conform to the expected folder structure.
+    **If you have a large library and renamed many folders outside Lidarr**, running a full disk scan before manual import may be faster than importing folder by folder. Go to **System → Tasks** and trigger **Rescan Folders**, or click **Update All** on the Library page to refresh and rescan all artists. Lidarr will discard the stale records and then re-match any files it finds at the new paths that still conform to the expected folder structure.
 
 ## Custom Formats
 
@@ -348,7 +348,7 @@ Two ways to do it. Use whichever fits your workflow.
 **Built-in backup (zip):**
 
 1. System → Backup in the Lidarr UI.
-2. Click **Backup**.
+2. Click **Backup Now**.
 3. Download the zip that appears in the backup list.
 
 This captures the database, config, and everything needed to restore. The backup excludes the logs folder and the MediaCover cache, both of which are regenerable.
@@ -396,7 +396,7 @@ As long as the root folder paths in the backup are still valid on the destinatio
 5. Replace the database and restore:
 
     ```shell
-    rm -r /usr/local/Lidarr/var/.config/Lidarr/Lidarr.db
+    rm -r /usr/local/Lidarr/var/.config/Lidarr/lidarr.db
     cp -f /tmp/Lidarr_backup/* /usr/local/Lidarr/var/.config/Lidarr/
     ```
 
@@ -405,7 +405,7 @@ As long as the root folder paths in the backup are still valid on the destinatio
     ```shell
     cd /usr/local/Lidarr/var/.config/Lidarr/
     chown -R Lidarr:users *
-    chmod -R 0644 *
+    chmod -R u=rwX,go=rX *
     ```
 
     !!! info

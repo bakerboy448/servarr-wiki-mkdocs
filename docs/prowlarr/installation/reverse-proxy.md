@@ -37,7 +37,7 @@ location /prowlarr {
     proxy_set_header Connection $http_connection;
 }
 # Allow the API/Indexer External Access via NGINX
-location ~ /prowlarr(/[0-9]+)?/api {
+location ~ /prowlarr(/[0-9]+)?/(api|download) {
     auth_basic off;
     proxy_pass http://127.0.0.1:9696;
 }
@@ -121,6 +121,7 @@ If you implement any additional authentication through Apache, you should exclud
 
 - `/prowlarr/api/`
 - `/prowlarr/[0-9]+/api` (per-indexer Newznab/Torznab endpoints)
+- `/prowlarr/[0-9]+/download` (per-indexer download links)
 
 ### Using SSL on the Apache reverse proxy
 
