@@ -1,13 +1,919 @@
-<!DOCTYPE html><html lang=en class=no-js><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=description content="Guide for creating and implementing custom scripts for automation and integration in Radarr"><meta name=author content="servarr-wiki-mkdocs contributors"><link href=https://servarrwiki.bakerflix.xyz/radarr/custom-scripts/ rel=canonical><link href=../contributing/ rel=prev><link href=../environment-variables/ rel=next><link rel=icon href=../../assets/images/favicon.png><meta name=generator content="mkdocs-1.6.1, mkdocs-material-9.8.3"><title>Radarr Custom Scripts - Community Wiki for Servarr Apps</title><link rel=stylesheet href=../../assets/stylesheets/main.57a0d79d.min.css><link rel=stylesheet href=../../assets/stylesheets/palette.fb2fffe2.min.css><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link rel=stylesheet href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback"><style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style><link rel=stylesheet href=../../stylesheets/extra.css><script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script><meta property=og:type content=website><meta property=og:title content="Radarr Custom Scripts - Community Wiki for Servarr Apps"><meta property=og:description content="Guide for creating and implementing custom scripts for automation and integration in Radarr"><meta property=og:image content=https://servarrwiki.bakerflix.xyz/assets/images/social/radarr/custom-scripts.png><meta property=og:image:type content=image/png><meta property=og:image:width content=1200><meta property=og:image:height content=630><meta content=https://servarrwiki.bakerflix.xyz/radarr/custom-scripts/ property=og:url><meta property=twitter:card content=summary_large_image><meta property=twitter:title content="Radarr Custom Scripts - Community Wiki for Servarr Apps"><meta property=twitter:description content="Guide for creating and implementing custom scripts for automation and integration in Radarr"><meta property=twitter:image content=https://servarrwiki.bakerflix.xyz/assets/images/social/radarr/custom-scripts.png><link href=../../assets/stylesheets/glightbox.min.css rel=stylesheet><script src=../../assets/javascripts/glightbox.min.js></script><style id=glightbox-style>
-            html.glightbox-open { overflow: initial; height: 100%; }
-            .gslide-title { margin-top: 0px; user-select: text; }
-            .gslide-desc { color: #666; user-select: text; }
-            .gslide-image img { background: white; }
-            .gscrollbar-fixer { padding-right: 15px; }
-            .gdesc-inner { font-size: 0.75rem; }
-            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
-            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
-            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head> <body dir=ltr data-md-color-scheme=slate data-md-color-primary=indigo data-md-color-accent=blue> <input class=md-toggle data-md-toggle=drawer type=checkbox id=__drawer autocomplete=off> <input class=md-toggle data-md-toggle=search type=checkbox id=__search autocomplete=off> <label class=md-overlay for=__drawer></label> <div data-md-component=skip> <a href=#overview class=md-skip> Skip to content </a> </div> <div data-md-component=announce> <aside class=md-banner> <div class="md-banner__inner md-grid md-typeset"> Community-maintained. Not run by the Servarr team. The Servarr team's wiki is <a href=https://wiki.servarr.com/ >wiki.servarr.com</a>. </div> </aside> </div> <header class=md-header data-md-component=header> <nav class="md-header__inner md-grid" aria-label=Header> <a href=../.. title="Community Wiki for Servarr Apps" class="md-header__button md-logo" aria-label="Community Wiki for Servarr Apps" data-md-component=logo> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg> </a> <label class="md-header__button md-icon" for=__drawer> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg> </label> <div class=md-header__title data-md-component=header-title> <div class=md-header__ellipsis> <div class=md-header__topic> <span class=md-ellipsis> Community Wiki for Servarr Apps </span> </div> <div class=md-header__topic data-md-component=header-topic> <span class=md-ellipsis> Radarr Custom Scripts </span> </div> </div> </div> <form class=md-header__option data-md-component=palette> <input class=md-option data-md-color-media data-md-color-scheme=slate data-md-color-primary=indigo data-md-color-accent=blue aria-label="Switch to light mode" type=radio name=__palette id=__palette_0> <label class="md-header__button md-icon" title="Switch to light mode" for=__palette_1 hidden> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg> </label> <input class=md-option data-md-color-media data-md-color-scheme=default data-md-color-primary=indigo data-md-color-accent=blue aria-label="Switch to dark mode" type=radio name=__palette id=__palette_1> <label class="md-header__button md-icon" title="Switch to dark mode" for=__palette_0 hidden> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg> </label> </form> <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script> <label class="md-header__button md-icon" for=__search> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg> </label> <div class=md-search data-md-component=search role=dialog> <label class=md-search__overlay for=__search></label> <div class=md-search__inner role=search> <form class=md-search__form name=search> <input type=text class=md-search__input name=query aria-label=Search placeholder=Search autocapitalize=off autocorrect=off autocomplete=off spellcheck=false data-md-component=search-query required> <label class="md-search__icon md-icon" for=__search> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg> </label> <nav class=md-search__options aria-label=Search> <button type=reset class="md-search__icon md-icon" title=Clear aria-label=Clear tabindex=-1> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg> </button> </nav> <div class=md-search__suggest data-md-component=search-suggest></div> </form> <div class=md-search__output> <div class=md-search__scrollwrap tabindex=0 data-md-scrollfix> <div class=md-search-result data-md-component=search-result> <div class=md-search-result__meta> Initializing search </div> <ol class=md-search-result__list role=presentation></ol> </div> </div> </div> </div> </div> <div class=md-header__source> <a href=https://github.com/bakerboy448/servarr-wiki-mkdocs title="Go to repository" class=md-source data-md-component=source> <div class="md-source__icon md-icon"> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 512 512"><!-- Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg> </div> <div class=md-source__repository> bakerboy448/servarr-wiki-mkdocs </div> </a> </div> </nav> </header> <div class=md-container data-md-component=container> <nav class=md-tabs aria-label=Tabs data-md-component=tabs> <div class=md-grid> <ul class=md-tabs__list> <li class=md-tabs__item> <a href=../.. class=md-tabs__link> Home </a> </li> <li class=md-tabs__item> <a href=../../sonarr/activity/ class=md-tabs__link> Sonarr </a> </li> <li class="md-tabs__item md-tabs__item--active"> <a href=../activity/ class=md-tabs__link> Radarr </a> </li> <li class=md-tabs__item> <a href=../../lidarr/activity/ class=md-tabs__link> Lidarr </a> </li> <li class=md-tabs__item> <a href=../../readarr/activity/ class=md-tabs__link> Readarr </a> </li> <li class=md-tabs__item> <a href=../../prowlarr/appdata-directory/ class=md-tabs__link> Prowlarr </a> </li> <li class=md-tabs__item> <a href=../../servarr/troubleshooting/ class=md-tabs__link> Servarr </a> </li> <li class=md-tabs__item> <a href=../../definitions/ class=md-tabs__link> Definitions (Redirect) </a> </li> <li class=md-tabs__item> <a href=../../useful-tools/ class=md-tabs__link> Useful Tools </a> </li> <li class=md-tabs__item> <a href=../../permissions-and-networking/ class=md-tabs__link> Networking and Permissions Troubleshooting Guide </a> </li> <li class=md-tabs__item> <a href=../../docker-guide/ class=md-tabs__link> Docker Guide </a> </li> <li class=md-tabs__item> <a href=../../docker-arm-synology/ class=md-tabs__link> Installing Docker on a Synology ARM NAS </a> </li> <li class=md-tabs__item> <a href=../../synology-packages/ class=md-tabs__link> Synology Packages </a> </li> <li class=md-tabs__item> <a href=../../install-script/ class=md-tabs__link> Servarr Installation Script </a> </li> <li class=md-tabs__item> <a href=../../vpn/ class=md-tabs__link> VPN Guide </a> </li> <li class=md-tabs__item> <a href=../../donate/ class=md-tabs__link> Donate </a> </li> <li class=md-tabs__item> <a href=../../bug-report/ class=md-tabs__link> Report a Bug </a> </li> </ul> </div> </nav> <main class=md-main data-md-component=main> <div class="md-main__inner md-grid"> <div class="md-sidebar md-sidebar--primary" data-md-component=sidebar data-md-type=navigation> <div class=md-sidebar__scrollwrap> <div class=md-sidebar__inner> <nav class="md-nav md-nav--primary md-nav--lifted" aria-label=Navigation data-md-level=0> <label class=md-nav__title for=__drawer> <a href=../.. title="Community Wiki for Servarr Apps" class="md-nav__button md-logo" aria-label="Community Wiki for Servarr Apps" data-md-component=logo> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg> </a> Community Wiki for Servarr Apps </label> <div class=md-nav__source> <a href=https://github.com/bakerboy448/servarr-wiki-mkdocs title="Go to repository" class=md-source data-md-component=source> <div class="md-source__icon md-icon"> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 512 512"><!-- Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg> </div> <div class=md-source__repository> bakerboy448/servarr-wiki-mkdocs </div> </a> </div> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../.. class=md-nav__link> <span class=md-ellipsis> Home </span> </a> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type=checkbox id=__nav_2> <label class=md-nav__link for=__nav_2 id=__nav_2_label tabindex=0> <span class=md-ellipsis> Sonarr </span> <span class="md-nav__icon md-icon"></span> </label> <nav class=md-nav data-md-level=1 aria-labelledby=__nav_2_label aria-expanded=false> <label class=md-nav__title for=__nav_2> <span class="md-nav__icon md-icon"></span> Sonarr </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../sonarr/activity/ class=md-nav__link> <span class=md-ellipsis> Sonarr Activity </span> </a> </li> <li class=md-nav__item> <a href=../../sonarr/appdata-directory/ class=md-nav__link> <span class=md-ellipsis> Sonarr Appdata Directory </span> </a> </li> <li class=md-nav__item> <a href=../../sonarr/calendar/ class=md-nav__link> <span class=md-ellipsis> Sonarr Calendar </span> </a> </li> <li class=md-nav__item> <a href=../../sonarr/contributing/ class=md-nav__link> <span class=md-ellipsis> Sonarr Contributing </span> </a> </li> <li class=md-nav__item> <a href=../../sonarr/custom-scripts/ class=md-nav__link> <span class=md-ellipsis> Sonarr Custom Scripts </span> </a> </li> <li class=md-nav__item> <a href=../../sonarr/environment-variables/ class=md-nav__link> <span class=md-ellipsis> Sonarr Environment Variables </span> </a> </li> <li class=md-nav__item> <a href=../../sonarr/faq-v4/ class=md-nav__link> <span class=md-ellipsis> Sonarr v4 FAQ </span> </a> </li> <li class=md-nav__item> <a href=../../sonarr/faq-v5/ class=md-nav__link> <span class=md-ellipsis> Sonarr v5 FAQ </span> </a> </li> <li class=md-nav__item> <a href=../../sonarr/faq/ class=md-nav__link> <span class=md-ellipsis> Sonarr FAQ </span> </a> </li> <li class=md-nav__item> <a href=../../sonarr/installation/ class=md-nav__link> <span class=md-ellipsis> Sonarr Installation </span> </a> </li> <li class=md-nav__item> <a href=../../sonarr/library/ class=md-nav__link> <span class=md-ellipsis> Sonarr Library </span> </a> </li> <li class=md-nav__item> <a href=../../sonarr/postgres-setup/ class=md-nav__link> <span class=md-ellipsis> Sonarr Configuring PostgreSQL Database </span> </a> </li> <li class=md-nav__item> <a href=../../sonarr/quick-start-guide/ class=md-nav__link> <span class=md-ellipsis> Sonarr Quick Start Guide </span> </a> </li> <li class=md-nav__item> <a href=../../sonarr/settings/ class=md-nav__link> <span class=md-ellipsis> Sonarr Settings </span> </a> </li> <li class=md-nav__item> <a href=../../sonarr/supported/ class=md-nav__link> <span class=md-ellipsis> Sonarr Supported </span> </a> </li> <li class=md-nav__item> <a href=../../sonarr/system/ class=md-nav__link> <span class=md-ellipsis> Sonarr System </span> </a> </li> <li class=md-nav__item> <a href=../../sonarr/tips-and-tricks/ class=md-nav__link> <span class=md-ellipsis> Sonarr Tips and Tricks </span> </a> </li> <li class=md-nav__item> <a href=../../sonarr/troubleshooting/ class=md-nav__link> <span class=md-ellipsis> Sonarr Troubleshooting </span> </a> </li> <li class=md-nav__item> <a href=../../sonarr/wanted/ class=md-nav__link> <span class=md-ellipsis> Sonarr Wanted </span> </a> </li> <li class=md-nav__item> <a href=../../sonarr/xem-guide/ class=md-nav__link> <span class=md-ellipsis> TheXEM Moderation Guide </span> </a> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type=checkbox id=__nav_2_21> <label class=md-nav__link for=__nav_2_21 id=__nav_2_21_label tabindex=0> <span class=md-ellipsis> Installation </span> <span class="md-nav__icon md-icon"></span> </label> <nav class=md-nav data-md-level=2 aria-labelledby=__nav_2_21_label aria-expanded=false> <label class=md-nav__title for=__nav_2_21> <span class="md-nav__icon md-icon"></span> Installation </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../sonarr/installation/docker/ class=md-nav__link> <span class=md-ellipsis> Sonarr Docker Installation </span> </a> </li> <li class=md-nav__item> <a href=../../sonarr/installation/freebsd/ class=md-nav__link> <span class=md-ellipsis> Sonarr FreeBSD Installation </span> </a> </li> <li class=md-nav__item> <a href=../../sonarr/installation/linux/ class=md-nav__link> <span class=md-ellipsis> Sonarr Linux Installation </span> </a> </li> <li class=md-nav__item> <a href=../../sonarr/installation/macos/ class=md-nav__link> <span class=md-ellipsis> Sonarr MacOS Installation </span> </a> </li> <li class=md-nav__item> <a href=../../sonarr/installation/multiple-instances/ class=md-nav__link> <span class=md-ellipsis> Sonarr Multiple Instances </span> </a> </li> <li class=md-nav__item> <a href=../../sonarr/installation/reverse-proxy/ class=md-nav__link> <span class=md-ellipsis> Reverse Proxy Configuration </span> </a> </li> <li class=md-nav__item> <a href=../../sonarr/installation/synology/ class=md-nav__link> <span class=md-ellipsis> Sonarr Synology Installation </span> </a> </li> <li class=md-nav__item> <a href=../../sonarr/installation/windows/ class=md-nav__link> <span class=md-ellipsis> Sonarr Windows Installation </span> </a> </li> </ul> </nav> </li> </ul> </nav> </li> <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type=checkbox id=__nav_3 checked> <label class=md-nav__link for=__nav_3 id=__nav_3_label tabindex> <span class=md-ellipsis> Radarr </span> <span class="md-nav__icon md-icon"></span> </label> <nav class=md-nav data-md-level=1 aria-labelledby=__nav_3_label aria-expanded=true> <label class=md-nav__title for=__nav_3> <span class="md-nav__icon md-icon"></span> Radarr </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../activity/ class=md-nav__link> <span class=md-ellipsis> Radarr Activity </span> </a> </li> <li class=md-nav__item> <a href=../appdata-directory/ class=md-nav__link> <span class=md-ellipsis> Radarr Appdata Directory </span> </a> </li> <li class=md-nav__item> <a href=../calendar/ class=md-nav__link> <span class=md-ellipsis> Radarr Calendar </span> </a> </li> <li class=md-nav__item> <a href=../contributing/ class=md-nav__link> <span class=md-ellipsis> Radarr Contributing </span> </a> </li> <li class="md-nav__item md-nav__item--active"> <input class="md-nav__toggle md-toggle" type=checkbox id=__toc> <label class="md-nav__link md-nav__link--active" for=__toc> <span class=md-ellipsis> Radarr Custom Scripts </span> <span class="md-nav__icon md-icon"></span> </label> <a href=./ class="md-nav__link md-nav__link--active"> <span class=md-ellipsis> Radarr Custom Scripts </span> </a> <nav class="md-nav md-nav--secondary" aria-label="Table of contents"> <label class=md-nav__title for=__toc> <span class="md-nav__icon md-icon"></span> Table of contents </label> <ul class=md-nav__list data-md-component=toc data-md-scrollfix> <li class=md-nav__item> <a href=#overview class=md-nav__link> <span class=md-ellipsis> Overview </span> </a> <nav class=md-nav aria-label=Overview> <ul class=md-nav__list> <li class=md-nav__item> <a href=#radarr-logs class=md-nav__link> <span class=md-ellipsis> Radarr Logs </span> </a> </li> </ul> </nav> </li> <li class=md-nav__item> <a href=#environment-variables class=md-nav__link> <span class=md-ellipsis> Environment Variables </span> </a> <nav class=md-nav aria-label="Environment Variables"> <ul class=md-nav__list> <li class=md-nav__item> <a href=#on-grab class=md-nav__link> <span class=md-ellipsis> On Grab </span> </a> </li> <li class=md-nav__item> <a href=#on-importon-upgrade class=md-nav__link> <span class=md-ellipsis> On Import/On Upgrade </span> </a> </li> <li class=md-nav__item> <a href=#on-rename class=md-nav__link> <span class=md-ellipsis> On Rename </span> </a> </li> <li class=md-nav__item> <a href=#on-movie-added class=md-nav__link> <span class=md-ellipsis> On Movie Added </span> </a> </li> <li class=md-nav__item> <a href=#on-movie-delete class=md-nav__link> <span class=md-ellipsis> On Movie Delete </span> </a> </li> <li class=md-nav__item> <a href=#on-movie-file-delete class=md-nav__link> <span class=md-ellipsis> On Movie File Delete </span> </a> </li> <li class=md-nav__item> <a href=#on-health-check class=md-nav__link> <span class=md-ellipsis> On Health Check </span> </a> </li> <li class=md-nav__item> <a href=#on-health-restored class=md-nav__link> <span class=md-ellipsis> On Health Restored </span> </a> </li> <li class=md-nav__item> <a href=#on-application-update class=md-nav__link> <span class=md-ellipsis> On Application Update </span> </a> </li> <li class=md-nav__item> <a href=#on-manual-interaction-required class=md-nav__link> <span class=md-ellipsis> On Manual Interaction Required </span> </a> </li> <li class=md-nav__item> <a href=#on-test class=md-nav__link> <span class=md-ellipsis> On Test </span> </a> </li> </ul> </nav> </li> </ul> </nav> </li> <li class=md-nav__item> <a href=../environment-variables/ class=md-nav__link> <span class=md-ellipsis> Radarr Environment Variables </span> </a> </li> <li class=md-nav__item> <a href=../faq/ class=md-nav__link> <span class=md-ellipsis> Radarr FAQ </span> </a> </li> <li class=md-nav__item> <a href=../installation/ class=md-nav__link> <span class=md-ellipsis> Radarr Installation </span> </a> </li> <li class=md-nav__item> <a href=../library/ class=md-nav__link> <span class=md-ellipsis> Radarr Library </span> </a> </li> <li class=md-nav__item> <a href=../postgres-setup/ class=md-nav__link> <span class=md-ellipsis> Radarr Configuring PostgreSQL Database </span> </a> </li> <li class=md-nav__item> <a href=../quick-start-guide/ class=md-nav__link> <span class=md-ellipsis> Radarr Quick Start Guide </span> </a> </li> <li class=md-nav__item> <a href=../settings/ class=md-nav__link> <span class=md-ellipsis> Radarr Settings </span> </a> </li> <li class=md-nav__item> <a href=../supported/ class=md-nav__link> <span class=md-ellipsis> Radarr Supported </span> </a> </li> <li class=md-nav__item> <a href=../system/ class=md-nav__link> <span class=md-ellipsis> Radarr System </span> </a> </li> <li class=md-nav__item> <a href=../tips-and-tricks/ class=md-nav__link> <span class=md-ellipsis> Radarr Tips and Tricks </span> </a> </li> <li class=md-nav__item> <a href=../troubleshooting/ class=md-nav__link> <span class=md-ellipsis> Radarr Troubleshooting </span> </a> </li> <li class="md-nav__item md-nav__item--section md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type=checkbox id=__nav_3_17> <label class=md-nav__link for=__nav_3_17 id=__nav_3_17_label tabindex> <span class=md-ellipsis> Installation </span> <span class="md-nav__icon md-icon"></span> </label> <nav class=md-nav data-md-level=2 aria-labelledby=__nav_3_17_label aria-expanded=false> <label class=md-nav__title for=__nav_3_17> <span class="md-nav__icon md-icon"></span> Installation </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../installation/docker/ class=md-nav__link> <span class=md-ellipsis> Radarr Docker Installation </span> </a> </li> <li class=md-nav__item> <a href=../installation/freebsd/ class=md-nav__link> <span class=md-ellipsis> Radarr FreeBSD Installation </span> </a> </li> <li class=md-nav__item> <a href=../installation/linux/ class=md-nav__link> <span class=md-ellipsis> Radarr Linux Installation </span> </a> </li> <li class=md-nav__item> <a href=../installation/macos/ class=md-nav__link> <span class=md-ellipsis> Radarr MacOS Installation </span> </a> </li> <li class=md-nav__item> <a href=../installation/multiple-instances/ class=md-nav__link> <span class=md-ellipsis> Radarr Multiple Instances </span> </a> </li> <li class=md-nav__item> <a href=../installation/reverse-proxy/ class=md-nav__link> <span class=md-ellipsis> Radarr Reverse Proxy </span> </a> </li> <li class=md-nav__item> <a href=../installation/windows/ class=md-nav__link> <span class=md-ellipsis> Radarr Windows Installation </span> </a> </li> </ul> </nav> </li> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type=checkbox id=__nav_4> <label class=md-nav__link for=__nav_4 id=__nav_4_label tabindex=0> <span class=md-ellipsis> Lidarr </span> <span class="md-nav__icon md-icon"></span> </label> <nav class=md-nav data-md-level=1 aria-labelledby=__nav_4_label aria-expanded=false> <label class=md-nav__title for=__nav_4> <span class="md-nav__icon md-icon"></span> Lidarr </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../lidarr/activity/ class=md-nav__link> <span class=md-ellipsis> Lidarr Activity </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/appdata-directory/ class=md-nav__link> <span class=md-ellipsis> Lidarr Appdata Directory </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/beets-integration/ class=md-nav__link> <span class=md-ellipsis> Lidarr and beets Integration </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/calendar/ class=md-nav__link> <span class=md-ellipsis> Lidarr Calendar </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/community-guide/ class=md-nav__link> <span class=md-ellipsis> Lidarr Community Guide </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/concepts/ class=md-nav__link> <span class=md-ellipsis> Lidarr Concepts </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/contributing/ class=md-nav__link> <span class=md-ellipsis> Lidarr Contributing </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/custom-scripts/ class=md-nav__link> <span class=md-ellipsis> Lidarr Custom Scripts </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/environment-variables/ class=md-nav__link> <span class=md-ellipsis> Lidarr Environment Variables </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/faq/ class=md-nav__link> <span class=md-ellipsis> Lidarr FAQ </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/import-troubleshooting/ class=md-nav__link> <span class=md-ellipsis> Lidarr Import Troubleshooting </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/importing-existing-library/ class=md-nav__link> <span class=md-ellipsis> Lidarr Importing an Existing Library </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/installation/ class=md-nav__link> <span class=md-ellipsis> Lidarr Installation </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/library/ class=md-nav__link> <span class=md-ellipsis> Lidarr Library </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/lidarr-tag-reference/ class=md-nav__link> <span class=md-ellipsis> Lidarr Audio Tags Reference </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/metadata-troubleshooting/ class=md-nav__link> <span class=md-ellipsis> Lidarr Metadata Troubleshooting </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/naming-guide/ class=md-nav__link> <span class=md-ellipsis> Lidarr File Naming Guide </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/plugins-install/ class=md-nav__link> <span class=md-ellipsis> Lidarr Plugins: Install and Manage </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/plugins/ class=md-nav__link> <span class=md-ellipsis> Lidarr Plugins </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/postgres-setup/ class=md-nav__link> <span class=md-ellipsis> Lidarr Configuring PostgreSQL Database </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/quick-start-guide/ class=md-nav__link> <span class=md-ellipsis> Lidarr Quick Start </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/settings/ class=md-nav__link> <span class=md-ellipsis> Lidarr Settings </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/supported/ class=md-nav__link> <span class=md-ellipsis> Lidarr Supported </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/system/ class=md-nav__link> <span class=md-ellipsis> Lidarr System </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/tips-and-tricks/ class=md-nav__link> <span class=md-ellipsis> Lidarr Tips and Tricks </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/troubleshooting/ class=md-nav__link> <span class=md-ellipsis> Lidarr Troubleshooting </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/wanted/ class=md-nav__link> <span class=md-ellipsis> Lidarr Wanted </span> </a> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type=checkbox id=__nav_4_28> <label class=md-nav__link for=__nav_4_28 id=__nav_4_28_label tabindex=0> <span class=md-ellipsis> Installation </span> <span class="md-nav__icon md-icon"></span> </label> <nav class=md-nav data-md-level=2 aria-labelledby=__nav_4_28_label aria-expanded=false> <label class=md-nav__title for=__nav_4_28> <span class="md-nav__icon md-icon"></span> Installation </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../lidarr/installation/docker/ class=md-nav__link> <span class=md-ellipsis> Lidarr Docker Installation </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/installation/freebsd/ class=md-nav__link> <span class=md-ellipsis> Lidarr FreeBSD Installation </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/installation/linux/ class=md-nav__link> <span class=md-ellipsis> Lidarr Linux Installation </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/installation/macos/ class=md-nav__link> <span class=md-ellipsis> Lidarr MacOS Installation </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/installation/reverse-proxy/ class=md-nav__link> <span class=md-ellipsis> Lidarr Reverse Proxy </span> </a> </li> <li class=md-nav__item> <a href=../../lidarr/installation/windows/ class=md-nav__link> <span class=md-ellipsis> Lidarr Windows Installation </span> </a> </li> </ul> </nav> </li> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type=checkbox id=__nav_5> <label class=md-nav__link for=__nav_5 id=__nav_5_label tabindex=0> <span class=md-ellipsis> Readarr </span> <span class="md-nav__icon md-icon"></span> </label> <nav class=md-nav data-md-level=1 aria-labelledby=__nav_5_label aria-expanded=false> <label class=md-nav__title for=__nav_5> <span class="md-nav__icon md-icon"></span> Readarr </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../readarr/activity/ class=md-nav__link> <span class=md-ellipsis> Readarr Activity (Retired) </span> </a> </li> <li class=md-nav__item> <a href=../../readarr/appdata-directory/ class=md-nav__link> <span class=md-ellipsis> Readarr Appdata Directory (Retired) </span> </a> </li> <li class=md-nav__item> <a href=../../readarr/calendar/ class=md-nav__link> <span class=md-ellipsis> Readarr Calendar (Retired) </span> </a> </li> <li class=md-nav__item> <a href=../../readarr/custom-scripts/ class=md-nav__link> <span class=md-ellipsis> Readarr Custom Scripts (Retired) </span> </a> </li> <li class=md-nav__item> <a href=../../readarr/environment-variables/ class=md-nav__link> <span class=md-ellipsis> Readarr Environment Variables (Retired) </span> </a> </li> <li class=md-nav__item> <a href=../../readarr/faq/ class=md-nav__link> <span class=md-ellipsis> Readarr FAQ (Retired) </span> </a> </li> <li class=md-nav__item> <a href=../../readarr/installation-redir/ class=md-nav__link> <span class=md-ellipsis> Readarr Installation Redirect (Retired) </span> </a> </li> <li class=md-nav__item> <a href=../../readarr/installation/ class=md-nav__link> <span class=md-ellipsis> Readarr Installation (Retired) </span> </a> </li> <li class=md-nav__item> <a href=../../readarr/library/ class=md-nav__link> <span class=md-ellipsis> Readarr Library (Retired) </span> </a> </li> <li class=md-nav__item> <a href=../../readarr/metadata-issues/ class=md-nav__link> <span class=md-ellipsis> Readarr Metadata Issues (Retired) </span> </a> </li> <li class=md-nav__item> <a href=../../readarr/postgres-setup/ class=md-nav__link> <span class=md-ellipsis> Readarr Configuring PostgreSQL Database (Retired) </span> </a> </li> <li class=md-nav__item> <a href=../../readarr/quick-start-guide/ class=md-nav__link> <span class=md-ellipsis> Readarr Quick Start Guide (Retired) </span> </a> </li> <li class=md-nav__item> <a href=../../readarr/settings/ class=md-nav__link> <span class=md-ellipsis> Readarr Settings (Retired) </span> </a> </li> <li class=md-nav__item> <a href=../../readarr/status/ class=md-nav__link> <span class=md-ellipsis> Readarr Status (Retired) </span> </a> </li> <li class=md-nav__item> <a href=../../readarr/supported/ class=md-nav__link> <span class=md-ellipsis> Readarr Supported (Retired) </span> </a> </li> <li class=md-nav__item> <a href=../../readarr/system/ class=md-nav__link> <span class=md-ellipsis> Readarr System (Retired) </span> </a> </li> <li class=md-nav__item> <a href=../../readarr/tips-and-tricks/ class=md-nav__link> <span class=md-ellipsis> Readarr Tips and Tricks (Retired) </span> </a> </li> <li class=md-nav__item> <a href=../../readarr/troubleshooting/ class=md-nav__link> <span class=md-ellipsis> Readarr Troubleshooting (Retired) </span> </a> </li> <li class=md-nav__item> <a href=../../readarr/wanted/ class=md-nav__link> <span class=md-ellipsis> Readarr Wanted (Retired) </span> </a> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type=checkbox id=__nav_5_20> <label class=md-nav__link for=__nav_5_20 id=__nav_5_20_label tabindex=0> <span class=md-ellipsis> Installation </span> <span class="md-nav__icon md-icon"></span> </label> <nav class=md-nav data-md-level=2 aria-labelledby=__nav_5_20_label aria-expanded=false> <label class=md-nav__title for=__nav_5_20> <span class="md-nav__icon md-icon"></span> Installation </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../readarr/installation/docker/ class=md-nav__link> <span class=md-ellipsis> Readarr Docker Installation (Retired) </span> </a> </li> <li class=md-nav__item> <a href=../../readarr/installation/freebsd/ class=md-nav__link> <span class=md-ellipsis> Readarr FreeBSD Installation (Retired) </span> </a> </li> <li class=md-nav__item> <a href=../../readarr/installation/linux/ class=md-nav__link> <span class=md-ellipsis> Readarr Linux Installation (Retired) </span> </a> </li> <li class=md-nav__item> <a href=../../readarr/installation/macos/ class=md-nav__link> <span class=md-ellipsis> Readarr MacOS Installation (Retired) </span> </a> </li> <li class=md-nav__item> <a href=../../readarr/installation/multiple-instances/ class=md-nav__link> <span class=md-ellipsis> Readarr Multiple Instances (Retired) </span> </a> </li> <li class=md-nav__item> <a href=../../readarr/installation/reverse-proxy/ class=md-nav__link> <span class=md-ellipsis> Reverse Proxy Configuration (Retired) </span> </a> </li> <li class=md-nav__item> <a href=../../readarr/installation/windows/ class=md-nav__link> <span class=md-ellipsis> Readarr Windows Installation (Retired) </span> </a> </li> </ul> </nav> </li> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type=checkbox id=__nav_6> <label class=md-nav__link for=__nav_6 id=__nav_6_label tabindex=0> <span class=md-ellipsis> Prowlarr </span> <span class="md-nav__icon md-icon"></span> </label> <nav class=md-nav data-md-level=1 aria-labelledby=__nav_6_label aria-expanded=false> <label class=md-nav__title for=__nav_6> <span class="md-nav__icon md-icon"></span> Prowlarr </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../prowlarr/appdata-directory/ class=md-nav__link> <span class=md-ellipsis> Prowlarr Appdata Directory </span> </a> </li> <li class=md-nav__item> <a href=../../prowlarr/cardigann-yml-definition/ class=md-nav__link> <span class=md-ellipsis> Prowlarr Cardigann YML Definition </span> </a> </li> <li class=md-nav__item> <a href=../../prowlarr/contributing/ class=md-nav__link> <span class=md-ellipsis> Prowlarr Contributing </span> </a> </li> <li class=md-nav__item> <a href=../../prowlarr/custom-scripts/ class=md-nav__link> <span class=md-ellipsis> Prowlarr Custom Scripts </span> </a> </li> <li class=md-nav__item> <a href=../../prowlarr/environment-variables/ class=md-nav__link> <span class=md-ellipsis> Prowlarr Environment Variables </span> </a> </li> <li class=md-nav__item> <a href=../../prowlarr/faq/ class=md-nav__link> <span class=md-ellipsis> Prowlarr FAQ </span> </a> </li> <li class=md-nav__item> <a href=../../prowlarr/history/ class=md-nav__link> <span class=md-ellipsis> Prowlarr History </span> </a> </li> <li class=md-nav__item> <a href=../../prowlarr/indexers/ class=md-nav__link> <span class=md-ellipsis> Prowlarr Indexers </span> </a> </li> <li class=md-nav__item> <a href=../../prowlarr/installation/ class=md-nav__link> <span class=md-ellipsis> Prowlarr Installation </span> </a> </li> <li class=md-nav__item> <a href=../../prowlarr/postgres-setup/ class=md-nav__link> <span class=md-ellipsis> Prowlarr Configuring PostgreSQL Database </span> </a> </li> <li class=md-nav__item> <a href=../../prowlarr/quick-start-guide/ class=md-nav__link> <span class=md-ellipsis> Prowlarr Quick Start Guide </span> </a> </li> <li class=md-nav__item> <a href=../../prowlarr/search/ class=md-nav__link> <span class=md-ellipsis> Prowlarr Search </span> </a> </li> <li class=md-nav__item> <a href=../../prowlarr/settings/ class=md-nav__link> <span class=md-ellipsis> Prowlarr Settings </span> </a> </li> <li class=md-nav__item> <a href=../../prowlarr/supported-indexers/ class=md-nav__link> <span class=md-ellipsis> Prowlarr Supported Indexers </span> </a> </li> <li class=md-nav__item> <a href=../../prowlarr/supported/ class=md-nav__link> <span class=md-ellipsis> Prowlarr Supported </span> </a> </li> <li class=md-nav__item> <a href=../../prowlarr/system/ class=md-nav__link> <span class=md-ellipsis> Prowlarr System </span> </a> </li> <li class=md-nav__item> <a href=../../prowlarr/troubleshooting/ class=md-nav__link> <span class=md-ellipsis> Prowlarr Troubleshooting </span> </a> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type=checkbox id=__nav_6_18> <label class=md-nav__link for=__nav_6_18 id=__nav_6_18_label tabindex=0> <span class=md-ellipsis> Installation </span> <span class="md-nav__icon md-icon"></span> </label> <nav class=md-nav data-md-level=2 aria-labelledby=__nav_6_18_label aria-expanded=false> <label class=md-nav__title for=__nav_6_18> <span class="md-nav__icon md-icon"></span> Installation </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../prowlarr/installation/docker/ class=md-nav__link> <span class=md-ellipsis> Prowlarr Docker Installation </span> </a> </li> <li class=md-nav__item> <a href=../../prowlarr/installation/freebsd/ class=md-nav__link> <span class=md-ellipsis> Prowlarr FreeBSD Installation </span> </a> </li> <li class=md-nav__item> <a href=../../prowlarr/installation/linux/ class=md-nav__link> <span class=md-ellipsis> Prowlarr Linux Installation </span> </a> </li> <li class=md-nav__item> <a href=../../prowlarr/installation/macos/ class=md-nav__link> <span class=md-ellipsis> Prowlarr MacOS Installation </span> </a> </li> <li class=md-nav__item> <a href=../../prowlarr/installation/reverse-proxy/ class=md-nav__link> <span class=md-ellipsis> Prowlarr Reverse Proxy </span> </a> </li> <li class=md-nav__item> <a href=../../prowlarr/installation/windows/ class=md-nav__link> <span class=md-ellipsis> Prowlarr Windows Installation </span> </a> </li> </ul> </nav> </li> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type=checkbox id=__nav_7> <label class=md-nav__link for=__nav_7 id=__nav_7_label tabindex=0> <span class=md-ellipsis> Servarr </span> <span class="md-nav__icon md-icon"></span> </label> <nav class=md-nav data-md-level=1 aria-labelledby=__nav_7_label aria-expanded=false> <label class=md-nav__title for=__nav_7> <span class="md-nav__icon md-icon"></span> Servarr </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../servarr/troubleshooting/ class=md-nav__link> <span class=md-ellipsis> Servarr Troubleshooting </span> </a> </li> </ul> </nav> </li> <li class=md-nav__item> <a href=../../definitions/ class=md-nav__link> <span class=md-ellipsis> Definitions (Redirect) </span> </a> </li> <li class=md-nav__item> <a href=../../useful-tools/ class=md-nav__link> <span class=md-ellipsis> Useful Tools </span> </a> </li> <li class=md-nav__item> <a href=../../permissions-and-networking/ class=md-nav__link> <span class=md-ellipsis> Networking and Permissions Troubleshooting Guide </span> </a> </li> <li class=md-nav__item> <a href=../../docker-guide/ class=md-nav__link> <span class=md-ellipsis> Docker Guide </span> </a> </li> <li class=md-nav__item> <a href=../../docker-arm-synology/ class=md-nav__link> <span class=md-ellipsis> Installing Docker on a Synology ARM NAS </span> </a> </li> <li class=md-nav__item> <a href=../../synology-packages/ class=md-nav__link> <span class=md-ellipsis> Synology Packages </span> </a> </li> <li class=md-nav__item> <a href=../../install-script/ class=md-nav__link> <span class=md-ellipsis> Servarr Installation Script </span> </a> </li> <li class=md-nav__item> <a href=../../vpn/ class=md-nav__link> <span class=md-ellipsis> VPN Guide </span> </a> </li> <li class=md-nav__item> <a href=../../donate/ class=md-nav__link> <span class=md-ellipsis> Donate </span> </a> </li> <li class=md-nav__item> <a href=../../bug-report/ class=md-nav__link> <span class=md-ellipsis> Report a Bug </span> </a> </li> </ul> </nav> </div> </div> </div> <div class="md-sidebar md-sidebar--secondary" data-md-component=sidebar data-md-type=toc> <div class=md-sidebar__scrollwrap> <div class=md-sidebar__inner> <nav class="md-nav md-nav--secondary" aria-label="Table of contents"> <label class=md-nav__title for=__toc> <span class="md-nav__icon md-icon"></span> Table of contents </label> <ul class=md-nav__list data-md-component=toc data-md-scrollfix> <li class=md-nav__item> <a href=#overview class=md-nav__link> <span class=md-ellipsis> Overview </span> </a> <nav class=md-nav aria-label=Overview> <ul class=md-nav__list> <li class=md-nav__item> <a href=#radarr-logs class=md-nav__link> <span class=md-ellipsis> Radarr Logs </span> </a> </li> </ul> </nav> </li> <li class=md-nav__item> <a href=#environment-variables class=md-nav__link> <span class=md-ellipsis> Environment Variables </span> </a> <nav class=md-nav aria-label="Environment Variables"> <ul class=md-nav__list> <li class=md-nav__item> <a href=#on-grab class=md-nav__link> <span class=md-ellipsis> On Grab </span> </a> </li> <li class=md-nav__item> <a href=#on-importon-upgrade class=md-nav__link> <span class=md-ellipsis> On Import/On Upgrade </span> </a> </li> <li class=md-nav__item> <a href=#on-rename class=md-nav__link> <span class=md-ellipsis> On Rename </span> </a> </li> <li class=md-nav__item> <a href=#on-movie-added class=md-nav__link> <span class=md-ellipsis> On Movie Added </span> </a> </li> <li class=md-nav__item> <a href=#on-movie-delete class=md-nav__link> <span class=md-ellipsis> On Movie Delete </span> </a> </li> <li class=md-nav__item> <a href=#on-movie-file-delete class=md-nav__link> <span class=md-ellipsis> On Movie File Delete </span> </a> </li> <li class=md-nav__item> <a href=#on-health-check class=md-nav__link> <span class=md-ellipsis> On Health Check </span> </a> </li> <li class=md-nav__item> <a href=#on-health-restored class=md-nav__link> <span class=md-ellipsis> On Health Restored </span> </a> </li> <li class=md-nav__item> <a href=#on-application-update class=md-nav__link> <span class=md-ellipsis> On Application Update </span> </a> </li> <li class=md-nav__item> <a href=#on-manual-interaction-required class=md-nav__link> <span class=md-ellipsis> On Manual Interaction Required </span> </a> </li> <li class=md-nav__item> <a href=#on-test class=md-nav__link> <span class=md-ellipsis> On Test </span> </a> </li> </ul> </nav> </li> </ul> </nav> </div> </div> </div> <div class=md-content data-md-component=content> <article class="md-content__inner md-typeset"> <a href=https://github.com/bakerboy448/servarr-wiki-mkdocs/edit/main/docs/radarr/custom-scripts.md title="Edit this page" class="md-content__button md-icon" rel=edit> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg> </a> <a href=https://github.com/bakerboy448/servarr-wiki-mkdocs/raw/main/docs/radarr/custom-scripts.md title="View source of this page" class="md-content__button md-icon"> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"></path></svg> </a> <h1>Radarr Custom Scripts</h1> <p>If you're looking to trigger a custom script, you can find more details here. Scripts are added to Radarr via the <a href=../settings/#connections>Connect Settings</a>.</p> <h1 id=overview>Overview<a class=headerlink href=#overview title="Permanent link">¶</a></h1> <p>Radarr can execute a custom script when movies are imported or renamed. Depending on the action, different parameters are supplied. Parameters are passed to the script through environment variables.</p> <h2 id=radarr-logs>Radarr Logs<a class=headerlink href=#radarr-logs title="Permanent link">¶</a></h2> <p>Note that the following will only be logged for custom scripts:</p> <ul> <li>Script <code>stdout</code> output will be logged as <code>Debug</code></li> <li>Script <code>stderr</code> output will be logged as <code>Error</code></li> <li>The trigger of the script will be logged as <code>Debug</code></li> </ul> <h1 id=environment-variables>Environment Variables<a class=headerlink href=#environment-variables title="Permanent link">¶</a></h1> <h2 id=on-grab>On Grab<a class=headerlink href=#on-grab title="Permanent link">¶</a></h2> <table> <thead> <tr> <th>Environment Variable</th> <th>Details</th> </tr> </thead> <tbody> <tr> <td><code>radarr_eventtype</code></td> <td><code>Grab</code></td> </tr> <tr> <td><code>radarr_instancename</code></td> <td>Instance name from Settings &gt; General</td> </tr> <tr> <td><code>radarr_applicationurl</code></td> <td>Application URL from Settings &gt; General</td> </tr> <tr> <td><code>radarr_movie_id</code></td> <td>Internal ID of the movie</td> </tr> <tr> <td><code>radarr_movie_title</code></td> <td>Title of the movie</td> </tr> <tr> <td><code>radarr_movie_year</code></td> <td>Release year of the movie</td> </tr> <tr> <td><code>radarr_movie_originallanguage</code></td> <td>Original language of the movie (ISO 639-2 three-letter code)</td> </tr> <tr> <td><code>radarr_movie_genres</code></td> <td>|-delimited list of genres for the movie</td> </tr> <tr> <td><code>radarr_movie_tags</code></td> <td>|-delimited list of tags set for the movie</td> </tr> <tr> <td><code>radarr_movie_imdbid</code></td> <td>IMDb ID for the movie (empty if unknown)</td> </tr> <tr> <td><code>radarr_movie_tmdbid</code></td> <td>TMDb ID for the movie</td> </tr> <tr> <td><code>radarr_movie_in_cinemas_date</code></td> <td>Cinema release date (empty if unknown)</td> </tr> <tr> <td><code>radarr_movie_physical_release_date</code></td> <td>Physical release date (empty if unknown)</td> </tr> <tr> <td><code>radarr_movie_overview</code></td> <td>Overview/description of the movie</td> </tr> <tr> <td><code>radarr_release_title</code></td> <td>Torrent/NZB title</td> </tr> <tr> <td><code>radarr_release_indexer</code></td> <td>Indexer from which the release was grabbed</td> </tr> <tr> <td><code>radarr_release_size</code></td> <td>Size of the release, as reported by the indexer</td> </tr> <tr> <td><code>radarr_release_releasegroup</code></td> <td>Release group (empty if unknown)</td> </tr> <tr> <td><code>radarr_release_quality</code></td> <td>Quality name of the release, as detected by Radarr</td> </tr> <tr> <td><code>radarr_release_qualityversion</code></td> <td><code>1</code> is the default, <code>2</code> is for proper, and <code>3</code>+ could be used for anime versions</td> </tr> <tr> <td><code>radarr_indexerflags</code></td> <td>Indexer flags associated with the release</td> </tr> <tr> <td><code>radarr_release_customformat</code></td> <td>|-delimited list of custom formats for the release</td> </tr> <tr> <td><code>radarr_release_customformatscore</code></td> <td>Custom format score for the release</td> </tr> <tr> <td><code>radarr_download_client</code></td> <td>Download client (empty if unknown)</td> </tr> <tr> <td><code>radarr_download_client_type</code></td> <td>Download client type (empty if unknown)</td> </tr> <tr> <td><code>radarr_download_id</code></td> <td>Hash of the torrent/NZB file (used to uniquely identify the download in the download client)</td> </tr> </tbody> </table> <h2 id=on-importon-upgrade>On Import/On Upgrade<a class=headerlink href=#on-importon-upgrade title="Permanent link">¶</a></h2> <table> <thead> <tr> <th>Environment Variable</th> <th>Details</th> </tr> </thead> <tbody> <tr> <td><code>radarr_eventtype</code></td> <td><code>Download</code></td> </tr> <tr> <td><code>radarr_instancename</code></td> <td>Instance name from Settings &gt; General</td> </tr> <tr> <td><code>radarr_applicationurl</code></td> <td>Application URL from Settings &gt; General</td> </tr> <tr> <td><code>radarr_isupgrade</code></td> <td><code>True</code> when an existing file is upgraded, <code>False</code> otherwise</td> </tr> <tr> <td><code>radarr_movie_id</code></td> <td>Internal ID of the movie</td> </tr> <tr> <td><code>radarr_movie_title</code></td> <td>Title of the movie</td> </tr> <tr> <td><code>radarr_movie_year</code></td> <td>Release year of the movie</td> </tr> <tr> <td><code>radarr_movie_originallanguage</code></td> <td>Original language of the movie (ISO 639-2 three-letter code)</td> </tr> <tr> <td><code>radarr_movie_genres</code></td> <td>|-delimited list of genres for the movie</td> </tr> <tr> <td><code>radarr_movie_tags</code></td> <td>|-delimited list of tags set for the movie</td> </tr> <tr> <td><code>radarr_movie_path</code></td> <td>Full path to the movie</td> </tr> <tr> <td><code>radarr_movie_imdbid</code></td> <td>IMDb ID for the movie (empty if unknown)</td> </tr> <tr> <td><code>radarr_movie_tmdbid</code></td> <td>TMDb ID for the movie</td> </tr> <tr> <td><code>radarr_movie_in_cinemas_date</code></td> <td>Cinema release date (empty if unknown)</td> </tr> <tr> <td><code>radarr_movie_physical_release_date</code></td> <td>Physical release date (empty if unknown)</td> </tr> <tr> <td><code>radarr_movie_overview</code></td> <td>Overview/description of the movie</td> </tr> <tr> <td><code>radarr_moviefile_id</code></td> <td>Internal ID of the movie file</td> </tr> <tr> <td><code>radarr_moviefile_relativepath</code></td> <td>Path to the movie file, relative to the movie path</td> </tr> <tr> <td><code>radarr_moviefile_path</code></td> <td>Full path to the movie file</td> </tr> <tr> <td><code>radarr_moviefile_quality</code></td> <td>Quality name of the release, as detected by Radarr</td> </tr> <tr> <td><code>radarr_moviefile_qualityversion</code></td> <td><code>1</code> is the default, <code>2</code> is for proper, and <code>3</code>+ could be used for anime versions</td> </tr> <tr> <td><code>radarr_moviefile_releasegroup</code></td> <td>Release group (empty if unknown)</td> </tr> <tr> <td><code>radarr_moviefile_scenename</code></td> <td>Original release name (empty if unknown)</td> </tr> <tr> <td><code>radarr_moviefile_sourcepath</code></td> <td>Full path to the imported movie file</td> </tr> <tr> <td><code>radarr_moviefile_sourcefolder</code></td> <td>Full path to the folder the movie file was imported from</td> </tr> <tr> <td><code>radarr_moviefile_mediainfo_audiochannels</code></td> <td>Number of audio channels in the movie file</td> </tr> <tr> <td><code>radarr_moviefile_mediainfo_audiocodec</code></td> <td>Audio codec of the movie file</td> </tr> <tr> <td><code>radarr_moviefile_mediainfo_audiolanguages</code></td> <td>Audio languages in the movie file (distinct, space/slash-delimited)</td> </tr> <tr> <td><code>radarr_moviefile_mediainfo_languages</code></td> <td>Audio languages in the movie file (space/slash-delimited)</td> </tr> <tr> <td><code>radarr_moviefile_mediainfo_height</code></td> <td>Video height in pixels</td> </tr> <tr> <td><code>radarr_moviefile_mediainfo_width</code></td> <td>Video width in pixels</td> </tr> <tr> <td><code>radarr_moviefile_mediainfo_subtitles</code></td> <td>Subtitle languages in the movie file (space/slash-delimited)</td> </tr> <tr> <td><code>radarr_moviefile_mediainfo_videocodec</code></td> <td>Video codec of the movie file</td> </tr> <tr> <td><code>radarr_moviefile_mediainfo_videodynamicrangetype</code></td> <td>Dynamic range type of the video (e.g. HDR, DV)</td> </tr> <tr> <td><code>radarr_moviefile_customformat</code></td> <td>|-delimited list of custom formats for the movie file</td> </tr> <tr> <td><code>radarr_moviefile_customformatscore</code></td> <td>Custom format score for the movie file</td> </tr> <tr> <td><code>radarr_release_indexer</code></td> <td>Indexer from which the release was grabbed (empty if unknown)</td> </tr> <tr> <td><code>radarr_release_size</code></td> <td>Size of the release (empty if unknown)</td> </tr> <tr> <td><code>radarr_release_title</code></td> <td>Torrent/NZB title (empty if unknown)</td> </tr> <tr> <td><code>radarr_download_client</code></td> <td>Download client</td> </tr> <tr> <td><code>radarr_download_client_type</code></td> <td>Download client type</td> </tr> <tr> <td><code>radarr_download_id</code></td> <td>Hash of the torrent/NZB file (used to uniquely identify the download in the download client)</td> </tr> <tr> <td><code>radarr_deletedrelativepaths</code></td> <td>|-delimited list of files that were deleted to import this file (only if upgrade)</td> </tr> <tr> <td><code>radarr_deletedpaths</code></td> <td>|-delimited list of full paths to files that were deleted to import this file (only if upgrade)</td> </tr> <tr> <td><code>radarr_deleteddateadded</code></td> <td>|-delimited list of dates the deleted files were added (only if upgrade)</td> </tr> <tr> <td><code>radarr_deletedrecyclebinpaths</code></td> <td>|-delimited list of recycle bin paths for deleted files (only if upgrade; empty if not moved to recycle bin)</td> </tr> </tbody> </table> <h2 id=on-rename>On Rename<a class=headerlink href=#on-rename title="Permanent link">¶</a></h2> <table> <thead> <tr> <th>Environment Variable</th> <th>Details</th> </tr> </thead> <tbody> <tr> <td><code>radarr_eventtype</code></td> <td><code>Rename</code></td> </tr> <tr> <td><code>radarr_instancename</code></td> <td>Instance name from Settings &gt; General</td> </tr> <tr> <td><code>radarr_applicationurl</code></td> <td>Application URL from Settings &gt; General</td> </tr> <tr> <td><code>radarr_movie_id</code></td> <td>Internal ID of the movie</td> </tr> <tr> <td><code>radarr_movie_title</code></td> <td>Title of the movie</td> </tr> <tr> <td><code>radarr_movie_year</code></td> <td>Release year of the movie</td> </tr> <tr> <td><code>radarr_movie_originallanguage</code></td> <td>Original language of the movie (ISO 639-2 three-letter code)</td> </tr> <tr> <td><code>radarr_movie_genres</code></td> <td>|-delimited list of genres for the movie</td> </tr> <tr> <td><code>radarr_movie_tags</code></td> <td>|-delimited list of tags set for the movie</td> </tr> <tr> <td><code>radarr_movie_path</code></td> <td>Full path to the movie</td> </tr> <tr> <td><code>radarr_movie_imdbid</code></td> <td>IMDb ID for the movie (empty if unknown)</td> </tr> <tr> <td><code>radarr_movie_tmdbid</code></td> <td>TMDb ID for the movie</td> </tr> <tr> <td><code>radarr_movie_in_cinemas_date</code></td> <td>Cinema release date (empty if unknown)</td> </tr> <tr> <td><code>radarr_movie_physical_release_date</code></td> <td>Physical/Web release date (empty if unknown)</td> </tr> <tr> <td><code>radarr_moviefile_ids</code></td> <td><code>,</code>-delimited list of file ID(s)</td> </tr> <tr> <td><code>radarr_moviefile_relativepaths</code></td> <td>|-delimited list of relative path(s)</td> </tr> <tr> <td><code>radarr_moviefile_paths</code></td> <td>|-delimited list of path(s)</td> </tr> <tr> <td><code>radarr_moviefile_previousrelativepaths</code></td> <td>|-delimited list of previous relative path(s)</td> </tr> <tr> <td><code>radarr_moviefile_previouspaths</code></td> <td>|-delimited list of previous path(s)</td> </tr> </tbody> </table> <h2 id=on-movie-added>On Movie Added<a class=headerlink href=#on-movie-added title="Permanent link">¶</a></h2> <table> <thead> <tr> <th>Environment Variable</th> <th>Details</th> </tr> </thead> <tbody> <tr> <td><code>radarr_eventtype</code></td> <td><code>MovieAdded</code></td> </tr> <tr> <td><code>radarr_instancename</code></td> <td>Instance name from Settings &gt; General</td> </tr> <tr> <td><code>radarr_applicationurl</code></td> <td>Application URL from Settings &gt; General</td> </tr> <tr> <td><code>radarr_movie_id</code></td> <td>Internal ID of the movie</td> </tr> <tr> <td><code>radarr_movie_title</code></td> <td>Title of the movie</td> </tr> <tr> <td><code>radarr_movie_year</code></td> <td>Release year of the movie</td> </tr> <tr> <td><code>radarr_movie_originallanguage</code></td> <td>Original language of the movie (ISO 639-2 three-letter code)</td> </tr> <tr> <td><code>radarr_movie_genres</code></td> <td>|-delimited list of genres for the movie</td> </tr> <tr> <td><code>radarr_movie_tags</code></td> <td>|-delimited list of tags set for the movie</td> </tr> <tr> <td><code>radarr_movie_path</code></td> <td>Full path to the movie</td> </tr> <tr> <td><code>radarr_movie_imdbid</code></td> <td>IMDb ID for the movie (empty if unknown)</td> </tr> <tr> <td><code>radarr_movie_tmdbid</code></td> <td>TMDb ID for the movie</td> </tr> <tr> <td><code>radarr_movie_addmethod</code></td> <td>Method used to add the movie (<code>Manual</code>, <code>List</code>, or <code>Collection</code>)</td> </tr> </tbody> </table> <h2 id=on-movie-delete>On Movie Delete<a class=headerlink href=#on-movie-delete title="Permanent link">¶</a></h2> <table> <thead> <tr> <th>Environment Variable</th> <th>Details</th> </tr> </thead> <tbody> <tr> <td><code>radarr_eventtype</code></td> <td><code>MovieDelete</code></td> </tr> <tr> <td><code>radarr_instancename</code></td> <td>Instance name from Settings &gt; General</td> </tr> <tr> <td><code>radarr_applicationurl</code></td> <td>Application URL from Settings &gt; General</td> </tr> <tr> <td><code>radarr_movie_id</code></td> <td>Internal ID of the movie</td> </tr> <tr> <td><code>radarr_movie_title</code></td> <td>Title of the movie</td> </tr> <tr> <td><code>radarr_movie_year</code></td> <td>Release year of the movie</td> </tr> <tr> <td><code>radarr_movie_originallanguage</code></td> <td>Original language of the movie (ISO 639-2 three-letter code)</td> </tr> <tr> <td><code>radarr_movie_genres</code></td> <td>|-delimited list of genres for the movie</td> </tr> <tr> <td><code>radarr_movie_tags</code></td> <td>|-delimited list of tags set for the movie</td> </tr> <tr> <td><code>radarr_movie_path</code></td> <td>Full path to the movie</td> </tr> <tr> <td><code>radarr_movie_imdbid</code></td> <td>IMDb ID for the movie (empty if unknown)</td> </tr> <tr> <td><code>radarr_movie_tmdbid</code></td> <td>TMDb ID for the movie</td> </tr> <tr> <td><code>radarr_movie_overview</code></td> <td>Overview/description of the movie</td> </tr> <tr> <td><code>radarr_movie_deletedfiles</code></td> <td><code>True</code> if files were deleted with the movie, <code>False</code> otherwise</td> </tr> <tr> <td><code>radarr_movie_folder_size</code></td> <td>Size of the movie file (only present if files were deleted)</td> </tr> </tbody> </table> <h2 id=on-movie-file-delete>On Movie File Delete<a class=headerlink href=#on-movie-file-delete title="Permanent link">¶</a></h2> <table> <thead> <tr> <th>Environment Variable</th> <th>Details</th> </tr> </thead> <tbody> <tr> <td><code>radarr_eventtype</code></td> <td><code>MovieFileDelete</code></td> </tr> <tr> <td><code>radarr_instancename</code></td> <td>Instance name from Settings &gt; General</td> </tr> <tr> <td><code>radarr_applicationurl</code></td> <td>Application URL from Settings &gt; General</td> </tr> <tr> <td><code>radarr_moviefile_deletereason</code></td> <td>Reason for deletion</td> </tr> <tr> <td><code>radarr_movie_id</code></td> <td>Internal ID of the movie</td> </tr> <tr> <td><code>radarr_movie_title</code></td> <td>Title of the movie</td> </tr> <tr> <td><code>radarr_movie_year</code></td> <td>Release year of the movie</td> </tr> <tr> <td><code>radarr_movie_originallanguage</code></td> <td>Original language of the movie (ISO 639-2 three-letter code)</td> </tr> <tr> <td><code>radarr_movie_genres</code></td> <td>|-delimited list of genres for the movie</td> </tr> <tr> <td><code>radarr_movie_tags</code></td> <td>|-delimited list of tags set for the movie</td> </tr> <tr> <td><code>radarr_movie_path</code></td> <td>Full path to the movie</td> </tr> <tr> <td><code>radarr_movie_imdbid</code></td> <td>IMDb ID for the movie (empty if unknown)</td> </tr> <tr> <td><code>radarr_movie_tmdbid</code></td> <td>TMDb ID for the movie</td> </tr> <tr> <td><code>radarr_movie_overview</code></td> <td>Overview/description of the movie</td> </tr> <tr> <td><code>radarr_moviefile_id</code></td> <td>Internal ID of the movie file</td> </tr> <tr> <td><code>radarr_moviefile_relativepath</code></td> <td>Path to the movie file, relative to the movie path</td> </tr> <tr> <td><code>radarr_moviefile_path</code></td> <td>Full path to the movie file</td> </tr> <tr> <td><code>radarr_moviefile_size</code></td> <td>Size of the movie file</td> </tr> <tr> <td><code>radarr_moviefile_quality</code></td> <td>Quality name of the release, as detected by Radarr</td> </tr> <tr> <td><code>radarr_moviefile_qualityversion</code></td> <td><code>1</code> is the default, <code>2</code> is for proper, and <code>3</code>+ could be used for anime versions</td> </tr> <tr> <td><code>radarr_moviefile_releasegroup</code></td> <td>Release group (empty if unknown)</td> </tr> <tr> <td><code>radarr_moviefile_scenename</code></td> <td>Original release name (empty if unknown)</td> </tr> </tbody> </table> <h2 id=on-health-check>On Health Check<a class=headerlink href=#on-health-check title="Permanent link">¶</a></h2> <table> <thead> <tr> <th>Environment Variable</th> <th>Details</th> </tr> </thead> <tbody> <tr> <td><code>radarr_eventtype</code></td> <td><code>HealthIssue</code></td> </tr> <tr> <td><code>radarr_instancename</code></td> <td>Instance name from Settings &gt; General</td> </tr> <tr> <td><code>radarr_applicationurl</code></td> <td>Application URL from Settings &gt; General</td> </tr> <tr> <td><code>radarr_health_issue_level</code></td> <td>Type of health issue (<code>Ok</code>, <code>Notice</code>, <code>Warning</code>, or <code>Error</code>)</td> </tr> <tr> <td><code>radarr_health_issue_message</code></td> <td>Message from the health issue</td> </tr> <tr> <td><code>radarr_health_issue_type</code></td> <td>Area that failed and triggered the health issue</td> </tr> <tr> <td><code>radarr_health_issue_wiki</code></td> <td>Wiki URL (empty if does not exist)</td> </tr> </tbody> </table> <h2 id=on-health-restored>On Health Restored<a class=headerlink href=#on-health-restored title="Permanent link">¶</a></h2> <table> <thead> <tr> <th>Environment Variable</th> <th>Details</th> </tr> </thead> <tbody> <tr> <td><code>radarr_eventtype</code></td> <td><code>HealthRestored</code></td> </tr> <tr> <td><code>radarr_instancename</code></td> <td>Instance name from Settings &gt; General</td> </tr> <tr> <td><code>radarr_applicationurl</code></td> <td>Application URL from Settings &gt; General</td> </tr> <tr> <td><code>radarr_health_restored_level</code></td> <td>Type of health issue that was restored (<code>Ok</code>, <code>Notice</code>, <code>Warning</code>, or <code>Error</code>)</td> </tr> <tr> <td><code>radarr_health_restored_message</code></td> <td>Message from the health issue that was restored</td> </tr> <tr> <td><code>radarr_health_restored_type</code></td> <td>Area that triggered the health issue that was restored</td> </tr> <tr> <td><code>radarr_health_restored_wiki</code></td> <td>Wiki URL (empty if does not exist)</td> </tr> </tbody> </table> <h2 id=on-application-update>On Application Update<a class=headerlink href=#on-application-update title="Permanent link">¶</a></h2> <table> <thead> <tr> <th>Environment Variable</th> <th>Details</th> </tr> </thead> <tbody> <tr> <td><code>radarr_eventtype</code></td> <td><code>ApplicationUpdate</code></td> </tr> <tr> <td><code>radarr_instancename</code></td> <td>Instance name from Settings &gt; General</td> </tr> <tr> <td><code>radarr_applicationurl</code></td> <td>Application URL from Settings &gt; General</td> </tr> <tr> <td><code>radarr_update_message</code></td> <td>Message from Update</td> </tr> <tr> <td><code>radarr_update_newversion</code></td> <td>Version Radarr updated to (string)</td> </tr> <tr> <td><code>radarr_update_previousversion</code></td> <td>Version Radarr updated from (string)</td> </tr> </tbody> </table> <h2 id=on-manual-interaction-required>On Manual Interaction Required<a class=headerlink href=#on-manual-interaction-required title="Permanent link">¶</a></h2> <table> <thead> <tr> <th>Environment Variable</th> <th>Details</th> </tr> </thead> <tbody> <tr> <td><code>radarr_eventtype</code></td> <td><code>ManualInteractionRequired</code></td> </tr> <tr> <td><code>radarr_instancename</code></td> <td>Instance name from Settings &gt; General</td> </tr> <tr> <td><code>radarr_applicationurl</code></td> <td>Application URL from Settings &gt; General</td> </tr> <tr> <td><code>radarr_movie_id</code></td> <td>Internal ID of the movie</td> </tr> <tr> <td><code>radarr_movie_title</code></td> <td>Title of the movie</td> </tr> <tr> <td><code>radarr_movie_year</code></td> <td>Release year of the movie</td> </tr> <tr> <td><code>radarr_movie_originallanguage</code></td> <td>Original language of the movie (ISO 639-2 three-letter code)</td> </tr> <tr> <td><code>radarr_movie_genres</code></td> <td>|-delimited list of genres for the movie</td> </tr> <tr> <td><code>radarr_movie_tags</code></td> <td>|-delimited list of tags set for the movie</td> </tr> <tr> <td><code>radarr_movie_path</code></td> <td>Full path to the movie</td> </tr> <tr> <td><code>radarr_movie_imdbid</code></td> <td>IMDb ID for the movie (empty if unknown)</td> </tr> <tr> <td><code>radarr_movie_tmdbid</code></td> <td>TMDb ID for the movie</td> </tr> <tr> <td><code>radarr_movie_overview</code></td> <td>Overview/description of the movie</td> </tr> <tr> <td><code>radarr_download_client</code></td> <td>Download client (empty if unknown)</td> </tr> <tr> <td><code>radarr_download_client_type</code></td> <td>Download client type (empty if unknown)</td> </tr> <tr> <td><code>radarr_download_id</code></td> <td>Download ID (empty if unknown)</td> </tr> <tr> <td><code>radarr_download_size</code></td> <td>Total size of the download item</td> </tr> <tr> <td><code>radarr_download_title</code></td> <td>Title of the download item</td> </tr> </tbody> </table> <h2 id=on-test>On Test<a class=headerlink href=#on-test title="Permanent link">¶</a></h2> <p>When adding the script to Radarr and clicking 'Test,' the script will be invoked with the following parameters. The script should be able to gracefully ignore any unsupported event type.</p> <table> <thead> <tr> <th>Environment Variable</th> <th>Details</th> </tr> </thead> <tbody> <tr> <td><code>radarr_eventtype</code></td> <td><code>Test</code></td> </tr> <tr> <td><code>radarr_instancename</code></td> <td>Instance name from Settings &gt; General</td> </tr> <tr> <td><code>radarr_applicationurl</code></td> <td>Application URL from Settings &gt; General</td> </tr> </tbody> </table> <aside class=md-source-file> <span class=md-source-file__fact> <span class=md-icon title="Last update"> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg> </span> <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 04:11:57 UTC">December 29, 2026</span> </span> <span class=md-source-file__fact> <span class=md-icon title=Created> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 24 24"><path d="M14.47 15.08 11 13V7h1.5v5.25l3.08 1.83c-.41.28-.79.62-1.11 1m-1.39 4.84c-.36.05-.71.08-1.08.08-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8c0 .37-.03.72-.08 1.08.69.1 1.33.32 1.92.64.1-.56.16-1.13.16-1.72 0-5.5-4.5-10-10-10S2 6.5 2 12s4.47 10 10 10c.59 0 1.16-.06 1.72-.16-.32-.59-.54-1.23-.64-1.92M18 15v3h-3v2h3v3h2v-3h3v-2h-3v-3z"></path></svg> </span> <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="June 16, 2021 15:53:01 UTC">June 16, 2021</span> </span> </aside> </article> </div> <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script> </div> <button type=button class="md-top md-icon" data-md-component=top hidden> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg> Back to top </button> </main> <footer class=md-footer> <div class="md-footer-meta md-typeset"> <div class="md-footer-meta__inner md-grid"> <div class=md-copyright> Made with <a href=https://squidfunk.github.io/mkdocs-material/ target=_blank rel=noopener> Material for MkDocs </a> </div> <div class=md-social> <a href=https://github.com/bakerboy448/servarr-wiki-mkdocs target=_blank rel=noopener title=github.com class=md-social__link> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 512 512"><!-- Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg> </a> </div> </div> </div> </footer> </div> <div class=md-dialog data-md-component=dialog> <div class="md-dialog__inner md-typeset"></div> </div> <div class=md-progress data-md-component=progress role=progressbar></div> <script id=__config type=application/json>{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.tabs", "navigation.top", "navigation.sections", "navigation.indexes", "content.code.copy", "content.action.edit", "content.action.view", "content.tooltips", "search.suggest", "search.highlight", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script> <script src=../../assets/javascripts/bundle.a5f9d56c.min.js></script> <script id=init-glightbox>const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
-document$.subscribe(()=>{ lightbox.reload(); });
-</script></body></html>
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Radarr Custom Scripts | Community Wiki for Servarr Apps</title><link rel="canonical" href="https://servarrwiki.bakerflix.xyz/radarr/custom-scripts/"/><link rel="sitemap" href="/sitemap-index.xml"/><script>try { if (localStorage.getItem('starlight-theme') === null) localStorage.setItem('starlight-theme', 'dark'); } catch {}</script><link rel="shortcut icon" href="/images/export/servarr_dark_favicon.ico" type="image/x-icon"/><meta name="generator" content="Astro v7.5.3"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="Radarr Custom Scripts"/><meta property="og:type" content="article"/><meta property="og:url" content="https://servarrwiki.bakerflix.xyz/radarr/custom-scripts/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Guide for creating and implementing custom scripts for automation and integration in Radarr"/><meta property="og:site_name" content="Community Wiki for Servarr Apps"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Guide for creating and implementing custom scripts for automation and integration in Radarr"/><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/_astro/common.BHjkOgat.css"><script type="module" src="/_astro/page.Bqi_3Aqh.js"></script></head><body data-astro-cid-g5ptsecz><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-by6fddyj><div class="title-wrapper sl-flex" data-astro-cid-by6fddyj><a href="/" class="site-title sl-flex" data-astro-cid-6rvad3va><img alt src="/_astro/servarr_dark_icon_135.VeMZH17r.png" width="135" height="136" data-astro-cid-6rvad3va><span translate="no" data-astro-cid-6rvad3va>Community Wiki for Servarr Apps</span></a></div><div class="sl-flex print:hidden" data-astro-cid-by6fddyj><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Cancel</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.DHozVTZK.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-by6fddyj><div class="sl-flex social-icons" data-astro-cid-by6fddyj><a href="https://github.com/bakerboy448/servarr-wiki-mkdocs" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e)),r=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function i(t){document.querySelectorAll(`starlight-theme-select select`).forEach(e=>{e.value=t}),document.documentElement.dataset.theme=t===`auto`?r():t,function(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}(t)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&i(`auto`)});var a=class extends HTMLElement{constructor(){super(),i(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&i(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,a);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="0irls68" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Home</span></a></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Sonarr</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/sonarr/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr</span></a></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>installation</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/sonarr/installation/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/sonarr/installation/docker/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Docker Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/sonarr/installation/freebsd/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr FreeBSD Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/sonarr/installation/linux/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Linux Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/sonarr/installation/macos/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr MacOS Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/sonarr/installation/multiple-instances/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Multiple Instances</span></a></li><li data-astro-cid-rmhv4bp6><a href="/sonarr/installation/reverse-proxy/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Reverse Proxy Configuration</span></a></li><li data-astro-cid-rmhv4bp6><a href="/sonarr/installation/synology/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Synology Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/sonarr/installation/windows/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Windows Installation</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><a href="/sonarr/activity/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Activity</span></a></li><li data-astro-cid-rmhv4bp6><a href="/sonarr/appdata-directory/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Appdata Directory</span></a></li><li data-astro-cid-rmhv4bp6><a href="/sonarr/calendar/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Calendar</span></a></li><li data-astro-cid-rmhv4bp6><a href="/sonarr/contributing/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Contributing</span></a></li><li data-astro-cid-rmhv4bp6><a href="/sonarr/custom-scripts/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Custom Scripts</span></a></li><li data-astro-cid-rmhv4bp6><a href="/sonarr/environment-variables/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Environment Variables</span></a></li><li data-astro-cid-rmhv4bp6><a href="/sonarr/faq/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr FAQ</span></a></li><li data-astro-cid-rmhv4bp6><a href="/sonarr/faq-v4/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr v4 FAQ</span></a></li><li data-astro-cid-rmhv4bp6><a href="/sonarr/faq-v5/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr v5 FAQ</span></a></li><li data-astro-cid-rmhv4bp6><a href="/sonarr/library/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Library</span></a></li><li data-astro-cid-rmhv4bp6><a href="/sonarr/postgres-setup/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Configuring PostgreSQL Database</span></a></li><li data-astro-cid-rmhv4bp6><a href="/sonarr/quick-start-guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Quick Start Guide</span></a></li><li data-astro-cid-rmhv4bp6><a href="/sonarr/settings/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Settings</span></a></li><li data-astro-cid-rmhv4bp6><a href="/sonarr/supported/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Supported</span></a></li><li data-astro-cid-rmhv4bp6><a href="/sonarr/system/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr System</span></a></li><li data-astro-cid-rmhv4bp6><a href="/sonarr/tips-and-tricks/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Tips and Tricks</span></a></li><li data-astro-cid-rmhv4bp6><a href="/sonarr/troubleshooting/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Troubleshooting</span></a></li><li data-astro-cid-rmhv4bp6><a href="/sonarr/wanted/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Wanted</span></a></li><li data-astro-cid-rmhv4bp6><a href="/sonarr/xem-guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>TheXEM Moderation Guide</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Radarr</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/radarr/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr</span></a></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>installation</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/radarr/installation/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/radarr/installation/docker/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Docker Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/radarr/installation/freebsd/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr FreeBSD Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/radarr/installation/linux/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Linux Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/radarr/installation/macos/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr MacOS Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/radarr/installation/multiple-instances/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Multiple Instances</span></a></li><li data-astro-cid-rmhv4bp6><a href="/radarr/installation/reverse-proxy/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Reverse Proxy</span></a></li><li data-astro-cid-rmhv4bp6><a href="/radarr/installation/windows/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Windows Installation</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><a href="/radarr/activity/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Activity</span></a></li><li data-astro-cid-rmhv4bp6><a href="/radarr/appdata-directory/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Appdata Directory</span></a></li><li data-astro-cid-rmhv4bp6><a href="/radarr/calendar/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Calendar</span></a></li><li data-astro-cid-rmhv4bp6><a href="/radarr/contributing/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Contributing</span></a></li><li data-astro-cid-rmhv4bp6><a href="/radarr/custom-scripts/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Custom Scripts</span></a></li><li data-astro-cid-rmhv4bp6><a href="/radarr/environment-variables/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Environment Variables</span></a></li><li data-astro-cid-rmhv4bp6><a href="/radarr/faq/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr FAQ</span></a></li><li data-astro-cid-rmhv4bp6><a href="/radarr/library/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Library</span></a></li><li data-astro-cid-rmhv4bp6><a href="/radarr/postgres-setup/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Configuring PostgreSQL Database</span></a></li><li data-astro-cid-rmhv4bp6><a href="/radarr/quick-start-guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Quick Start Guide</span></a></li><li data-astro-cid-rmhv4bp6><a href="/radarr/settings/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Settings</span></a></li><li data-astro-cid-rmhv4bp6><a href="/radarr/supported/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Supported</span></a></li><li data-astro-cid-rmhv4bp6><a href="/radarr/system/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr System</span></a></li><li data-astro-cid-rmhv4bp6><a href="/radarr/tips-and-tricks/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Tips and Tricks</span></a></li><li data-astro-cid-rmhv4bp6><a href="/radarr/troubleshooting/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Troubleshooting</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Lidarr</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/lidarr/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr</span></a></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>installation</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/lidarr/installation/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/installation/docker/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Docker Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/installation/freebsd/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr FreeBSD Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/installation/linux/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Linux Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/installation/macos/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr MacOS Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/installation/reverse-proxy/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Reverse Proxy</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/installation/windows/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Windows Installation</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/activity/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Activity</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/appdata-directory/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Appdata Directory</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/beets-integration/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr and beets Integration</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/calendar/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Calendar</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/community-guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Community Guide</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/concepts/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Concepts</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/contributing/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Contributing</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/custom-scripts/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Custom Scripts</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/environment-variables/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Environment Variables</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/faq/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr FAQ</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/import-troubleshooting/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Import Troubleshooting</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/importing-existing-library/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Importing an Existing Library</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/library/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Library</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/lidarr-tag-reference/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Audio Tags Reference</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/metadata-troubleshooting/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Metadata Troubleshooting</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/naming-guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr File Naming Guide</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/plugins/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Plugins</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/plugins-install/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Plugins: Install and Manage</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/postgres-setup/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Configuring PostgreSQL Database</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/quick-start-guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Quick Start</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/settings/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Settings</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/supported/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Supported</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/system/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr System</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/tips-and-tricks/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Tips and Tricks</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/troubleshooting/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Troubleshooting</span></a></li><li data-astro-cid-rmhv4bp6><a href="/lidarr/wanted/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Wanted</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Readarr</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="6"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/readarr/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>installation</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="7"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/readarr/installation/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Installation (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/readarr/installation/docker/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Docker Installation (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/readarr/installation/freebsd/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr FreeBSD Installation (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/readarr/installation/linux/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Linux Installation (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/readarr/installation/macos/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr MacOS Installation (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/readarr/installation/multiple-instances/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Multiple Instances (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/readarr/installation/reverse-proxy/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Reverse Proxy Configuration (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/readarr/installation/windows/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Windows Installation (Retired)</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><a href="/readarr/activity/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Activity (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/readarr/appdata-directory/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Appdata Directory (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/readarr/calendar/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Calendar (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/readarr/custom-scripts/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Custom Scripts (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/readarr/environment-variables/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Environment Variables (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/readarr/faq/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr FAQ (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/readarr/installation-redir/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Installation Redirect (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/readarr/library/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Library (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/readarr/metadata-issues/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Metadata Issues (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/readarr/postgres-setup/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Configuring PostgreSQL Database (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/readarr/quick-start-guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Quick Start Guide (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/readarr/settings/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Settings (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/readarr/status/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Status (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/readarr/supported/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Supported (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/readarr/system/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr System (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/readarr/tips-and-tricks/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Tips and Tricks (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/readarr/troubleshooting/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Troubleshooting (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/readarr/wanted/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Wanted (Retired)</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Prowlarr</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="8"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/prowlarr/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr</span></a></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>installation</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="9"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/prowlarr/installation/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/prowlarr/installation/docker/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Docker Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/prowlarr/installation/freebsd/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr FreeBSD Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/prowlarr/installation/linux/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Linux Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/prowlarr/installation/macos/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr MacOS Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/prowlarr/installation/reverse-proxy/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Reverse Proxy</span></a></li><li data-astro-cid-rmhv4bp6><a href="/prowlarr/installation/windows/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Windows Installation</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><a href="/prowlarr/appdata-directory/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Appdata Directory</span></a></li><li data-astro-cid-rmhv4bp6><a href="/prowlarr/cardigann-yml-definition/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Cardigann YML Definition</span></a></li><li data-astro-cid-rmhv4bp6><a href="/prowlarr/contributing/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Contributing</span></a></li><li data-astro-cid-rmhv4bp6><a href="/prowlarr/custom-scripts/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Custom Scripts</span></a></li><li data-astro-cid-rmhv4bp6><a href="/prowlarr/environment-variables/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Environment Variables</span></a></li><li data-astro-cid-rmhv4bp6><a href="/prowlarr/faq/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr FAQ</span></a></li><li data-astro-cid-rmhv4bp6><a href="/prowlarr/history/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr History</span></a></li><li data-astro-cid-rmhv4bp6><a href="/prowlarr/indexers/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Indexers</span></a></li><li data-astro-cid-rmhv4bp6><a href="/prowlarr/postgres-setup/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Configuring  PostgreSQL Database</span></a></li><li data-astro-cid-rmhv4bp6><a href="/prowlarr/quick-start-guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Quick Start Guide</span></a></li><li data-astro-cid-rmhv4bp6><a href="/prowlarr/search/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Search</span></a></li><li data-astro-cid-rmhv4bp6><a href="/prowlarr/settings/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Settings</span></a></li><li data-astro-cid-rmhv4bp6><a href="/prowlarr/supported/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Supported</span></a></li><li data-astro-cid-rmhv4bp6><a href="/prowlarr/supported-indexers/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Supported Indexers</span></a></li><li data-astro-cid-rmhv4bp6><a href="/prowlarr/system/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr System</span></a></li><li data-astro-cid-rmhv4bp6><a href="/prowlarr/troubleshooting/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Troubleshooting</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Shared guides</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="10"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/servarr/troubleshooting/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Servarr Troubleshooting</span></a></li><li data-astro-cid-rmhv4bp6><a href="/definitions/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Definitions (Redirect)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/useful-tools/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Useful Tools</span></a></li><li data-astro-cid-rmhv4bp6><a href="/permissions-and-networking/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Networking and Permissions Troubleshooting Guide</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docker-guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Docker Guide</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docker-arm-synology/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Installing Docker on a Synology ARM NAS</span></a></li><li data-astro-cid-rmhv4bp6><a href="/synology-packages/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Synology Packages</span></a></li><li data-astro-cid-rmhv4bp6><a href="/install-script/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Servarr Installation Script</span></a></li><li data-astro-cid-rmhv4bp6><a href="/vpn/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>VPN Guide</span></a></li><li data-astro-cid-rmhv4bp6><a href="/donate/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Donate</span></a></li><li data-astro-cid-rmhv4bp6><a href="/bug-report/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Report a Bug</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh><a href="https://github.com/bakerboy448/servarr-wiki-mkdocs" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="1" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>On this page<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#overview" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#radarr-logs" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Radarr Logs</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#environment-variables" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Environment Variables</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#on-grab" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>On Grab</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#on-importon-upgrade" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>On Import/On Upgrade</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#on-rename" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>On Rename</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#on-movie-added" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>On Movie Added</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#on-movie-delete" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>On Movie Delete</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#on-movie-file-delete" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>On Movie File Delete</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#on-health-check" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>On Health Check</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#on-health-restored" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>On Health Restored</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#on-application-update" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>On Application Update</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#on-manual-interaction-required" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>On Manual Interaction Required</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#on-test" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>On Test</span></a></li></ul></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.Dzdv2VBQ.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="1" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#overview" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#radarr-logs" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Radarr Logs</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#environment-variables" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Environment Variables</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#on-grab" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>On Grab</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#on-importon-upgrade" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>On Import/On Upgrade</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#on-rename" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>On Rename</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#on-movie-added" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>On Movie Added</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#on-movie-delete" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>On Movie Delete</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#on-movie-file-delete" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>On Movie File Delete</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#on-health-check" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>On Health Check</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#on-health-restored" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>On Health Restored</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#on-application-update" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>On Application Update</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#on-manual-interaction-required" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>On Manual Interaction Required</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#on-test" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>On Test</span></a></li></ul></li></ul></nav></starlight-toc><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz><div class="sl-banner" data-pagefind-ignore data-astro-cid-ofbg3qve>Community-maintained. Not run by the Servarr team. The Servarr team's wiki is <a href="https://wiki.servarr.com/">wiki.servarr.com</a>.</div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><h1 id="_top" data-astro-cid-bebwqqxs>Radarr Custom Scripts</h1></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><starlight-image-zoom data-astro-cid-uhbei7rv="true"><template data-astro-cid-uhbei7rv><dialog class="starlight-image-zoom-dialog" data-astro-cid-uhbei7rv><button aria-label="Unzoom image" class="starlight-image-zoom-control" data-astro-cid-uhbei7rv><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" data-astro-cid-uhbei7rv><use href="#starlight-image-zoom-icon-unzoom" data-astro-cid-uhbei7rv></use></svg></button><figure data-astro-cid-uhbei7rv></figure></dialog></template><svg xmlns="http://www.w3.org/2000/svg" style="display:none" data-astro-cid-uhbei7rv><symbol id="starlight-image-zoom-icon-zoom" viewBox="0 0 24 24" data-astro-cid-uhbei7rv><path d="M9.79 12.79 4 18.59V17a1 1 0 0 0-2 0v4a1 1 0 0 0 .08.38 1 1 0 0 0 .54.54A1 1 0 0 0 3 22h4a1 1 0 0 0 0-2H5.41l5.8-5.79a1 1 0 0 0-1.42-1.42ZM21.92 2.62a1 1 0 0 0-.54-.54A1 1 0 0 0 21 2h-4a1 1 0 0 0 0 2h1.59l-5.8 5.79a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0L20 5.41V7a1 1 0 0 0 2 0V3a1 1 0 0 0-.08-.38Z" data-astro-cid-uhbei7rv></path></symbol><symbol id="starlight-image-zoom-icon-unzoom" viewBox="0 0 24 24" data-astro-cid-uhbei7rv><path d="M21.71 2.29a1 1 0 0 0-1.42 0l-5.79 5.8V6.5a1 1 0 0 0-2 0v4a1 1 0 0 0 .08.38 1 1 0 0 0 .54.54 1 1 0 0 0 .38.08h4a1 1 0 0 0 0-2h-1.59l5.8-5.79a1 1 0 0 0 0-1.42ZM10.88 12.58a1 1 0 0 0-.38-.08h-4a1 1 0 0 0 0 2h1.59l-5.8 5.79a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l5.79-5.8v1.59a1 1 0 0 0 2 0v-4a1 1 0 0 0-.08-.38 1 1 0 0 0-.54-.54Z" data-astro-cid-uhbei7rv></path></symbol></svg></starlight-image-zoom><script type="module" src="/_astro/ImageZoom.astro_astro_type_script_index_0_lang.B9UTi2aA.js"></script><div class="sl-markdown-content"><p>If you're looking to trigger a custom script, you can find more details here. Scripts are added to Radarr via the <a href="/radarr/settings/#connections">Connect Settings</a>.</p>
+<div class="sl-heading-wrapper level-h1"><h1 id="overview">Overview</h1><a class="sl-anchor-link" href="#overview"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Overview”</span></a></div>
+<p>Radarr can execute a custom script when movies are imported or renamed. Depending on the action, different parameters are supplied. Parameters are passed to the script through environment variables.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="radarr-logs">Radarr Logs</h2><a class="sl-anchor-link" href="#radarr-logs"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Radarr Logs”</span></a></div>
+<p>Note that the following will only be logged for custom scripts:</p>
+<ul>
+<li>Script <code dir="auto">stdout</code> output will be logged as <code dir="auto">Debug</code></li>
+<li>Script <code dir="auto">stderr</code> output will be logged as <code dir="auto">Error</code></li>
+<li>The trigger of the script will be logged as <code dir="auto">Debug</code></li>
+</ul>
+<div class="sl-heading-wrapper level-h1"><h1 id="environment-variables">Environment Variables</h1><a class="sl-anchor-link" href="#environment-variables"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Environment Variables”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="on-grab">On Grab</h2><a class="sl-anchor-link" href="#on-grab"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “On Grab”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Environment Variable</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">radarr_eventtype</code></td>
+<td><code dir="auto">Grab</code></td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_instancename</code></td>
+<td>Instance name from Settings &gt; General</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_applicationurl</code></td>
+<td>Application URL from Settings &gt; General</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_id</code></td>
+<td>Internal ID of the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_title</code></td>
+<td>Title of the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_year</code></td>
+<td>Release year of the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_originallanguage</code></td>
+<td>Original language of the movie (ISO 639-2 three-letter code)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_genres</code></td>
+<td>|-delimited list of genres for the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_tags</code></td>
+<td>|-delimited list of tags set for the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_imdbid</code></td>
+<td>IMDb ID for the movie (empty if unknown)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_tmdbid</code></td>
+<td>TMDb ID for the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_in_cinemas_date</code></td>
+<td>Cinema release date (empty if unknown)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_physical_release_date</code></td>
+<td>Physical release date (empty if unknown)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_overview</code></td>
+<td>Overview/description of the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_release_title</code></td>
+<td>Torrent/NZB title</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_release_indexer</code></td>
+<td>Indexer from which the release was grabbed</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_release_size</code></td>
+<td>Size of the release, as reported by the indexer</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_release_releasegroup</code></td>
+<td>Release group (empty if unknown)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_release_quality</code></td>
+<td>Quality name of the release, as detected by Radarr</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_release_qualityversion</code></td>
+<td><code dir="auto">1</code> is the default, <code dir="auto">2</code> is for proper, and <code dir="auto">3</code>+ could be used for anime versions</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_indexerflags</code></td>
+<td>Indexer flags associated with the release</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_release_customformat</code></td>
+<td>|-delimited list of custom formats for the release</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_release_customformatscore</code></td>
+<td>Custom format score for the release</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_download_client</code></td>
+<td>Download client (empty if unknown)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_download_client_type</code></td>
+<td>Download client type (empty if unknown)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_download_id</code></td>
+<td>Hash of the torrent/NZB file (used to uniquely identify the download in the download client)</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="on-importon-upgrade">On Import/On Upgrade</h2><a class="sl-anchor-link" href="#on-importon-upgrade"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “On Import/On Upgrade”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Environment Variable</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">radarr_eventtype</code></td>
+<td><code dir="auto">Download</code></td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_instancename</code></td>
+<td>Instance name from Settings &gt; General</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_applicationurl</code></td>
+<td>Application URL from Settings &gt; General</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_isupgrade</code></td>
+<td><code dir="auto">True</code> when an existing file is upgraded, <code dir="auto">False</code> otherwise</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_id</code></td>
+<td>Internal ID of the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_title</code></td>
+<td>Title of the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_year</code></td>
+<td>Release year of the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_originallanguage</code></td>
+<td>Original language of the movie (ISO 639-2 three-letter code)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_genres</code></td>
+<td>|-delimited list of genres for the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_tags</code></td>
+<td>|-delimited list of tags set for the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_path</code></td>
+<td>Full path to the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_imdbid</code></td>
+<td>IMDb ID for the movie (empty if unknown)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_tmdbid</code></td>
+<td>TMDb ID for the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_in_cinemas_date</code></td>
+<td>Cinema release date (empty if unknown)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_physical_release_date</code></td>
+<td>Physical release date (empty if unknown)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_overview</code></td>
+<td>Overview/description of the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_id</code></td>
+<td>Internal ID of the movie file</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_relativepath</code></td>
+<td>Path to the movie file, relative to the movie path</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_path</code></td>
+<td>Full path to the movie file</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_quality</code></td>
+<td>Quality name of the release, as detected by Radarr</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_qualityversion</code></td>
+<td><code dir="auto">1</code> is the default, <code dir="auto">2</code> is for proper, and <code dir="auto">3</code>+ could be used for anime versions</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_releasegroup</code></td>
+<td>Release group (empty if unknown)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_scenename</code></td>
+<td>Original release name (empty if unknown)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_sourcepath</code></td>
+<td>Full path to the imported movie file</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_sourcefolder</code></td>
+<td>Full path to the folder the movie file was imported from</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_mediainfo_audiochannels</code></td>
+<td>Number of audio channels in the movie file</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_mediainfo_audiocodec</code></td>
+<td>Audio codec of the movie file</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_mediainfo_audiolanguages</code></td>
+<td>Audio languages in the movie file (distinct, space/slash-delimited)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_mediainfo_languages</code></td>
+<td>Audio languages in the movie file (space/slash-delimited)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_mediainfo_height</code></td>
+<td>Video height in pixels</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_mediainfo_width</code></td>
+<td>Video width in pixels</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_mediainfo_subtitles</code></td>
+<td>Subtitle languages in the movie file (space/slash-delimited)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_mediainfo_videocodec</code></td>
+<td>Video codec of the movie file</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_mediainfo_videodynamicrangetype</code></td>
+<td>Dynamic range type of the video (e.g. HDR, DV)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_customformat</code></td>
+<td>|-delimited list of custom formats for the movie file</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_customformatscore</code></td>
+<td>Custom format score for the movie file</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_release_indexer</code></td>
+<td>Indexer from which the release was grabbed (empty if unknown)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_release_size</code></td>
+<td>Size of the release (empty if unknown)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_release_title</code></td>
+<td>Torrent/NZB title (empty if unknown)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_download_client</code></td>
+<td>Download client</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_download_client_type</code></td>
+<td>Download client type</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_download_id</code></td>
+<td>Hash of the torrent/NZB file (used to uniquely identify the download in the download client)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_deletedrelativepaths</code></td>
+<td>|-delimited list of files that were deleted to import this file (only if upgrade)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_deletedpaths</code></td>
+<td>|-delimited list of full paths to files that were deleted to import this file (only if upgrade)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_deleteddateadded</code></td>
+<td>|-delimited list of dates the deleted files were added (only if upgrade)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_deletedrecyclebinpaths</code></td>
+<td>|-delimited list of recycle bin paths for deleted files (only if upgrade; empty if not moved to recycle bin)</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="on-rename">On Rename</h2><a class="sl-anchor-link" href="#on-rename"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “On Rename”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Environment Variable</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">radarr_eventtype</code></td>
+<td><code dir="auto">Rename</code></td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_instancename</code></td>
+<td>Instance name from Settings &gt; General</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_applicationurl</code></td>
+<td>Application URL from Settings &gt; General</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_id</code></td>
+<td>Internal ID of the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_title</code></td>
+<td>Title of the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_year</code></td>
+<td>Release year of the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_originallanguage</code></td>
+<td>Original language of the movie (ISO 639-2 three-letter code)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_genres</code></td>
+<td>|-delimited list of genres for the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_tags</code></td>
+<td>|-delimited list of tags set for the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_path</code></td>
+<td>Full path to the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_imdbid</code></td>
+<td>IMDb ID for the movie (empty if unknown)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_tmdbid</code></td>
+<td>TMDb ID for the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_in_cinemas_date</code></td>
+<td>Cinema release date (empty if unknown)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_physical_release_date</code></td>
+<td>Physical/Web release date (empty if unknown)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_ids</code></td>
+<td><code dir="auto">,</code>-delimited list of file ID(s)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_relativepaths</code></td>
+<td>|-delimited list of relative path(s)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_paths</code></td>
+<td>|-delimited list of path(s)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_previousrelativepaths</code></td>
+<td>|-delimited list of previous relative path(s)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_previouspaths</code></td>
+<td>|-delimited list of previous path(s)</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="on-movie-added">On Movie Added</h2><a class="sl-anchor-link" href="#on-movie-added"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “On Movie Added”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Environment Variable</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">radarr_eventtype</code></td>
+<td><code dir="auto">MovieAdded</code></td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_instancename</code></td>
+<td>Instance name from Settings &gt; General</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_applicationurl</code></td>
+<td>Application URL from Settings &gt; General</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_id</code></td>
+<td>Internal ID of the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_title</code></td>
+<td>Title of the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_year</code></td>
+<td>Release year of the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_originallanguage</code></td>
+<td>Original language of the movie (ISO 639-2 three-letter code)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_genres</code></td>
+<td>|-delimited list of genres for the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_tags</code></td>
+<td>|-delimited list of tags set for the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_path</code></td>
+<td>Full path to the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_imdbid</code></td>
+<td>IMDb ID for the movie (empty if unknown)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_tmdbid</code></td>
+<td>TMDb ID for the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_addmethod</code></td>
+<td>Method used to add the movie (<code dir="auto">Manual</code>, <code dir="auto">List</code>, or <code dir="auto">Collection</code>)</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="on-movie-delete">On Movie Delete</h2><a class="sl-anchor-link" href="#on-movie-delete"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “On Movie Delete”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Environment Variable</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">radarr_eventtype</code></td>
+<td><code dir="auto">MovieDelete</code></td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_instancename</code></td>
+<td>Instance name from Settings &gt; General</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_applicationurl</code></td>
+<td>Application URL from Settings &gt; General</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_id</code></td>
+<td>Internal ID of the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_title</code></td>
+<td>Title of the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_year</code></td>
+<td>Release year of the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_originallanguage</code></td>
+<td>Original language of the movie (ISO 639-2 three-letter code)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_genres</code></td>
+<td>|-delimited list of genres for the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_tags</code></td>
+<td>|-delimited list of tags set for the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_path</code></td>
+<td>Full path to the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_imdbid</code></td>
+<td>IMDb ID for the movie (empty if unknown)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_tmdbid</code></td>
+<td>TMDb ID for the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_overview</code></td>
+<td>Overview/description of the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_deletedfiles</code></td>
+<td><code dir="auto">True</code> if files were deleted with the movie, <code dir="auto">False</code> otherwise</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_folder_size</code></td>
+<td>Size of the movie file (only present if files were deleted)</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="on-movie-file-delete">On Movie File Delete</h2><a class="sl-anchor-link" href="#on-movie-file-delete"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “On Movie File Delete”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Environment Variable</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">radarr_eventtype</code></td>
+<td><code dir="auto">MovieFileDelete</code></td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_instancename</code></td>
+<td>Instance name from Settings &gt; General</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_applicationurl</code></td>
+<td>Application URL from Settings &gt; General</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_deletereason</code></td>
+<td>Reason for deletion</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_id</code></td>
+<td>Internal ID of the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_title</code></td>
+<td>Title of the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_year</code></td>
+<td>Release year of the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_originallanguage</code></td>
+<td>Original language of the movie (ISO 639-2 three-letter code)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_genres</code></td>
+<td>|-delimited list of genres for the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_tags</code></td>
+<td>|-delimited list of tags set for the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_path</code></td>
+<td>Full path to the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_imdbid</code></td>
+<td>IMDb ID for the movie (empty if unknown)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_tmdbid</code></td>
+<td>TMDb ID for the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_overview</code></td>
+<td>Overview/description of the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_id</code></td>
+<td>Internal ID of the movie file</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_relativepath</code></td>
+<td>Path to the movie file, relative to the movie path</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_path</code></td>
+<td>Full path to the movie file</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_size</code></td>
+<td>Size of the movie file</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_quality</code></td>
+<td>Quality name of the release, as detected by Radarr</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_qualityversion</code></td>
+<td><code dir="auto">1</code> is the default, <code dir="auto">2</code> is for proper, and <code dir="auto">3</code>+ could be used for anime versions</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_releasegroup</code></td>
+<td>Release group (empty if unknown)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_moviefile_scenename</code></td>
+<td>Original release name (empty if unknown)</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="on-health-check">On Health Check</h2><a class="sl-anchor-link" href="#on-health-check"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “On Health Check”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Environment Variable</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">radarr_eventtype</code></td>
+<td><code dir="auto">HealthIssue</code></td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_instancename</code></td>
+<td>Instance name from Settings &gt; General</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_applicationurl</code></td>
+<td>Application URL from Settings &gt; General</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_health_issue_level</code></td>
+<td>Type of health issue (<code dir="auto">Ok</code>, <code dir="auto">Notice</code>, <code dir="auto">Warning</code>, or <code dir="auto">Error</code>)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_health_issue_message</code></td>
+<td>Message from the health issue</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_health_issue_type</code></td>
+<td>Area that failed and triggered the health issue</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_health_issue_wiki</code></td>
+<td>Wiki URL (empty if does not exist)</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="on-health-restored">On Health Restored</h2><a class="sl-anchor-link" href="#on-health-restored"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “On Health Restored”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Environment Variable</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">radarr_eventtype</code></td>
+<td><code dir="auto">HealthRestored</code></td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_instancename</code></td>
+<td>Instance name from Settings &gt; General</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_applicationurl</code></td>
+<td>Application URL from Settings &gt; General</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_health_restored_level</code></td>
+<td>Type of health issue that was restored (<code dir="auto">Ok</code>, <code dir="auto">Notice</code>, <code dir="auto">Warning</code>, or <code dir="auto">Error</code>)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_health_restored_message</code></td>
+<td>Message from the health issue that was restored</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_health_restored_type</code></td>
+<td>Area that triggered the health issue that was restored</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_health_restored_wiki</code></td>
+<td>Wiki URL (empty if does not exist)</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="on-application-update">On Application Update</h2><a class="sl-anchor-link" href="#on-application-update"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “On Application Update”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Environment Variable</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">radarr_eventtype</code></td>
+<td><code dir="auto">ApplicationUpdate</code></td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_instancename</code></td>
+<td>Instance name from Settings &gt; General</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_applicationurl</code></td>
+<td>Application URL from Settings &gt; General</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_update_message</code></td>
+<td>Message from Update</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_update_newversion</code></td>
+<td>Version Radarr updated to (string)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_update_previousversion</code></td>
+<td>Version Radarr updated from (string)</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="on-manual-interaction-required">On Manual Interaction Required</h2><a class="sl-anchor-link" href="#on-manual-interaction-required"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “On Manual Interaction Required”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Environment Variable</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">radarr_eventtype</code></td>
+<td><code dir="auto">ManualInteractionRequired</code></td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_instancename</code></td>
+<td>Instance name from Settings &gt; General</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_applicationurl</code></td>
+<td>Application URL from Settings &gt; General</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_id</code></td>
+<td>Internal ID of the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_title</code></td>
+<td>Title of the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_year</code></td>
+<td>Release year of the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_originallanguage</code></td>
+<td>Original language of the movie (ISO 639-2 three-letter code)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_genres</code></td>
+<td>|-delimited list of genres for the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_tags</code></td>
+<td>|-delimited list of tags set for the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_path</code></td>
+<td>Full path to the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_imdbid</code></td>
+<td>IMDb ID for the movie (empty if unknown)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_tmdbid</code></td>
+<td>TMDb ID for the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_movie_overview</code></td>
+<td>Overview/description of the movie</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_download_client</code></td>
+<td>Download client (empty if unknown)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_download_client_type</code></td>
+<td>Download client type (empty if unknown)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_download_id</code></td>
+<td>Download ID (empty if unknown)</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_download_size</code></td>
+<td>Total size of the download item</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_download_title</code></td>
+<td>Title of the download item</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="on-test">On Test</h2><a class="sl-anchor-link" href="#on-test"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “On Test”</span></a></div>
+<p>When adding the script to Radarr and clicking 'Test,' the script will be invoked with the following parameters. The script should be able to gracefully ignore any unsupported event type.</p>
+<table>
+<thead>
+<tr>
+<th>Environment Variable</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">radarr_eventtype</code></td>
+<td><code dir="auto">Test</code></td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_instancename</code></td>
+<td>Instance name from Settings &gt; General</td>
+</tr>
+<tr>
+<td><code dir="auto">radarr_applicationurl</code></td>
+<td>Application URL from Settings &gt; General</td>
+</tr>
+</tbody>
+</table>
+</div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k><a href="https://github.com/bakerboy448/servarr-wiki-mkdocs/edit/main/docs/radarr/custom-scripts.md" class="sl-flex print:hidden" data-astro-cid-qlekgd3o><svg data-astro-cid-qlekgd3o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-hkc32dio><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a><p>Last updated: <time datetime="2026-12-29T04:11:57.000Z">Dec 29, 2026</time></p></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/radarr/contributing/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Radarr Contributing</span></span></a><a href="/radarr/environment-variables/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Radarr Environment Variables</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
