@@ -11,10 +11,11 @@ tags:
 
 <div id="debian--ubuntu"></div>
 
-## Debian / Ubuntu
+## Debian / Ubuntu {#debian-ubuntu}
 
-!!! info
-    Note: Raspberry Pi OS and Raspbian are both flavors of Debian
+:::note
+Note: Raspberry Pi OS and Raspbian are both flavors of Debian
+:::
 
 ### Easy Install
 
@@ -28,16 +29,17 @@ If you want an easy life, follow this community provided and maintained `Easy In
 
 <div id="debian--ubuntu-hands-on-install"></div>
 
-### Debian / Ubuntu Hands on Install
+### Debian / Ubuntu Hands on Install {#debian-ubuntu-hands-on-install}
 
 *It is assumed you have a basic knowledge of linux or the ability to google / learn as necessary. Otherwise it is suggested to use an OS you know and understand*
 
 You'll need to install the binaries using the below commands.
 
-!!! success
-    The steps below will download Lidarr and install it into `/opt`
-    Lidarr will run under the user `lidarr` and group `media`
-    Lidarr's configuration files will be stored in `/var/lib/lidarr`
+:::tip[Success]
+The steps below will download Lidarr and install it into `/opt`
+Lidarr will run under the user `lidarr` and group `media`
+Lidarr's configuration files will be stored in `/var/lib/lidarr`
+:::
 
 - Ensure you have the required prerequisite packages:
 
@@ -45,20 +47,23 @@ You'll need to install the binaries using the below commands.
 sudo apt install curl mediainfo sqlite3 libchromaprint-tools wget
 ```
 
-!!! warning
-    Warning: Ignoring the below prerequisites will result in a failed installation and non-functional application.
+:::caution
+Warning: Ignoring the below prerequisites will result in a failed installation and non-functional application.
+:::
 
-!!! success
-    **Installation Prerequisites**
-    The below instructions are based on the following prerequisites. Change the instructions as needed to suit your specific needs if necessary.
-    \* The user `lidarr` is created
-    \* The user `lidarr` is part of the group `media`
-    \* Your download clients and media server run as and are a part of the group `media`
-    \* Your paths used by your download clients and media server are accessible (read/write) to the group `media`
-    \* You created the directory `/var/lib/lidarr` and ensured the user `lidarr` has read/write permissions for it
+:::tip[Success]
+**Installation Prerequisites**
+The below instructions are based on the following prerequisites. Change the instructions as needed to suit your specific needs if necessary.
+\* The user `lidarr` is created
+\* The user `lidarr` is part of the group `media`
+\* Your download clients and media server run as and are a part of the group `media`
+\* Your paths used by your download clients and media server are accessible (read/write) to the group `media`
+\* You created the directory `/var/lib/lidarr` and ensured the user `lidarr` has read/write permissions for it
+:::
 
-!!! warning
-    By continuing below, you acknowledge that you have read and met the above requirements.
+:::caution
+By continuing below, you acknowledge that you have read and met the above requirements.
+:::
 
 - Download the correct binaries for your architecture.
     - You can determine your architecture with `dpkg --print-architecture`
@@ -82,8 +87,9 @@ tar -xvzf Lidarr*.linux*.tar.gz
 sudo mv Lidarr/ /opt
 ```
 
-!!! danger
-    This assumes you have created the user and will run as the user `lidarr` and group `media`. You may change this to fit your usecase. It's important to choose these correctly to avoid permission issues with your media files. We suggest you keep at least the group name identical between your download client(s) and Lidarr.
+:::danger
+This assumes you have created the user and will run as the user `lidarr` and group `media`. You may change this to fit your usecase. It's important to choose these correctly to avoid permission issues with your media files. We suggest you keep at least the group name identical between your download client(s) and Lidarr.
+:::
 
 - Ensure ownership of the binary directory.
 
@@ -93,8 +99,9 @@ sudo chown -R lidarr:media /opt/Lidarr
 
 - Configure systemd so Lidarr can autostart at boot.
 
-!!! danger
-    The below systemd creation script will use a data directory of `/var/lib/lidarr`. Ensure it exists or modify it as needed. For the default data directory of `/home/$USER/.config/Lidarr` simply remove the `-data` argument. Note: that `$USER` is the User Lidarr runs as and is defined below.
+:::danger
+The below systemd creation script will use a data directory of `/var/lib/lidarr`. Ensure it exists or modify it as needed. For the default data directory of `/home/$USER/.config/Lidarr` simply remove the `-data` argument. Note: that `$USER` is the User Lidarr runs as and is defined below.
+:::
 
 ```shell
 cat << EOF | sudo tee /etc/systemd/system/lidarr.service > /dev/null
@@ -142,16 +149,18 @@ If Lidarr did not appear to start, then check the status of the service:
 sudo journalctl --since today -u lidarr
 ```
 
-!!! info
-    If Lidarr v3+ fails to start on older end-of-life systems (Debian 10, Debian 11, Synology DSM, Ubuntu 18, Ubuntu 20) due to SQLite/GLIBC compatibility issues, see the [SQLite version workaround](#sqlite-version-workaround) below.
+:::note
+If Lidarr v3+ fails to start on older end-of-life systems (Debian 10, Debian 11, Synology DSM, Ubuntu 18, Ubuntu 20) due to SQLite/GLIBC compatibility issues, see the [SQLite version workaround](#sqlite-version-workaround) below.
+:::
 
 ---
 
 ### Uninstall
 
 To uninstall and purge:
-!!! danger
-    Warning: This will destroy your application data.
+:::danger
+Warning: This will destroy your application data.
+:::
 
 ```bash
 sudo systemctl stop lidarr
@@ -176,8 +185,9 @@ sudo systemctl -q daemon-reload
 
 ## SQLite version workaround on older systems
 
-!!! warning
-    This workaround is only for older end-of-standard-support systems with outdated GLIBC / SQLite. It is **not** a fix for SQLite corruption errors — those have a completely different recovery path; see [FAQ → Database disk image is malformed](../faq.md#i-am-getting-an-error-database-disk-image-is-malformed).
+:::caution
+This workaround is only for older end-of-standard-support systems with outdated GLIBC / SQLite. It is **not** a fix for SQLite corruption errors — those have a completely different recovery path; see [FAQ → Database disk image is malformed](../faq.md#i-am-getting-an-error-database-disk-image-is-malformed).
+:::
 
 Lidarr v3 and later uses a bundled SQLite build that requires newer GLIBC than ships with end-of-standard-support distributions. Affected systems include Debian 10, Debian 11, Ubuntu 18.04, Ubuntu 20.04, and some Synology DSM versions. If Lidarr fails to start with SQLite initialisation errors (as opposed to corruption errors), you can force it to link against the distribution's own SQLite library instead.
 
@@ -210,8 +220,9 @@ ls -la libe_sqlite3.so
 
 Restart Lidarr after creating the symlink.
 
-!!! info
-    Every Lidarr update replaces the files in `/opt/Lidarr/`, so the symlink has to be recreated after each update. If you're using this workaround, script the symlink into your update procedure.
+:::note
+Every Lidarr update replaces the files in `/opt/Lidarr/`, so the symlink has to be recreated after each update. If you're using this workaround, script the symlink into your update procedure.
+:::
 
 ### When to use this workaround
 

@@ -41,8 +41,9 @@ VPNs can cause significant problems with Servarr applications when used incorrec
 - Only your **torrent client** should be behind a VPN - not the \*Arr applications
 - VPNs are often unnecessary and cause more problems than they solve
 
-!!! warning
-    **To be clear it is not a matter if VPNs will cause issues with the \*Arr Apps, but when: image providers will block you and cloudflare is in front of most of \*Arr servers (updates, metadata, etc.) and liable to block you too**
+:::caution
+**To be clear it is not a matter if VPNs will cause issues with the \*Arr Apps, but when: image providers will block you and cloudflare is in front of most of \*Arr servers (updates, metadata, etc.) and liable to block you too**
+:::
 
 ## When VPNs are Needed
 
@@ -72,8 +73,9 @@ For enhanced privacy and encrypted DNS queries:
 
 For Docker containers, see the [Docker DNS documentation](https://docs.docker.com/config/containers/container-networking/#dns-services) for configuration instructions.
 
-!!! info
-    **Note**: These providers offer comprehensive setup instructions for browsers, operating systems, routers, and mobile devices.
+:::note
+**Note**: These providers offer comprehensive setup instructions for browsers, operating systems, routers, and mobile devices.
+:::
 
 ## Why Gluetun is Usually NOT Needed
 
@@ -94,15 +96,17 @@ Use download clients with built-in VPN support:
 - **[Hotio qBittorrent](https://hotio.dev/containers/qbittorrent/)** - Built-in WireGuard VPN support
 - **Binhex VPN containers** (e.g., `binhex/arch-qbittorrentvpn`) - [Retired, no more updates, images removed on 1 March 2027](https://github.com/binhex/documentation/blob/master/docker/various/ARCHIVE.md). Move to another option before then
 
-!!! warning
-    **Important**: When using VPN containers, configure other containers to connect using the `.internal` domain suffix (e.g., `qbittorrent.internal` instead of just `qbittorrent`). This needs each container's hostname set to `container-name.internal`. It ensures reliable DNS resolution through Docker's built-in DNS, especially important with VPN routing. See the [Docker Guide](docker-guide.md#using-internal-domain-for-container-communication) for more details.
+:::caution
+**Important**: When using VPN containers, configure other containers to connect using the `.internal` domain suffix (e.g., `qbittorrent.internal` instead of just `qbittorrent`). This needs each container's hostname set to `container-name.internal`. It ensures reliable DNS resolution through Docker's built-in DNS, especially important with VPN routing. See the [Docker Guide](docker-guide.md#using-internal-domain-for-container-communication) for more details.
+:::
 
 ### Multiple Download Clients
 
 Use **[Hotio's base image](https://hotio.dev/containers/base/)** and route all download clients through it. This is the only acceptable use case for sharing a VPN container.
 
-!!! warning
-    **Important**: When routing multiple download clients through a VPN container, always use the `.internal` domain suffix for container communication (e.g., `sabnzbd.internal`, `qbittorrent.internal`). This provides reliable DNS resolution regardless of VPN routing complexity.
+:::caution
+**Important**: When routing multiple download clients through a VPN container, always use the `.internal` domain suffix for container communication (e.g., `sabnzbd.internal`, `qbittorrent.internal`). This provides reliable DNS resolution regardless of VPN routing complexity.
+:::
 
 ### Selective VPN (Prowlarr Indexers Only)
 
@@ -174,5 +178,6 @@ If containers cannot communicate when using VPN:
 
 ---
 
-!!! success
-    **Remember**: The best VPN setup is often no VPN at all. Only use VPNs when you have specific requirements, and always prefer simple, tested solutions over complex setups.
+:::tip[Success]
+**Remember**: The best VPN setup is often no VPN at all. Only use VPNs when you have specific requirements, and always prefer simple, tested solutions over complex setups.
+:::

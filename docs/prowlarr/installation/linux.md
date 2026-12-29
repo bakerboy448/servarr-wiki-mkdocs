@@ -11,10 +11,11 @@ tags:
 
 <div id="debian--ubuntu"></div>
 
-## Debian / Ubuntu
+## Debian / Ubuntu {#debian-ubuntu}
 
-!!! info
-    Note: Raspberry Pi OS and Raspbian are both flavors of Debian
+:::note
+Note: Raspberry Pi OS and Raspbian are both flavors of Debian
+:::
 
 ### Easy Install
 
@@ -28,16 +29,17 @@ If you want an easy life, follow this community provided and maintained `Easy In
 
 <div id="debian--ubuntu-hands-on-install"></div>
 
-### Debian / Ubuntu Hands on Install
+### Debian / Ubuntu Hands on Install {#debian-ubuntu-hands-on-install}
 
 *It is assumed you have a basic knowledge of linux or the ability to google / learn as necessary. Otherwise it is suggested to use an OS you know and understand*
 
 You'll need to install the binaries using the below commands.
 
-!!! warning
-    The steps below will download Prowlarr and install it into `/opt`
-    Prowlarr will run under the user `prowlarr` and group `prowlarr`
-    Prowlarr's configuration files will be stored in `/var/lib/prowlarr`
+:::caution
+The steps below will download Prowlarr and install it into `/opt`
+Prowlarr will run under the user `prowlarr` and group `prowlarr`
+Prowlarr's configuration files will be stored in `/var/lib/prowlarr`
+:::
 
 - Ensure you have the required prerequisite packages:
 
@@ -45,17 +47,20 @@ You'll need to install the binaries using the below commands.
 sudo apt install curl sqlite3
 ```
 
-!!! warning
-    Warning: Ignoring the below prerequisites will result in a failed installation and non-functional application.
+:::caution
+Warning: Ignoring the below prerequisites will result in a failed installation and non-functional application.
+:::
 
-!!! success
-    **Installation Prerequisites**
-    The below instructions are based on the following prerequisites. Change the instructions as needed to suit your specific needs if necessary.
-    \* The user `prowlarr` is created
-    \* You created the directory `/var/lib/prowlarr` and ensured the user `prowlarr` has read/write permissions for it
+:::tip[Success]
+**Installation Prerequisites**
+The below instructions are based on the following prerequisites. Change the instructions as needed to suit your specific needs if necessary.
+\* The user `prowlarr` is created
+\* You created the directory `/var/lib/prowlarr` and ensured the user `prowlarr` has read/write permissions for it
+:::
 
-!!! warning
-    By continuing below, you acknowledge that you have read and met the above requirements.
+:::caution
+By continuing below, you acknowledge that you have read and met the above requirements.
+:::
 
 - Download the correct binaries for your architecture.
     - You can determine your architecture with `dpkg --print-architecture`
@@ -79,8 +84,9 @@ tar -xvzf Prowlarr*.linux*.tar.gz
 sudo mv Prowlarr/ /opt
 ```
 
-!!! danger
-    This assumes you have created the user and will run as the user `prowlarr` and group `prowlarr`. You may change this to fit your usecase.
+:::danger
+This assumes you have created the user and will run as the user `prowlarr` and group `prowlarr`. You may change this to fit your usecase.
+:::
 
 - Ensure ownership of the binary directory.
 
@@ -90,8 +96,9 @@ sudo chown prowlarr:prowlarr -R /opt/Prowlarr
 
 - Configure systemd so Prowlarr can autostart at boot.
 
-!!! danger
-    The below systemd creation script will use a data directory of `/var/lib/prowlarr`. Ensure the directory exists or modify the path as needed. For the default data directory of `/home/$USER/.config/Prowlarr` simply remove the `-data` argument. Note: that `$USER` is the User Prowlarr runs as and is defined below.
+:::danger
+The below systemd creation script will use a data directory of `/var/lib/prowlarr`. Ensure the directory exists or modify the path as needed. For the default data directory of `/home/$USER/.config/Prowlarr` simply remove the `-data` argument. Note: that `$USER` is the User Prowlarr runs as and is defined below.
+:::
 
 ```shell
 cat << EOF | sudo tee /etc/systemd/system/prowlarr.service > /dev/null
@@ -138,8 +145,9 @@ If Prowlarr did not appear to start, then check the status of the service:
 sudo journalctl --since today -u prowlarr
 ```
 
-!!! info
-    If Prowlarr v2.1.5.5216+ fails to start on older end-of-life systems (Debian 10, Debian 11, Synology DSM, Ubuntu 18, Ubuntu 20) due to SQLite/GLIBC compatibility issues, see the [FAQ entry for the workaround](../faq.md#prowlarr-wont-start-on-debian-11-or-older-systems-due-to-sqlite-version).
+:::note
+If Prowlarr v2.1.5.5216+ fails to start on older end-of-life systems (Debian 10, Debian 11, Synology DSM, Ubuntu 18, Ubuntu 20) due to SQLite/GLIBC compatibility issues, see the [FAQ entry for the workaround](../faq.md#prowlarr-wont-start-on-debian-11-or-older-systems-due-to-sqlite-version).
+:::
 
 ---
 
@@ -147,8 +155,9 @@ sudo journalctl --since today -u prowlarr
 
 To uninstall and purge:
 
-!!! danger
-    Warning: This will destroy your application data.
+:::danger
+Warning: This will destroy your application data.
+:::
 
 ```bash
 sudo systemctl stop prowlarr

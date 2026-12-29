@@ -22,6 +22,8 @@ jobs:
           fetch-depth: 0
 
       - uses: ./.github/actions/build-site
+        with:
+          base-path: /pr-preview/pr-${{ github.event.pull_request.number }}/
 
       # Previews for different PRs push the same gh-pages ref; a concurrent push
       # makes the ref lock fail. Retry once after a short wait.
@@ -52,6 +54,6 @@ jobs:
           message: |
             ## Preview Deployment
 
-            Preview URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/pr-preview/pr-${{ github.event.pull_request.number }}/
+            Preview URL: https://servarrwiki.bakerflix.xyz/pr-preview/pr-${{ github.event.pull_request.number }}/
 
             Built from ${{ github.event.pull_request.head.sha }}

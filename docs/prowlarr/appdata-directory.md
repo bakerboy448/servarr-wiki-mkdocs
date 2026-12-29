@@ -10,11 +10,13 @@ tags:
   - backup
 ---
 
-!!! info
-    Below are the default paths for the application data directory
+:::note
+Below are the default paths for the application data directory
+:::
 
-!!! warning
-    All instances of `$USER` are placeholders for the user the application is running under.
+:::caution
+All instances of `$USER` are placeholders for the user the application is running under.
+:::
 
 # Windows
 

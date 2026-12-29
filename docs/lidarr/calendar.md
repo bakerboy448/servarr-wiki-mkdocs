@@ -49,8 +49,9 @@ Click the **iCal Link** button on the Calendar page to open the feed configurati
 
 The dialog generates a personalised **iCal Feed URL** containing your API key. Copy the URL into your calendar client to subscribe, or click the calendar icon to open it directly if your browser supports the `webcal://` protocol.
 
-!!! warning
-    The feed URL contains your Lidarr API key. Treat it as a secret and don't share it publicly.
+:::caution
+The feed URL contains your Lidarr API key. Treat it as a secret and don't share it publicly.
+:::
 
 ## Options
 

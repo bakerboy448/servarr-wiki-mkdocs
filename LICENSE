@@ -25,5 +25,5 @@ SOFTWARE.
 Documentation content under `docs/` is periodically synchronized from the
 public upstream project [Servarr/Wiki](https://github.com/Servarr/Wiki).
 Upstream wiki contributions remain attributed to their original authors.
-This repository’s MIT license applies to the MkDocs configuration, conversion
+This repository’s MIT license applies to the Starlight configuration, conversion
 tooling, CI workflows, and other non-upstream files introduced here.

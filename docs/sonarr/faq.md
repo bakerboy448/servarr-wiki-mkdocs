@@ -3,11 +3,13 @@ title: Sonarr FAQ
 description: Sonarr Frequently Asked Questions
 ---
 
-!!! info
-    For Sonarr v4 specific FAQ entries - Please see the [Sonarr v4 FAQ](faq-v4.md)
+:::note
+For Sonarr v4 specific FAQ entries - Please see the [Sonarr v4 FAQ](faq-v4.md)
+:::
 
-!!! info
-    Sonarr v5 is a pre-release (first build v5.0.0.2569). For v5 specific FAQ entries - Please see the [Sonarr v5 FAQ](faq-v5.md)
+:::note
+Sonarr v5 is a pre-release (first build v5.0.0.2569). For v5 specific FAQ entries - Please see the [Sonarr v5 FAQ](faq-v5.md)
+:::
 
 # Sonarr Basics
 
@@ -33,8 +35,9 @@ Active searching (via the indexer's API) is only done in the below situations. N
 
 ## How are possible downloads compared
 
-!!! info
-    Generally Quality Trumps All. If you wish to have Quality not be the main priority - you can merge your qualities together. [See TRaSH's Guide](https://trash-guides.info/merge-quality)
+:::note
+Generally Quality Trumps All. If you wish to have Quality not be the main priority - you can merge your qualities together. [See TRaSH's Guide](https://trash-guides.info/merge-quality)
+:::
 
 - The current logic [can always be found here](https://github.com/Sonarr/Sonarr/blob/develop/src/NzbDrone.Core/DecisionEngine/DownloadDecisionComparer.cs).
 
@@ -50,11 +53,13 @@ Active searching (via the indexer's API) is only done in the below situations. N
 1. Age (If Usenet)
 1. Size
 
-!!! warning
-    REPACKS and PROPERs are v2 of Qualities and thus rank above a non-repack of the same quality. [Set Media Management => File Management `Propers and Repacks` to "Do not Prefer"](settings.md#file-management) and use [TRaSH's Repack/Proper Custom Format](https://trash-guides.info/Sonarr/sonarr-collection-of-custom-formats/#repackproper) with a positive score as suggested by [TRaSH's Guides](https://trash-guides.info/Sonarr/sonarr-setup-quality-profiles/)
+:::caution
+REPACKS and PROPERs are v2 of Qualities and thus rank above a non-repack of the same quality. [Set Media Management => File Management `Propers and Repacks` to "Do not Prefer"](settings.md#file-management) and use [TRaSH's Repack/Proper Custom Format](https://trash-guides.info/Sonarr/sonarr-collection-of-custom-formats/#repackproper) with a positive score as suggested by [TRaSH's Guides](https://trash-guides.info/Sonarr/sonarr-setup-quality-profiles/)
+:::
 
-!!! info
-    \* Use Custom Formats and TRaSH Guide's [season pack custom format](https://trash-guides.info/Sonarr/sonarr-collection-of-custom-formats/#season-pack) with a score greater than zero to prefer season packs.
+:::note
+\* Use Custom Formats and TRaSH Guide's [season pack custom format](https://trash-guides.info/Sonarr/sonarr-collection-of-custom-formats/#season-pack) with a score greater than zero to prefer season packs.
+:::
 
 ## How do I change from the Windows Service to a Tray App
 
@@ -83,8 +88,9 @@ Active searching (via the indexer's API) is only done in the below situations. N
 
 ### Restoring from Backup
 
-!!! warning
-    Restoring to an OS that uses different paths will not work (Windows to Linux, Linux to Windows, Windows to OS X or OS X to Windows), moving between OS X and Linux may work, since both use paths containing `/` instead of `\` that Windows uses, but is not supported. You'll need to manually edit all paths in the database or use [Toolbarr](https://github.com/Notifiarr/toolbarr).
+:::caution
+Restoring to an OS that uses different paths will not work (Windows to Linux, Linux to Windows, Windows to OS X or OS X to Windows), moving between OS X and Linux may work, since both use paths containing `/` instead of `\` that Windows uses, but is not supported. You'll need to manually edit all paths in the database or use [Toolbarr](https://github.com/Notifiarr/toolbarr).
+:::
 
 #### Using zip backup
 
@@ -110,8 +116,9 @@ Active searching (via the indexer's API) is only done in the below situations. N
 
 #### File System Restore on Synology NAS
 
-!!! warning
-    CAUTION: Restoring on a Synology requires knowledge of Linux and Root SSH access to the Synology Device.
+:::caution
+CAUTION: Restoring on a Synology requires knowledge of Linux and Root SSH access to the Synology Device.
+:::
 
 - Re-install Sonarr (if applicable / not already installed)
 - Find the location of the AppData directory for Sonarr
@@ -120,8 +127,9 @@ Active searching (via the indexer's API) is only done in the below situations. N
 - Stop Sonarr
 - Connect to the Synology NAS through SSH and log in as root
 
-!!! info
-    On some installations, the user is different than the below commands: `chown -R sc-Sonarr:Sonarr *`
+:::note
+On some installations, the user is different than the below commands: `chown -R sc-Sonarr:Sonarr *`
+:::
 
 - Execute the following commands:
 
@@ -144,8 +152,9 @@ chmod -R 0644 *
 
 ## Help I have locked myself out
 
-!!! info
-    Authentication is now mandatory in v4 of Sonarr and the `AuthenticationMethod` type `None` is no longer valid - please see this [v4 FAQ - Forced Authentication](faq-v4.md#forced-authentication)
+:::note
+Authentication is now mandatory in v4 of Sonarr and the `AuthenticationMethod` type `None` is no longer valid - please see this [v4 FAQ - Forced Authentication](faq-v4.md#forced-authentication)
+:::
 
 To disable authentication (to reset your forgotten username or password) you will need need to edit `config.xml` which will be inside the [Sonarr Appdata Directory](appdata-directory.md)
 
@@ -160,7 +169,7 @@ To disable authentication (to reset your forgotten username or password) you wil
 
 <div id="why-are-there-two-files--why-is-there-a-file-left-in-downloads"></div>
 
-## Why are there two files? \| Why is there a file left in downloads
+## Why are there two files? \| Why is there a file left in downloads {#why-are-there-two-files-why-is-there-a-file-left-in-downloads}
 
 This is expected. With a setup that supports [hardlinks](https://trash-guides.info/hardlinks), double space will not be used. Below is how the Torrent Process works.
 
@@ -169,8 +178,9 @@ This is expected. With a setup that supports [hardlinks](https://trash-guides.in
 1. Completed files are left in their original location to allow you to seed the file (ratio or time can be adjusted in the download client or from within under the specific download client). When files are imported to your media folder will hardlinkthe file if supported by your setup or copy if not hard links are not supported.
 1. If the "Remove Completed" option is enabled in the download client's settings in Sonarr, Sonarr will delete the original file and torrent from your download client, but only if the download client reports that seeding is complete and torrent is stopped (i.e. paused). See [TRaSH's Download Client Guides](https://trash-guides.info/Downloaders/) for how to configure your download client optimally.
 
-!!! info
-    Hard links are enabled by default. [A hard link will not use any additional disk space](https://trash-guides.info/Hardlinks/Hardlinks-and-Instant-Moves/). The file system and mounts must be the same for your completed download directory and your media library. If the hard link creation fails or your setup does not support hard links then it will fall back and copy the file.
+:::note
+Hard links are enabled by default. [A hard link will not use any additional disk space](https://trash-guides.info/Hardlinks/Hardlinks-and-Instant-Moves/). The file system and mounts must be the same for your completed download directory and your media library. If the hard link creation fails or your setup does not support hard links then it will fall back and copy the file.
+:::
 
 ## I see that feature/bug X was fixed, Why can I not see it
 
@@ -181,7 +191,7 @@ Sonarr consists of two main branches of code, `main` and `develop`.
 
 <div id="episode-progress---how-is-it-calculated"></div>
 
-## Episode Progress - How is it calculated
+## Episode Progress - How is it calculated {#episode-progress-how-is-it-calculated}
 
 - There are two parts to the episode count, one being the number of episodes (Episode Count) and the other being the number of episodes with files (Episode File Count), each one uses slightly different logic to give you the overall progress for a series or season.
 
@@ -206,8 +216,9 @@ Sonarr consists of two main branches of code, `main` and `develop`.
     - If you delete episode files manually or via Plex or another third party program, do not set this to `Never`.
 - The other setting that can be changed is "Analyze video files" which is advised to be enabled if you use tdarr or otherwise externally modify your files. If you do not you can safely disable "Analyze video files" to reduce some I/O.
 
-!!! warning
-    It is not possible to disable this task. If this task is running for long enough that you feel it's the problem, something else is going on that needs to be solved instead of stopping this task.
+:::caution
+It is not possible to disable this task. If this task is running for long enough that you feel it's the problem, something else is going on that needs to be solved instead of stopping this task.
+:::
 
 ## Why is there a number next to Activity
 
@@ -235,8 +246,9 @@ Sonarr consists of two main branches of code, `main` and `develop`.
 
 Below are some example release names for each show type. The specific differentiating piece is noted in bold.
 
-!!! info
-    If **Anime** Series Type is used - it is [possible to also have your indexer searched with the standard type as well.](settings.md#indexers)
+:::note
+If **Anime** Series Type is used - it is [possible to also have your indexer searched with the standard type as well.](settings.md#indexers)
+:::
 
 #### Daily
 
@@ -266,8 +278,9 @@ Logs will show `Searching indexers for [The Witcher : S01E09 (09)]`
 
 ## How can I rename my series folders
 
-!!! info
-    The same process applies for moving/changing Series paths as well
+:::note
+The same process applies for moving/changing Series paths as well
+:::
 
 If you have adjusted your Series Name format after Sonarr has already created some Series folders, Sonarr will not automatically rename existing folders. In order to trigger a rename of these folders the following steps should be taken:
 
@@ -278,8 +291,9 @@ If you have adjusted your Series Name format after Sonarr has already created so
 1. Change Root Folder to the same Root Folder that the series currently exist in
 1. Select "Yes, move the files"
 
-!!! warning
-    If you are using Plex or Emby, this will trigger re-detection of intros, thumbnails, chapters, and preview metadata.
+:::caution
+If you are using Plex or Emby, this will trigger re-detection of intros, thumbnails, chapters, and preview metadata.
+:::
 
 ## How do I update Sonarr
 
@@ -293,14 +307,17 @@ If you have adjusted your Series Name format after Sonarr has already created so
 - main - ![Current v4 Main/Latest](https://img.shields.io/badge/dynamic/json?color=f5f5f5&label=Main&query=%24%5B%27v4-stable%27%5D.version&url=https%3A%2F%2Fservices.sonarr.tv%2Fv1%2Freleases) - (Default/Stable): This has been tested by users on nightly (`develop`) branch and it's not known to have any major issues. This branch should be used by the majority of users. On GitHub, this is the `main` branch.
 - develop - ![Current v4 Develop/Nightly](https://img.shields.io/badge/dynamic/json?color=f5f5f5&label=Develop&query=%24%5B%27v4-nightly%27%5D.version&url=https%3A%2F%2Fservices.sonarr.tv%2Fv1%2Freleases) -  (Beta/Unstable) : This is the bleeding edge. It is released as soon as code is committed and passes all automated tests. This build may have not been used by us or other users yet. There is no guarantee that it will even run in some cases. This branch is only recommended for advanced users. Issues and self investigation are expected in this branch. **Use this branch only if you know what you are doing and are willing to get your hands dirty to recover a failed update.** This version is updated immediately.
 
-!!! danger
-    **Warning: You may not be able to go back to `main` after switching to this branch.** On GitHub, this is the `develop` branch.
+:::danger
+**Warning: You may not be able to go back to `main` after switching to this branch.** On GitHub, this is the `develop` branch.
+:::
 
-!!! info
-    Sonarr v5 pre-release builds are published from the `develop` branch. See the [Sonarr v5 FAQ](faq-v5.md).
+:::note
+Sonarr v5 pre-release builds are published from the `develop` branch. See the [Sonarr v5 FAQ](faq-v5.md).
+:::
 
-!!! info
-    v3 **non-docker** installs **cannot** be upgraded directly to v4 and require installing Sonarr v4
+:::note
+v3 **non-docker** installs **cannot** be upgraded directly to v4 and require installing Sonarr v4
+:::
 
 - Note: If your install is through Docker append `:release`, `:latest`, `:nightly`, or `:develop` to the end of your container tag depending on who makes your builds.
 
@@ -316,8 +333,9 @@ If you have adjusted your Series Name format after Sonarr has already created so
 1. Go to System and then the Updates tab
 1. Newer versions that are not yet installed will have an update button next to them, clicking that button will install the update.
 
-!!! info
-    v3 cannot be updated to beta v4 and requires manually installing. Refer to the [v4 Beta Announcement](https://www.reddit.com/r/sonarr/comments/z3nb82/sonarr_v4_beta/)
+:::note
+v3 cannot be updated to beta v4 and requires manually installing. Refer to the [v4 Beta Announcement](https://www.reddit.com/r/sonarr/comments/z3nb82/sonarr_v4_beta/)
+:::
 
 #### Docker
 
@@ -329,8 +347,9 @@ If you have adjusted your Series Name format after Sonarr has already created so
 
 ## Can I switch between branches
 
-!!! info
-    You can (almost) always increase your risk.
+:::note
+You can (almost) always increase your risk.
+:::
 
 - `main` can go to `develop`
 - See below or otherwise check with the development team to see if you can switch from `develop` to `main` for your given build.
@@ -343,7 +362,7 @@ If you have adjusted your Series Name format after Sonarr has already created so
 
 <div id="sonarr-and-series-issues--metadata"></div>
 
-# Sonarr and Series Issues + Metadata
+# Sonarr and Series Issues + Metadata {#sonarr-and-series-issues-metadata}
 
 ## How does Sonarr handle scene numbering issues (American Dad!, etc)
 
@@ -355,17 +374,19 @@ If you have adjusted your Series Name format after Sonarr has already created so
 - Release groups use a year for the season S2010 and TVDb uses S01.
 - [XEM](http://thexem.info) works in most cases and keeps it running smooth without you ever knowing. However as with most things, there will always be a *problematic exceptions* and in this case there is a list of them.
 
-!!! info
-    Certain indexers or release groups may follow TVDb rather than `Scene` (i.e. XEM).
-    If this is observed, please submit them via the scene mapping form.
+:::note
+Certain indexers or release groups may follow TVDb rather than `Scene` (i.e. XEM).
+If this is observed, please submit them via the scene mapping form.
+:::
 
 - [Services Requested Mappings *Review and ensure the alias and release have not already been requested or added*](https://docs.google.com/spreadsheet/ccc?key=0Atcf2VZ47O8tdGdQN1ZTbjFRanhFSTBlU0xhbzhuMGc#gid=0)
 - [Services Scene Mapping Request Form *Make a new request for an alias. Ensure the form is filled out in full*](https://docs.google.com/forms/d/15S6FKZf5dDXOThH4Gkp3QCNtS9Q-AmxIiOpEBJJxi-o/viewform)
 
 ### Problematic Shows
 
-!!! info
-    This by no means is an all inclusive list of shows that have known issues with scene mapping; however, these are some common ones.
+:::note
+This by no means is an all inclusive list of shows that have known issues with scene mapping; however, these are some common ones.
+:::
 
 - This is an incomplete list of the known shows and how/why they're problematic:
 - <span id="problemshow-americandad"></span>American Dad
@@ -402,7 +423,7 @@ Some examples of other shows that commonly have issues, most of which may be res
 
 <div id="why-cant-sonarr-import-episode-files-for-series-x--why-cant-sonarr-find-releases-for-series-x"></div>
 
-## Why can't Sonarr import episode files for series X? / Why can't Sonarr find releases for series X
+## Why can't Sonarr import episode files for series X? / Why can't Sonarr find releases for series X {#why-cant-sonarr-import-episode-files-for-series-x-why-cant-sonarr-find-releases-for-series-x}
 
 There can be multiple reasons why Sonarr is not able to find or import episodes for a particular series, and there are two methods for "correcting" these failures.
 
@@ -493,7 +514,7 @@ There can be multiple reasons why Sonarr is not able to find or import episodes 
 
 <div id="system--logs-loads-forever"></div>
 
-## System & Logs loads forever
+## System & Logs loads forever {#system-logs-loads-forever}
 
 - It's the easy-privacy blocklist. They basically block any url with /api/log? in it. Look over the list and tell me if you think that blocking all the urls in that list is a sensible idea, there are dozens of urls in there that potentially break sites. You selected that in your adblocker. Easy solution is to whitelist the domain Sonarr is running on. But I still recommend checking the list.
 
@@ -526,14 +547,16 @@ Depending on your OS, there are multiple possible ways.
 
 ## VPNs, Jackett, and the \*ARRs
 
-!!! info
-    For comprehensive VPN guidance, see the dedicated [VPN Guide](../vpn.md) page.
+:::note
+For comprehensive VPN guidance, see the dedicated [VPN Guide](../vpn.md) page.
+:::
 
 - Unless you're in a repressive country like China, Australia or the UK, your torrent client is typically the only thing that needs to be behind a VPN. If you're in a repressive country noted above it is likely your connection to your trackers needs to be VPN'd as well - in other words Jackett behind a VPN or Prowlarr using an Indexer Proxy. Other *Arr apps not connecting to trackers should not be behind a VPN. Because the VPN endpoint is shared by many users, you can and will experience rate limiting, DDOS protection, and ip bans from various services each software uses.
 - In other words, putting the  \*Arrs (Lidarr, Prowlarr, Radarr, Readarr, and Sonarr) behind a VPN can and will make the applications unusable in some cases due to the services not being accessible.
 
-!!! warning
-    **To be clear it is not a matter if VPNs will cause issues with the \*Arrs, but when: image providers will block you and cloudflare is in front of most of \*Arr servers (updates, metadata, etc.) and liable to block you too**
+:::caution
+**To be clear it is not a matter if VPNs will cause issues with the \*Arrs, but when: image providers will block you and cloudflare is in front of most of \*Arr servers (updates, metadata, etc.) and liable to block you too**
+:::
 
 - **Many private trackers will ban you for using or accessing them (i.e. using Jackett or Prowlarr) via a VPN.**
 
@@ -567,8 +590,9 @@ Depending on your OS, there are multiple possible ways.
 
 ## I am getting an error: Database disk image is malformed
 
-!!! warning
-    Database corruption occurring when upgrading to v4 means your existing v3 database is corrupt. v4 does not create database corruption. Downgrading to v3 or staying on v3 does not and will never fix the underlying corruption. **Sonarr v3 is end of life and unsupported**
+:::caution
+Database corruption occurring when upgrading to v4 means your existing v3 database is corrupt. v4 does not create database corruption. Downgrading to v3 or staying on v3 does not and will never fix the underlying corruption. **Sonarr v3 is end of life and unsupported**
+:::
 
 - **Errors of `Error creating log database` indicate issues with logs.db**
     - This can quickly be resolved by renaming or removing the database. The logs database contains unimportant information regarding commands history and update install history, and Info, Warn, and Error entries
@@ -635,11 +659,11 @@ chmod +x /Applications/Sonarr.app/Contents/MacOS/Sonarr
 
 <div id="sonarr-searching--downloading-common-problems"></div>
 
-# Sonarr Searching & Downloading Common Problems
+# Sonarr Searching & Downloading Common Problems {#sonarr-searching-downloading-common-problems}
 
 <div id="query-successful---no-results-returned"></div>
 
-## Query Successful - No Results Returned
+## Query Successful - No Results Returned {#query-successful-no-results-returned}
 
 - [See this troubleshooting entry](troubleshooting.md#query-successful-no-results-returned)
 

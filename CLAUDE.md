@@ -2,25 +2,26 @@
 
 ## Overview
 
-Community-maintained wiki for the Servarr apps (lidarr, prowlarr, radarr, readarr, sonarr), not run by the Servarr team. Corrections land here first and are also offered to Servarr/Wiki. Never word anything so that the site looks official. Material theme with plugins for search, glightbox gallery, minification, git-revision dates, and awesome-pages nav management.
+Community-maintained wiki for the Servarr apps (lidarr, prowlarr, radarr, readarr, sonarr), not run by the Servarr team. Corrections land here first and are also offered to Servarr/Wiki. Never word anything so that the site looks official. Built with Astro Starlight.
 
 ## Key Files / Layout
 
-- `mkdocs.yml` — site config, theme (material), plugins, nav structure
-- `docs/` — source markdown organized by app (lidarr/, prowlarr/, radarr/, readarr/, sonarr/); generic docs (docker-guide.md, install-script.md, permissions-and-networking.md)
-- `.pages` — awesome-pages nav ordering
-- `scripts/sync_upstream_wiki.sh` — merges Servarr/Wiki changes since `scripts/upstream-ref` into `docs/` and keeps local corrections
-- `scripts/wikijs_to_mkdocs.py` — Wiki.js to MkDocs converter; tests in `tests/`
-- `requirements.txt` — mkdocs-material 9.7.6 + plugins, prowlarr indexer update script (requests, pycountry, python-iso639)
-- `.github/workflows/` — pr-preview.yml (GH Pages preview on PRs), pre-commit.yml, prowlarr-ci.yml
+- `astro.config.mjs`: site settings and sidebar
+- `src/`: `markdown.mjs` (links between `.md` files, line breaks), `route-middleware.ts` (banner, page dates), `pages/en/` (redirects for wiki.servarr.com `/en/` links), `custom.css`
+- `docs/`: pages by app, and the images and scripts that they link to
+- `scripts/sync_upstream_wiki.sh`: merges Servarr/Wiki changes since `scripts/upstream-ref` into `docs/` and keeps local corrections
+- `scripts/wikijs_to_starlight.py`: Wiki.js to Starlight converter; tests in `tests/`
+- `scripts/check_links.py`: fails on a link to a missing page, file, or heading
+- `.github/workflows/`: gh-pages.yml (publishes `main`), pr-preview.yml, pre-commit.yml, cloudflare-pages.yml (off), prowlarr-ci.yml (off)
 
 ## Build / Run / Deploy
 
-- **Install:** `pip install -r requirements.txt`
-- **Serve locally:** `mkdocs serve` (hot-reload on `http://localhost:8000`)
-- **Build static:** `mkdocs build` (output to `site/`)
-- **Deploy:** PR previews auto-deploy to GitHub Pages via `actions-gh-pages` (publish_dir: ./site, destination_dir: pr-preview/pr-$NUMBER)
+- **Install:** `npm ci`
+- **Serve locally:** `npm run dev` (`http://localhost:4321`)
+- **Build:** `npm run build && npm run check-links` (output in `site/`)
+- **Deploy:** a push to `main` publishes the live site. A pull request gets a preview under `/pr-preview/pr-N/`.
 
 ## Gotchas
 
-- **Material social plugin** enabled but requires `mkdocs-social-plugin` (or similar) to render social cards; verify installed if building for card generation.
+- The apps link to headings here, so keep every heading id. Put `<div id="old-heading"></div>` above a renamed heading.
+- Put a `Keep-Page-Dates` line in the message of a commit that changes only markdown syntax.

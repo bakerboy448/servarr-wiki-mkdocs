@@ -1,4 +1,4 @@
-"""Tests for scripts/wikijs_to_mkdocs.py. Run: python3 -m unittest discover tests"""
+"""Tests for scripts/wikijs_to_starlight.py. Run: python3 -m unittest discover tests"""
 
 import sys
 import unittest
@@ -6,7 +6,7 @@ from pathlib import Path, PurePosixPath
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from wikijs_to_mkdocs import convert_file  # noqa: E402
+from wikijs_to_starlight import convert_file  # noqa: E402
 
 
 def convert(text: str, source_rel: str = "sonarr/page.md") -> str:
@@ -23,6 +23,18 @@ class FrontmatterTest(unittest.TestCase):
             out,
             "---\ntitle: T\ndescription: >-\n  one\n  two\n"
             "tags:\n  - a\n  - b\n---\n\nBody\n",
+        )
+
+    def test_empty_description_is_dropped(self):
+        """Starlight accepts only text there."""
+        self.assertEqual(
+            convert("---\ntitle: T\ndescription:\n---\n\nBody\n"), "---\ntitle: T\n---\n\nBody\n"
+        )
+
+    def test_page_without_frontmatter_gets_its_first_heading_as_title(self):
+        self.assertEqual(
+            convert("# My Page\n\nBody\n"),
+            '---\ntitle: "My Page"\n---\n<div id="my-page"></div>\n\nBody\n',
         )
 
     def test_csv_tags_become_a_list(self):
@@ -42,6 +54,11 @@ class HeadingAnchorTest(unittest.TestCase):
             "## Tags\n\n## Tags {#tags-1}\n\n## Tags {#tags-2}\n",
         )
 
+    def test_id_is_written_when_starlight_would_make_another(self):
+        self.assertEqual(
+            convert("## A & B\n"), '<div id="a--b"></div>\n\n## A & B {#a-b}\n'
+        )
+
     def test_underscore_is_dropped_and_the_old_id_stays_reachable(self):
         self.assertEqual(
             convert("## re_replace\n"),
@@ -51,20 +68,26 @@ class HeadingAnchorTest(unittest.TestCase):
     def test_heading_that_starts_with_an_image(self):
         self.assertEqual(
             convert("## ![x](a.svg) Full mapping\n"),
-            '<div id="-full-mapping"></div>\n\n## ![x](a.svg) Full mapping\n',
+            '<div id="-full-mapping"></div>\n\n## ![x](a.svg) Full mapping {#full-mapping}\n',
         )
 
-    def test_tab_names_stay_reachable(self):
+    def test_tabs_become_headings(self):
         self.assertEqual(
             convert("## {.tabset}\n\n### Usenet\n\nA\n\n### BitTorrent\n\nB\n"),
-            '<div id="usenet"></div>\n\n<div id="bittorrent"></div>\n\n'
-            '=== "Usenet"\n\n    A\n\n=== "BitTorrent"\n\n    B\n',
+            "## Usenet\n\nA\n\n## BitTorrent\n\nB\n",
+        )
+        self.assertEqual(convert("## Protocols {.tabset}\n\n### Usenet\n"), "## Protocols\n\n### Usenet\n")
+
+    def test_heading_that_repeats_the_page_title_is_dropped(self):
+        self.assertEqual(
+            convert("---\ntitle: My Page\n---\n\n# My Page\n\n# Other\n"),
+            '---\ntitle: My Page\n---\n\n<div id="my-page"></div>\n\n# Other\n',
         )
 
     def test_old_dash_run_and_100_character_ids_stay_reachable(self):
         self.assertEqual(
             convert("## nzb360 - App\n"),
-            '<div id="nzb360---app"></div>\n\n## nzb360 - App\n',
+            '<div id="nzb360---app"></div>\n\n## nzb360 - App {#nzb360-app}\n',
         )
         title = "a" * 99 + " bcd"
         self.assertEqual(
@@ -81,6 +104,11 @@ class HeadingAnchorTest(unittest.TestCase):
     def test_anchor_line_that_repeats_the_heading_id_is_dropped(self):
         self.assertEqual(convert("## One\n\n{#one}\n\nText\n"), "## One\n\nText\n")
 
+    def test_anchor_line_above_a_list(self):
+        self.assertEqual(
+            convert("- a\n  {#b}\n  - c\n"), '- a\n    <div id="b"></div>\n\n    - c\n'
+        )
+
     def test_list_item_anchor(self):
         self.assertEqual(
             convert("- Webhook {#webhook}\n"), '- <span id="webhook"></span>Webhook\n'
@@ -89,7 +117,7 @@ class HeadingAnchorTest(unittest.TestCase):
     def test_table_cell_anchor_is_kept_once(self):
         self.assertEqual(
             convert("| a |\n|---|\n|A {#newznab}|\n|B{#newznab}|\n|[C](x){#c}|\n"),
-            '| a |\n|---|\n|<span id="newznab"></span>A|\n|B|\n|[C](x){#c}|\n',
+            '| a |\n|---|\n|<span id="newznab"></span>A|\n|B|\n|<span id="c"></span>[C](x)|\n',
         )
 
     def test_code_is_left_alone(self):
@@ -97,20 +125,47 @@ class HeadingAnchorTest(unittest.TestCase):
         self.assertEqual(convert(text), text)
 
 
-class EscapeTest(unittest.TestCase):
+class InlineTest(unittest.TestCase):
     def test_escaped_ampersand(self):
-        """Python-Markdown would print the backslash."""
         self.assertEqual(convert("A \\& B\n"), "A & B\n")
 
-    def test_escaped_pipe_in_table_code(self):
+    def test_escaped_pipe_in_table_code_is_kept(self):
+        text = "| a |\n|---|\n| `x\\|y` and `<z>` |\n"
+        self.assertEqual(convert(text), text)
+
+    def test_icons(self):
+        icon = '<i class="fas fa-book"></i>'
+        self.assertEqual(convert(f"- [{icon}&emsp; Docs](https://a.b)\n"), "- [Docs](https://a.b)\n")
+        self.assertEqual(convert(f"- [Docs *{icon}*](https://a.b)\n"), "- [Docs](https://a.b)\n")
         self.assertEqual(
-            convert("| a |\n|---|\n| `x\\|y` and `<z>` |\n"),
-            "| a |\n|---|\n| <code>x&#124;y</code> and `<z>` |\n",
+            convert('[<i class="fab fa-apple" style="font-size: 3em;"></i>](https://a.b)\n'),
+            "[macOS](https://a.b)\n",
+        )
+        self.assertEqual(convert("| :x: |\n"), "| ❌ |\n")
+
+
+class CalloutTest(unittest.TestCase):
+    def test_each_type(self):
+        for kind, aside in (
+            ("info", "note"),
+            ("warning", "caution"),
+            ("danger", "danger"),
+            ("success", "tip[Success]"),
+            ("whisparr", "note"),
+        ):
+            self.assertEqual(
+                convert(f"> Text\n{{.is-{kind}}}\n"), f":::{aside}\nText\n:::\n"
+            )
+
+    def test_callout_in_a_list_stays_in_the_list(self):
+        self.assertEqual(
+            convert("- a\n  > Text\n  {.is-info}\n- b\n"),
+            "- a\n    :::note\n    Text\n    :::\n- b\n",
         )
 
 
 class ListTest(unittest.TestCase):
-    """Python-Markdown nests list content only at four spaces per level."""
+    """docs/ indents list content by four spaces per level."""
 
     def test_nested_content_is_indented_by_four(self):
         self.assertEqual(
@@ -128,7 +183,7 @@ class ListTest(unittest.TestCase):
     def test_list_in_callout(self):
         self.assertEqual(
             convert("> Note:\n> - a\n>   - b\n{.is-info}\n"),
-            "!!! info\n    Note:\n\n    - a\n        - b\n",
+            ":::note\nNote:\n\n- a\n    - b\n:::\n",
         )
 
     def test_tab_indented_content_stays_in_the_list(self):
@@ -156,6 +211,7 @@ class ListTest(unittest.TestCase):
 
     def test_links_list_marker_is_dropped(self):
         self.assertEqual(convert("- a\n- b\n{.links-list}\n"), "- a\n- b\n")
+        self.assertEqual(convert("- a\n- b\n{.grid-list}\n"), "- a\n- b\n")
 
 
 if __name__ == "__main__":

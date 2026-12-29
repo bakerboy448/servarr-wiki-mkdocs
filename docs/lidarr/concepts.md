@@ -10,7 +10,7 @@ tags:
   - artist
 ---
 
-# Lidarr Concepts
+<div id="lidarr-concepts"></div>
 
 This page explains the model Lidarr uses to manage music, why that model depends on MusicBrainz, and when Lidarr is (and isn't) the right tool for your library. If you just want to install and start using Lidarr, read the [Quick Start](quick-start-guide.md) first. Come back here when you want to understand *why* something behaves the way it does.
 
@@ -22,8 +22,9 @@ Unlike movies and TV shows, music has no consistent set of standards for tagging
 
 The choice Lidarr makes is to lean on third-party metadata to impose order. Every album and artist in Lidarr corresponds to a record in an external data source, and Lidarr uses that record to categorize, tag, and manage files. Everything else in this page follows from that decision.
 
-!!! warning
-    If the data doesn't exist in third-party services, Lidarr can't manage it.
+:::caution
+If the data doesn't exist in third-party services, Lidarr can't manage it.
+:::
 
 ## The Release model
 
@@ -40,8 +41,9 @@ If something you want to manage doesn't exist as a `Release` in the metadata sou
 
 Lidarr is audio-only. MusicBrainz marks some recordings as video (music videos, live video streams, etc.). Lidarr skips those entirely and won't search for, grab, or import a release where all tracks carry the video flag.
 
-!!! info
-    You can only manage `Releases` in Lidarr if they exist in third-party services.
+:::note
+You can only manage `Releases` in Lidarr if they exist in third-party services.
+:::
 
 ## Release groups and releases
 
@@ -74,8 +76,9 @@ Consider how many ways the same person can appear:
 
 Each `Release` belongs to exactly one `Artist`. To add a `Release` in Lidarr, find the canonical `Artist` as the metadata source defines it. This isn't necessarily the name on the album cover. It's the name in MusicBrainz. This is the source of most "why can't I add this artist?" problems. See the [FAQ](faq.md) for specific cases.
 
-!!! info
-    You can only manage `Release Artists` in Lidarr if they exist in third-party services.
+:::note
+You can only manage `Release Artists` in Lidarr if they exist in third-party services.
+:::
 
 ## Dependence on MusicBrainz
 
@@ -118,8 +121,9 @@ If the download folder and the library folder are on **different filesystems**, 
 - In Docker, both folders must be mounted through the same volume or bind mount. Two separate volumes, even pointing at the same host filesystem, won't hardlink.
 - The TRaSH Guides [Hardlinks and Instant Moves](https://trash-guides.info/hardlinks) page has a detailed walkthrough of the common misconfigurations.
 
-!!! info
-    Hardlinks are enabled by default. If you are seeing double disk usage, the usual culprits are mismatched mounts (Docker), a download client writing to a different filesystem than the library, or a filesystem that doesn't support hardlinks (some network filesystems, FAT32).
+:::note
+Hardlinks are enabled by default. If you are seeing double disk usage, the usual culprits are mismatched mounts (Docker), a download client writing to a different filesystem than the library, or a filesystem that doesn't support hardlinks (some network filesystems, FAT32).
+:::
 
 ## Is Lidarr right for your library
 

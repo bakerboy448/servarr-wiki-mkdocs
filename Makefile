@@ -1,14 +1,17 @@
-.PHONY: install serve build clean
+.PHONY: install serve build test clean
 
 install:
-	python3 -m venv .venv
-	.venv/bin/pip install -r requirements.txt
+	npm ci
 
 serve:
-	.venv/bin/mkdocs serve
+	npm run dev
 
 build:
-	.venv/bin/mkdocs build
+	npm run build
+	npm run check-links
+
+test:
+	python3 -m unittest discover tests
 
 clean:
-	rm -rf site/ .venv/
+	rm -rf site/ .astro/ node_modules/

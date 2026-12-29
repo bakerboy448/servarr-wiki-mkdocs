@@ -12,23 +12,27 @@ tags:
 
 This document will go over the key points of migrating and setting up Postgres support in Radarr.
 
-!!! info
-    Radarr v4.1.0.6133 or newer required
+:::note
+Radarr v4.1.0.6133 or newer required
+:::
 
 This guide was created by the amazing [Roxedus](https://github.com/Roxedus).
 
-!!! danger
-    Postgres databases are NOT backed up by Radarr, any backups must be implemented and maintained by the user
+:::danger
+Postgres databases are NOT backed up by Radarr, any backups must be implemented and maintained by the user
+:::
 
-!!! info
-    Radarr connects to Postgres via [Npgsql](https://www.npgsql.org/) and supports all currently supported PostgreSQL versions (PostgreSQL 14 through 18). PostgreSQL 13 reached end-of-life in November 2025 and isn't recommended. This guide uses `postgres:17`. The SQLite-to-Postgres migration steps below were written against Postgres 14 and may need adjustment on newer majors; for Postgres 18 or later, start with a fresh database.
+:::note
+Radarr connects to Postgres via [Npgsql](https://www.npgsql.org/) and supports all currently supported PostgreSQL versions (PostgreSQL 14 through 18). PostgreSQL 13 reached end-of-life in November 2025 and isn't recommended. This guide uses `postgres:17`. The SQLite-to-Postgres migration steps below were written against Postgres 14 and may need adjustment on newer majors; for Postgres 18 or later, start with a fresh database.
+:::
 
 ## Setting up Postgres
 
 First, we need a Postgres instance. This guide is written for usage of the `postgres:17` Docker image.
 
-!!! danger
-    Do not even think about using the `latest` tag!
+:::danger
+Do not even think about using the `latest` tag!
+:::
 
 ```bash
 docker create --name=postgres17 \
@@ -47,8 +51,9 @@ Radarr needs two databases, the default names of these are:
 - `radarr-main`   This is used to store all configuration and history
 - `radarr-log`    This is used to store events that produce a logentry
 
-!!! warning
-    Radarr will not create the databases for you. Make sure you create them ahead of time
+:::caution
+Radarr will not create the databases for you. Make sure you create them ahead of time
+:::
 
 Create the databases mentioned above using your favorite method - for example [pgAdmin](https://www.pgadmin.org/) or [Adminer](https://www.adminer.org/).
 
@@ -79,18 +84,21 @@ Alternatively, if you need to pass a full Postgres connection string (e.g. to in
 <PostgresLogDbConnectionString>Host=postgres17;Database=radarr-log;Username=qstick;Password=qstick;Port=5432</PostgresLogDbConnectionString>
 ```
 
-!!! warning
-    You cannot mix connection string settings and host/user/password/port settings — use one approach or the other, not both.
+:::caution
+You cannot mix connection string settings and host/user/password/port settings — use one approach or the other, not both.
+:::
 
 Only **after creating** both databases you can start the Radarr migration from SQLite to Postgres.
 
 ## Migrating data
 
-!!! info
-    If you do not want to migrate a existing SQLite database to Postgres then you are already finished with this guide!
+:::note
+If you do not want to migrate a existing SQLite database to Postgres then you are already finished with this guide!
+:::
 
-!!! warning
-    Migrating an existing sqlite3 database is unsupported, and this script may not work without modifications which we cannot assist you with. We support only new installs using postgres.
+:::caution
+Migrating an existing sqlite3 database is unsupported, and this script may not work without modifications which we cannot assist you with. We support only new installs using postgres.
+:::
 
 To migrate data we can use [PGLoader](https://github.com/dimitri/pgloader). It does, however, have some gotchas:
 
@@ -98,8 +106,9 @@ To migrate data we can use [PGLoader](https://github.com/dimitri/pgloader). It d
 - The version packaged in Debian and Ubuntu's apt repo are too old for newer versions of Postgres (Roxedus has not tested packages in other distros).
     Roxedus [built a binary](https://github.com/Roxedus/Pgloader-bin) to enable this support (no code modification was needed, simply had to be built with updated dependencies).
 
-!!! danger
-    Do not drop any tables in the Postgres instance
+:::danger
+Do not drop any tables in the Postgres instance
+:::
 
 Before starting a migration please ensure that you have run Radarr against the created Postgres databases **at least once** successfully. Begin the migration by doing the following:
 
@@ -124,11 +133,13 @@ Before starting a migration please ensure that you have run Radarr against the c
     docker run --rm -v /absolute/path/to/radarr.db:/radarr.db:ro --network=host ghcr.io/roxedus/pgloader --with "quote identifiers" --with "data only" /radarr.db "postgresql://qstick:qstick@localhost/radarr-main"
     ```
 
-    !!! warning
-        If you experience an error using pgloader it could be due to your DB being too large, to resolve this try adding `--with "prefetch rows = 100" --with "batch size = 1MB"` to the above command
+    :::caution
+    If you experience an error using pgloader it could be due to your DB being too large, to resolve this try adding `--with "prefetch rows = 100" --with "batch size = 1MB"` to the above command
+    :::
 
-    !!! info
-        With these handled, it is pretty straightforward after telling it to not mess with the scheme using `--with "data only"`
+    :::note
+    With these handled, it is pretty straightforward after telling it to not mess with the scheme using `--with "data only"`
+    :::
 
 1. For those having the issues POST-MIGRATION from SQLite run the following:
 

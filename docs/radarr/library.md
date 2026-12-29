@@ -104,21 +104,26 @@ Library Import allows you to import existing organized movies and each movie's f
     - Any other uses that are not adding a movie to Radarr and importing the movie and its file from the root (library) folder that was input to Library Import
 - If you get an error of "path is already configured", [see this FAQ entry](faq.md#path-is-already-configured-for-an-existing-movie).
 
-!!! warning
-    It is required that movie folders and files have the year in their name to be imported and parsed.
+:::caution
+It is required that movie folders and files have the year in their name to be imported and parsed.
+:::
 
-!!! warning
-    \* Non-Windows: If you're using an NFS mount ensure `nolock` is enabled.
-    \* If you're using an SMB mount ensure `nobrl` is enabled.
+:::caution
+\* Non-Windows: If you're using an NFS mount ensure `nolock` is enabled.
+\* If you're using an SMB mount ensure `nobrl` is enabled.
+:::
 
-!!! info
-    **The user and group you configured Radarr to run as must have read & write access to this location.**
+:::note
+**The user and group you configured Radarr to run as must have read & write access to this location.**
+:::
 
-!!! info
-    Your download client downloads to a download folder and Radarr imports it to your media folder (final destination) that your media server uses.
+:::note
+Your download client downloads to a download folder and Radarr imports it to your media folder (final destination) that your media server uses.
+:::
 
-!!! danger
-    **Your download folder and media folder can’t be the same location**
+:::danger
+**Your download folder and media folder can’t be the same location**
+:::
 
 # Collections
 
@@ -140,8 +145,9 @@ Collections groups movies that belong to a TMDb movie collection (for example, a
     - Root Folder - Apply a root folder to the selected collections.
     - Search Movies on Add - Toggle searching for movies on add for the selected collections.
 
-!!! info
-    When a collection is monitored, Radarr automatically adds movies from that collection to your library as TMDb metadata is refreshed.
+:::note
+When a collection is monitored, Radarr automatically adds movies from that collection to your library as TMDb metadata is refreshed.
+:::
 
 # Discover
 
@@ -149,13 +155,15 @@ Discover shows recommended Movies
 
 - If you do not have list(s), it will show the top 90 most recommended movies based on the TMDb movies recommended for the movies in your library in addition to the 10 recommendations from your most recent additions.
 
-!!! info
-    Tip: You can disable Radarr recommended movies and view only movies from your lists in `Options`.
+:::note
+Tip: You can disable Radarr recommended movies and view only movies from your lists in `Options`.
+:::
 
 - If you have list(s), it will show the recommendations noted above AND entries from your list(s).
 
-!!! info
-    Tip: Change the `Filter` to `New Non-Excluded` to only show movies that are not in your library.
+:::note
+Tip: Change the `Filter` to `New Non-Excluded` to only show movies that are not in your library.
+:::
 
 ![radarr-discover-empty.png](../assets/radarr/radarr-discover-empty.png)
 

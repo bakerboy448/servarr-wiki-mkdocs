@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Merge Servarr/Wiki changes into docs/, converted from Wiki.js to MkDocs.
+# Merge Servarr/Wiki changes into docs/, converted from Wiki.js to Starlight.
 #
 # Usage: sync_upstream_wiki.sh [ref]     (default: upstream/master)
 #
@@ -99,12 +99,12 @@ snapshot() {
 
 # The base uses the committed converter and lint rules. To apply a change in them to every page,
 # run this script for the ref in scripts/upstream-ref before you commit the change.
-git show HEAD:scripts/wikijs_to_mkdocs.py >"$WORK/base_converter.py"
+git show HEAD:scripts/wikijs_to_starlight.py >"$WORK/base_converter.py"
 echo "==> Converting base ${BASE_REF}"
 convert_ref "$BASE_REF" base "$WORK/base_converter.py"
 base="$(snapshot base HEAD "sync base")"
 echo "==> Converting ${NEW_REF}"
-convert_ref "$NEW_REF" new "$ROOT/scripts/wikijs_to_mkdocs.py"
+convert_ref "$NEW_REF" new "$ROOT/scripts/wikijs_to_starlight.py"
 leaks="$(rg -n --glob '*.md' \
   '\{\.(is-|links-list|tabset)|<i class="fa|^(published|dateCreated|editor):' \
   "$WORK/site-new/docs" || true)"

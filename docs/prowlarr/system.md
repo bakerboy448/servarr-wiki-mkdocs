@@ -75,11 +75,13 @@ This page contains a list of health checks errors. These health checks are perio
 
 - Rejoice, the developers have released a new update. This generally means awesome new features and squashed piles of bugs (right?). If you don’t have Auto-Updating enabled, you’ll have to figure out how to update on your platform. Pressing the Install button on the System => Updates page is probably a good starting point.
 
-!!! info
-    This warning will not appear if your current version is less than 14 days old
+:::note
+This warning will not appear if your current version is less than 14 days old
+:::
 
-!!! warning
-    If your installed version is more than 180 days old, this escalates from a Warning to an Error.
+:::caution
+If your installed version is more than 180 days old, this escalates from a Warning to an Error.
+:::
 
 #### Cannot install update because startup folder is in an App Translocation folder
 
@@ -87,8 +89,9 @@ This page contains a list of health checks errors. These health checks are perio
 
 #### Cannot install update because startup folder is not writable by the user
 
-!!! info
-    The three "Cannot install update" checks only run when Automatic is enabled, the update Mechanism is Built-in, and Prowlarr is not running in Docker.
+:::note
+The three "Cannot install update" checks only run when Automatic is enabled, the update Mechanism is Built-in, and Prowlarr is not running in Docker.
+:::
 
 - This means Prowlarr will be unable to update itself. You’ll have to update Prowlarr manually or set the permissions on Prowlarr’s Startup directory (the installation directory) to allow Prowlarr to update itself.
 
@@ -118,9 +121,10 @@ This page contains a list of health checks errors. These health checks are perio
  proxy_set_header Connection $http_connection;
 ```
 
-!!! warning
-    Make sure you do not include proxy_set_header Connection "Upgrade"; as suggested by the nginx documentation. THIS WILL NOT WORK
-    See <https://github.com/aspnet/AspNetCore/issues/17081>
+:::caution
+Make sure you do not include proxy_set_header Connection "Upgrade"; as suggested by the nginx documentation. THIS WILL NOT WORK
+See <https://github.com/aspnet/AspNetCore/issues/17081>
+:::
 
 - For Apache2 reverse proxy, you need to enable the following modules: proxy, proxy_http, and proxy_wstunnel. Then, add this websocket tunnel directive to your vhost configuration:
 
@@ -140,8 +144,9 @@ If Prowlarr is not running on the same machine as your reverse proxy. Replace 12
 
 - For Caddy (V1) use this:
 
-!!! info
-    Note: you will also need to add the websocket directive to your prowlarr configuration
+:::note
+Note: you will also need to add the websocket directive to your prowlarr configuration
+:::
 
 ```none
  proxy /prowlarr 127.0.0.1:9696 {
@@ -191,8 +196,9 @@ If Prowlarr is not running on the same machine as your reverse proxy. Replace 12
 
 - Your indexer(s) do not have (an) existing definition (file) this is typically due to your indexer being no longer supported and removed or the Cardigann YML definition no longer is accessible.
 
-!!! info
-    [YGG Users Click Here](https://github.com/Prowlarr/Indexers/pull/481#issue-2483856081)
+:::note
+[YGG Users Click Here](https://github.com/Prowlarr/Indexers/pull/481#issue-2483856081)
+:::
 
 #### Indexers are Obsolete
 
@@ -307,8 +313,9 @@ This page lists all scheduled tasks that Prowlarr runs
 
 - Application Update Check - This will run every on the displayed schedule in the UI, checking to see if Prowlarr is on the most current version. If Automatic updates are enabled, it then installs the update. Settings => General => Updates
 
-!!! warning
-    Note: If on Docker this will not update your container as a new image will need to be downloaded.
+:::caution
+Note: If on Docker this will not update your container as a new image will need to be downloaded.
+:::
 
 - Backup - This will run a backup of your Prowlarr's database on a set schedule more details on this can be found here. More information about backups can be found System => Backups.
 - Check Health - Check Health will run on the displayed schedule in the UI checking the overall health of your Prowlarr. To see a list of possible health related issues see the Wiki Entry on Health Checks.
@@ -319,8 +326,9 @@ This page lists all scheduled tasks that Prowlarr runs
 - Indexer Definition Update - Downloads and refreshes Cardigann/YML indexer definitions from the Prowlarr Indexers repository.
 - Application Indexer Sync - Syncs the indexer list in Prowlarr to all configured applications (e.g. Sonarr, Radarr, Lidarr).
 
-!!! info
-    All these tasks can be ran manually outside their scheduled times by hitting the icon to the far right of each of the tasks.
+:::note
+All these tasks can be ran manually outside their scheduled times by hitting the icon to the far right of each of the tasks.
+:::
 
 ## Queue
 
@@ -328,9 +336,10 @@ The queue will show you upcoming tasks as well as a history of recently ran task
 
 # Backup
 
-!!! info
-    This section will be more tailored to the buttons and overall point of the page.
-    However, if you're looking for how to back/restore your Prowlarr instance [see our FAQ](faq.md).
+:::note
+This section will be more tailored to the buttons and overall point of the page.
+However, if you're looking for how to back/restore your Prowlarr instance [see our FAQ](faq.md).
+:::
 
 Within the Backup section you will be presented with previous backups (unless you have a fresh install that hasn't made any backups).
 
@@ -351,8 +360,9 @@ Off to the right of each of the previous download you have two options.
 The update screen will show the past 5 updates that have been made as well as the current version you are on.
 This page will also display the update notes from the Developers telling you what has been fixed or added to Prowlarr (Rejoice!)
 
-!!! info
-    A Maintenance Release contains bug fixes and other various improvements. Take a look at the commit history for specifics.
+:::note
+A Maintenance Release contains bug fixes and other various improvements. Take a look at the commit history for specifics.
+:::
 
 # Events
 
@@ -375,8 +385,9 @@ On the top row there are several options to allow you to control your log files.
     - Log Files - The bread and butter of any support issue more on log files can be found here.
     - Updater Log Files - This will show the log files associated with Prowlarr's updater script
 
-!!! info
-    If you're on docker this will be empty as you should be updating by downloading a new docker image
+:::note
+If you're on docker this will be empty as you should be updating by downloading a new docker image
+:::
 
 - Refresh - This will refresh the current page and display any newly created logs
 - Delete - This will clear all logs allowing you to start from fresh

@@ -8,7 +8,7 @@ tags:
   - postgres
 ---
 
-# Prowlarr Environment Variables
+<div id="prowlarr-environment-variables"></div>
 
 Prowlarr has the ability to use environment variables to override entries in config.xml. The pattern for variable naming is predictable and can be used to set any config entry. Environment variables are comprised of 3 parts, delimited by two underscores:
 

@@ -10,8 +10,9 @@ tags:
   - prowlarr
 ---
 
-!!! warning
-    This page is a work in progress and requires additional effort.
+:::caution
+This page is a work in progress and requires additional effort.
+:::
 
 This page is the disambiguation page for all `supported` wiki links (i.e. typically "more info" in the UI).
 
@@ -104,8 +105,9 @@ Prowlarr can automatically sync indexers with various applications
     - By far one of the most common ways to push notifications of actions happening on your Prowlarr
 - <span id="email"></span>Email
     - Simply send yourself or somebody you want to annoy with email. If you're using Gmail, turn on 2-Step Verification and use an App Password.
-    !!! info
-        - > You can use a "pretty address" like `SomePrettyName <email@example.org>`
+    :::note
+    - > You can use a "pretty address" like `SomePrettyName <email@example.org>`
+    :::
 - <span id="gotify"></span>Gotify
 - <span id="join"></span>Join
 - <span id="mailgun"></span>Mailgun

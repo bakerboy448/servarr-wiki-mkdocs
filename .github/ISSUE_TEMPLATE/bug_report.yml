@@ -8,7 +8,7 @@ body:
       value: |
         Use this for problems with page **content**. Corrections land here first and are then offered to [Servarr/Wiki](https://github.com/Servarr/Wiki).
 
-        For MkDocs build, theme, conversion, or CI problems, use **Site / tooling bug** instead.
+        For Starlight build, theme, conversion, or CI problems, use **Site / tooling bug** instead.
   - type: dropdown
     id: app
     attributes:
@@ -41,7 +41,7 @@ body:
         - Broken link / anchor
         - Missing information
         - Screenshot / asset problem
-        - Formatting / rendering (MkDocs)
+        - Formatting / rendering (Starlight)
     validations:
       required: true
   - type: dropdown

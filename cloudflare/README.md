@@ -1,6 +1,6 @@
 # Cloudflare Pages (skeleton)
 
-This directory documents the Cloudflare Pages deployment path for the MkDocs
+This directory documents the Cloudflare Pages deployment path for the
 `site/` output. Configuration entrypoints:
 
 | File | Role |
@@ -13,8 +13,8 @@ Full setup steps live in [`../CONTRIBUTING.md`](../CONTRIBUTING.md#cloudflare-pa
 ## Local deploy smoke test
 
 ```bash
-pip install -r requirements.txt
-mkdocs build
+npm ci
+npm run build
 npx --yes wrangler@4 pages deploy site --project-name=servarr-wiki-mkdocs
 ```
 

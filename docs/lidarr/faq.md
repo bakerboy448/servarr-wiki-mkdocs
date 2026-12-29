@@ -14,8 +14,9 @@ tags:
 
 ## Lidarr FAQ
 
-!!! info
-    This page answers the questions that come up most often in the Lidarr help channel, Reddit, and forums. Longer troubleshooting flows and conceptual explanations have their own dedicated pages. This FAQ links to them when a full walkthrough helps.
+:::note
+This page answers the questions that come up most often in the Lidarr help channel, Reddit, and forums. Longer troubleshooting flows and conceptual explanations have their own dedicated pages. This FAQ links to them when a full walkthrough helps.
+:::
 
 If you don't find your question here, the most common landing spots are [Metadata Troubleshooting](metadata-troubleshooting.md) (anything about missing or out-of-date MusicBrainz data), [Import Troubleshooting](import-troubleshooting.md) (downloads that finish but don't import), [Troubleshooting](troubleshooting.md) (general runtime issues), and [Tips and Tricks](tips-and-tricks.md) (power-user recipes). Ask in [Discord](https://lidarr.audio/discord) or on the [subreddit](https://reddit.com/r/lidarr) if the wiki doesn't answer it. Recurring questions feed back into this FAQ.
 
@@ -43,8 +44,9 @@ Lidarr runs on one of three release branches. Pick one under **Settings → Gene
 - `develop` — beta. New features and fixes land here after `nightly`. Updates weekly or biweekly, tagged `pre-release` on GitHub.
 - `nightly` — alpha. Builds on every commit that passes CI. Expect occasional breakage and plan to recover a failed update yourself.
 
-!!! danger
-    **Switching from `nightly` or `develop` back to `master` may not be possible without restoring an older database backup.** Database schema migrations are one-way. If a newer branch introduced columns `master` doesn't know about, the older version will refuse to start with errors like *Error parsing column N*. If you already switched and need to go back, restore from a pre-switch backup.
+:::danger
+**Switching from `nightly` or `develop` back to `master` may not be possible without restoring an older database backup.** Database schema migrations are one-way. If a newer branch introduced columns `master` doesn't know about, the older version will refuse to start with errors like *Error parsing column N*. If you already switched and need to go back, restore from a pre-switch backup.
+:::
 
 **Installing the update:**
 
@@ -58,8 +60,9 @@ Docker tag-to-branch mapping:
 | [hotio](https://hotio.dev/containers/lidarr)                       | `release`         | `testing`        | `nightly`         |
 | [LinuxServer.io](https://docs.linuxserver.io/images/docker-lidarr) | `latest`          | `develop`        | `nightly`         |
 
-!!! warning
-    **Branch-switching caveat.** Identical-version branch swaps are safe. Swapping forward (for example, `master` → `develop`) is typically safe. Swapping backward (for example, `develop` → `master`) is the path that can fail. If in doubt, check in Discord with the development team before switching, and take a backup either way.
+:::caution
+**Branch-switching caveat.** Identical-version branch swaps are safe. Swapping forward (for example, `master` → `develop`) is typically safe. Swapping backward (for example, `develop` → `master`) is the path that can fail. If in doubt, check in Discord with the development team before switching, and take a backup either way.
+:::
 
 ## Finding music and MusicBrainz
 
@@ -83,8 +86,9 @@ Lidarr supports three prefixes for direct MBID lookup. All three work the same w
 
 Type any of these into the Lidarr search box. Lidarr tries to resolve the MBID as an artist first. If that doesn't match, it tries as an album (release group). This means you can use the same prefix format regardless of whether you're looking up an artist or an album.
 
-!!! warning
-    **Release vs Release Group is the single most common mistake.** For albums, Lidarr wants the *Release Group* MBID, not a *Release* MBID. A release group is "the 2005 album"; a release is "the 2005 US CD pressing" or "the 2005 UK vinyl." If you paste a release MBID, the lookup will fail or return unexpected results.
+:::caution
+**Release vs Release Group is the single most common mistake.** For albums, Lidarr wants the *Release Group* MBID, not a *Release* MBID. A release group is "the 2005 album"; a release is "the 2005 US CD pressing" or "the 2005 UK vinyl." If you paste a release MBID, the lookup will fail or return unexpected results.
+:::
 
 ### Why does Lidarr only show studio albums, how do I find singles or EPs
 
@@ -95,8 +99,9 @@ Adjust the profile rather than per-artist settings for a library-wide change:
 - **Primary Album Types** and **Secondary Album Types** — pick which MusicBrainz release-group types (for example Album, Single, EP, Live, Compilation, Remix, Soundtrack) to include.
 - **Release Statuses** — Lidarr includes Official by default; Promotion, Bootleg, and Pseudo-Release are opt-in. If nothing shows up for an artist and you know they've released music, check whether the MB releases have an `unknown` status and fix that upstream.
 
-!!! info
-    **A single isn't a "short album."** Singles are their own release-group type in MusicBrainz. Enabling "Single" in your Metadata Profile adds single-type release groups (typically one track each) to your library. It doesn't show short albums.
+:::note
+**A single isn't a "short album."** Singles are their own release-group type in MusicBrainz. Enabling "Single" in your Metadata Profile adds single-type release groups (typically one track each) to your library. It doesn't show short albums.
+:::
 
 To apply a changed profile to existing artists, go to Library, select the artists, and use Edit → Metadata Profile.
 
@@ -150,8 +155,9 @@ Lidarr then moves the files into the root folder itself, registers them in its d
 
 ### How can I rename my artist folders
 
-!!! info
-    The same process applies for moving or changing artist paths.
+:::note
+The same process applies for moving or changing artist paths.
+:::
 
 For a handful of artists:
 
@@ -170,8 +176,9 @@ For a bulk rename:
 
 If a rename appears to have happened in Lidarr but the folder name on disk hasn't changed, see [Why does Lidarr keep trying to rename the same folders?](#why-does-lidarr-keep-trying-to-rename-the-same-folders) below. That's almost always a case-only rename on Windows, which is a filesystem-level no-op.
 
-!!! warning
-    **Renaming outside Lidarr breaks the link between Lidarr's database and the files on disk.** Lidarr tracks files by path. If you rename a folder at the OS level, Lidarr treats the files as missing and may re-download them. Always rename through the Lidarr UI when possible. See [Renaming or moving files outside Lidarr](tips-and-tricks.md#renaming-moving-outside-lidarr) for a full explanation and recovery steps.
+:::caution
+**Renaming outside Lidarr breaks the link between Lidarr's database and the files on disk.** Lidarr tracks files by path. If you rename a folder at the OS level, Lidarr treats the files as missing and may re-download them. Always rename through the Lidarr UI when possible. See [Renaming or moving files outside Lidarr](tips-and-tricks.md#renaming-moving-outside-lidarr) for a full explanation and recovery steps.
+:::
 
 ### Why does Lidarr keep trying to rename the same folders
 
@@ -219,8 +226,9 @@ If you need faster feedback for a specific list:
 - Script the refresh via the API: `POST /api/v1/command` with body `{"name": "ImportListSync", "definitionId": <list-id>}` using your Lidarr API key. See [API Docs](https://lidarr.audio/docs/api) for the full command reference. A typical pattern is a cron job that polls the source (Spotify playlist, Last.fm top-tracks, etc.) and pokes Lidarr when something changes.
 - Add releases directly in Lidarr rather than going through a list.
 
-!!! info
-    **Spotify import lists can trigger rate-limit errors (429s).** When Lidarr processes a Spotify list, it resolves Spotify IDs to MusicBrainz IDs via the metadata server cache. Any ID not in the cache requires an individual lookup, and enough of those in quick succession will hit the rate limit. To resolve this, wait it out, or add the missing Spotify album links to MusicBrainz so they get cached. See [Metadata Troubleshooting → Spotify import list rate limiting](metadata-troubleshooting.md#spotify-import-list-rate-limiting) for the full mechanism.
+:::note
+**Spotify import lists can trigger rate-limit errors (429s).** When Lidarr processes a Spotify list, it resolves Spotify IDs to MusicBrainz IDs via the metadata server cache. Any ID not in the cache requires an individual lookup, and enough of those in quick succession will hit the rate limit. To resolve this, wait it out, or add the missing Spotify album links to MusicBrainz so they get cached. See [Metadata Troubleshooting → Spotify import list rate limiting](metadata-troubleshooting.md#spotify-import-list-rate-limiting) for the full mechanism.
+:::
 
 ### Does Lidarr download lyrics, liner notes, or other extras
 
@@ -235,7 +243,7 @@ These can run alongside Lidarr against the same library. Run them after Lidarr i
 
 <div id="what-about-custom-scripts--custom-formats--post-processing"></div>
 
-### What about Custom Scripts / Custom Formats / post-processing
+### What about Custom Scripts / Custom Formats / post-processing {#what-about-custom-scripts-custom-formats-post-processing}
 
 Lidarr supports two distinct extension points:
 

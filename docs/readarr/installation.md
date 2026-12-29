@@ -26,7 +26,7 @@ The Servarr Team
 
 # By Platform
 
-[:fontawesome-brands-windows:](installation/windows.md)&nbsp;&nbsp;&nbsp;&nbsp;[:fontawesome-brands-linux:](installation/linux.md)&nbsp;&nbsp;&nbsp;&nbsp;[:fontawesome-brands-apple:](installation/macos.md)&nbsp;&nbsp;&nbsp;&nbsp;[:fontawesome-brands-freebsd:](installation/freebsd.md)&nbsp;&nbsp;&nbsp;&nbsp;[:fontawesome-brands-docker:](installation/docker.md)
+[Windows](installation/windows.md)&nbsp;&nbsp;&nbsp;&nbsp;[Linux](installation/linux.md)&nbsp;&nbsp;&nbsp;&nbsp;[macOS](installation/macos.md)&nbsp;&nbsp;&nbsp;&nbsp;[FreeBSD](installation/freebsd.md)&nbsp;&nbsp;&nbsp;&nbsp;[Docker](installation/docker.md)
 
 # Recommended Guides
 

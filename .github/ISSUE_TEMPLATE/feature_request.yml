@@ -1,5 +1,5 @@
 name: Feature / content request
-description: Request new wiki content, MkDocs features, or tooling improvements
+description: Request new wiki content, Starlight features, or tooling improvements
 title: "[request] "
 labels: ["enhancement"]
 body:
@@ -14,7 +14,7 @@ body:
       label: Scope
       options:
         - Wiki content (page / section)
-        - MkDocs site UX (nav, theme, search)
+        - Starlight site UX (nav, theme, search)
         - Conversion / sync tooling
         - CI / deployment (GitHub Pages, Cloudflare)
         - Contributor experience (templates, docs)

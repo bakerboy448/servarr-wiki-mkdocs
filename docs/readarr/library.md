@@ -86,8 +86,9 @@ This section is for managing your library of [authors](#authors) and [books](#bo
 - Add {Author Name} or Add {Book Name} - Click the Add button to add this author to Readarr and start pulling metadata for all books by this author. This process can take some time, so it would be advisable not to add too many authors too quickly.
 
 >If you add an individual book, and select `None`\* for the [metadata profile](settings.md#metadata-profiles), only that book will show up under the author when it's added. If you want other books for that author added, choose an appropriate metadata profile.
-!!! warning
-    \* **Note that `None` does not apply any metadata filters and you may get unwanted foreign editions. To work around these [create a metadata profile as prescribed in the faq](faq.md#metadata-profile-none-allowing-foreign-releases)**
+:::caution
+\* **Note that `None` does not apply any metadata filters and you may get unwanted foreign editions. To work around these [create a metadata profile as prescribed in the faq](faq.md#metadata-profile-none-allowing-foreign-releases)**
+:::
 
 # Unmapped Files
 

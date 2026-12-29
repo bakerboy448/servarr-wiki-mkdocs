@@ -38,13 +38,15 @@ tags:
 
 > This page is still in progress and not complete. Contributions are welcome
 
-!!! info
-    For a more detailed breakdown of all the settings, check [Radarr =>Settings](settings.md)
+:::note
+For a more detailed breakdown of all the settings, check [Radarr =>Settings](settings.md)
+:::
 
 In this guide we will try to explain the basic setup you need to do to get started with Radarr. We're going to skip some options that you may see on the screen. If you want to dive deeper into those, please see the appropriate page in the FAQ and docs for a full explanation.
 
-!!! warning
-    Please note that within the screenshots and GUI settings in `orange` are advanced options, so you will need to click `Show Advanced` at the top of the page to make them visible.
+:::caution
+Please note that within the screenshots and GUI settings in `orange` are advanced options, so you will need to click `Show Advanced` at the top of the page to make them visible.
+:::
 
 # Startup
 
@@ -70,8 +72,9 @@ First we’re going to take a look at the `Media Management` settings where we c
 4. Here you will select the naming convention for the actual movie files.
 5. *(Advanced Option) This is where you will set the naming convention for the folder that contains the video file.*
 
-!!! info
-    If you want a recommended naming scheme and examples take a look [TRaSH's Recommended Naming Schemes](https://trash-guides.info/Radarr/Radarr-recommended-naming-scheme/).
+:::note
+If you want a recommended naming scheme and examples take a look [TRaSH's Recommended Naming Schemes](https://trash-guides.info/Radarr/Radarr-recommended-naming-scheme/).
+:::
 
 ## Importing
 
@@ -95,18 +98,22 @@ First we’re going to take a look at the `Media Management` settings where we c
 
 Here we will add the root folder that Radarr will be using to import your existing organized media library and where Radarr will be importing (copy/hardlink/move) your media after your download client has downloaded it.
 
-!!! warning
-    \* Non-Windows: If you're using an NFS mount ensure `nolock` is enabled.
-    \* If you're using an SMB mount ensure `nobrl` is enabled.
+:::caution
+\* Non-Windows: If you're using an NFS mount ensure `nolock` is enabled.
+\* If you're using an SMB mount ensure `nobrl` is enabled.
+:::
 
-!!! info
-    **The user and group you configured Radarr to run as must have read & write access to this location.**
+:::note
+**The user and group you configured Radarr to run as must have read & write access to this location.**
+:::
 
-!!! info
-    Your download client downloads to a download folder and Radarr imports it to your media folder (final destination) that your media server uses.
+:::note
+Your download client downloads to a download folder and Radarr imports it to your media folder (final destination) that your media server uses.
+:::
 
-!!! danger
-    **Your download folder and media (library / root) folder can’t be the same location**
+:::danger
+**Your download folder and media (library / root) folder can’t be the same location**
+:::
 
 Don’t forget to save your changes
 
@@ -129,9 +136,10 @@ Profiles is also where Custom Format Scores are configured.  It's strongly recom
 - [DV (WEB-DL)](https://trash-guides.info/Radarr/Radarr-collection-of-custom-formats/#dv-webdl) will avoid grabbing releases with Dolby Vision (DV) that have a green hue if DV is not supported.
 - [BR-DISK](https://trash-guides.info/Radarr/Radarr-collection-of-custom-formats/#br-disk) to avoid grabbing poorly named BR-DISKs that do not match the BR-DISK quality parsing.
 
-!!! info
-    More info at [Settings => Profiles](settings.md#profiles).
-    To see what the difference is between the Quality Sources look [at our Quality Definitions](settings.md#qualities-defined).
+:::note
+More info at [Settings => Profiles](settings.md#profiles).
+To see what the difference is between the Quality Sources look [at our Quality Definitions](settings.md#qualities-defined).
+:::
 
 # Quality
 
@@ -141,8 +149,9 @@ Profiles is also where Custom Format Scores are configured.  It's strongly recom
 
 Here you’re able to change/fine tune the min and max size of your wanted media files (when using Usenet keep in mind the RAR/PAR2 files)
 
-!!! info
-    If you need some help with what to use for a Quality Settings check [TRaSH's size recommendations](https://trash-guides.info/Radarr/Radarr-Quality-Settings-File-Size/) for a tested example.
+:::note
+If you need some help with what to use for a Quality Settings check [TRaSH's size recommendations](https://trash-guides.info/Radarr/Radarr-Quality-Settings-File-Size/) for a tested example.
+:::
 
 # Indexers
 
@@ -166,38 +175,36 @@ For torrent trackers - almost all require the use of [Prowlarr](../prowlarr.md) 
 
 Downloading and importing is where most people experience issues. From a high level perspective, the software needs to be able to communicate with your download client and to have read & write access to the location the download client reports files the client downloads. There is a large variety of supported download clients and an even bigger variety of setups. This means that while there are some common setups there isn’t one right setup and everyone’s setup can be a little different. But there are many wrong setups.
 
-!!! info
-    See the [settings page](settings.md#download-clients), at the [More Info (Supported)](supported.md#download-clients) page for this section, and [TRaSH's Download Client Guides](https://trash-guides.info/Downloaders/) for more information.
+:::note
+See the [settings page](settings.md#download-clients), at the [More Info (Supported)](supported.md#download-clients) page for this section, and [TRaSH's Download Client Guides](https://trash-guides.info/Downloaders/) for more information.
+:::
 
 ## Download Protocols
 
-<div id="usenet"></div>
+### Usenet
 
-<div id="bittorrent"></div>
+- Radarr will send a download request to your client, and associate it with a label or category name that you have configured in the download client settings.
+    - Examples: movies, tv, series, music, etc.
+- Radarr will monitor your download clients active downloads that use that category name. It monitors this via your download client's API.
+- When the download is completed, Radarr will know the final file location as reported by your download client. This file location can be almost anywhere, as long as it is somewhere separate from your media folder and accessible by Radarr
+- Radarr will scan that completed file location for files that Radarr can use. It will parse the file name to match it against the requested media. If it can do that, it will rename the file according to your specifications, and move it to the specified media location.
+- Atomic Moves (instant moves) are enabled by default. The file system and mounts must be the same for your completed download directory and your media library. If the the atomic move fails or your setup does not support hard links and atomic moves then Radarr will fall back and copy the file then delete from the source which is IO intensive.
+- If the ["Remove Completed"](settings.md#completed-download-handling) option is enabled in the download client's settings in Radarr leftover files from the download will be sent to your trash or recycling via a request to your client to delete/remove the release.
 
-=== "Usenet"
+### BitTorrent
 
-    - Radarr will send a download request to your client, and associate it with a label or category name that you have configured in the download client settings.
-        - Examples: movies, tv, series, music, etc.
-    - Radarr will monitor your download clients active downloads that use that category name. It monitors this via your download client's API.
-    - When the download is completed, Radarr will know the final file location as reported by your download client. This file location can be almost anywhere, as long as it is somewhere separate from your media folder and accessible by Radarr
-    - Radarr will scan that completed file location for files that Radarr can use. It will parse the file name to match it against the requested media. If it can do that, it will rename the file according to your specifications, and move it to the specified media location.
-    - Atomic Moves (instant moves) are enabled by default. The file system and mounts must be the same for your completed download directory and your media library. If the the atomic move fails or your setup does not support hard links and atomic moves then Radarr will fall back and copy the file then delete from the source which is IO intensive.
-    - If the ["Remove Completed"](settings.md#completed-download-handling) option is enabled in the download client's settings in Radarr leftover files from the download will be sent to your trash or recycling via a request to your client to delete/remove the release.
-
-=== "BitTorrent"
-
-    - Radarr will send a download request to your client, and associate it with a label or category name that you have configured in the download client settings.
-        - Examples: movies, tv, series, music, etc.
-    - Radarr will monitor your download clients active downloads that use that category name. This monitoring occurs via your download client's API.
-    - Completed downloads that are still seeding will have their files left in their original location to allow you to seed the file (ratio or time can be adjusted in the download client or from within Radarr under the specific download client). When files are imported to your media folder Radarr will hardlinkthe file if supported by your setup or copy if not hard links are not supported.  Torrents that are paused and completed seeding will be atomic moved if hard links are supported or copy+delete if they are not.
-    - Hard links are enabled by default. [A hard link will allow not use any additional disk space.](https://trash-guides.info/Hardlinks/Hardlinks-and-Instant-Moves/) The file system and mounts must be the same for your completed download directory and your media library. If the hard link creation fails or your setup does not support hard links then Radarr will fall back and copy the file.
-    - If the ["Remove Completed"](settings.md#completed-download-handling) option is enabled in the download client's settings in Radarr, Radarr will delete the torrent from your client and ask the client to remove the torrent data, but only if the client reports that seeding is complete and torrent is stopped (paused on completion).
+- Radarr will send a download request to your client, and associate it with a label or category name that you have configured in the download client settings.
+    - Examples: movies, tv, series, music, etc.
+- Radarr will monitor your download clients active downloads that use that category name. This monitoring occurs via your download client's API.
+- Completed downloads that are still seeding will have their files left in their original location to allow you to seed the file (ratio or time can be adjusted in the download client or from within Radarr under the specific download client). When files are imported to your media folder Radarr will hardlinkthe file if supported by your setup or copy if not hard links are not supported.  Torrents that are paused and completed seeding will be atomic moved if hard links are supported or copy+delete if they are not.
+- Hard links are enabled by default. [A hard link will allow not use any additional disk space.](https://trash-guides.info/Hardlinks/Hardlinks-and-Instant-Moves/) The file system and mounts must be the same for your completed download directory and your media library. If the hard link creation fails or your setup does not support hard links then Radarr will fall back and copy the file.
+- If the ["Remove Completed"](settings.md#completed-download-handling) option is enabled in the download client's settings in Radarr, Radarr will delete the torrent from your client and ask the client to remove the torrent data, but only if the client reports that seeding is complete and torrent is stopped (paused on completion).
 
 # How to import your existing organized media library
 
-!!! info
-    Note that Radarr does not regularly search for Movies.  See the [How does Radarr work?](faq.md#how-does-radarr-work) FAQ Entry for details to understand how Radarr works.
+:::note
+Note that Radarr does not regularly search for Movies.  See the [How does Radarr work?](faq.md#how-does-radarr-work) FAQ Entry for details to understand how Radarr works.
+:::
 
 After setting up your profiles/quality sizes and added your indexers and download client(s) it’s time to import your existing organized media library.
 
@@ -326,8 +333,9 @@ When you see the movie you want click on it.
 
 1. Availability - When Radarr shall consider a movie is available.
 
-    !!! info
-        For More Information on TMDB's Dates that impact the below Availabilities See [How Does Radarr Determine the Year of the Movie](faq.md#how-does-radarr-determine-the-year-of-a-movie)
+    :::note
+    For More Information on TMDB's Dates that impact the below Availabilities See [How Does Radarr Determine the Year of the Movie](faq.md#how-does-radarr-determine-the-year-of-a-movie)
+    :::
 
     - **Announced**: Radarr shall consider movies available as soon as they are added to Radarr. This setting is recommended if you have good private trackers that do not have fakes.
     - **In Cinemas**: Radarr shall consider movies available as soon as movies hit cinemas (Theatrical Date on TMDb) This option is not recommended.

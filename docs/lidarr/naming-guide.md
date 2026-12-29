@@ -7,12 +7,13 @@ tags:
   - configuration
 ---
 
-# Lidarr File Naming Guide
+<div id="lidarr-file-naming-guide"></div>
 
 Lidarr renames and organises files on import according to three configurable templates: **Standard Track Format**, **Multi-Disc Track Format**, and **Artist Folder Format**. There's no separate album folder template; the album folder is whatever path segment you build into Standard Track Format and Multi-Disc Track Format (for example, `{Album Title}/{track:00} {Track Title}`). Getting these right before you populate your library matters. Lidarr only uses the track formats when **Rename Tracks** is enabled. Changing them later doesn't rename existing files until you rename them yourself.
 
-!!! warning
-    After you change a naming template, renaming an existing library moves every file whose name no longer matches. Test on a small artist first with **Preview Rename**, and make sure your backup is current before renaming a large library.
+:::caution
+After you change a naming template, renaming an existing library moves every file whose name no longer matches. Test on a small artist first with **Preview Rename**, and make sure your backup is current before renaming a large library.
+:::
 
 # Before you choose a format
 
@@ -116,8 +117,9 @@ Wrap tokens in `{}`. Lidarr substitutes them at import time. Any token that reso
 | `{Custom Formats}` | Every Custom Format that matched the release and has "Include Custom Format when Renaming" enabled, joined by spaces. |
 | `{Custom Format:Name}` | A single named Custom Format. `Name` is a placeholder for the exact Custom Format name, for example `{Custom Format:FLAC}`. Produces no output unless a format with that name matched and has "Include Custom Format when Renaming" enabled. |
 
-!!! warning
-    **A Custom Format that matched at grab time can stop matching at rename time.** Renaming re-evaluates Custom Format conditions against the track file's stored scene name (falling back to its current filename if there's no scene name), not the original release title Lidarr grabbed. If a format's conditions only matched something present in the release title but absent from the scene name or filename, `{Custom Formats}` and `{Custom Format:Name}` can render empty on a file that matched the same format when it was grabbed. This is a known limitation, not a bug in your naming template.
+:::caution
+**A Custom Format that matched at grab time can stop matching at rename time.** Renaming re-evaluates Custom Format conditions against the track file's stored scene name (falling back to its current filename if there's no scene name), not the original release title Lidarr grabbed. If a format's conditions only matched something present in the release title but absent from the scene name or filename, `{Custom Formats}` and `{Custom Format:Name}` can render empty on a file that matched the same format when it was grabbed. This is a known limitation, not a bug in your naming template.
+:::
 
 # Community naming conventions
 

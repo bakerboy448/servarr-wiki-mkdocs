@@ -1,20 +1,20 @@
 name: Site / tooling bug
-description: MkDocs build, theme, conversion, sync scripts, or CI/deploy issues
+description: Starlight build, theme, conversion, sync scripts, or CI/deploy issues
 title: "[tooling] "
 labels: ["bug", "tooling"]
 body:
   - type: markdown
     attributes:
       value: |
-        Use this for problems with **this repository's tooling** (MkDocs, conversion, workflows, Cloudflare/GitHub Pages), not factual wiki text.
+        Use this for problems with **this repository's tooling** (Starlight, conversion, workflows, Cloudflare/GitHub Pages), not factual wiki text.
   - type: dropdown
     id: area
     attributes:
       label: Area
       options:
-        - MkDocs build / serve
+        - Starlight build / serve
         - Theme / CSS / navigation
-        - WikiJS → MkDocs conversion (`scripts/wikijs_to_mkdocs.py`)
+        - WikiJS → Starlight conversion (`scripts/wikijs_to_starlight.py`)
         - Upstream sync (`scripts/sync_upstream_wiki.sh`)
         - Pre-commit / lint
         - GitHub Actions / PR preview
@@ -27,7 +27,7 @@ body:
     attributes:
       label: Environment
       description: OS, Python version, and how you ran the command.
-      placeholder: "Ubuntu 24.04, Python 3.12, `mkdocs build`"
+      placeholder: "Ubuntu 24.04, Node.js 26, `npm run build`"
     validations:
       required: true
   - type: textarea

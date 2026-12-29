@@ -24,8 +24,9 @@ Thank you for being part of the Readarr journey. For any inquiries or assistance
 Sincerely,
 The Servarr Team
 
-!!! warning
-    This page is a work in progress and requires additional effort.
+:::caution
+This page is a work in progress and requires additional effort.
+:::
 
 This page is the disambiguation page for all "supported" wiki links (i.e. typically `More Info` in the UI).
 
@@ -91,18 +92,21 @@ This page is the disambiguation page for all "supported" wiki links (i.e. typica
     - [Refer to the Settings Page](settings.md#indexer-settings)
 - <span id="iptorrents"></span>IP Torrents
     - Private Tracker
-    !!! info
-        IP Torrents' native implementation does not support Search
+    :::note
+    IP Torrents' native implementation does not support Search
+    :::
     - [Refer to the Settings Page](settings.md#indexer-settings)
 - <span id="nyaa"></span>Nyaa
     - Torrent Tracker for Japanese Media (Anime) exclusively.
-    !!! info
-        Nyaa frowns upon automation and frequently will ban your IP.
+    :::note
+    Nyaa frowns upon automation and frequently will ban your IP.
+    :::
     - [Refer to the Settings Page](settings.md#indexer-settings)
 - <span id="torrentrssindexer"></span>Torrent RSS Feed
     - Generic torrent RSS feed parser.
-    !!! info
-        The RSS feed must contain a `pubdate`. The release size is recommended as well.
+    :::note
+    The RSS feed must contain a `pubdate`. The release size is recommended as well.
+    :::
     - [Refer to the Settings Page](settings.md#indexer-settings)
 - <span id="torrentleech"></span>TorrentLeech
     - Private Indexer
@@ -124,8 +128,9 @@ This page is the disambiguation page for all "supported" wiki links (i.e. typica
 - <span id="email"></span>Email
     - Simply send yourself or somebody you want to annoy with email. If you're using Gmail, you need to enable less secure apps. If you're using Gmail and have 2-factor authentication enabled you need to use an App Specific password.
 
-!!! info
-    You can use a "pretty address" like `SomePrettyName <email@example.org>`
+:::note
+You can use a "pretty address" like `SomePrettyName <email@example.org>`
+:::
 
 - <span id="goodreadsbookshelf"></span>GoodReads Bookshelves
 - <span id="goodreadsownedbooks"></span>GoodReads Owned Books
@@ -155,16 +160,18 @@ This page is the disambiguation page for all "supported" wiki links (i.e. typica
     - Bookshelves - Select which bookshelves to import from GoodReads
     - Authenticate with GoodReads - Click the button to authenticate with GoodReads.
 
-!!! info
-    Multiple GoodReads users may be added as separate lists. In addition to using an authenticated user other users can be added by enabling advanced options and entering the User ID, then clicking Authenticate with GoodReads to fetch the user's shelves.
+:::note
+Multiple GoodReads users may be added as separate lists. In addition to using an authenticated user other users can be added by enabling advanced options and entering the User ID, then clicking Authenticate with GoodReads to fetch the user's shelves.
+:::
 
 - <span id="goodreadsownedbooks"></span>GoodReads Owned Books
     - (Advanced Option) User Id - Enter a userid here if it is not your userid you're added.
     - Bookshelves - Select which bookshelves to import from GoodReads
     - Authenticate with GoodReads - Click the button to authenticate with GoodReads.
 
-!!! info
-    Multiple GoodReads users may be added as separate lists. In addition to using an authenticated user other users can be added by enabling advanced options and entering the User ID, then clicking Authenticate with GoodReads to fetch the user's shelves.
+:::note
+Multiple GoodReads users may be added as separate lists. In addition to using an authenticated user other users can be added by enabling advanced options and entering the User ID, then clicking Authenticate with GoodReads to fetch the user's shelves.
+:::
 
 - <span id="goodreadslistimportlist"></span>GoodReads Lists
     - List ID - Enter the GoodReads public List ID to add as a list

@@ -14,8 +14,9 @@ tags:
 
 The Wanted => Missing section contains a list of the episodes you have marked to monitor that are missing from your disk (haven't been downloaded yet).
 
-!!! info
-    This will only include episodes completely missing from your disk, not episodes which exist on disk, but have their cutoff profile unmet.
+:::note
+This will only include episodes completely missing from your disk, not episodes which exist on disk, but have their cutoff profile unmet.
+:::
 
 - "Search Selected" / "Search All" - When episodes are selected, this button searches only the selected episodes with your indexers. When no episodes are selected, it searches all current missing episodes. Once "Search All" is confirmed, a dialog box will pop up with a warning letting you know how many episodes will be searched for; this is particularly helpful to know if your indexers limit your API calls.
 
@@ -23,16 +24,18 @@ The Wanted => Missing section contains a list of the episodes you have marked to
 
 - Filter - The filter button (top right) lets you toggle between viewing Monitored and Unmonitored missing episodes.
 
-!!! info
-    This search process cannot be canceled once started without restarting Sonarr or disabling all of your indexers.
+:::note
+This search process cannot be canceled once started without restarting Sonarr or disabling all of your indexers.
+:::
 
 At the top of the page is `Manual Import` which allows you to arbitrarily import media files from any destination Sonarr can access for series that already exist in Sonarr.
 
 - Move Automatically will attempt to automatically match the files to series/episodes in Sonarr and will move - not copy nor hard link - them to your library folder
 - Interactive Import will allow you to review the matches and adjust various specifications as needed. It provides the option (bottom left corner) to `Move` or `Copy/Hardlink` your files. Be sure to choose the correct option for your needs.
 
-    !!! info
-        If Sonarr cannot tell the series from the folder name and the folder has more than 100 video files in it, Sonarr will not search its subfolders nor attempt to parse and match the files.
+    :::note
+    If Sonarr cannot tell the series from the folder name and the folder has more than 100 video files in it, Sonarr will not search its subfolders nor attempt to parse and match the files.
+    :::
 
 # Cutoff Unmet
 

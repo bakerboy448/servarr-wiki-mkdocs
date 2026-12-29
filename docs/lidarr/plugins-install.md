@@ -25,8 +25,9 @@ Check your version under **System** > **Status**. If it's older than `3.1.6.5079
 
 Some plugin READMEs still tell you to switch to the `develop` or `nightly` branch, or to use the `ghcr.io/hotio/lidarr:pr-plugins` image. You don't need either. The stable images include plugin support.
 
-!!! info
-    If you switched to `develop` or `nightly` earlier only to use plugins, you can switch back to `master` once its version is the same as or newer than the one you run. Switching to an older version still requires restoring a backup made before you switched, because database changes can't be undone. Lidarr fails with errors such as `Error parsing column 10 (Protocol=TorrentDownloadProtocol - String)` if you skip the restore.
+:::note
+If you switched to `develop` or `nightly` earlier only to use plugins, you can switch back to `master` once its version is the same as or newer than the one you run. Switching to an older version still requires restoring a backup made before you switched, because database changes can't be undone. Lidarr fails with errors such as `Error parsing column 10 (Protocol=TorrentDownloadProtocol - String)` if you skip the restore.
+:::
 
 ## Install a plugin
 

@@ -1,24 +1,38 @@
-name: Build MkDocs site
+name: Build site
 description: >-
-  Install Python deps and run mkdocs build. Shared by pr-preview, gh-pages, and cloudflare-pages
-  workflows. Caller must checkout first (local composite actions resolve from the already-checked-out workspace).
+  Test the converter, build the Starlight site into site/, and check its links. Shared by the
+  pr-preview, gh-pages, and cloudflare-pages workflows. The caller must check out the full
+  history first, because the page dates come from it.
+
+inputs:
+  base-path:
+    description: The path that the site is served under, with a slash at both ends
+    default: /
 
 runs:
   using: composite
   steps:
-    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
       with:
-        python-version: "3.15"
-        cache: "pip"
+        node-version: "26"
+        cache: npm
 
     - name: Install dependencies
       shell: bash
-      run: pip install -r requirements.txt
+      run: npm ci
 
     - name: Test the converter
       shell: bash
-      run: python -m unittest discover tests
+      run: python3 -m unittest discover tests
 
     - name: Build
       shell: bash
-      run: mkdocs build
+      env:
+        BASE_PATH: ${{ inputs.base-path }}
+      run: npm run build
+
+    - name: Check links
+      shell: bash
+      env:
+        BASE_PATH: ${{ inputs.base-path }}
+      run: python3 scripts/check_links.py site "$BASE_PATH"

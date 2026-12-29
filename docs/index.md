@@ -18,40 +18,50 @@ Welcome to the community-maintained wiki for Lidarr, Prowlarr, Radarr, Readarr, 
 
 Contributions are welcome via Pull Requests on this site's [repository](https://github.com/bakerboy448/servarr-wiki-mkdocs). The edit button on each page opens that page on GitHub.
 
+# Common problems
+
+- I am locked out: [Sonarr](sonarr/faq.md#help-i-have-locked-myself-out), [Radarr](radarr/faq.md#help-i-have-locked-myself-out), [Lidarr](lidarr/faq.md#help-i-have-locked-myself-out), [Readarr](readarr/faq.md#help-i-have-locked-myself-out), [Prowlarr](prowlarr/faq.md#help-i-have-locked-myself-out)
+- The download finished but was not imported: [Sonarr](sonarr/troubleshooting.md#downloads-and-importing), [Radarr](radarr/troubleshooting.md#downloads-and-importing), [Lidarr](lidarr/troubleshooting.md#downloads-and-importing), [Readarr](readarr/troubleshooting.md#downloads-and-importing)
+- [Prowlarr will not sync to Sonarr](prowlarr/faq.md#prowlarr-will-not-sync-to-sonarr)
+- [Prowlarr will not sync an indexer to an app](prowlarr/faq.md#prowlarr-will-not-sync-x-indexer-to-app)
+
 # Applications
 
 ## Media Automation
 
-- [![16.png](assets/lidarr/logos/16.png)&emsp;Lidarr *Music*](lidarr.md)
-- [![16.png](assets/radarr/logos/16.png)&emsp;Radarr *Movies*](radarr.md)
-- [![16.png](assets/readarr/logos/16.png)&emsp;Readarr *Books*](readarr.md)
-- [![16.png](assets/sonarr/logos/16.png)&emsp;Sonarr *TV*](sonarr.md)
+- [Sonarr *TV*](sonarr.md)
+- [Radarr *Movies*](radarr.md)
+- [Lidarr *Music*](lidarr.md)
+- [Readarr *Books*](readarr.md)
 
 ## Indexer Management
 
-- [![16.png](assets/prowlarr/logos/16.png)&emsp;Prowlarr *Indexers*](prowlarr.md)
+- [Prowlarr *Indexers*](prowlarr.md)
 
 # Other
 
 ## General Troubleshooting
 
-- [:fontawesome-regular-life-ring:&emsp;General Permissions & Network Troubleshooting](permissions-and-networking.md)
-- [:fontawesome-solid-shield-alt:&emsp;VPN Guide *When and how to use VPNs properly*](vpn.md)
+- [General Permissions & Network Troubleshooting](permissions-and-networking.md)
+- [VPN Guide *When and how to use VPNs properly*](vpn.md)
+- [Logs and troubleshooting for each app](servarr/troubleshooting.md)
 
 ## Docker
 
-- [:fontawesome-brands-docker:&emsp;Docker Guide](docker-guide.md)
-- [:fontawesome-solid-box-open:&emsp;Installing Docker on an ARM-based Synology NAS](docker-arm-synology.md)
+- [Docker Guide](docker-guide.md)
+- [Installing Docker on an ARM-based Synology NAS](docker-arm-synology.md)
 
 ## XEM
 
-- [:fontawesome-brands-xing:&emsp;XEM Moderation Guide *Guide for how to map various scenarios in XEM*](sonarr/xem-guide.md)
+- [XEM Moderation Guide *Guide for how to map various scenarios in XEM*](sonarr/xem-guide.md)
 
 <div id="guides--tools"></div>
 
-## Guides & Tools
+## Guides & Tools {#guides-tools}
 
-- [:fontawesome-solid-tools:&emsp;Useful Tools *Servarr list of related apps and tools*](useful-tools.md)
-- [:fontawesome-solid-trash-alt:&emsp;TRaSH's Guides *Tutorials and Guides for Radarr, Sonarr, Docker, and Download Clients*](https://trash-guides.info/)
-- [:fontawesome-solid-swatchbook:&emsp;Lidarr Community Guide *Davo's TRaSH Guide for Lidarr*](lidarr/community-guide.md)
-- [![16.png](assets/servarr/servarr_dark_fav_16.png)&emsp;Community \*Arr Install Script *Unofficial Community Script for Servarr Apps*](install-script.md)
+- [Useful Tools *Servarr list of related apps and tools*](useful-tools.md)
+- [Definitions](definitions.md)
+- [Synology Packages](synology-packages.md)
+- [TRaSH's Guides *Tutorials and Guides for Radarr, Sonarr, Docker, and Download Clients*](https://trash-guides.info/)
+- [Lidarr Community Guide *Davo's TRaSH Guide for Lidarr*](lidarr/community-guide.md)
+- [Community \*Arr Install Script *Unofficial Community Script for Servarr Apps*](install-script.md)

@@ -86,10 +86,11 @@ may have to change your paths here.
     - Startup directory: `C:\ProgramData\Readarr\bin`
     - Arguments: `-data=C:\ProgramData\Readarr-audiobooks`
 
-!!! warning
-    Note that **Arguments** points to the *new* folder created in step 1.
-    This is crucial, as it keeps all the data files from both instances in
-    separate locations.
+:::caution
+Note that **Arguments** points to the *new* folder created in step 1.
+This is crucial, as it keeps all the data files from both instances in
+separate locations.
+:::
 
 1. Click *Install service*. The window should close and the service
     will now be available to run.
@@ -269,8 +270,9 @@ Write-Log 'END ====================='
     - Temporarily stop your first instance, so you can change the second instance's port `systemctl stop readarr`
     - Disable automatic updates on one of your Readarr Instances`
 
-!!! danger
-    Below is an example script to create a Readarr-audiobooks instance. The below systemd creation script will use a data directory of `/var/lib/readarr-audiobooks/`. Ensure the directory exists or modify it as needed.
+:::danger
+Below is an example script to create a Readarr-audiobooks instance. The below systemd creation script will use a data directory of `/var/lib/readarr-audiobooks/`. Ensure the directory exists or modify it as needed.
+:::
 
 ```shell
 cat << EOF | sudo tee /etc/systemd/system/readarr-audiobooks.service > /dev/null
@@ -348,8 +350,9 @@ Now, you will be setting the ports and names for each instance.
 - If one of the instances uses the default port number, launch the other one first. Otherwise, launch any one of them.
 - Go to `Settings` > `General` in Readarr, and set the correct port.
 
-!!! success
-    Optionally: Toggle advanced options and set `Instance Name` to your liking.
+:::tip[Success]
+Optionally: Toggle advanced options and set `Instance Name` to your liking.
+:::
 
 - Launch the other instance and do the same.
 
@@ -425,8 +428,9 @@ chmod +x readarrportchecker.zsh
 launchctl load ~/Library/LaunchAgents/local.readarr.portchecker.plist
 ```
 
-!!! info
-    `TODO`: possibly integrate this into a custom script for the update process, or observe file change instead of running every 300 seconds.
+:::note
+`TODO`: possibly integrate this into a custom script for the update process, or observe file change instead of running every 300 seconds.
+:::
 
 <div id="docker-multi"></div>
 

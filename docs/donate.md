@@ -12,7 +12,7 @@ tags:
   - sponsor
 ---
 
-# Donate
+<div id="donate"></div>
 
 We welcome any and all forms of contribution, but monetary contributions are especially helpful in allowing us to provide the best programs and services at no charge to our users. Should you find yourself with a few dollars to spare we promise to put it to good use!
 

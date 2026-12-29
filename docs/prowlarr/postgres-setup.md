@@ -14,18 +14,21 @@ This document will go over the key points of migrating and setting up Postgres s
 
 This guide was created by the amazing [Roxedus](https://github.com/Roxedus).
 
-!!! danger
-    Postgres databases are NOT backed up by Prowlarr, any backups must be implemented and maintained by the user
+:::danger
+Postgres databases are NOT backed up by Prowlarr, any backups must be implemented and maintained by the user
+:::
 
-!!! info
-    Prowlarr connects to Postgres via [Npgsql](https://www.npgsql.org/) and supports all currently supported PostgreSQL versions (PostgreSQL 14 through 18). PostgreSQL 13 reached end-of-life in November 2025 and isn't recommended. This guide uses `postgres:17`. The SQLite-to-Postgres migration steps below were written against Postgres 14 and may need adjustment on newer majors; for Postgres 18 or later, start with a fresh database.
+:::note
+Prowlarr connects to Postgres via [Npgsql](https://www.npgsql.org/) and supports all currently supported PostgreSQL versions (PostgreSQL 14 through 18). PostgreSQL 13 reached end-of-life in November 2025 and isn't recommended. This guide uses `postgres:17`. The SQLite-to-Postgres migration steps below were written against Postgres 14 and may need adjustment on newer majors; for Postgres 18 or later, start with a fresh database.
+:::
 
 ## Setting up Postgres
 
 First, we need a Postgres instance. This guide is written for usage of the `postgres:17` Docker image.
 
-!!! danger
-    Do not even think about using the `latest` tag!
+:::danger
+Do not even think about using the `latest` tag!
+:::
 
 ```bash
 docker create --name=postgres17 \
@@ -44,13 +47,15 @@ Prowlarr needs two databases, the default names of these are:
 - `prowlarr-main`   This is used to store all configuration and history
 - `prowlarr-log`    This is used to store events that produce a logentry
 
-!!! warning
-    Prowlarr will not create the databases for you. Make sure you create them ahead of time
+:::caution
+Prowlarr will not create the databases for you. Make sure you create them ahead of time
+:::
 
 Create the databases mentioned above using your favorite method - for example [pgAdmin](https://www.pgadmin.org/) or [Adminer](https://www.adminer.org/).
 
-!!! info
-    In order for the `Housekeeping` task to run, this user has to be a superuser, as it performs the vacuum task
+:::note
+In order for the `Housekeeping` task to run, this user has to be a superuser, as it performs the vacuum task
+:::
 
 You can give the databases any name you want but make sure `config.xml` file has the correct names. For further information see [schema creation](postgres-setup.md#schema-creation).
 
@@ -76,11 +81,13 @@ Only **after creating** both databases you can start the Prowlarr migration from
 
 ## Migrating data
 
-!!! info
-    If you do not want to migrate a existing SQLite database to Postgres then you are already finished with this guide!
+:::note
+If you do not want to migrate a existing SQLite database to Postgres then you are already finished with this guide!
+:::
 
-!!! warning
-    Migrating an existing sqlite3 database is unsupported, and this script may not work without modifications which we cannot assist you with. We support only new installs using postgres.
+:::caution
+Migrating an existing sqlite3 database is unsupported, and this script may not work without modifications which we cannot assist you with. We support only new installs using postgres.
+:::
 
 To migrate data we can use [PGLoader](https://github.com/dimitri/pgloader). It does, however, have some gotchas:
 
@@ -88,8 +95,9 @@ To migrate data we can use [PGLoader](https://github.com/dimitri/pgloader). It d
 - The version packaged in Debian and Ubuntu's apt repo are too old for newer versions of Postgres (Roxedus has not tested packages in other distros).
     Roxedus [built a binary](https://github.com/Roxedus/Pgloader-bin) to enable this support (no code modification was needed, simply had to be built with updated dependencies).
 
-!!! danger
-    Do not drop any tables in the Postgres instance
+:::danger
+Do not drop any tables in the Postgres instance
+:::
 
 Before starting a migration please ensure that you have run Prowlarr against the created Postgres databases **at least once successfully**. Begin the migration by doing the following:
 
@@ -105,11 +113,13 @@ Before starting a migration please ensure that you have run Prowlarr against the
     docker run --rm -v /absolute/path/to/prowlarr.db:/prowlarr.db:ro --network=host ghcr.io/roxedus/pgloader --with "quote identifiers" --with "data only" /prowlarr.db "postgresql://qstick:qstick@localhost/prowlarr-main"
     ```
 
-    !!! warning
-        If you experience an error using pgloader it could be due to your DB being too large, to resolve this try adding `--with "prefetch rows = 100" --with "batch size = 1MB"` to the above command
+    :::caution
+    If you experience an error using pgloader it could be due to your DB being too large, to resolve this try adding `--with "prefetch rows = 100" --with "batch size = 1MB"` to the above command
+    :::
 
-    !!! info
-        With these handled, it is pretty straightforward after telling it to not mess with the scheme using `--with "data only"`
+    :::note
+    With these handled, it is pretty straightforward after telling it to not mess with the scheme using `--with "data only"`
+    :::
 
 1. For those having the issues POST-MIGRATION from SQLite run the following:
 

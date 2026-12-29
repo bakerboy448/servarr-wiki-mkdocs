@@ -71,10 +71,11 @@ may have to change your paths here.
     - Startup directory: `C:\ProgramData\Sonarr\bin`
     - Arguments: `-data=C:\ProgramData\Sonarr-4K`
 
-!!! warning
-    Note that **Arguments** points to the *new* folder created in step 1.
-    This is crucial, as it keeps all the data files from both instances in
-    separate locations.
+:::caution
+Note that **Arguments** points to the *new* folder created in step 1.
+This is crucial, as it keeps all the data files from both instances in
+separate locations.
+:::
 
 1. Click *Install service*. The window should close and the service
     will now be available to run.
@@ -252,8 +253,9 @@ Write-Log 'END ====================='
     - Temporarily stop your first instance, so you can change the second instance's port `systemctl stop sonarr`
     - Disable automatic updates on one of your Sonarr Instances`
 
-!!! danger
-    Below is an example script to create a Sonarr4K instance. The below systemd creation script will use a data directory of `/var/lib/sonarr4k/`. Ensure the directory exists or modify it as needed.
+:::danger
+Below is an example script to create a Sonarr4K instance. The below systemd creation script will use a data directory of `/var/lib/sonarr4k/`. Ensure the directory exists or modify it as needed.
+:::
 
 ```shell
 cat << EOF | sudo tee /etc/systemd/system/sonarr4k.service > /dev/null

@@ -11,7 +11,7 @@ tags:
   - media
 ---
 
-# Lidarr Settings
+<div id="lidarr-settings"></div>
 
 This page covers the settings available in Lidarr. For field-level detail on a specific area, jump directly to the relevant section below.
 
@@ -23,8 +23,9 @@ This page covers the settings available in Lidarr. For field-level detail on a s
 
 When enabled, Lidarr renames imported track files according to the format strings below, and reveals the [Standard Track Format and Multi Disc Track Format](#naming-format) fields. When disabled, Lidarr keeps the original filename (or the release name, when it has one) and places the file directly in the artist folder, without an album folder.
 
-!!! warning
-    Renaming files that a torrent client is currently seeding will break seeding unless you are using hardlinks. See [Hardlinks and Completed Downloads](concepts.md#hardlinks-and-completed-downloads) before enabling this.
+:::caution
+Renaming files that a torrent client is currently seeding will break seeding unless you are using hardlinks. See [Hardlinks and Completed Downloads](concepts.md#hardlinks-and-completed-downloads) before enabling this.
+:::
 
 ### Replace Illegal Characters
 
@@ -38,8 +39,9 @@ Shown when **Replace Illegal Characters** is enabled. Sets how Lidarr replaces a
 
 The format strings below use tokens to build file and folder names. For a full token reference, see the [Naming Guide](naming-guide.md).
 
-!!! info
-    **Standard Track Format** and **Multi Disc Track Format** are hidden until you enable **Rename Tracks** under [Track Naming](#track-naming) above.
+:::note
+**Standard Track Format** and **Multi Disc Track Format** are hidden until you enable **Rename Tracks** under [Track Naming](#track-naming) above.
+:::
 
 ### Standard Track Format
 
@@ -53,8 +55,9 @@ The filename template for tracks on releases with more than one disc. Use `{medi
 
 Example: `{Album Title}/{medium:00}-{track:00} {Track Title}` → `Mellon Collie/01-01 Mellon Collie and the Infinite Sadness.flac`
 
-!!! info
-    Enable **Settings → Show Advanced** to reveal **Artist Folder Format**, and the **Folders**, **Importing**, **File Management**, and **Permissions** settings below.
+:::note
+Enable **Settings → Show Advanced** to reveal **Artist Folder Format**, and the **Folders**, **Importing**, **File Management**, and **Permissions** settings below.
+:::
 
 ### Artist Folder Format
 
@@ -96,8 +99,9 @@ Matching files are then filtered against the configured extension list. Files th
 
 **When you move an artist to a new root folder**, all files in the artist directory move together at the filesystem level, including extra files Lidarr isn't tracking. Lidarr tracks extra files relative to the artist folder, so stored paths update correctly during the move.
 
-!!! warning
-    The `*` wildcard isn't supported in the extension list. The code matches by `filename.EndsWith(extension)`; a file never literally ends in `*`. List explicit extensions only.
+:::caution
+The `*` wildcard isn't supported in the extension list. The code matches by `filename.EndsWith(extension)`; a file never literally ends in `*`. List explicit extensions only.
+:::
 
 ## File Management
 
@@ -132,8 +136,9 @@ Root folders are the top-level directories where Lidarr stores your library. Eac
 
 Click **Add (+)** to add a root folder. The path must exist and Lidarr must have read and write access to it. A root folder must not overlap with your download client's output directory.
 
-!!! warning
-    Don't point a root folder at a cloud storage mount (Dropbox, OneDrive, Google Drive). Lidarr writes audio tags and metadata frequently; cloud storage APIs have rate limits that will cause failures.
+:::caution
+Don't point a root folder at a cloud storage mount (Dropbox, OneDrive, Google Drive). Lidarr writes audio tags and metadata frequently; cloud storage APIs have rate limits that will cause failures.
+:::
 
 ## Metadata Profiles
 
@@ -160,8 +165,9 @@ Metadata profiles control which release types are visible per artist. Lidarr hid
 
 Secondary types (Studio, Compilation, Soundtrack, Spokenword, Interview, Audiobook, Live, Remix, DJ-mix, Mixtape/Street, Demo, Audio drama) filter on top of the primary type selection. A new install has a **Standard** profile that allows only Album, Studio, and Official, and a **None** profile that allows nothing.
 
-!!! info
-    MusicBrainz determines release types. If a release you expect to see is missing, check its entry on MusicBrainz: the type may be `Unknown`, which Lidarr can't filter on, or the primary type may be one you have unchecked in your profile.
+:::note
+MusicBrainz determines release types. If a release you expect to see is missing, check its entry on MusicBrainz: the type may be `Unknown`, which Lidarr can't filter on, or the primary type may be one you have unchecked in your profile.
+:::
 
 ## Quality Profiles
 
@@ -194,8 +200,9 @@ Release profiles filter releases based on their titles. Use them to require cert
 | **Indexer** | Restrict this profile to one indexer. Leave on **Any** to apply to all indexers. |
 | **Tags** | Restrict this profile to artists with matching tags. Leave empty to apply to all artists. |
 
-!!! info
-    Release profiles apply at **grab/download time**: they filter releases from indexers before Lidarr sends anything to a download client. They have no effect on which MusicBrainz release (pressing, edition, format) Lidarr matches your already-downloaded files to during import. See [FAQ → Can Lidarr prefer a specific pressing or format during import?](faq.md#can-lidarr-prefer-a-specific-pressing-or-format-during-import) for the import side of this.
+:::note
+Release profiles apply at **grab/download time**: they filter releases from indexers before Lidarr sends anything to a download client. They have no effect on which MusicBrainz release (pressing, edition, format) Lidarr matches your already-downloaded files to during import. See [FAQ → Can Lidarr prefer a specific pressing or format during import?](faq.md#can-lidarr-prefer-a-specific-pressing-or-format-during-import) for the import side of this.
+:::
 
 <div id="custom-formats-2"></div>
 
@@ -205,8 +212,9 @@ Custom formats score releases based on patterns matched against the release titl
 
 Click **Add (+)** to create a format, or **Import** to paste a JSON definition.
 
-!!! info
-    Like release profiles, custom formats apply at **grab/download time**: Lidarr computes scores against indexer release titles before sending anything to a download client. They don't influence which MusicBrainz release Lidarr matches an already-downloaded file to during import.
+:::note
+Like release profiles, custom formats apply at **grab/download time**: Lidarr computes scores against indexer release titles before sending anything to a download client. They don't influence which MusicBrainz release Lidarr matches an already-downloaded file to during import.
+:::
 
 ### Specifications
 
@@ -247,15 +255,17 @@ For audio, size limits use **kilobits per second (kbps)**. Lidarr computes a bit
 
 The **Size Limit** column is a slider. Enable **Show Advanced** to type the **Min**, **Preferred**, and **Max** values.
 
-!!! info
-    FLAC is lossless and doesn't have a consistent bitrate; its effective bitrate varies by content. The FLAC entry in quality definitions serves primarily as a file-size sanity check rather than strict bitrate enforcement.
+:::note
+FLAC is lossless and doesn't have a consistent bitrate; its effective bitrate varies by content. The FLAC entry in quality definitions serves primarily as a file-size sanity check rather than strict bitrate enforcement.
+:::
 
 <div id="indexer-settings"></div>
 
 # Indexers
 
-!!! info
-    Find information on supported indexers at the [Supported](supported.md#indexers) page.
+:::note
+Find information on supported indexers at the [Supported](supported.md#indexers) page.
+:::
 
 Indexers are the sources Lidarr searches for releases: Usenet indexers (Newznab-compatible) or torrent trackers. Click **Add (+)**, choose an indexer type, and fill in its connection details.
 
@@ -288,8 +298,9 @@ Global settings that apply across all indexers, found under **Settings → Index
 
 # Download Clients
 
-!!! info
-    Find information on supported download clients at the [Supported](supported.md#download-clients) page.
+:::note
+Find information on supported download clients at the [Supported](supported.md#download-clients) page.
+:::
 
 ## Overview
 
@@ -311,8 +322,9 @@ Lidarr sends download requests to a configured client, monitors the client's que
 3. When the download completes, Lidarr imports the files. If the download folder and library folder are on the same filesystem, Lidarr creates a **hardlink**: the file appears in both locations without using extra disk space, and seeding continues uninterrupted.
 4. The torrent client retains the original files so seeding can continue. Lidarr requests removal only after seeding finishes (when you enable **Remove Completed** and the client reaches its seed goal).
 
-!!! info
-    The download folder and library root folder must be on the **same filesystem** for hardlinks to work. In Docker, both must be mounted through the same volume or bind mount. See [Hardlinks and Completed Downloads](concepts.md#hardlinks-and-completed-downloads) and [TRaSH's Hardlink Guide](https://trash-guides.info/hardlinks) for setup details.
+:::note
+The download folder and library root folder must be on the **same filesystem** for hardlinks to work. In Docker, both must be mounted through the same volume or bind mount. See [Hardlinks and Completed Downloads](concepts.md#hardlinks-and-completed-downloads) and [TRaSH's Hardlink Guide](https://trash-guides.info/hardlinks) for setup details.
+:::
 
 ## Download Client Settings
 
@@ -392,8 +404,9 @@ You need remote path mappings when Lidarr and the download client see the same f
 
 A mapping translates a remote path (as reported by the download client) to a local path (as Lidarr accesses it). Add a mapping per client under **Settings → Download Clients → Remote Path Mappings**.
 
-!!! info
-    If both Lidarr and the download client are in Docker containers on the same host with matching volume mounts, a remote path mapping isn't needed. See [TRaSH's Remote Path Mapping guide](https://trash-guides.info/Radarr/Radarr-remote-path-mapping/) for diagnosis and setup.
+:::note
+If both Lidarr and the download client are in Docker containers on the same host with matching volume mounts, a remote path mapping isn't needed. See [TRaSH's Remote Path Mapping guide](https://trash-guides.info/Radarr/Radarr-remote-path-mapping/) for diagnosis and setup.
+:::
 
 # Import Lists
 
@@ -414,8 +427,9 @@ Lidarr sets the refresh interval for each list type. **Import List Exclusions**,
 
 # Connect
 
-!!! info
-    Find information on supported connection types at the [Supported](supported.md#notifications) page.
+:::note
+Find information on supported connection types at the [Supported](supported.md#notifications) page.
+:::
 
 Connections send notifications or trigger actions when events occur in Lidarr. Common uses include Discord or Slack notifications on import, Plex library updates, and custom scripts.
 
@@ -451,14 +465,17 @@ For **Custom Script** connections, see the [Custom Scripts](custom-scripts.md) p
 | **Embed Cover Art in Audio Files** | Embeds Lidarr's album art into the audio file itself when writing tags. Only shown when tag writing is enabled. |
 | **Scrub Existing Tags** | Removes existing tags from a file before writing, leaving only the tags Lidarr itself adds. |
 
-!!! warning
-    Choosing **All files, keep in sync with MusicBrainz** or **All files, initial import only** alters existing files the first time they're imported or re-synced, not just new downloads.
+:::caution
+Choosing **All files, keep in sync with MusicBrainz** or **All files, initial import only** alters existing files the first time they're imported or re-synced, not just new downloads.
+:::
 
-!!! warning
-    **For new downloads only** is keyed to how a file enters the library, not whether it is actually new. Pointing Lidarr at an existing collection and letting the library scan match it leaves those files untagged. Bringing the same collection in through Manual Import does not: Manual Import always counts as a new download, so those files get tagged even though nothing was downloaded.
+:::caution
+**For new downloads only** is keyed to how a file enters the library, not whether it is actually new. Pointing Lidarr at an existing collection and letting the library scan match it leaves those files untagged. Bringing the same collection in through Manual Import does not: Manual Import always counts as a new download, so those files get tagged even though nothing was downloaded.
+:::
 
-!!! danger
-    **Writing tags has no hardlink protection.** Renaming a file that a torrent client is still seeding is safe with hardlinks (see the warning under [Track Naming](#track-naming) above), because renaming just relinks a path. Writing tags is different: it rewrites the file's actual content in place, which changes the data at every hardlink to that file, including the copy your torrent client is still seeding. If **Tag Audio Files with Metadata** is enabled and a download is still seeding, retagging it can corrupt the seeding copy the same way editing it directly would.
+:::danger
+**Writing tags has no hardlink protection.** Renaming a file that a torrent client is still seeding is safe with hardlinks (see the warning under [Track Naming](#track-naming) above), because renaming just relinks a path. Writing tags is different: it rewrites the file's actual content in place, which changes the data at every hardlink to that file, including the copy your torrent client is still seeding. If **Tag Audio Files with Metadata** is enabled and a download is still seeding, retagging it can corrupt the seeding copy the same way editing it directly would.
+:::
 
 See [Audio Tags Reference](lidarr-tag-reference.md) for the complete list of fields Lidarr writes and where each one is stored per file format.
 
@@ -530,8 +547,9 @@ Logging settings live under **Settings → General → Logging**.
 | **Log Level** | Debug | `Info`, `Debug`, or `Trace`. Debug and Trace produce substantially more output; use them for diagnosing a specific problem, not as a permanent setting. |
 | **(Advanced) Log Size Limit** | 1 MB | Maximum size of a single log file before Lidarr archives it and starts a new one, in MB (1 to 10). |
 
-!!! warning
-    Trace logging should only be enabled temporarily. Leaving it on generates large log files and can itself affect performance on slower systems.
+:::caution
+Trace logging should only be enabled temporarily. Leaving it on generates large log files and can itself affect performance on slower systems.
+:::
 
 See [System → Log Files](system.md#log-files) for where log files live on disk and how log rotation works.
 

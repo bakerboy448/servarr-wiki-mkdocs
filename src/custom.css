@@ -1,0 +1,15 @@
+/* Small logos and badges stay in the line of text. */
+.sl-markdown-content img:not(:where(.not-content *)) {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Keep variable names in one piece on phones. Wide tables scroll. */
+.sl-markdown-content td code {
+  overflow-wrap: normal;
+}
+
+/* Folder names are the labels of the inner groups: "installation". */
+.sidebar-content .group-label {
+  text-transform: capitalize;
+}

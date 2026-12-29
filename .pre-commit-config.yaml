@@ -63,18 +63,10 @@ repos:
 
   - repo: local
     hooks:
-      - id: mkdocs-build
-        name: mkdocs build
-        entry: mkdocs build --site-dir /tmp/mkdocs-site-precommit
-        language: python
-        additional_dependencies:
-          - cairosvg
-          - Pillow
-          - mkdocs-material==9.8.3
-          - mkdocs-awesome-pages-plugin==2.10.1
-          - mkdocs-git-revision-date-localized-plugin==1.8.0
-          - mkdocs-glightbox==0.5.3
-          - mkdocs-minify-plugin==0.8.0
+      - id: site-build
+        name: build the site and check its links
+        entry: bash -c 'npm run build && npm run check-links'
+        language: system
         pass_filenames: false
         always_run: true
         stages: [pre-push]

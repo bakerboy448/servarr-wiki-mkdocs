@@ -13,10 +13,11 @@ tags:
 
 <div id="debian--ubuntu"></div>
 
-## Debian / Ubuntu
+## Debian / Ubuntu {#debian-ubuntu}
 
-!!! info
-    Note: Raspberry Pi OS and Raspbian are both flavors of Debian
+:::note
+Note: Raspberry Pi OS and Raspbian are both flavors of Debian
+:::
 
 ### Easy Install
 
@@ -31,19 +32,21 @@ curl -o install-sonarr.sh https://raw.githubusercontent.com/Sonarr/Sonarr/develo
 sudo bash install-sonarr.sh
 ```
 
-!!! info
-    Sonarr uses a bundled version of ffprobe for media file analysis and does not require ffprobe or ffmpeg to be installed on the system. If Sonarr says ffprobe is not found this can typically be fixed with a reinstall.
+:::note
+Sonarr uses a bundled version of ffprobe for media file analysis and does not require ffprobe or ffmpeg to be installed on the system. If Sonarr says ffprobe is not found this can typically be fixed with a reinstall.
+:::
 
 <div id="debian--ubuntu-hands-on-install"></div>
 
-### Debian / Ubuntu Hands on Install
+### Debian / Ubuntu Hands on Install {#debian-ubuntu-hands-on-install}
 
 You'll need to install the binaries using the below commands.
 
-!!! success
-    The steps below will download the stable version (`main` release branch) of Sonarr and install it into `/opt`
-    Sonarr will run under the user `sonarr` and group `media`; `media` is the commonly suggested group to run the \*Arrs, download clients, and media server under.
-    Sonarr's configuration files will be stored in `/var/lib/sonarr`
+:::tip[Success]
+The steps below will download the stable version (`main` release branch) of Sonarr and install it into `/opt`
+Sonarr will run under the user `sonarr` and group `media`; `media` is the commonly suggested group to run the \*Arrs, download clients, and media server under.
+Sonarr's configuration files will be stored in `/var/lib/sonarr`
+:::
 
 - Ensure you have the required prerequisite packages:
 
@@ -51,17 +54,19 @@ You'll need to install the binaries using the below commands.
 sudo apt install curl sqlite3 wget
 ```
 
-!!! danger
-    **Installation Prerequisites**
-    The below instructions are based on the following prerequisites. Change the instructions as needed to suit your specific needs if necessary.
-    \* The user `sonarr` is created
-    \* The user `sonarr` is part of the group `media`
-    \* Your download clients and media server run as and are a part of the group `media`
-    \* Your paths used by your download clients and media server are accessible (read/write) to the group `media`
-    \* You created the directory `/var/lib/sonarr` and ensured the user `sonarr` has read/write permissions for it
+:::danger
+**Installation Prerequisites**
+The below instructions are based on the following prerequisites. Change the instructions as needed to suit your specific needs if necessary.
+\* The user `sonarr` is created
+\* The user `sonarr` is part of the group `media`
+\* Your download clients and media server run as and are a part of the group `media`
+\* Your paths used by your download clients and media server are accessible (read/write) to the group `media`
+\* You created the directory `/var/lib/sonarr` and ensured the user `sonarr` has read/write permissions for it
+:::
 
-!!! success
-    By continuing below, you acknowledge that you have read and met the above requirements.
+:::tip[Success]
+By continuing below, you acknowledge that you have read and met the above requirements.
+:::
 
 - Download the correct binaries for your architecture.
     - You can determine your architecture with `dpkg --print-architecture`
@@ -85,8 +90,9 @@ tar -xvzf Sonarr*.linux*.tar.gz
 sudo mv Sonarr /opt/
 ```
 
-!!! danger
-    Note: This assumes you will run as the user `sonarr` and group `media`. You may change this to fit your usecase. It's important to choose these correctly to avoid permission issues with your media files. We suggest you keep at least the group name identical between your download client(s) and Sonarr.
+:::danger
+Note: This assumes you will run as the user `sonarr` and group `media`. You may change this to fit your usecase. It's important to choose these correctly to avoid permission issues with your media files. We suggest you keep at least the group name identical between your download client(s) and Sonarr.
+:::
 
 - Ensure ownership of the binary directory.
 
@@ -96,8 +102,9 @@ sudo chown sonarr:media -R /opt/Sonarr
 
 - Configure systemd so Sonarr can autostart at boot.
 
-!!! danger
-    The below systemd creation script will use a data directory of `/var/lib/sonarr`. Ensure it exists or modify it as needed. For the default data directory of `/home/$USER/.config/Sonarr` simply remove the `-data` argument. Note: that `$USER` is the User Sonarr runs as and is defined below.
+:::danger
+The below systemd creation script will use a data directory of `/var/lib/sonarr`. Ensure it exists or modify it as needed. For the default data directory of `/home/$USER/.config/Sonarr` simply remove the `-data` argument. Note: that `$USER` is the User Sonarr runs as and is defined below.
+:::
 
 ```shell
 cat << EOF | sudo tee /etc/systemd/system/sonarr.service > /dev/null
@@ -149,8 +156,9 @@ sudo journalctl --since today -u sonarr
 ### Uninstall
 
 To uninstall and purge:
-!!! danger
-    Warning: This will destroy your application data.
+:::danger
+Warning: This will destroy your application data.
+:::
 
 ```bash
 sudo systemctl stop sonarr

@@ -11,7 +11,7 @@ tags:
   - advanced tips
 ---
 
-# Lidarr Tips and Tricks
+<div id="lidarr-tips-and-tricks"></div>
 
 Recipes and workarounds for things that come up often enough to be worth documenting, but don't fit the install / troubleshoot / FAQ shape. Most of this is library-management content: filling in gaps in metadata, bulk-editing the library, and backup/restore hygiene.
 
@@ -33,8 +33,9 @@ Keep two locations separate:
 
 On import, Lidarr moves (or hardlinks) files from `downloads/` into `music/`. The copy in `downloads/` stays owned by the download client. The copy in `music/` is what Lidarr manages.
 
-!!! info
-    For hardlinks to work — which avoids any extra disk space during import — both paths must be on the same physical filesystem. If `downloads/` and `music/` are on different drives or volumes, Lidarr will copy instead of hardlink. See [Concepts → Hardlinks and completed downloads](concepts.md#hardlinks-and-completed-downloads).
+:::note
+For hardlinks to work — which avoids any extra disk space during import — both paths must be on the same physical filesystem. If `downloads/` and `music/` are on different drives or volumes, Lidarr will copy instead of hardlink. See [Concepts → Hardlinks and completed downloads](concepts.md#hardlinks-and-completed-downloads).
+:::
 
 ### Multiple download clients
 
@@ -50,11 +51,13 @@ If you're running more than one download client — say, a Usenet client alongsi
 
 In **Settings → Download Clients**, set each client's **Category** to a unique value (for example, `lidarr`) and make sure the download client itself uses the same category name. Lidarr only watches items in the configured category — anything outside it's invisible. This keeps clients from stepping on each other and prevents apps that share a client from grabbing each other's downloads.
 
-!!! info
-    Radarr, Sonarr, and Lidarr can share the same download client as long as each application uses a different category. Never point two applications at the same category — they will fight over each other's downloads.
+:::note
+Radarr, Sonarr, and Lidarr can share the same download client as long as each application uses a different category. Never point two applications at the same category — they will fight over each other's downloads.
+:::
 
-!!! info
-    **Why `downloads/` instead of TRaSH's flat layout?** TRaSH Guides places `torrents/` and `usenet/` as peer directories next to `media/` at the top level. This layout groups them under a single `downloads/` parent instead. The reason is that Lidarr's ecosystem tends to involve more download sources than just torrents and Usenet — slskd, deemix, manual imports, and others are all common additions. Grouping them keeps the top level clean as that list grows. The TRaSH principle that actually matters — keeping everything under one filesystem root so hardlinks work — hasn't changed. See [this r/Lidarr post](https://www.reddit.com/r/Lidarr/comments/1sm8jb8/path_structure_for_multiple_download_clients_in/) for a fuller breakdown.
+:::note
+**Why `downloads/` instead of TRaSH's flat layout?** TRaSH Guides places `torrents/` and `usenet/` as peer directories next to `media/` at the top level. This layout groups them under a single `downloads/` parent instead. The reason is that Lidarr's ecosystem tends to involve more download sources than just torrents and Usenet — slskd, deemix, manual imports, and others are all common additions. Grouping them keeps the top level clean as that list grows. The TRaSH principle that actually matters — keeping everything under one filesystem root so hardlinks work — hasn't changed. See [this r/Lidarr post](https://www.reddit.com/r/Lidarr/comments/1sm8jb8/path_structure_for_multiple_download_clients_in/) for a fuller breakdown.
+:::
 
 ### Remote path mapping
 
@@ -77,8 +80,9 @@ If an artist is showing no image or a wrong image:
 2. Wait for the metadata refresh to propagate. Lidarr's copy of metadata refreshes hourly from the Servarr metadata server; the metadata server's own cache of fanart.tv / TheAudioDB results has its own propagation window measured in hours, sometimes longer.
 3. Trigger an artist refresh in Lidarr once you believe upstream has updated (Artist page → **Refresh & Scan**, or on the Library page select the artists and click **Update Selected**).
 
-!!! info
-    Lidarr has no "upload an image locally" option. Everything it displays has to exist upstream at fanart.tv or TheAudioDB — uploading art to MusicBrainz's Cover Art Archive won't fix a missing artist image, since that only feeds album cover art (see [Missing album images](#missing-album-images) below).
+:::note
+Lidarr has no "upload an image locally" option. Everything it displays has to exist upstream at fanart.tv or TheAudioDB — uploading art to MusicBrainz's Cover Art Archive won't fix a missing artist image, since that only feeds album cover art (see [Missing album images](#missing-album-images) below).
+:::
 
 ### Missing album images
 
@@ -172,8 +176,9 @@ If the rename has already happened and the next disk scan has not yet run, you c
 
 After a successful manual import, Lidarr creates new track file records at the current path and the tracks are no longer considered missing.
 
-!!! info
-    **If you have a large library and renamed many folders outside Lidarr**, running a full disk scan before manual import may be faster than importing folder by folder. Go to **System → Tasks** and trigger **Rescan Folders**, or click **Update All** on the Library page to refresh and rescan all artists. Lidarr will discard the stale records and then re-match any files it finds at the new paths that still conform to the expected folder structure.
+:::note
+**If you have a large library and renamed many folders outside Lidarr**, running a full disk scan before manual import may be faster than importing folder by folder. Go to **System → Tasks** and trigger **Rescan Folders**, or click **Update All** on the Library page to refresh and rescan all artists. Lidarr will discard the stale records and then re-match any files it finds at the new paths that still conform to the expected folder structure.
+:::
 
 ## Custom Formats
 
@@ -322,8 +327,9 @@ After creating the formats, assign scores in **Settings → Profiles → [your p
 
 Set **Minimum Custom Format Score** to `1` in the profile. This means a release must match at least one of CD, Lossless, WEB, or Preferred Groups before Lidarr will grab it — Lidarr skips releases with no recognised source tag entirely.
 
-!!! info
-    Scoring is subjective and depends on your indexers and sources. Treat these values as a starting point, not a prescription.
+:::note
+Scoring is subjective and depends on your indexers and sources. Treat these values as a starting point, not a prescription.
+:::
 
 ## Testing release title parsing
 
@@ -363,8 +369,9 @@ Filesystem backup is the right choice if you want to use existing backup tooling
 
 ### Restoring
 
-!!! warning
-    **Cross-OS restores aren't supported.** Windows ↔ Linux and Windows ↔ macOS won't work because the path separators differ. Linux ↔ macOS may work since both use `/`, but isn't officially supported. If you need to move between OSes, expect to edit every path in the database by hand.
+:::caution
+**Cross-OS restores aren't supported.** Windows ↔ Linux and Windows ↔ macOS won't work because the path separators differ. Linux ↔ macOS may work since both use `/`, but isn't officially supported. If you need to move between OSes, expect to edit every path in the database by hand.
+:::
 
 **From a built-in zip backup:**
 
@@ -386,8 +393,9 @@ As long as the root folder paths in the backup are still valid on the destinatio
 
 ### Restore on Synology NAS
 
-!!! warning
-    CAUTION: this procedure requires root SSH access and is unnecessary on most systems. Use it only if the standard filesystem restore fails due to Synology's package-user permissions model.
+:::caution
+CAUTION: this procedure requires root SSH access and is unnecessary on most systems. Use it only if the standard filesystem restore fails due to Synology's package-user permissions model.
+:::
 
 1. Install Lidarr via the SPK package if it isn't installed.
 2. Find the AppData directory — `/usr/local/Lidarr/var/.config/Lidarr/` by default.
@@ -408,8 +416,9 @@ As long as the root folder paths in the backup are still valid on the destinatio
     chmod -R u=rwX,go=rX *
     ```
 
-    !!! info
-        On some SynoCommunity versions the user is `sc-Lidarr` rather than `Lidarr` — `chown -R sc-Lidarr:Lidarr *`. Check who owns the existing files before the restore if you aren't sure.
+    :::note
+    On some SynoCommunity versions the user is `sc-Lidarr` rather than `Lidarr` — `chown -R sc-Lidarr:Lidarr *`. Check who owns the existing files before the restore if you aren't sure.
+    :::
 
 7. Start Lidarr.
 

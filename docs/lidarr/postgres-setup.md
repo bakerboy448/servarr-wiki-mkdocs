@@ -10,11 +10,13 @@ tags:
 
 ## Lidarr and Postgres
 
-!!! info
-    Lidarr v1.1.2.2890 or newer required.
+:::note
+Lidarr v1.1.2.2890 or newer required.
+:::
 
-!!! danger
-    Lidarr doesn't back up Postgres databases. Set up and maintain your own backups.
+:::danger
+Lidarr doesn't back up Postgres databases. Set up and maintain your own backups.
+:::
 
 Lidarr uses [Npgsql](https://www.npgsql.org/) 9.x, which targets all [currently supported PostgreSQL versions](https://www.postgresql.org/support/versioning/) (PostgreSQL 14 through 18). PostgreSQL 13 reached end-of-life in November 2025 and isn't recommended.
 
@@ -22,8 +24,9 @@ Lidarr uses [Npgsql](https://www.npgsql.org/) 9.x, which targets all [currently 
 
 First, you need a Postgres instance. This guide covers the `postgres:17` Docker image.
 
-!!! danger
-    Don't use the `latest` tag. It will upgrade your database engine on container recreate and can break compatibility.
+:::danger
+Don't use the `latest` tag. It will upgrade your database engine on container recreate and can break compatibility.
+:::
 
 ```shell
 docker create --name=postgres17 \
@@ -42,8 +45,9 @@ Lidarr needs two databases. The default names are:
 - `lidarr-main`: stores all configuration and history
 - `lidarr-log`: stores events that produce a log entry
 
-!!! warning
-    Lidarr won't create the databases for you. Create them before starting Lidarr.
+:::caution
+Lidarr won't create the databases for you. Create them before starting Lidarr.
+:::
 
 Create the databases using your preferred tool, for example [pgAdmin](https://www.pgadmin.org/) or [Adminer](https://www.adminer.org/).
 
@@ -71,19 +75,22 @@ Only **after creating** both databases, start Lidarr to initialize the schema.
 
 ## Migrating data
 
-!!! info
-    If you don't want to migrate an existing SQLite database to Postgres, you're done.
+:::note
+If you don't want to migrate an existing SQLite database to Postgres, you're done.
+:::
 
-!!! warning
-    Lidarr doesn't officially support SQLite-to-Postgres migration. The community script below works for many users on Postgres 14–17, but isn't guaranteed to work on Postgres 18 or later. For Postgres 18+, start with a fresh database.
+:::caution
+Lidarr doesn't officially support SQLite-to-Postgres migration. The community script below works for many users on Postgres 14–17, but isn't guaranteed to work on Postgres 18 or later. For Postgres 18+, start with a fresh database.
+:::
 
 To migrate data, use [PGLoader](https://github.com/dimitri/pgloader). Two gotchas:
 
 - By default, identifiers are case-insensitive. Use `--with "quote identifiers"` to make them case-sensitive.
 - The version packaged in Debian and Ubuntu apt repos is too old for Postgres 14+. Use the [Roxedus pgloader binary](https://github.com/Roxedus/Pgloader-bin), which includes updated dependencies.
 
-!!! danger
-    Don't drop any tables in the Postgres instance.
+:::danger
+Don't drop any tables in the Postgres instance.
+:::
 
 Before migrating, run Lidarr against the created Postgres databases **at least once** so the schema exists, then stop Lidarr and follow these steps:
 
@@ -109,8 +116,9 @@ Before migrating, run Lidarr against the created Postgres databases **at least o
     docker run --rm -v /absolute/path/to/lidarr.db:/lidarr.db:ro --network=host ghcr.io/roxedus/pgloader --with "quote identifiers" --with "data only" /lidarr.db "postgresql://qstick:qstick@localhost/lidarr-main"
     ```
 
-    !!! warning
-        If pgloader errors on a large database, add `--with "prefetch rows = 100" --with "batch size = 1MB"` to the command.
+    :::caution
+    If pgloader errors on a large database, add `--with "prefetch rows = 100" --with "batch size = 1MB"` to the command.
+    :::
 
 5. If you see sequence errors after migration, run the following to reset all sequences:
 
@@ -161,8 +169,9 @@ Before migrating, run Lidarr against the created Postgres databases **at least o
 
 ## Backing up and restoring Postgres
 
-!!! danger
-    Lidarr's built-in backup covers only the application config (`config.xml`) and, when using SQLite, the database files. It does not back up a Postgres database. Restoring a Lidarr backup will not restore your Postgres data.
+:::danger
+Lidarr's built-in backup covers only the application config (`config.xml`) and, when using SQLite, the database files. It does not back up a Postgres database. Restoring a Lidarr backup will not restore your Postgres data.
+:::
 
 Use `pg_dump` to back up each database separately. The examples below use the `postgres:17` Docker container from the setup above. Adjust the container name, user, and database names to match your environment.
 
@@ -216,8 +225,9 @@ The `-F c` flag uses the custom format, which is compressed and supports selecti
 
 ### Automating backups
 
-!!! warning
-    Keep several days of rolling backups. A single backup file that gets overwritten daily gives you no recovery point if the database was already corrupted before the last dump ran.
+:::caution
+Keep several days of rolling backups. A single backup file that gets overwritten daily gives you no recovery point if the database was already corrupted before the last dump ran.
+:::
 
 Store dumps in a location that is included in your normal system or offsite backup.
 
@@ -233,8 +243,9 @@ Add a second entry for the log database if you want to preserve it as well.
 
 #### Windows
 
-!!! warning
-    The scripts below are provided for convenience and reference only. They are not supported by the Servarr team. Review them before running and adapt them to your environment.
+:::caution
+The scripts below are provided for convenience and reference only. They are not supported by the Servarr team. Review them before running and adapt them to your environment.
+:::
 
 The following PowerShell script creates a scheduled task that backs up both databases daily and removes dumps older than the retention period. Run it once as Administrator. Re-run it with updated parameters to change the schedule or connection details.
 
@@ -383,5 +394,6 @@ By default, dumps are written to `%ProgramData%\Lidarr\Backups\postgres`, alongs
 .\New-LidarrBackupTask.ps1 -PgPassword "yourpassword" -BackupDir "D:\backups\servarr\postgres"
 ```
 
-!!! warning
-    The password is stored in plain text inside the generated script. Restrict access to `%ProgramData%\Lidarr\` to administrator accounts only.
+:::caution
+The password is stored in plain text inside the generated script. Restrict access to `%ProgramData%\Lidarr\` to administrator accounts only.
+:::

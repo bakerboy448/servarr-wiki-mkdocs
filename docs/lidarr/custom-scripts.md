@@ -11,7 +11,7 @@ tags:
   - api
 ---
 
-# Lidarr Custom Scripts
+<div id="lidarr-custom-scripts"></div>
 
 Lidarr can execute a custom script when it imports, renames, or retags an album, or when other events occur. Add scripts via **Settings → Connect → Custom Script**.
 
@@ -40,11 +40,13 @@ Enable **Debug** or **Trace** logging in **Settings → General → Logging** to
 
 Lidarr passes data to your script through environment variables. The variables available depend on the event type, indicated by `lidarr_eventtype`.
 
-!!! warning
-    **Variable names are lowercase.** The Lidarr source code defines these variables in Title_Case (for example, `Lidarr_EventType`), but Lidarr builds the environment variable list with .NET's `StringDictionary`, which lowercases every key before passing it to your script. The actual names your script receives are all lowercase, as shown in the tables below. Environment variable names are case-sensitive on Linux and macOS, so scripts on those platforms must use the lowercase form. Windows treats environment variable names as case-insensitive, but using the lowercase form keeps scripts portable across platforms.
+:::caution
+**Variable names are lowercase.** The Lidarr source code defines these variables in Title_Case (for example, `Lidarr_EventType`), but Lidarr builds the environment variable list with .NET's `StringDictionary`, which lowercases every key before passing it to your script. The actual names your script receives are all lowercase, as shown in the tables below. Environment variable names are case-sensitive on Linux and macOS, so scripts on those platforms must use the lowercase form. Windows treats environment variable names as case-insensitive, but using the lowercase form keeps scripts portable across platforms.
+:::
 
-!!! warning
-    **On Download Failure and On Import Failure never fire for Custom Script.** Both checkboxes appear in **Settings → Connect** for every notification type, including Custom Script, but they're permanently disabled there. Custom Script doesn't implement these two events at all, unlike Discord, Slack, Webhook, and most others. If you need a script to run on a failed download or a failed import, there's no event hook for it today; route those through a notification type that does support it (for example, a Webhook or Discord connection) instead.
+:::caution
+**On Download Failure and On Import Failure never fire for Custom Script.** Both checkboxes appear in **Settings → Connect** for every notification type, including Custom Script, but they're permanently disabled there. Custom Script doesn't implement these two events at all, unlike Discord, Slack, Webhook, and most others. If you need a script to run on a failed download or a failed import, there's no event hook for it today; route those through a notification type that does support it (for example, a Webhook or Discord connection) instead.
+:::
 
 ### Common variables (all events)
 
@@ -89,7 +91,7 @@ Fired when Lidarr sends a release to a download client.
 
 <div id="on-import--on-upgrade"></div>
 
-### On Import / On Upgrade
+### On Import / On Upgrade {#on-import-on-upgrade}
 
 Fired after Lidarr has successfully imported a downloaded album into the library. `lidarr_eventtype` is `AlbumDownload` for both initial imports and upgrades.
 
@@ -116,8 +118,9 @@ Fired after Lidarr has successfully imported a downloaded album into the library
 | `lidarr_deletedpaths` | Pipe-separated list of file paths deleted/replaced during upgrade |
 | `lidarr_deleteddateadded` | Pipe-separated list of date-added values for deleted files |
 
-!!! warning
-    **Manual Import only fires this event when "Replace Existing Files" is selected.** The dialog's Replace Existing Files option is passed straight through as the flag that gates this event, so a Manual Import set to Combine With Existing Files (the common case for a first-time import with nothing to replace) completes successfully but never fires On Release Import or On Upgrade. If a script needs to react to every import including plain Manual Imports, use [On Track Retag](#track-retag) instead, provided **Tag Audio Files with Metadata** is set to one of the **All files** options, since it fires whenever Lidarr rewrites a file's tags.
+:::caution
+**Manual Import only fires this event when "Replace Existing Files" is selected.** The dialog's Replace Existing Files option is passed straight through as the flag that gates this event, so a Manual Import set to Combine With Existing Files (the common case for a first-time import with nothing to replace) completes successfully but never fires On Release Import or On Upgrade. If a script needs to react to every import including plain Manual Imports, use [On Track Retag](#track-retag) instead, provided **Tag Audio Files with Metadata** is set to one of the **All files** options, since it fires whenever Lidarr rewrites a file's tags.
+:::
 
 ### Rename
 
@@ -334,8 +337,9 @@ curl -s -X POST "$WEBHOOK_URL" \
 
 Replace `YOUR_WEBHOOK_URL` with your Discord webhook URL. In Discord, open channel settings → Integrations → Webhooks to create one.
 
-!!! info
-    The message string above doesn't escape special characters. If your artist or album names can contain double-quotes or backslashes, use `jq` to build the JSON payload instead of constructing it manually.
+:::note
+The message string above doesn't escape special characters. If your artist or album names can contain double-quotes or backslashes, use `jq` to build the JSON payload instead of constructing it manually.
+:::
 
 ### Discord webhook on import (PowerShell)
 
@@ -374,8 +378,9 @@ curl -s -X GET \
 
 To find your section ID, open `http://your-plex-server:32400/library/sections?X-Plex-Token=YOUR_TOKEN` in a browser and look for the music library. Find your Plex token in Plex Web → Settings → Troubleshooting → Get an Online Media Token.
 
-!!! info
-    If Plex and Lidarr run in separate Docker containers, `localhost` won't reach the Plex container. Use the Plex container's name or IP on the shared Docker network instead.
+:::note
+If Plex and Lidarr run in separate Docker containers, `localhost` won't reach the Plex container. Use the Plex container's name or IP on the shared Docker network instead.
+:::
 
 ### Notify on health issues (shell)
 
@@ -418,8 +423,9 @@ DIR=$(dirname "$lidarr_trackfile_path")
 beet --config="$BEETS_CONFIG" import --quiet "$DIR"
 ```
 
-!!! warning
-    This registers on **On Track Retag** only, which requires **Tag Audio Files with Metadata** to be set to something other than **Never** in Settings → Metadata. That's the opposite of [Beets Integration](beets-integration.md)'s import-script pattern, which assumes Lidarr's own tag writing is disabled.
+:::caution
+This registers on **On Track Retag** only, which requires **Tag Audio Files with Metadata** to be set to something other than **Never** in Settings → Metadata. That's the opposite of [Beets Integration](beets-integration.md)'s import-script pattern, which assumes Lidarr's own tag writing is disabled.
+:::
 
 ## External resources
 

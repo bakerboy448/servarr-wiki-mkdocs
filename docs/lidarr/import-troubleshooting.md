@@ -11,8 +11,9 @@ tags:
 
 # Import Troubleshooting
 
-!!! info
-    The download finished, but Lidarr won't import it. This page covers the match-quality rules Lidarr applies to imports, why Lidarr can still reject an otherwise-valid file, when you need to intervene manually, and how to use manual import to force an outcome when the matcher can't.
+:::note
+The download finished, but Lidarr won't import it. This page covers the match-quality rules Lidarr applies to imports, why Lidarr can still reject an otherwise-valid file, when you need to intervene manually, and how to use manual import to force an outcome when the matcher can't.
+:::
 
 If you haven't imported anything yet and are setting up a fresh library, start with [Importing an Existing Library](importing-existing-library.md) instead. This page is for diagnosing imports that don't autocomplete, not for first-time setup.
 
@@ -43,8 +44,9 @@ For **importing existing library files** (when you point Lidarr at a root folder
 
 Standalone track imports outside the album context use a **60% similarity** threshold (distance ≤ 0.40).
 
-!!! info
-    These aren't configuration values — they're constants in the Lidarr source code. See [Where this lives in the source](#where-this-lives-in-the-source) below.
+:::note
+These aren't configuration values — they're constants in the Lidarr source code. See [Where this lives in the source](#where-this-lives-in-the-source) below.
+:::
 
 ### What goes into the distance score
 
@@ -164,8 +166,9 @@ Lidarr's automatic import matcher picks the MusicBrainz release (pressing) that 
 
 **Option 3 — Switch the active release on the album page.** Each album in Lidarr has a currently active release. You can change it by going to the album page, clicking **Edit**, and selecting a different release from the dropdown. After saving, a new import triggered from Activity → Queue or a manual import will match against that release.
 
-!!! info
-    None of these options work retroactively on files Lidarr has already imported and is tracking. For already-imported files, use manual import to re-import with a different pressing selection, which overwrites the attached release in the database.
+:::note
+None of these options work retroactively on files Lidarr has already imported and is tracking. For already-imported files, use manual import to re-import with a different pressing selection, which overwrites the attached release in the database.
+:::
 
 For background on why format preference isn't automatic and the open feature request on this, see [FAQ → Can Lidarr prefer a specific pressing or format during import?](faq.md#can-lidarr-prefer-a-specific-pressing-or-format-during-import).
 

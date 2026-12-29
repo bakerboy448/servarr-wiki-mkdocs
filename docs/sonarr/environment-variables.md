@@ -10,7 +10,7 @@ tags:
   - environment-variables
 ---
 
-# Sonarr Environment Variables
+<div id="sonarr-environment-variables"></div>
 
 Sonarr has the ability to use environment variables to override entries in config.xml. The pattern for variable naming is predictable and can be used to set any config entry. Environment variables are comprised of 3 parts, delimited by two underscores:
 
@@ -84,14 +84,16 @@ The config namespaces are shared between all Servarr apps and correspond to the 
 | `UpdateScriptPath`       | `UPDATE`   | `SCRIPTPATH`         | `SONARR__UPDATE__SCRIPTPATH`      |
 | `Branch`                 | `UPDATE`   | `BRANCH`             | `SONARR__UPDATE__BRANCH`          |
 
-!!! info
-    These variables were added in Sonarr v5.0.0.2569 (pre-release). Sonarr v4 ignores them:
+:::note
+These variables were added in Sonarr v5.0.0.2569 (pre-release). Sonarr v4 ignores them:
 
-    - `OIDCAUTHORITY`, `OIDCCLIENTID`, `OIDCCLIENTSECRET`, `OIDCUSERIDENTIFIER`, and `OIDCSCOPES` configure OpenID Connect sign-in.
-    - `INITIALUSERNAME` and `INITIALPASSWORD` set the first user when Sonarr creates it on a fresh install with Forms authentication. When the password is blank, Sonarr generates one and writes it to the log.
-    - `RESETTOKEN` sets a password reset token. Remove it once you no longer need it; see [Password Reset Token](system.md#password-reset-token).
-    - `PROFILERENABLED` and `PROFILERPOSITION` control the built-in profiler overlay.
-    - `MAINDBCONNECTIONSTRING`, `LOGDBCONNECTIONSTRING`, and `SSLKEYPATH` were also added in Sonarr v5.0.0.2569 (pre-release).
+- `OIDCAUTHORITY`, `OIDCCLIENTID`, `OIDCCLIENTSECRET`, `OIDCUSERIDENTIFIER`, and `OIDCSCOPES` configure OpenID Connect sign-in.
+- `INITIALUSERNAME` and `INITIALPASSWORD` set the first user when Sonarr creates it on a fresh install with Forms authentication. When the password is blank, Sonarr generates one and writes it to the log.
+- `RESETTOKEN` sets a password reset token. Remove it once you no longer need it; see [Password Reset Token](system.md#password-reset-token).
+- `PROFILERENABLED` and `PROFILERPOSITION` control the built-in profiler overlay.
+- `MAINDBCONNECTIONSTRING`, `LOGDBCONNECTIONSTRING`, and `SSLKEYPATH` were also added in Sonarr v5.0.0.2569 (pre-release).
+
+:::
 
 ## Usage Examples
 

@@ -12,8 +12,9 @@ tags:
 
 # Table of Contents
 
-!!! warning
-    This page is a work in progress and requires additional effort.
+:::caution
+This page is a work in progress and requires additional effort.
+:::
 
 This page is the disambiguation page for all `supported` wiki links (i.e. typically "more info" in the UI).
 
@@ -82,21 +83,24 @@ This page is the disambiguation page for all `supported` wiki links (i.e. typica
     - [Refer to the Settings Page](settings.md#indexer-settings)
 - <span id="iptorrents"></span>IP Torrents
     - Private Tracker
-    !!! info
-        IP Torrents' native implementation does not support Search. Use it via Prowlarr or Jackett as torznab instead
+    :::note
+    IP Torrents' native implementation does not support Search. Use it via Prowlarr or Jackett as torznab instead
+    :::
     - [Refer to the Settings Page](settings.md#indexer-settings)
 - <span id="nyaa"></span>Nyaa
     - Torrent Tracker for Japanese Media (Anime) exclusively.
-    !!! info
-        Nyaa frowns upon automation and frequently will ban your IP.
+    :::note
+    Nyaa frowns upon automation and frequently will ban your IP.
+    :::
     - [Refer to the Settings Page](settings.md#indexer-settings)
 - <span id="passthepopcorn"></span>Pass The Popcorn (PTP)
     - Private Tracker
     - [Refer to the Settings Page](settings.md#indexer-settings)
 - <span id="torrentrssindexer"></span>Torrent RSS Feed
     - Generic torrent RSS feed parser.
-    !!! info
-        The RSS feed must contain a `pubdate`. The release size is recommended as well.
+    :::note
+    The RSS feed must contain a `pubdate`. The release size is recommended as well.
+    :::
     - [Refer to the Settings Page](settings.md#indexer-settings)
 - <span id="torrentpotato"></span>TorrentPotato
     - A legacy Couchpotato pre-Torznab format.
@@ -106,10 +110,11 @@ This page is the disambiguation page for all `supported` wiki links (i.e. typica
     - This is primarily only supported by [Prowlarr](../prowlarr.md) and [Jackett](https://github.com/Jackett/Jackett)
     - [Refer to the Settings Page](settings.md#indexer-settings)
 
-!!! warning
-    Many torrent trackers thrive on the community and may have rules in place that mandate site visits, karma, votes, comments, etc.
-    Please review your tracker rules and etiquette, keep your community alive.
-    We're not responsible if your account is banned for disobeying rules or accruing Hit and Runs (HnRs)/low-ratio.
+:::caution
+Many torrent trackers thrive on the community and may have rules in place that mandate site visits, karma, votes, comments, etc.
+Please review your tracker rules and etiquette, keep your community alive.
+We're not responsible if your account is banned for disobeying rules or accruing Hit and Runs (HnRs)/low-ratio.
+:::
 
 <div id="notification"></div>
 
@@ -123,8 +128,9 @@ This page is the disambiguation page for all `supported` wiki links (i.e. typica
 - <span id="email"></span>Email
     - Simply send yourself or somebody you want to annoy with email. If you're using Gmail, turn on 2-Step Verification and use an App Password.
 
-!!! info
-    You can use a "pretty address" like `SomePrettyName <email@example.org>`
+:::note
+You can use a "pretty address" like `SomePrettyName <email@example.org>`
+:::
 
 - <span id="mediabrowser"></span>Emby / Jellyfin
 - <span id="gotify"></span>Gotify

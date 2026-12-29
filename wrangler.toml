@@ -1,7 +1,7 @@
-# Cloudflare Pages project skeleton for the MkDocs static site.
+# Cloudflare Pages project skeleton for the static site.
 # See CONTRIBUTING.md → "Cloudflare Pages deployment" for setup.
 #
-# This file is intentionally minimal. Build happens in CI (or `mkdocs build`);
+# This file is intentionally minimal. Build happens in CI (or `npm run build`);
 # Wrangler only needs the project name + output directory for `pages deploy`.
 
 name = "servarr-wiki-mkdocs"

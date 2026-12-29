@@ -117,16 +117,19 @@ Also, note that for each individual settings page, there are some options at the
 
 # Media Management
 
-!!! info
-    Some of these settings are only visible through `Show Advanced Settings` which is on the top bar under the search bar
+:::note
+Some of these settings are only visible through `Show Advanced Settings` which is on the top bar under the search bar
+:::
 
 ## Community Naming Suggestions
 
-!!! info
-    Below are some Community Naming Suggestions from [TRaSH's Guides](https://trash-guides.info/Sonarr/sonarr-recommended-naming-scheme/)
+:::note
+Below are some Community Naming Suggestions from [TRaSH's Guides](https://trash-guides.info/Sonarr/sonarr-recommended-naming-scheme/)
+:::
 
-!!! warning
-    Warning: Starting from v3.0.6.1431, Sonarr now supports recognizing Dolby Vision (DV) and High Dynamic Range (HDR) types. If you're using a lower version replace: `{[MediaInfo VideoDynamicRangeType]}` with `{[MediaInfoVideoDynamicRange]}`
+:::caution
+Warning: Starting from v3.0.6.1431, Sonarr now supports recognizing Dolby Vision (DV) and High Dynamic Range (HDR) types. If you're using a lower version replace: `{[MediaInfo VideoDynamicRangeType]}` with `{[MediaInfoVideoDynamicRange]}`
+:::
 
 - Standard Series: `{Series TitleYear} - S{season:00}E{episode:00} - {Episode CleanTitle} [{Custom Formats}{Quality Full}]{[MediaInfo VideoDynamicRangeType]}{[Mediainfo AudioCodec}{ Mediainfo AudioChannels]}{MediaInfo AudioLanguages}{[MediaInfo VideoCodec]}{-Release Group}`
 
@@ -243,20 +246,25 @@ Standard Episode Format - Set the naming convention for your Standard Series Typ
 - `{MediaInfo VideoDynamicRange}` = HDR
 - `{MediaInfo VideoDynamicRangeType}` = DV HDR10
 
-!!! info
-    `MediaInfo Full`, `AudioLanguages`, and `SubtitleLanguages` support a `:EN+DE` suffix allowing you to filter the languages included in the filename. Use `-DE` to exclude specific languages. Appending <kb>+</kb> (e.g.: `:EN+`) will output `[EN]`,`[EN+--]` or `[--]` depending on excluded languages. For example `{MediaInfo Full:EN+DE}`.
+:::note
+`MediaInfo Full`, `AudioLanguages`, and `SubtitleLanguages` support a `:EN+DE` suffix allowing you to filter the languages included in the filename. Use `-DE` to exclude specific languages. Appending <kb>+</kb> (e.g.: `:EN+`) will output `[EN]`,`[EN+--]` or `[--]` depending on excluded languages. For example `{MediaInfo Full:EN+DE}`.
+:::
 
-!!! info
-    `MediaInfo Video` and `MediaInfo Audio` are aliases of `MediaInfo VideoCodec` and `MediaInfo AudioCodec` respectively.
+:::note
+`MediaInfo Video` and `MediaInfo Audio` are aliases of `MediaInfo VideoCodec` and `MediaInfo AudioCodec` respectively.
+:::
 
-!!! info
-    `AudioLanguages` will not display a language for audio if only one language exists and it is EN (English). To get the desired behavior and as an example display German and English, use {MediaInfo AudioLanguagesAll:DE+EN} instead.
+:::note
+`AudioLanguages` will not display a language for audio if only one language exists and it is EN (English). To get the desired behavior and as an example display German and English, use {MediaInfo AudioLanguagesAll:DE+EN} instead.
+:::
 
-!!! info
-    `MediaInfo VideoDynamicRangeType` will give possible values of: DV, DV HDR10, HDR10, HDR10Plus, HLG, PQ, and HDR
+:::note
+`MediaInfo VideoDynamicRangeType` will give possible values of: DV, DV HDR10, HDR10, HDR10Plus, HLG, PQ, and HDR
+:::
 
-!!! info
-    Series title, episode title, and release group tokens accept a maximum length in bytes, including the ellipsis (`...`). `{Series Title:30}` truncates from the end and `{Series Title:-30}` truncates from the beginning.
+:::note
+Series title, episode title, and release group tokens accept a maximum length in bytes, including the ellipsis (`...`). `{Series Title:30}` truncates from the end and `{Series Title:-30}` truncates from the beginning.
+:::
 
 ### Other
 
@@ -265,22 +273,26 @@ Standard Episode Format - Set the naming convention for your Standard Series Typ
 - `{Custom Formats}` = iNTERNAL or NF
 - `{Custom Format:FormatName}` = AMZN
 
-!!! info
-    `{Release Hash}` outputs the scene release hash when the episode file's release includes one, and produces no output otherwise.
+:::note
+`{Release Hash}` outputs the scene release hash when the episode file's release includes one, and produces no output otherwise.
+:::
 
-!!! info
-    `{Custom Formats}` outputs every Custom Format that matched the release and has "Include Custom Format when Renaming" enabled, separated by spaces. Add an optional name filter to narrow it: `{Custom Formats:NameA,NameB}` includes only those formats, while `{Custom Formats:-NameA,NameB}` excludes them.
+:::note
+`{Custom Formats}` outputs every Custom Format that matched the release and has "Include Custom Format when Renaming" enabled, separated by spaces. Add an optional name filter to narrow it: `{Custom Formats:NameA,NameB}` includes only those formats, while `{Custom Formats:-NameA,NameB}` excludes them.
+:::
 
-!!! info
-    `{Custom Format:FormatName}` outputs a single Custom Format by name. `FormatName` is a placeholder — replace it with the exact name of the Custom Format you want, for example `{Custom Format:AMZN}`. It outputs nothing unless a Custom Format with that name exists, matched the release, and has "Include Custom Format when Renaming" enabled. Left as the literal `{Custom Format:FormatName}` it is not a usable token and produces no output.
+:::note
+`{Custom Format:FormatName}` outputs a single Custom Format by name. `FormatName` is a placeholder — replace it with the exact name of the Custom Format you want, for example `{Custom Format:AMZN}`. It outputs nothing unless a Custom Format with that name exists, matched the release, and has "Include Custom Format when Renaming" enabled. Left as the literal `{Custom Format:FormatName}` it is not a usable token and produces no output.
+:::
 
 ### Original
 
 - `{Original Title}` = Series.Title.S01E01.WEBDL.NF.1080P.x264-EVOLVE
 - `{Original Filename}` = Series.title.s01e01.WEBDL.NF.1080P.x264-EVOLVE
 
-!!! info
-    `Original Title` is the release name and it is what is suggested to be used.
+:::note
+`Original Title` is the release name and it is what is suggested to be used.
+:::
 
 >`Original Filename` is not recommended. It is the literal original filename and may be obfuscated `t1i0p3s7i8yu7ti`.
 
@@ -345,8 +357,9 @@ Name for the `Specials` (Season) folder
 
 - `Specials`
 
-!!! info
-    It's suggested to use `Specials`
+:::note
+It's suggested to use `Specials`
+:::
 
 ## Multi-Episode Style
 
@@ -357,8 +370,9 @@ Name for the `Specials` (Season) folder
 - `Range` = `S01E01-03`
 - `Prefixed Range` = `S01E01-E03`
 
-!!! info
-    It's suggested to use `Scene`
+:::note
+It's suggested to use `Scene`
+:::
 
 ## Folders
 
@@ -376,8 +390,9 @@ Name for the `Specials` (Season) folder
 - Use Hard links instead of Copy - Use Hard links when trying to copy files from torrents that are still being seeded
     - For more information on this click [TRaSH Guides hardlinks documentation](https://trash-guides.info/hardlinks)
 
-!!! warning
-    Rarely - but possibly - file locks may prevent renaming files that are being seeded. You may temporarily disable seeding and use Sonarr's rename function as a work around.
+:::caution
+Rarely - but possibly - file locks may prevent renaming files that are being seeded. You may temporarily disable seeding and use Sonarr's rename function as a work around.
+:::
 
 - Import Using Script - Execute a custom script to import rather than the native import functionality.
     - Import Script Path - Path to executable script.
@@ -393,12 +408,14 @@ Name for the `Specials` (Season) folder
     - Do Not Upgrade Automatically - Rank repacks and propers higher than non-repacks and non-propers. Do not treat new repacks and propers as upgrade to current releases.
     - Do Not Prefer - Effectively this ignores repacks and propers. You'll need to manage any preference for those with Custom Formats
 
-!!! info
-    `PROPER` - means there was a problem with the previous release. Downloads tagged as PROPER shows that the problems have been fixed in that release. This is done by a Group that did not release the original.
-    `REPACK` - means there was a problem with the previous release and is corrected by the original Group. Downloads tagged as REPACK shows that the problems have been fixed in that release. This is done by a Group that did release the original.
+:::note
+`PROPER` - means there was a problem with the previous release. Downloads tagged as PROPER shows that the problems have been fixed in that release. This is done by a Group that did not release the original.
+`REPACK` - means there was a problem with the previous release and is corrected by the original Group. Downloads tagged as REPACK shows that the problems have been fixed in that release. This is done by a Group that did release the original.
+:::
 
-!!! info
-    [Use Custom Formats words for automatic upgrades to propers/repacks](https://trash-guides.info/Sonarr/sonarr-setup-quality-profiles/#proper-and-repacks)
+:::note
+[Use Custom Formats words for automatic upgrades to propers/repacks](https://trash-guides.info/Sonarr/sonarr-setup-quality-profiles/#proper-and-repacks)
+:::
 
 - Analyse video files - Extract file information such as resolution, runtime and codec information from files. This requires Sonarr to read parts of the file which may cause high disk or network activity during scans.
 - Rescan Series Folder after Refresh - Rescan the series folder after refreshing the series
@@ -414,24 +431,28 @@ Name for the `Specials` (Season) folder
 - Recycling Bin - Episode files will go here when deleted instead of being permanently deleted
 - Recycling Bin Cleanup - This is how old a given file can be before it is deleted permanently. The default is 7 days. Set to 0 to disable automatic cleanup.
 
-!!! warning
-    Files in the recycle bin older than the selected number of days will be cleaned up automatically
+:::caution
+Files in the recycle bin older than the selected number of days will be cleaned up automatically
+:::
 
 ## Permissions
 
 - Set Permissions - Should `chmod` be run when files are imported/renamed?
     - chmod Folder - Octal, applied during import/rename to media folders and files (without execute bits)
 
-!!! info
-    The drop down box has a preset list of very commonly used permissions that can be used. However, you can manually enter a folder octal if you wish.
+:::note
+The drop down box has a preset list of very commonly used permissions that can be used. However, you can manually enter a folder octal if you wish.
+:::
 
-!!! warning
-    This only works if the user running `Sonarr` is the owner of the file. It's better to ensure the download client sets the permissions properly.
+:::caution
+This only works if the user running `Sonarr` is the owner of the file. It's better to ensure the download client sets the permissions properly.
+:::
 
 - chown Group - Group name or GID. Use GID for remote file systems
 
-!!! warning
-    This only works if the user running `Sonarr` is the owner of the file. It's better to ensure the download client sets the permissions properly.
+:::caution
+This only works if the user running `Sonarr` is the owner of the file. It's better to ensure the download client sets the permissions properly.
+:::
 
 ## Root Folders
 
@@ -443,10 +464,11 @@ Name for the `Specials` (Season) folder
 
 - Add Root Folder - This allows you to select a root path for a place to either place new imported downloads into this folder or to allow Sonarr to scan existing media.
 
-!!! warning
-    Non-Windows Users:
-    \* If you're using an NFS mount ensure `nolock` is enabled.
-    \* If you're using an SMB mount ensure `nobrl` is enabled.
+:::caution
+Non-Windows Users:
+\* If you're using an NFS mount ensure `nolock` is enabled.
+\* If you're using an SMB mount ensure `nobrl` is enabled.
+:::
 
 # Profiles
 
@@ -454,11 +476,13 @@ Name for the `Specials` (Season) folder
 
 - Set profiles for the quality of series you're looking to download.
 
-!!! info
-    When selecting an existing profile or adding an additional profile a new window will appear
+:::note
+When selecting an existing profile or adding an additional profile a new window will appear
+:::
 
-!!! info
-    Note: The quality which has a blue box is the quality at which any media with this profile will continue to be upgraded to.
+:::note
+Note: The quality which has a blue box is the quality at which any media with this profile will continue to be upgraded to.
+:::
 
 - Name - Select a **UNIQUE** name for the quality profile you are creating
 - Upgrades Allowed - When this option is checked and you tell Sonarr to download a`WEB 1080p` as it is the first release of a specific episode then later somebody is able to upload a `Bluray-1080p` Sonarr will automatically upgrade to the better quality ***if*** `Upgrade Until` has that quality selected
@@ -467,15 +491,17 @@ Name for the `Specials` (Season) folder
 - Upgrade Until Custom Format Score - Once this custom format score is reached Sonarr will no longer grab episode releases
 - Minimum Custom Format Score Increment - Minimum improvement in custom format score before Sonarr considers a new release an upgrade
 
-!!! warning
-    Note: This is only applicable if you have `Bluray-1080`p higher than `WEB 1080p` within the `Qualities` section
+:::caution
+Note: This is only applicable if you have `Bluray-1080`p higher than `WEB 1080p` within the `Qualities` section
+:::
 
 - Qualities - Qualities higher in the list are more preferred even if not checked. Qualities within the same group are equal. Only checked qualities are wanted.
 - Edit Groups - Some qualities are grouped together to reduce the size of the list as well grouping like releases. Prime example of this is `WebDL` and `WebRip` as these are very similar and typically have similar bitrates. When editing the groups you can change the preference within each of the groups. [See TRaSh's Guide for how to Merge Qualities](https://trash-guides.info/merge-quality)
     - [See Qualities](#qualities-defined)
 
-!!! info
-    By default the qualities are set from lowest (bottom) to highest (top)
+:::note
+By default the qualities are set from lowest (bottom) to highest (top)
+:::
 
 <div id="custom-formats-2"></div>
 
@@ -493,8 +519,9 @@ Name for the `Specials` (Season) folder
 - Name - The Name of the Custom Format
 - Include Custom Format when Renaming - Include the Name of the Custom Format in Renaming?
 
-!!! info
-    Custom Formats have no influence on what is searched - only how the results are evaluated. It is also not possible to modify in any form the search Sonarr uses.
+:::note
+Custom Formats have no influence on what is searched - only how the results are evaluated. It is also not possible to modify in any form the search Sonarr uses.
+:::
 
 Profiles is where Custom Format Scores are configured.
 
@@ -507,8 +534,9 @@ Profiles is where Custom Format Scores are configured.
 
 ### Conditions
 
-!!! info
-    **Different Condition Types** act as `and` within the same Custom Format.  **Multiple Conditions of the same type** act as `or` unless Required is used
+:::note
+**Different Condition Types** act as `and` within the same Custom Format.  **Multiple Conditions of the same type** act as `or` unless Required is used
+:::
 
 - **Any conditions that use RegEx are case insensitive**
 - Note the following GitHub Issues
@@ -535,13 +563,13 @@ Profiles is where Custom Format Scores are configured.
 
 <div id="importing--exporting-custom-formats"></div>
 
-#### Importing / Exporting Custom Formats
+#### Importing / Exporting Custom Formats {#importing-exporting-custom-formats}
 
 - [Please see TRaSH's Guides for how to import/export custom formats.](https://trash-guides.info/Sonarr/sonarr-import-custom-formats/) However, one is able to import and export custom formats.
 
 <div id="importing--updating-existing-custom-formats"></div>
 
-#### Importing / Updating Existing Custom Formats
+#### Importing / Updating Existing Custom Formats {#importing-updating-existing-custom-formats}
 
 - [Please see TRaSH's Guides for how to import or update existing custom formats.](https://trash-guides.info/Sonarr/sonarr-how-to-update-custom-formats/)
 
@@ -572,15 +600,17 @@ Delay profiles are also helpful if you want to emphasize one protocol (Usenet or
 
 The timer begins as soon as Sonarr detects an episode has a release available. This release will show up in your Queue with a clock icon to indicate that it is under a delay.
 
-!!! info
-    The clock starts from the releases uploaded time and not from the time Sonarr sees it.
+:::note
+The clock starts from the releases uploaded time and not from the time Sonarr sees it.
+:::
 
 During the delay period, any new releases that become available will be noted by Sonarr. When the delay timer expires, Sonarr will download the single release which best matches your quality preferences.
 
 The timer period can be different for Usenet and Torrents. Each profile can be associated with one or more tags to allow you to customize which shows have which profiles. A delay profile with no tag is considered the default and applies to all shows that do not have a specific tag.
 
-!!! warning
-    Delay profiles start from the time stamp that the indexer reports the release was uploaded. This means that any content older than the number of minutes you have set are not impacted in any way by your delay profile, and will be downloaded immediately. In addition, **any manual searches** for content (non-RSS feed searches) will ignore delay profile settings.
+:::caution
+Delay profiles start from the time stamp that the indexer reports the release was uploaded. This means that any content older than the number of minutes you have set are not impacted in any way by your delay profile, and will be downloaded immediately. In addition, **any manual searches** for content (non-RSS feed searches) will ignore delay profile settings.
+:::
 
 #### Examples
 
@@ -609,8 +639,9 @@ The timer period can be different for Usenet and Torrents. Each profile can be a
 
 - Not all releases are created equal, each release group has their own way of packaging and encoding their material. Here you will be able to select the preferred releases you're looking for.
 
-!!! info
-    You can use regex (default case sensitive) in the `Must Contain` or `Must Not Contain` words values. Regex needs to be like `/regex-here/i`
+:::note
+You can use regex (default case sensitive) in the `Must Contain` or `Must Not Contain` words values. Regex needs to be like `/regex-here/i`
+:::
 
 - Name - Optional name for the release profile
 - Enable Profile - Toggling this given profile on or off
@@ -621,11 +652,13 @@ The timer period can be different for Usenet and Torrents. Each profile can be a
     - Air Date Grace Period - Added in Sonarr v5.0.0.2569 (pre-release). Shown when Reject Unaired Releases is on. Measured in hours, and negative values allow grabbing before the air date
 - Allow Season Pack Before All Episodes Have Aired - Added in Sonarr v5.0.0.2569 (pre-release). Allows season pack releases that match this profile even if not all episodes in the season have aired, or an episode has no air date. If another release profile for the series leaves this off, the more restrictive setting wins
 
-!!! info
-    This is useful if you only want specific releases from a given indexer/tracker
+:::note
+This is useful if you only want specific releases from a given indexer/tracker
+:::
 
-!!! info
-    Preferred Words have been replaced with Custom Formats. See [TRaSH Guides](https://trash-guides.info/Sonarr/sonarr-setup-quality-profiles/) for additional uses.
+:::note
+Preferred Words have been replaced with Custom Formats. See [TRaSH Guides](https://trash-guides.info/Sonarr/sonarr-setup-quality-profiles/) for additional uses.
+:::
 
 - Tags - With giving this release profile a tag you will be able to tag a given series to have it play by the rules set here. If you leave this field blank these rules will apply to all series
 
@@ -641,8 +674,9 @@ The timer period can be different for Usenet and Torrents. Each profile can be a
 - Max - The maximum Megabytes per Minute (MB/min) a quality can have.
 - Preferred - The size in Megabytes per Minute (MB/min) that Sonarr prefers for a quality.
 
-!!! info
-    Since Sonarr v5.0.0.2569 (pre-release), the size limits (Minimum, Preferred, and Maximum, in MiB per minute) are set per quality inside each Quality Profile instead of on this page. Only the Title remains here.
+:::note
+Since Sonarr v5.0.0.2569 (pre-release), the size limits (Minimum, Preferred, and Maximum, in MiB per minute) are set per quality inside each Quality Profile instead of on this page. Only the Title remains here.
+:::
 
 ## Qualities Defined
 
@@ -671,8 +705,9 @@ The timer period can be different for Usenet and Torrents. Each profile can be a
 
 # Indexers
 
-!!! info
-    Information on supported indexers can be found at the [More Info (Supported)](supported.md#indexers) page for this section
+:::note
+Information on supported indexers can be found at the [More Info (Supported)](supported.md#indexers) page for this section
+:::
 
 ## Supported Indexers
 
@@ -707,11 +742,13 @@ The timer period can be different for Usenet and Torrents. Each profile can be a
 - (Advanced Option) Download Client - Select and specify which download client is used for grabs from this indexer
 - (Advanced Option) Fail Downloads - Mark the download are failed if the specified file extensions are encountered.
     <div id="indexer-fail-extension-details-usenet"></div>
+
     - Dangerous Extensions can be found by searching the [source code](https://github.com/search?q=repo%3ASonarr%2FSonarr%20_dangerousExtensions&type=code). As of v4.0.20 they are: `.arj`,`.lnk`,`.lzh`,`.ps1`,`.scr`,`.vbs`, and `.zipx`
     - Executable Extensions can be found by searching the [source code](https://github.com/search?q=repo%3ASonarr%2FSonarr%20_executableExtensions&type=code). As of 2024-12-07 they are: `.bat`,`.cmd`,`.exe`, and `.sh`
 
-!!! info
-    Sonarr also detects [**archived extensions**](https://github.com/search?q=repo%3ASonarr%2FSonarr%20_archiveExtensions&type=code). As of 2024-12-07 they are: `.7z` `.bz2` `.gz` `.r00` `.rar` `.tar.bz2` `.tar.gz` `.tar` `.tb2` `.tbz2` `.tgz` `.zip`  These are not Failureable and Unpackerr ([website](https://unpackerr.zip/)|[Github](https://github.com/Unpackerr/unpackerr)) can be used to handle these.
+:::note
+Sonarr also detects [**archived extensions**](https://github.com/search?q=repo%3ASonarr%2FSonarr%20_archiveExtensions&type=code). As of 2024-12-07 they are: `.7z` `.bz2` `.gz` `.r00` `.rar` `.tar.bz2` `.tar.gz` `.tar` `.tb2` `.tbz2` `.tgz` `.zip`  These are not Failureable and Unpackerr ([website](https://unpackerr.zip/)|[Github](https://github.com/Unpackerr/unpackerr)) can be used to handle these.
+:::
 
 - Tags - Only use this indexer for series with at least one matching tag. Leave blank to use with all series.
 
@@ -744,11 +781,13 @@ The timer period can be different for Usenet and Torrents. Each profile can be a
 - (Advanced Option) Download Client - Select and specify which download client is used for grabs from this indexer
 - (Advanced Option) Fail Downloads - Mark the download are failed if the specified file extensions are encountered.
     <div id="indexer-fail-extension-details-torrent"></div>
+
     - Dangerous Extensions can be found by searching the [source code](https://github.com/search?q=repo%3ASonarr%2FSonarr%20_dangerousExtensions&type=code). As of v4.0.20 they are: `.arj`,`.lnk`,`.lzh`,`.ps1`,`.scr`,`.vbs`, and `.zipx`
     - Executable Extensions can be found by searching the [source code](https://github.com/search?q=repo%3ASonarr%2FSonarr%20_executableExtensions&type=code). As of 2024-12-07 they are: `.bat`,`.cmd`,`.exe`, and `.sh`
 
-!!! info
-    Sonarr also detects [**archived extensions**](https://github.com/search?q=repo%3ASonarr%2FSonarr%20_archiveExtensions&type=code). As of 2024-12-07 they are: `.7z` `.bz2` `.gz` `.r00` `.rar` `.tar.bz2` `.tar.gz` `.tar` `.tb2` `.tbz2` `.tgz` `.zip`  These are not Failureable and Unpackerr ([website](https://unpackerr.zip/)|[Github](https://github.com/Unpackerr/unpackerr)) can be used to handle these.
+:::note
+Sonarr also detects [**archived extensions**](https://github.com/search?q=repo%3ASonarr%2FSonarr%20_archiveExtensions&type=code). As of 2024-12-07 they are: `.7z` `.bz2` `.gz` `.r00` `.rar` `.tar.bz2` `.tar.gz` `.tar` `.tb2` `.tbz2` `.tgz` `.zip`  These are not Failureable and Unpackerr ([website](https://unpackerr.zip/)|[Github](https://github.com/Unpackerr/unpackerr)) can be used to handle these.
+:::
 
 - Tags - Only use this indexer for series with at least one matching tag. Leave blank to use with all series.
 
@@ -760,13 +799,15 @@ The timer period can be different for Usenet and Torrents. Each profile can be a
 - RSS Sync interval - Interval in minutes. Set to zero to disable (this will stop all automatic release grabbing) Minimum: 10 minutes Maximum: 120 minutes
     - Please see [How does Sonarr find episodes?](faq.md#how-does-sonarr-find-episodes) for a better understanding of how RSS Sync will help you
 
-!!! info
-    If Sonarr has been offline for an extended period of time, Sonarr will attempt to page back to find the last release it processed in an attempt to avoid missing a release. As long as your indexer supports paging and it hasn’t been too long will be able to process the releases it would have missed and avoid you needing to perform a search for the missed releases.
+:::note
+If Sonarr has been offline for an extended period of time, Sonarr will attempt to page back to find the last release it processed in an attempt to avoid missing a release. As long as your indexer supports paging and it hasn’t been too long will be able to process the releases it would have missed and avoid you needing to perform a search for the missed releases.
+:::
 
 # Download Clients
 
-!!! info
-    Information on supported download clients can be found at the [More Info (Supported)](supported.md#download-clients) page for this section
+:::note
+Information on supported download clients can be found at the [More Info (Supported)](supported.md#download-clients) page for this section
+:::
 
 ## Overview
 
@@ -849,21 +890,22 @@ Select the download client you wish to add, and there will be a pop-up box to en
 
 |      Client       |       Ratio        |                                   Time                                   |
 | :---------------: | :----------------: | :----------------------------------------------------------------------: |
-|       Aria2       |        :x:         |                                   :x:                                    |
-|      Deluge       | :white_check_mark: |                                   :x:                                    |
-| Download Station  |        :x:         |                                   :x:                                    |
-| Freebox Download  | :white_check_mark: |                                   :x:                                    |
-|       Flood       | :white_check_mark: |                            :white_check_mark:                            |
-|     Hadouken      |        :x:         |                                   :x:                                    |
-|    qBittorrent    | :white_check_mark: |                            :white_check_mark:                            |
-|     rTorrent      | :white_check_mark: |                            :white_check_mark:                            |
-| Torrent Blackhole |        :x:         |                                   :x:                                    |
-|   Transmission    | :white_check_mark: | ![Idle Limit](https://img.shields.io/badge/Supported-Idle%20Limit*-blue) |
-|     uTorrent      | :white_check_mark: |                            :white_check_mark:                            |
-|       Vuze        | :white_check_mark: |                            :white_check_mark:                            |
+|       Aria2       |        ❌         |                                   ❌                                    |
+|      Deluge       | ✅ |                                   ❌                                    |
+| Download Station  |        ❌         |                                   ❌                                    |
+| Freebox Download  | ✅ |                                   ❌                                    |
+|       Flood       | ✅ |                            ✅                            |
+|     Hadouken      |        ❌         |                                   ❌                                    |
+|    qBittorrent    | ✅ |                            ✅                            |
+|     rTorrent      | ✅ |                            ✅                            |
+| Torrent Blackhole |        ❌         |                                   ❌                                    |
+|   Transmission    | ✅ | ![Idle Limit](https://img.shields.io/badge/Supported-Idle%20Limit*-blue) |
+|     uTorrent      | ✅ |                            ✅                            |
+|       Vuze        | ✅ |                            ✅                            |
 
-!!! info
-    ![Idle Limit](https://img.shields.io/badge/Supported-Idle%20Limit*-blue) - Transmission internally has an Idle Time check, but Sonarr compares it with the seeding time if the idle limit is set on a per-torrent basis. This is done as workaround to Transmission’s api limitations.
+:::note
+![Idle Limit](https://img.shields.io/badge/Supported-Idle%20Limit*-blue) - Transmission internally has an Idle Time check, but Sonarr compares it with the seeding time if the idle limit is set on a per-torrent basis. This is done as workaround to Transmission’s api limitations.
+:::
 
 ## Completed Download Handling
 
@@ -917,13 +959,15 @@ If you download using a BitTorrent client, the process is slightly different:
 - If the error message about a bad path does not contain the REPLACED value, then the path mapping is not working as you expect.  The typical solution is to add and remove the mapping.
 - [See TRaSH's Tutorial for additional information regarding remote path mapping](https://trash-guides.info/Radarr/Radarr-remote-path-mapping/)
 
-!!! info
-    If both \*Arr and your Download Client are Docker Containers it is rare a remote path map is needed. It is suggested you [review the Docker Guide](../docker-guide.md) and/or [follow TRaSH's Tutorial](https://trash-guides.info/hardlinks)
+:::note
+If both \*Arr and your Download Client are Docker Containers it is rare a remote path map is needed. It is suggested you [review the Docker Guide](../docker-guide.md) and/or [follow TRaSH's Tutorial](https://trash-guides.info/hardlinks)
+:::
 
 # Import Lists
 
-!!! info
-    Information on supported list types can be found at the [More Info (Supported)](supported.md#lists) page for this section
+:::note
+Information on supported list types can be found at the [More Info (Supported)](supported.md#lists) page for this section
+:::
 
 ## Lists
 
@@ -951,8 +995,9 @@ If you download using a BitTorrent client, the process is slightly different:
 
 # Connect
 
-!!! info
-    Information on supported connection types can be found at the [More Info (Supported)](supported.md#notifications) page for this section
+:::note
+Information on supported connection types can be found at the [More Info (Supported)](supported.md#notifications) page for this section
+:::
 
 ## Connections
 
@@ -983,8 +1028,9 @@ If you download using a BitTorrent client, the process is slightly different:
 
 ## Metadata {#metadata-1}
 
-!!! info
-    Information on supported metadata consumers can be found at the [More Info (Supported)](supported.md#metadata) page for this section
+:::note
+Information on supported metadata consumers can be found at the [More Info (Supported)](supported.md#metadata) page for this section
+:::
 
 - Here you can select the type of metadata that will be consumed by your media player
 
@@ -1007,11 +1053,13 @@ If you download using a BitTorrent client, the process is slightly different:
     - You want a specific series to use both a specific Release Profile and a specific Delay Profile. You would create a tag and assign the series, Release Profile, and Delay Profile that tag.
 - Auto Tagging adds tags to series that match its conditions: Genre, Monitored, Original Language, Quality Profile, Root Folder, Series Type, Status, Tag, and Year. It can also remove the tags when the conditions are no longer met.
 
-!!! warning
-    A Series will use both indexers that have matching tags and indexers that have have no tags.
+:::caution
+A Series will use both indexers that have matching tags and indexers that have have no tags.
+:::
 
-!!! info
-    Note: Tags do not influence “Must Contain”, “Must Not Contain”, “Preferred” words or any other aspect not mentioned above.
+:::note
+Note: Tags do not influence “Must Contain”, “Must Not Contain”, “Preferred” words or any other aspect not mentioned above.
+:::
 
 # General
 
@@ -1023,13 +1071,15 @@ If you download using a BitTorrent client, the process is slightly different:
     - Any other IP (e.g. 1.2.3.4) - only that IP (1.2.3.4) can connect
 - Port Number - The port number that you are wanting to use to access the webUI for Sonarr
 
-!!! warning
-    Note: If using Docker do not touch this setting.
+:::caution
+Note: If using Docker do not touch this setting.
+:::
 
 - URL Base - For reverse proxy support, default is empty
 
-!!! info
-    Note: If using a reverse proxy (example: mydomain.com/sonarr) you would enter '/sonarr' for URL Base.
+:::note
+Note: If using a reverse proxy (example: mydomain.com/sonarr) you would enter '/sonarr' for URL Base.
+:::
 
 - Allowed Hosts - Which hostnames (including FQDN, Fully Qualified Domain Names) or IP Addresses Sonarr will accept as a valid host. This setting is required if Authentication Required is not set to `Enabled`. This is the host portion of the address you enter in your address bar of your browser to access Sonarr.
     - IP Address: `192.168.50.1`
@@ -1040,15 +1090,17 @@ If you download using a BitTorrent client, the process is slightly different:
 
 - (Advanced Option) Instance Name - Instance name in tab and for Syslog app name. It must start or end with `Sonarr`
 
-!!! info
-    If you are running multiple instances, this will add the instance name to the web browser tab name.
+:::note
+If you are running multiple instances, this will add the instance name to the web browser tab name.
+:::
 
 - (Advanced Option) Application URL - This application's external URL including `http(s)://`, port, and URL base
 
 - (Advanced Option) Enable SSL - If you have SSL credentials and would like to secure communication to and from your Sonarr enable this option.
 
-!!! warning
-    Note: Do not use this unless you know what you're doing.
+:::caution
+Note: Do not use this unless you know what you're doing.
+:::
 
 - (Advanced Option) SSL Port, SSL Cert Path, and SSL Cert Password - Shown when Enable SSL is on. The default port is `9898`. The certificate path points to a `pfx` file
 - Open browser on start - Open a web browser to the Sonarr homepage when the app starts. Windows only, and not shown when Sonarr runs as a service
@@ -1066,8 +1118,9 @@ If you download using a BitTorrent client, the process is slightly different:
     - Enabled - Always require authentication (recommended)
     - Disabled for Local Addresses - Skip authentication for requests Sonarr identifies as coming from localhost or the LAN
 
-!!! warning
-    `Disabled for Local Addresses` without a properly configured reverse proxy caused [CVE-2026-30975 / GHSA-h5qx-5hjf-7c9r](https://github.com/Sonarr/Sonarr/security/advisories/GHSA-h5qx-5hjf-7c9r) (High severity, patched in v4.0.16.2942 nightly / v4.0.16.2944 stable). A caller could spoof the `X-Forwarded-For` header to appear local and skip authentication. "Properly configured" means the proxy's address is listed under Trusted Networks below. Sonarr only trusts `X-Forwarded-For` from addresses in that list and ignores it from anyone else. If you don't run a trusted reverse proxy, set Authentication Required to `Enabled` instead, or put Sonarr behind a VPN/Tailscale rather than exposing it directly.
+:::caution
+`Disabled for Local Addresses` without a properly configured reverse proxy caused [CVE-2026-30975 / GHSA-h5qx-5hjf-7c9r](https://github.com/Sonarr/Sonarr/security/advisories/GHSA-h5qx-5hjf-7c9r) (High severity, patched in v4.0.16.2942 nightly / v4.0.16.2944 stable). A caller could spoof the `X-Forwarded-For` header to appear local and skip authentication. "Properly configured" means the proxy's address is listed under Trusted Networks below. Sonarr only trusts `X-Forwarded-For` from addresses in that list and ignores it from anyone else. If you don't run a trusted reverse proxy, set Authentication Required to `Enabled` instead, or put Sonarr behind a VPN/Tailscale rather than exposing it directly.
+:::
 
 - API Key - This is how other programs would communicate or have Sonarr communicate to other programs. This key if given to the wrong person with access could do all kinds of things to your library. This is why in the logs the API key is redacted
 - Certificate Validation - Change how strict HTTPS certification validation is
@@ -1078,8 +1131,9 @@ If you download using a BitTorrent client, the process is slightly different:
     - IP Address: `192.168.50.1` or `fd12:3456:789a::1`
     - Subnet (CIDR format): `192.168.50.0/24` or `fc00::/7`
 
-!!! info
-    Trust CGNAT IP Addresses - Not exposed in the UI. Set via `config.xml` or the `SONARR__AUTH__TRUSTCGNATIPADDRESSES` environment variable (default `false`, see [Environment Variables](environment-variables.md#environment-variables-table)). When enabled, Sonarr treats CGNAT addresses (`100.64.0.0/10`, the range Tailscale uses) as local for the Authentication Required `Disabled for Local Addresses` check above. It has no effect with any other Authentication Required or Authentication setting.
+:::note
+Trust CGNAT IP Addresses - Not exposed in the UI. Set via `config.xml` or the `SONARR__AUTH__TRUSTCGNATIPADDRESSES` environment variable (default `false`, see [Environment Variables](environment-variables.md#environment-variables-table)). When enabled, Sonarr treats CGNAT addresses (`100.64.0.0/10`, the range Tailscale uses) as local for the Authentication Required `Disabled for Local Addresses` check above. It has no effect with any other Authentication Required or Authentication setting.
+:::
 
 ## Proxy
 

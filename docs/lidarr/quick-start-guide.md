@@ -10,12 +10,13 @@ tags:
   - getting-started
 ---
 
-# Lidarr Quick Start
+<div id="lidarr-quick-start"></div>
 
 This guide walks you from a fresh Lidarr install to your first successful download in about fifteen minutes, using default settings everywhere. It assumes Lidarr is already installed — if it isn't, start with the [Installation](installation.md) page.
 
-!!! warning
-    The Lidarr UI shows advanced options in `orange`. Click **Show Advanced** at the top of the relevant page to reveal them.
+:::caution
+The Lidarr UI shows advanced options in `orange`. Click **Show Advanced** at the top of the relevant page to reveal them.
+:::
 
 ## Who this is for
 
@@ -56,20 +57,23 @@ Fill in:
 
 Leave everything else at defaults.
 
-!!! warning
-    Don't put Lidarr's root folder on a cloud storage provider. Lidarr writes tags frequently, which will exhaust cloud-service API quotas and cause failures. Keep the library on local or network-attached storage.
+:::caution
+Don't put Lidarr's root folder on a cloud storage provider. Lidarr writes tags frequently, which will exhaust cloud-service API quotas and cause failures. Keep the library on local or network-attached storage.
+:::
 
-!!! warning
-    NFS mounts need `nolock`; SMB mounts need `nobrl`. Non-Windows only.
+:::caution
+NFS mounts need `nolock`; SMB mounts need `nobrl`. Non-Windows only.
+:::
 
-!!! danger
-    The root folder must not overlap with your download client's output folder. Lidarr imports *from* downloads *to* the root folder — they need to be distinct locations on the same filesystem (for fast moves and hardlinks).
+:::danger
+The root folder must not overlap with your download client's output folder. Lidarr imports *from* downloads *to* the root folder — they need to be distinct locations on the same filesystem (for fast moves and hardlinks).
+:::
 
 If you already have music files here, stop — see [Importing an Existing Library](importing-existing-library.md) before saving this root folder.
 
 <div id="profiles--quality"></div>
 
-### Profiles & Quality
+### Profiles & Quality {#profiles-quality}
 
 `Settings → Profiles` and `Settings → Quality` — leave both at defaults. They're good enough to get to a first download. You can refine them later; see [Settings → Profiles](settings.md#metadata-profiles) and [Settings → Quality](settings.md#quality).
 
@@ -87,8 +91,9 @@ Click **Add (+)** and pick one you have access to. Choosing and configuring an i
 
 Lidarr sends downloads to your client with a label/category (for example, `music`), watches the client's API for completion, then imports finished files into your root folder. The client and Lidarr must both be able to read the same filesystem path, and that path must be on the same mount as your root folder for hardlinks and atomic moves to work.
 
-!!! info
-    Volume and path configuration is the single most common source of import failures, especially with Docker. If Lidarr and your download client run in separate containers, both must mount the same host path at the same container path. See [Installation → Docker](installation/docker.md#volumes-and-paths) and [TRaSH's hardlink guide](https://trash-guides.info/hardlinks/) before configuring.
+:::note
+Volume and path configuration is the single most common source of import failures, especially with Docker. If Lidarr and your download client run in separate containers, both must mount the same host path at the same container path. See [Installation → Docker](installation/docker.md#volumes-and-paths) and [TRaSH's hardlink guide](https://trash-guides.info/hardlinks/) before configuring.
+:::
 
 For field-level detail see [Settings → Download Clients](settings.md#download-clients) and the [Supported Download Clients](supported.md#download-clients) list.
 
@@ -116,8 +121,9 @@ Click the new artist when it appears.
 
 ![lidarr_qs_dylan.png](../assets/lidarr/quick-start-guide/lidarr_qs_dylan.png)
 
-!!! info
-    With the default `Metadata Profile`, Lidarr shows only `Releases` of type **Studio Album**. See [Concepts](concepts.md) for why the metadata profile matters.
+:::note
+With the default `Metadata Profile`, Lidarr shows only `Releases` of type **Studio Album**. See [Concepts](concepts.md) for why the metadata profile matters.
+:::
 
 ## Trigger your first download
 

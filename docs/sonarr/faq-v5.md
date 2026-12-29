@@ -8,10 +8,11 @@ tags:
   - authentication
 ---
 
-# Sonarr v5 FAQ
+<div id="sonarr-v5-faq"></div>
 
-!!! warning
-    Sonarr v5 is a pre-release. The first build is v5.0.0.2569, and every v5 build so far is a GitHub pre-release (`5.0.0.x`) from the `develop` branch. Take a backup before you upgrade from v4. For v4 entries, see the [Sonarr v4 FAQ](faq-v4.md).
+:::caution
+Sonarr v5 is a pre-release. The first build is v5.0.0.2569, and every v5 build so far is a GitHub pre-release (`5.0.0.x`) from the `develop` branch. Take a backup before you upgrade from v4. For v4 entries, see the [Sonarr v4 FAQ](faq-v4.md).
+:::
 
 - [Sonarr v5 FAQ](#sonarr-v5-faq)
     - [How do I get Sonarr v5?](#how-do-i-get-sonarr-v5)

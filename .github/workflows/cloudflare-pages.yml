@@ -31,7 +31,7 @@ jobs:
       - name: Upload site artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: mkdocs-site
+          name: site
           path: site/
           retention-days: 7
 
@@ -49,7 +49,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
-          name: mkdocs-site
+          name: site
           path: site
 
       - name: Publish to Cloudflare Pages

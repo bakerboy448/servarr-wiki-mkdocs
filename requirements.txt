@@ -1,12 +1,3 @@
-# MkDocs and plugins
-cairosvg
-Pillow
-mkdocs-material==9.8.3
-mkdocs-awesome-pages-plugin==2.10.1
-mkdocs-git-revision-date-localized-plugin==1.8.0
-mkdocs-glightbox==0.5.3
-mkdocs-minify-plugin==0.8.0
-
 # Prowlarr indexer update script
 requests==2.34.2
 pycountry==26.2.16

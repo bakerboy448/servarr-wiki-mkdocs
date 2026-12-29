@@ -10,8 +10,9 @@ tags:
   - compatibility
 ---
 
-!!! warning
-    This page is a work in progress and requires additional effort.
+:::caution
+This page is a work in progress and requires additional effort.
+:::
 
 This page is the disambiguation page for all "supported" wiki links (i.e. typically `More Info` in the UI).
 
@@ -88,19 +89,22 @@ This page is the disambiguation page for all "supported" wiki links (i.e. typica
     - [Refer to the Settings Page](settings.md#indexer-settings)
 - <span id="iptorrents"></span>IP Torrents
     - Private Tracker
-    !!! info
-        IP Torrents' native implementation does not support Search. Use it via Prowlarr or Jackett as torznab instead
+    :::note
+    IP Torrents' native implementation does not support Search. Use it via Prowlarr or Jackett as torznab instead
+    :::
     - [Refer to the Settings Page](settings.md#indexer-settings)
 - <span id="nyaa"></span>Nyaa
     - Torrent Tracker for Japanese Media (Anime) exclusively.
     - Nyaa searches by absolute episode number for Anime Series Types. Season and episode number searches need Anime Standard Format Search enabled on the indexer. Daily episode searches are not supported
-    !!! warning
-        - > Nyaa frowns upon automation and frequently will ban your IP.
+    :::caution
+    - > Nyaa frowns upon automation and frequently will ban your IP.
+    :::
     - [Refer to the Settings Page](settings.md#indexer-settings)
 - <span id="torrentrssindexer"></span>Torrent RSS Feed
     - Generic torrent RSS feed parser.
-    !!! info
-        The RSS feed must contain a `pubdate`. The release size is recommended as well.
+    :::note
+    The RSS feed must contain a `pubdate`. The release size is recommended as well.
+    :::
     - [Refer to the Settings Page](settings.md#indexer-settings)
 - <span id="torrentleech"></span>TorrentLeech
     - Private Indexer
@@ -110,10 +114,11 @@ This page is the disambiguation page for all "supported" wiki links (i.e. typica
     - This is primarily only supported by [Prowlarr](../prowlarr.md) and [Jackett](https://github.com/Jackett/Jackett)
     - [Refer to the Settings Page](settings.md#indexer-settings)
 
-!!! warning
-    Many torrent trackers thrive on the community and may have rules in place that mandate site visits, karma, votes, comments, etc.
-    Please review your tracker rules and etiquette, keep your community alive.
-    We’re not responsible if your account is banned for disobeying rules or accruing Hit and Runs (HnRs)/low-ratio.
+:::caution
+Many torrent trackers thrive on the community and may have rules in place that mandate site visits, karma, votes, comments, etc.
+Please review your tracker rules and etiquette, keep your community alive.
+We’re not responsible if your account is banned for disobeying rules or accruing Hit and Runs (HnRs)/low-ratio.
+:::
 
 <div id="notification"></div>
 
@@ -133,8 +138,9 @@ This page is the disambiguation page for all "supported" wiki links (i.e. typica
 - <span id="email"></span>Email
     - Simply send yourself or somebody you want to annoy with email. If you're using Gmail, less secure apps are no longer supported. Turn on 2-Step Verification and use an App Password.
 
-!!! info
-    You can use a "pretty address" like `SomePrettyName <email@example.org>`
+:::note
+You can use a "pretty address" like `SomePrettyName <email@example.org>`
+:::
 
 - <span id="mediabrowser"></span>Emby / Jellyfin
 - <span id="gotify"></span>Gotify
@@ -150,8 +156,9 @@ This page is the disambiguation page for all "supported" wiki links (i.e. typica
     - This is rarely needed and is only required if Plex is unable to watch the file system for changes.
     - In the handful of situations where Plex is unable to watch the file system using ionotify - such as certain types of remote mounts and a handful of older network mounts - it is suggested to use the app plexautoscan rather than the Plex connection
 
-!!! warning
-    Note that this may trigger a full library scan for the library/root folder the series is in.  It is strongly suggested to use the native Plex functionality that just watches the file system or to use a tool like [plexautoscan](https://github.com/l3uddz/plex_autoscan)
+:::caution
+Note that this may trigger a full library scan for the library/root folder the series is in.  It is strongly suggested to use the native Plex functionality that just watches the file system or to use a tool like [plexautoscan](https://github.com/l3uddz/plex_autoscan)
+:::
 
 - <span id="prowl"></span>Prowl
 - <span id="pushbullet"></span>Pushbullet
@@ -208,15 +215,17 @@ These are no longer available in Sonarr.
 - <span id="traktpopularimport"></span>Trakt Popular List
 - <span id="traktuserimport"></span>Trakt User
 
-!!! info
-    Trakt lists should contain shows, not individual episodes. Sonarr will only match and add shows.
+:::note
+Trakt lists should contain shows, not individual episodes. Sonarr will only match and add shows.
+:::
 
 # Metadata
 
 - <span id="kometametadata"></span>Kometa
     - Enable - Enable metadata file creation for this metadata type
-    !!! warning
-        Kometa metadata is deprecated in Sonarr v4 and removed in Sonarr v5.0.0.2569 (pre-release).
+    :::caution
+    Kometa metadata is deprecated in Sonarr v4 and removed in Sonarr v5.0.0.2569 (pre-release).
+    :::
 - <span id="xbmcmetadata"></span>Kodi (XBMC) / Emby
     - Enable - Enable metadata file creation for this metadata type
     - Series Metadata - Create a `tvshow.nfo` with full series metadata

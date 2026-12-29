@@ -20,11 +20,13 @@ The Queue shows all items that are actively downloading or waiting for import. L
 
 Lidarr only shows items that are in the download client category configured under **Settings → Download Clients → Category**. Items in other categories are invisible to Lidarr.
 
-!!! warning
-    For SABnzbd and NZBGet, Lidarr only looks at the 60 most recent items in the client's history for potential imports. Lidarr won't pick up older items, and they'll require manual imports.
+:::caution
+For SABnzbd and NZBGet, Lidarr only looks at the 60 most recent items in the client's history for potential imports. Lidarr won't pick up older items, and they'll require manual imports.
+:::
 
-!!! info
-    Enable **Remove Completed** on the download client under **Settings → Download Clients** so Lidarr clears finished items automatically.
+:::note
+Enable **Remove Completed** on the download client under **Settings → Download Clients** so Lidarr clears finished items automatically.
+:::
 
 ### Queue columns
 
@@ -78,8 +80,9 @@ On `Grabbed` entries, click the `i` icon on the right to see details about the d
 
 ## Blocklist
 
-!!! info
-    The Blocklist was formerly called the Blacklist.
+:::note
+The Blocklist was formerly called the Blacklist.
+:::
 
 The Blocklist shows releases that Lidarr won't download again. Lidarr adds entries automatically when a download fails, or you can add them manually by choosing a **Blocklist Method** that blocklists while removing an item from the queue. Items stay on the blocklist permanently until you remove them.
 

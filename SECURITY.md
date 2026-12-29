@@ -8,7 +8,7 @@ Do **not** open a public issue for credentials, tokens, or other secrets.
 
 ## Scope
 
-- In scope: MkDocs config, GitHub Actions workflows, conversion/sync scripts, and accidental secret leakage in this repository.
+- In scope: Starlight config, GitHub Actions workflows, conversion/sync scripts, and accidental secret leakage in this repository.
 - Out of scope: vulnerabilities in Lidarr/Prowlarr/Radarr/Readarr/Sonarr themselves — report those to the corresponding Servarr application repository.
 
 ## Public repository expectations

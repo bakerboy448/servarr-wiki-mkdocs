@@ -16,8 +16,9 @@ This page walks you through migrating an existing music library into Lidarr. It'
 
 If you are setting Lidarr up for the first time and don't already have files, use the [Quick Start](quick-start-guide.md) instead. If you aren't sure whether Lidarr is a good fit for the library you have, read [Concepts — Is Lidarr right for your library?](concepts.md#is-lidarr-right-for-your-library) first; importing a library Lidarr can't model will waste a lot of time.
 
-!!! danger
-    **The automated import runs as a background task with no cancel button, and can take hours on large libraries.** Don't add a `Root Folder` that contains existing files until you have read this page in full.
+:::danger
+**The automated import runs as a background task with no cancel button, and can take hours on large libraries.** Don't add a `Root Folder` that contains existing files until you have read this page in full.
+:::
 
 ## Before you start
 
@@ -29,8 +30,9 @@ Lidarr uses an automated process to scan a `Root Folder`, match the files it fin
 
 If one or more of these isn't true today, you have two options: fix it before import, or leave the problematic portion of your library outside Lidarr and import only the parts that conform. Both are legitimate choices; see [Concepts](concepts.md).
 
-!!! info
-    See the FAQ entry [How does Lidarr work?](faq.md#how-does-lidarr-work) for the scheduling model and how Lidarr triggers searches. Lidarr doesn't continuously crawl indexers.
+:::note
+See the FAQ entry [How does Lidarr work?](faq.md#how-does-lidarr-work) for the scheduling model and how Lidarr triggers searches. Lidarr doesn't continuously crawl indexers.
+:::
 
 ## Preparing your existing files
 
@@ -67,8 +69,9 @@ Recommended tagging tools:
 
 Most of these tools will rename folders and restructure files at the same time as retagging, which means a single pass can fix both the structure and the tags. Associating MusicBrainz Release IDs with each file during this pass is the single biggest thing you can do to improve import accuracy.
 
-!!! info
-    Detailed use of Picard, Beets, and similar tools is beyond the scope of this wiki. See those projects' own documentation.
+:::note
+Detailed use of Picard, Beets, and similar tools is beyond the scope of this wiki. See those projects' own documentation.
+:::
 
 Once files are imported, Lidarr can take over rewriting these same fields going forward. See the [Audio Tags Reference](lidarr-tag-reference.md) for the fields it writes and [Write Metadata to Audio Files](settings.md#write-metadata-to-audio-files) to turn it on.
 
@@ -109,8 +112,9 @@ The asterisked fields above become the defaults for every artist the import crea
 4. Adds the `Release Artist` to the library, then adds the matched `Releases`, then links the existing files to their `Release` tracks.
 5. Files that don't match anything remain on disk. Lidarr doesn't add them to the library and doesn't delete them.
 
-!!! warning
-    **You cannot stop the scan partway through.** If you realise something is wrong (wrong path, wrong metadata profile, etc.) you can either let the scan finish and clean up afterwards, or stop Lidarr and remove the root folder before restarting — but there's no in-app cancel button.
+:::caution
+**You cannot stop the scan partway through.** If you realise something is wrong (wrong path, wrong metadata profile, etc.) you can either let the scan finish and clean up afterwards, or stop Lidarr and remove the root folder before restarting — but there's no in-app cancel button.
+:::
 
 ### Watching progress
 

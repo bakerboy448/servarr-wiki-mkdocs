@@ -15,8 +15,9 @@ These instructions provide generic guidance that applies to any Lidarr Docker im
 
 ## Avoid Portainer
 
-!!! danger
-    Avoid Portainer for setting up Docker containers.
+:::danger
+Avoid Portainer for setting up Docker containers.
+:::
 
 Portainer gives a pretty GUI for managing containers, but that's all it's useful for. Use it only for viewing Docker container logs and status.
 
@@ -51,8 +52,9 @@ Permissions and ownership of files is one of the most common problems for Lidarr
 
 Lidarr needs read and write access to the download folders as well as the final folders.
 
-!!! info
-    For a more detailed explanation of these issues, see [The Best Docker Setup and Docker Guide](../../docker-guide.md).
+:::note
+For a more detailed explanation of these issues, see [The Best Docker Setup and Docker Guide](../../docker-guide.md).
+:::
 
 ## Install Lidarr
 

@@ -1,17 +1,17 @@
 ---
 title: Lidarr and beets Integration
-description:
 tags:
   - lidarr
   - beets
 ---
 
-# Lidarr and beets Integration
+<div id="lidarr-and-beets-integration"></div>
 
 This page describes how to run [beets](https://beets.io/) alongside Lidarr to write richer audio metadata than Lidarr alone provides. beets can pull from sources Lidarr doesn't support (AcoustID fingerprinting, lyrics services, ReplayGain analysis, and more) and write those values directly into file tags.
 
-!!! warning
-    **This is an advanced configuration.** This page doesn't explain how to use beets; it assumes you are already familiar with beets and its configuration. See the [beets documentation](https://beets.readthedocs.io/en/stable/) if you are new to it.
+:::caution
+**This is an advanced configuration.** This page doesn't explain how to use beets; it assumes you are already familiar with beets and its configuration. See the [beets documentation](https://beets.readthedocs.io/en/stable/) if you are new to it.
+:::
 
 # MusicBrainz fields beets writes that Lidarr doesn't
 
@@ -67,8 +67,9 @@ Core beets fields since beets 1.5.0, not a plugin:
 
 The separate [ParentWork plugin](https://beets.readthedocs.io/en/latest/plugins/parentwork.html) goes further, linking a recording back to a parent work, for example a symphony's third movement back to the symphony itself. Lidarr has no equivalent of any work-level metadata.
 
-!!! info
-    AcoustID fingerprints, ReplayGain values, and lyrics aren't MusicBrainz data. They come from separate beets plugins pulling from other sources, covered by the patterns below.
+:::note
+AcoustID fingerprints, ReplayGain values, and lyrics aren't MusicBrainz data. They come from separate beets plugins pulling from other sources, covered by the patterns below.
+:::
 
 Three patterns follow. The first two differ in how persistent the beets configuration is and how much ongoing involvement beets has in managing the library. The third takes a different approach: instead of disabling Lidarr's own tag writing, it hooks beets to Lidarr's own MusicBrainz change-detection schedule.
 
@@ -92,11 +93,13 @@ Patterns 1 and 2 require that Lidarr doesn't overwrite tags after beets has writ
 
 With this set, Lidarr won't write or rewrite audio file tags at any point. Beets becomes the sole tag writer. Lidarr continues to manage file names and folder structure via its naming templates. Lidarr delegates only tag content to beets.
 
-!!! info
-    If you had **Tag Audio Files with Metadata** set to anything other than **Never**, consider running a beets pass over your existing library after changing this setting, since Lidarr tagged those files and they may have gaps that beets can fill.
+:::note
+If you had **Tag Audio Files with Metadata** set to anything other than **Never**, consider running a beets pass over your existing library after changing this setting, since Lidarr tagged those files and they may have gaps that beets can fill.
+:::
 
-!!! info
-    **Pattern 3 does the opposite.** It requires **Tag Audio Files with Metadata** to stay enabled, since it uses Lidarr's own tag-writing schedule as its trigger. Skip this section if you're going straight to Pattern 3.
+:::note
+**Pattern 3 does the opposite.** It requires **Tag Audio Files with Metadata** to stay enabled, since it uses Lidarr's own tag-writing schedule as its trigger. Skip this section if you're going straight to Pattern 3.
+:::
 
 # Pattern 1: Import script (stateless, per-import)
 
@@ -106,8 +109,9 @@ In this pattern, beets runs once per import triggered by a Lidarr Custom Script.
 
 Lidarr fires its **On Release Import / On Upgrade** event after it has moved and renamed the downloaded files into the library folder. A Custom Script registered in **Settings → Connect** receives the file paths via the `lidarr_addedtrackpaths` environment variable (pipe-separated). The script invokes beets against those files with a configuration that writes tags but doesn't move or copy anything.
 
-!!! warning
-    **Environment variable names are lowercase.** Lidarr passes them to your script already lowercased, regardless of how they're written in Lidarr's own source or UI. This matters on Linux and macOS, where environment variable names are case-sensitive; `$Lidarr_AddedTrackPaths` won't match what the script actually receives. See [Custom Scripts](custom-scripts.md#environment-variables) for the full explanation.
+:::caution
+**Environment variable names are lowercase.** Lidarr passes them to your script already lowercased, regardless of how they're written in Lidarr's own source or UI. This matters on Linux and macOS, where environment variable names are case-sensitive; `$Lidarr_AddedTrackPaths` won't match what the script actually receives. See [Custom Scripts](custom-scripts.md#environment-variables) for the full explanation.
+:::
 
 ## Required beets configuration
 
@@ -131,14 +135,15 @@ plugins:
   # - lyrics
 ```
 
-!!! danger
-    **`import.move` and `import.copy` must both be `no`.** If you enable either, beets will move or duplicate files that Lidarr has already placed in your library, resulting in duplicates or broken Lidarr tracking.
+:::danger
+**`import.move` and `import.copy` must both be `no`.** If you enable either, beets will move or duplicate files that Lidarr has already placed in your library, resulting in duplicates or broken Lidarr tracking.
+:::
 
 ## Script examples
 
 <div id="linux--macos-shell"></div>
 
-### Linux / macOS (shell)
+### Linux / macOS (shell) {#linux-macos-shell}
 
 Save as an executable shell script, for example, `/opt/scripts/beets-import.sh`:
 
@@ -187,8 +192,9 @@ foreach ($dir in $albumDirs) {
 }
 ```
 
-!!! info
-    You may need to enable PowerShell script execution on the system: `Set-ExecutionPolicy RemoteSigned`. The script must be accessible and executable by the user account Lidarr runs as.
+:::note
+You may need to enable PowerShell script execution on the system: `Set-ExecutionPolicy RemoteSigned`. The script must be accessible and executable by the user account Lidarr runs as.
+:::
 
 ## Registering the script in Lidarr
 
@@ -234,8 +240,9 @@ plugins:
   # your desired plugins
 ```
 
-!!! danger
-    **Test this configuration on a small set of files before pointing it at your full library.** Even with `move: no` and `copy: no`, some plugins or beets versions may behave in unexpected ways. Run `beet import --pretend` first to list the files beets would import. It doesn't show tag writes or moves, so try the configuration on a copy of a few files.
+:::danger
+**Test this configuration on a small set of files before pointing it at your full library.** Even with `move: no` and `copy: no`, some plugins or beets versions may behave in unexpected ways. Run `beet import --pretend` first to list the files beets would import. It doesn't show tag writes or moves, so try the configuration on a copy of a few files.
+:::
 
 The `--pretend` flag is your safety net:
 
@@ -273,8 +280,9 @@ Lidarr's periodic artist refresh compares the local library against current Musi
 
 The same event also fires on import and on manual retags, not only the periodic sync, since Lidarr publishes it every time it writes tags for any reason. One script covers all three triggers.
 
-!!! warning
-    **This pattern needs Tag Audio Files with Metadata left enabled**, the opposite of [Disable Lidarr's tag writing](#disable-lidarrs-tag-writing-patterns-1-and-2-only) above. Lidarr's own write always happens first; beets runs after and layers its fields on top. For the handful of fields both tools write (artist name, for example), beets' value wins, since it runs last.
+:::caution
+**This pattern needs Tag Audio Files with Metadata left enabled**, the opposite of [Disable Lidarr's tag writing](#disable-lidarrs-tag-writing-patterns-1-and-2-only) above. Lidarr's own write always happens first; beets runs after and layers its fields on top. For the handful of fields both tools write (artist name, for example), beets' value wins, since it runs last.
+:::
 
 ## Beets configuration
 
@@ -309,8 +317,9 @@ $dir = Split-Path -Parent $env:lidarr_trackfile_path
 & beet --config=$beetsConfig import --quiet $dir
 ```
 
-!!! info
-    **On Track Retag fires once per file, not once per album.** A release-level metadata change can retag every track on an album in quick succession, each one invoking this script separately. If that matters for your library size, add a lock file or debounce so overlapping invocations against the same album directory don't collide.
+:::note
+**On Track Retag fires once per file, not once per album.** A release-level metadata change can retag every track on an album in quick succession, each one invoking this script separately. If that matters for your library size, add a lock file or debounce so overlapping invocations against the same album directory don't collide.
+:::
 
 ## Registering the script in Lidarr {#registering-the-script-in-lidarr-1}
 

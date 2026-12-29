@@ -91,10 +91,11 @@ tags:
     - [Proposed changes](#proposed-changes)
     - [Credit](#credit)
 
-!!! info
-    Documentation is synced from the Jackett Team's [Wiki](https://github.com/Jackett/Jackett/wiki/Definition-format). Last sync: August 16, 2025
+:::note
+Documentation is synced from the Jackett Team's [Wiki](https://github.com/Jackett/Jackett/wiki/Definition-format). Last sync: August 16, 2025
 
-    Cardigann YML definitions are maintained in the [Prowlarr/Indexers repository](https://github.com/Prowlarr/Indexers)
+Cardigann YML definitions are maintained in the [Prowlarr/Indexers repository](https://github.com/Prowlarr/Indexers)
+:::
 
 # Cardigann Versions
 
@@ -162,7 +163,7 @@ where `{INDEXER FILE NAME}` supports masking with an asterisk, for example `hd*`
 
 <div id="v1-indexers---legacy-beta"></div>
 
-### V1 Indexers - Legacy Beta
+### V1 Indexers - Legacy Beta {#v1-indexers-legacy-beta}
 
 - Prowlarr Cardigann v1 are base level standard YML
 - No new indexers are to be added to v1 as of 2021-10-13
@@ -170,7 +171,7 @@ where `{INDEXER FILE NAME}` supports masking with an asterisk, for example `hd*`
 
 <div id="v2-indexers---legacy-beta"></div>
 
-### V2 Indexers - Legacy Beta
+### V2 Indexers - Legacy Beta {#v2-indexers-legacy-beta}
 
 - Prowlarr Cardigann v2 include several changes such as
     - Regex removal for Size parsing
@@ -184,7 +185,7 @@ where `{INDEXER FILE NAME}` supports masking with an asterisk, for example `hd*`
 
 <div id="v3-indexers---legacy-beta"></div>
 
-### V3 Indexers - Legacy Beta
+### V3 Indexers - Legacy Beta {#v3-indexers-legacy-beta}
 
 - Prowlarr Cardigann v3 includes support for APIs and JSON
 - Replace `imdb:` selector with `imdbid:`
@@ -194,7 +195,7 @@ where `{INDEXER FILE NAME}` supports masking with an asterisk, for example `hd*`
 
 <div id="v4-indexers---dev-0201678"></div>
 
-### [V4 Indexers](https://github.com/Prowlarr/Prowlarr/pull/828) - [Dev 0.2.0.1678](https://github.com/Prowlarr/Prowlarr/releases/tag/v0.2.0.1678)
+### [V4 Indexers](https://github.com/Prowlarr/Prowlarr/pull/828) - [Dev 0.2.0.1678](https://github.com/Prowlarr/Prowlarr/releases/tag/v0.2.0.1678) {#v4-indexers-dev-0201678}
 
 - Prowlarr Cardigann v4 includes several changes such as
     - TMDBId
@@ -204,14 +205,14 @@ where `{INDEXER FILE NAME}` supports masking with an asterisk, for example `hd*`
 
 <div id="v5-indexers---dev-0201678"></div>
 
-### [V5 Indexers](https://github.com/Prowlarr/Prowlarr/commit/76afb70b01f4a670d8e402d9a3de05c09611b7ab) - [Dev 0.2.0.1678](https://github.com/Prowlarr/Prowlarr/releases/tag/v0.2.0.1678)
+### [V5 Indexers](https://github.com/Prowlarr/Prowlarr/commit/76afb70b01f4a670d8e402d9a3de05c09611b7ab) - [Dev 0.2.0.1678](https://github.com/Prowlarr/Prowlarr/releases/tag/v0.2.0.1678) {#v5-indexers-dev-0201678}
 
 - Prowlarr Cardigann v5 includes several changes such as
     - Allow JSON Filters
 
 <div id="v6-indexers---dev-0421879"></div>
 
-### [V6 Indexers](https://github.com/Prowlarr/Prowlarr/commit/5ee95e3cc29d1307192320eb82b5a8f1287f00d6) - [Dev 0.4.2.1879](https://github.com/Prowlarr/Prowlarr/releases/tag/v0.4.2.1879)
+### [V6 Indexers](https://github.com/Prowlarr/Prowlarr/commit/5ee95e3cc29d1307192320eb82b5a8f1287f00d6) - [Dev 0.4.2.1879](https://github.com/Prowlarr/Prowlarr/releases/tag/v0.4.2.1879) {#v6-indexers-dev-0421879}
 
 - Prowlarr Cardigann v6 includes several changes such as
     - `doubanid` support
@@ -219,21 +220,21 @@ where `{INDEXER FILE NAME}` supports masking with an asterisk, for example `hd*`
 
 <div id="v7-indexers---dev-0441947"></div>
 
-### [V7 Indexers](https://github.com/Prowlarr/Prowlarr/commit/ee6467073f64cfaa5ef0de2225f39f0fd0eb5c05) - [Dev 0.4.4.1947](https://github.com/Prowlarr/Prowlarr/releases/tag/v0.4.4.1947)
+### [V7 Indexers](https://github.com/Prowlarr/Prowlarr/commit/ee6467073f64cfaa5ef0de2225f39f0fd0eb5c05) - [Dev 0.4.4.1947](https://github.com/Prowlarr/Prowlarr/releases/tag/v0.4.4.1947) {#v7-indexers-dev-0441947}
 
 - Prowlarr Cardigann v7 includes several changes such as
     - `Publisher`, `Year`, `Genre`, Query support
 
 <div id="v8-indexers---dev-1102322"></div>
 
-### [V8 Indexers](https://github.com/Prowlarr/Prowlarr/commit/1529527af9d2bf09dcd1b540b4c6f95a7dd00bd1) - [Dev 1.1.0.2322](https://github.com/Prowlarr/Prowlarr/releases/tag/v1.1.0.2322)
+### [V8 Indexers](https://github.com/Prowlarr/Prowlarr/commit/1529527af9d2bf09dcd1b540b4c6f95a7dd00bd1) - [Dev 1.1.0.2322](https://github.com/Prowlarr/Prowlarr/releases/tag/v1.1.0.2322) {#v8-indexers-dev-1102322}
 
 - Prowlarr Cardigann v8 includes several changes such as
     - HtmlEncode and HtmlDecode filters
 
 <div id="v9-indexers---dev-1403230"></div>
 
-### [V9 Indexers](https://github.com/Prowlarr/Prowlarr/commit/bceebc34c134db8140a307e25312cb15e0ff5d63) - [Dev 1.4.0.3230](https://github.com/Prowlarr/Prowlarr/releases/tag/v1.4.0.3230)
+### [V9 Indexers](https://github.com/Prowlarr/Prowlarr/commit/bceebc34c134db8140a307e25312cb15e0ff5d63) - [Dev 1.4.0.3230](https://github.com/Prowlarr/Prowlarr/releases/tag/v1.4.0.3230) {#v9-indexers-dev-1403230}
 
 - Prowlarr Cardigann v9 includes several changes such as
     - AllowEmptyInputs
@@ -581,8 +582,9 @@ login:
 
 ### Complex POST Login
 
-!!! info
-    Real world form logins won't need most of the options
+:::note
+Real world form logins won't need most of the options
+:::
 
 ```yaml
 login:
@@ -1593,7 +1595,7 @@ A selector block is used for each field, and for `dateheaders`, `count`, `select
 | `minimumseedtime` | Seconds. |
 | `imdb`, `imdbid`, `tmdbid`, `rageid`, `tvdbid`, `tvmazeid`, `traktid`, `doubanid` | The first number in the value. |
 | `poster` | Poster URL. |
-| `genre` | Split into genres on spaces and on these characters: `,` `/` `(` `)` `.` `;` `[` `]` `"` <code>&#124;</code> `:`. An `_` in a genre becomes a space. |
+| `genre` | Split into genres on spaces and on these characters: `,` `/` `(` `)` `.` `;` `[` `]` `"` `\|` `:`. An `_` in a genre becomes a space. |
 | `year` | Integer. |
 | `author`, `booktitle`, `publisher`, `artist`, `album`, `label`, `track` | Text. |
 | `description` | Release description. |
@@ -1633,7 +1635,7 @@ Example:
 
 <div id="if--else--end"></div>
 
-## if ... else ... end
+## if ... else ... end {#if-else-end}
 
 A basic if/else condition. Only boolean true (non-empty)/false (empty) operations on variables are supported.
 
@@ -1654,7 +1656,7 @@ search:
 
 <div id="if-orand--else--end"></div>
 
-## if or/and ... else ... end
+## if or/and ... else ... end {#if-orand-else-end}
 
 The implementation is based on: [go hdr functions](https://golang.org/pkg/text/template/#hdr-Functions)
 These are not true logical OR and AND operators in that they operate on variables that contain a value or are empty.
@@ -1693,7 +1695,7 @@ Example of: if and ... else ... end
 
 <div id="if-eqne--else--end"></div>
 
-## if eq/ne ... else ... end
+## if eq/ne ... else ... end {#if-eqne-else-end}
 
 The implementation is based on: [go hdr functions](https://golang.org/pkg/text/template/#hdr-Functions)
 This is a string comparison only.

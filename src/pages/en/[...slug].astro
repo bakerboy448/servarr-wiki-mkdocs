@@ -1,0 +1,26 @@
+---
+// wiki.servarr.com serves its pages under /en/. A link with that address, and the section
+// in it, opens the same page here.
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('docs');
+  return pages.map(({ id }) => ({
+    params: { slug: id === 'index' ? undefined : id },
+    props: { path: id === 'index' ? '' : `${id}/` },
+  }));
+}
+
+const target = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${Astro.props.path}`;
+---
+
+<!doctype html>
+<meta charset="utf-8" />
+<title>Redirect</title>
+<meta name="robots" content="noindex" />
+<link rel="canonical" href={new URL(target, Astro.site)} />
+<script is:inline define:vars={{ target }}>
+  location.replace(target + location.hash);
+</script>
+<noscript><meta http-equiv="refresh" content={`0;url=${target}`} /></noscript>
+<a href={target}>This page moved</a>

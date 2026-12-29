@@ -84,8 +84,9 @@ When adding an artist you will set:
 | **Latest Album** | Only the album with the most recent release date. |
 | **None** | Nothing. |
 
-!!! warning
-    The in-app tooltip for **Existing Albums** reads "Monitor albums that have files or have not released yet." The option monitors albums that have a file and unmonitors released albums that have none. Upcoming albums keep their current setting.
+:::caution
+The in-app tooltip for **Existing Albums** reads "Monitor albums that have files or have not released yet." The option monitors albums that have a file and unmonitors released albums that have none. Upcoming albums keep their current setting.
+:::
 
 ## Monitor New Items
 
@@ -99,8 +100,9 @@ When adding an artist you will set:
 
 **New Albums** is a release-date comparison against your existing catalog, not a check of when MusicBrainz added the album to its database. An album that has existed on MusicBrainz for years but is only now appearing in Lidarr (for example, after a merge or a metadata correction) is monitored or skipped based purely on its release date relative to what you already have, regardless of when it showed up in Lidarr.
 
-!!! warning
-    **Monitor** and **Monitor New Items** are easy to conflate, and setting **Monitor = Future Albums** does not give you the same result as **Monitor New Items = New Albums**. **Monitor** only ever looks at albums Lidarr already knows about at the instant it runs. If MusicBrainz adds a new future release to an artist's discography afterward, **Monitor** won't touch it; only **Monitor New Items** decides what happens to it when Lidarr's next refresh picks it up.
+:::caution
+**Monitor** and **Monitor New Items** are easy to conflate, and setting **Monitor = Future Albums** does not give you the same result as **Monitor New Items = New Albums**. **Monitor** only ever looks at albums Lidarr already knows about at the instant it runs. If MusicBrainz adds a new future release to an artist's discography afterward, **Monitor** won't touch it; only **Monitor New Items** decides what happens to it when Lidarr's next refresh picks it up.
+:::
 
 <div id="search-newly-found-albums"></div>
 
@@ -122,5 +124,6 @@ Lidarr has no separate Library Import page. To bring in an existing organised mu
 
 See [Importing an Existing Library](importing-existing-library.md) for the full walkthrough, including how to prepare your files, what the matching thresholds are, and what to do when files don't match automatically.
 
-!!! info
-    Adding a root folder is for an already-organised library. To import files from a download folder, use **Manual Import** on **Wanted → Missing** instead.
+:::note
+Adding a root folder is for an already-organised library. To import files from a download folder, use **Manual Import** on **Wanted → Missing** instead.
+:::

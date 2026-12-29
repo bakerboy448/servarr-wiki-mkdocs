@@ -25,18 +25,19 @@ Sonarr is written in C# (backend) and JS (frontend). The backend is built on the
 
 - Visual Studio 2022 or higher is recommended (<https://www.visualstudio.com/vs/>). The community version is free and works (<https://www.visualstudio.com/downloads/>).
 
-!!! info
-    VS 2022 V17.0 or higher is recommended as it includes the .NET6 SDK (Sonarr v5 needs the .NET10 SDK)
+:::note
+VS 2022 V17.0 or higher is recommended as it includes the .NET6 SDK (Sonarr v5 needs the .NET10 SDK)
+:::
 
 - HTML/Javascript editor of choice (VS Code/Sublime Text/Webstorm/Atom/etc)
 - [Git](https://git-scm.com/downloads)
 - The [Node.js](https://nodejs.org/) runtime is required. The following versions are supported:
     - **20** (any minor or patch version within this)
     - Sonarr v5 uses **24** (pre-release)
-{.grid-list}
 
-!!! warning
-    The Application will **NOT** run on older versions such as `18.x`, `16.x` or any version below 20.0! Due to a dependency issue, it will also not run on `21.x` and is untested on other versions.
+:::caution
+The Application will **NOT** run on older versions such as `18.x`, `16.x` or any version below 20.0! Due to a dependency issue, it will also not run on `21.x` and is untested on other versions.
+:::
 
 - [Yarn](https://yarnpkg.com/getting-started/install) is required to build the frontend
     - Yarn is included with **Node 20**+ by default. Enable it with `corepack enable`
@@ -47,9 +48,10 @@ Sonarr is written in C# (backend) and JS (frontend). The backend is built on the
 1. Fork Sonarr
 1. Clone the repository into your development machine. [*info*](https://docs.github.com/en/get-started/quickstart/fork-a-repo)
 
-!!! info
-    Be sure to run lint `yarn lint --fix` on your code for any front end changes before committing.
-    For css changes `yarn stylelint --fix`
+:::note
+Be sure to run lint `yarn lint --fix` on your code for any front end changes before committing.
+For css changes `yarn stylelint --fix`
+:::
 
 ### Building the frontend
 
@@ -72,8 +74,9 @@ The backend solution is most easily built and ran in Visual Studio or Rider, how
 
 #### Visual Studio
 
-!!! info
-    Ensure startup project is set to `Sonarr.Console` and framework to `net6.0`
+:::note
+Ensure startup project is set to `Sonarr.Console` and framework to `net6.0`
+:::
 
 1. First `Build` the solution in Visual Studio, this will ensure all projects are correctly built and dependencies restored
 1. Next `Debug/Run` the project in Visual Studio to start Sonarr
@@ -141,8 +144,9 @@ test.sh <PLATFORM> <TYPE> <COVERAGE>
 
 While not always fun, we encourage writing unit tests for any backend code changes. This will ensure the change is functioning as you intended and that future changes dont break the expected behavior.
 
-!!! info
-    We currently require 80% coverage on new code when submitting a PR
+:::note
+We currently require 80% coverage on new code when submitting a PR
+:::
 
 If you have any questions about any of this, please let us know.
 
@@ -167,8 +171,9 @@ Adding translations to Sonarr requires two steps
 
 The English translation, `src/NzbDrone.Core/Localization/Core/en.json`, serves as the source for all other translations and is managed on GitHub repo. When adding a new string to either the UI or backend a key must also be added to `en.json` along with the default value in English. This key may then be consumed as follows:
 
-!!! warning
-    PRs for translation of log messages will not be accepted
+:::caution
+PRs for translation of log messages will not be accepted
+:::
 
 ### Backend Strings
 

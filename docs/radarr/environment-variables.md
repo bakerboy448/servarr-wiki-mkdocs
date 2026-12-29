@@ -10,7 +10,7 @@ tags:
   - environment-variables
 ---
 
-# Radarr Environment Variables
+<div id="radarr-environment-variables"></div>
 
 Radarr has the ability to use environment variables to override entries in config.xml. The pattern for variable naming is predictable and can be used to set any config entry. Environment variables are comprised of 3 parts, delimited by two underscores:
 
@@ -79,8 +79,9 @@ The config namespaces are shared between all Servarr apps and correspond to the 
 | `UpdateScriptPath`       | `UPDATE`   | `SCRIPTPATH`         | `RADARR__UPDATE__SCRIPTPATH`      |
 | `Branch`                 | `UPDATE`   | `BRANCH`             | `RADARR__UPDATE__BRANCH`          |
 
-!!! info
-    `OIDCAUTHORITY`, `OIDCCLIENTID`, `OIDCCLIENTSECRET`, `OIDCUSERIDENTIFIER`, `OIDCSCOPES`, and `SSLKEYPATH` were added in Radarr v7.0.0.10815 (pre-release; stable since v7.0.3.10918).
+:::note
+`OIDCAUTHORITY`, `OIDCCLIENTID`, `OIDCCLIENTSECRET`, `OIDCUSERIDENTIFIER`, `OIDCSCOPES`, and `SSLKEYPATH` were added in Radarr v7.0.0.10815 (pre-release; stable since v7.0.3.10918).
+:::
 
 ## Usage Examples
 

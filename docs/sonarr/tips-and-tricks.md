@@ -28,8 +28,9 @@ tags:
 
 ## Filebot
 
-!!! info
-    Filebot is supported on Windows, Linux, and MacOS
+:::note
+Filebot is supported on Windows, Linux, and MacOS
+:::
 
 - [Filebot](https://www.filebot.net/) is a fantastic utility for getting your episodes organized in a way that Sonarr can successfully parse. Version 4.7.9 can still be downloaded for free from a SourceForge mirror, but there are also paid versions in the Windows and Apple stores. On Linux, your distribution of choice may have a package for it, like in Arch's AUR package or `.deb` files for Debian/Ubuntu from their download page. It has both a GUI and a CLI, so it should satisfy almost everyone.
 

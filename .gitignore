@@ -53,7 +53,7 @@ Thumbs.db
 # Pre-commit
 .pre-commit-cache/
 
-# MkDocs build output
+# Build output
 site/
 
 # Migration artifacts
@@ -62,7 +62,10 @@ mailmap.txt
 # Claude Code settings
 .claude/
 
-# MkDocs / plugin caches
+# Caches
 .cache/
 __pycache__/
 *.py[cod]
+
+# Astro
+.astro/

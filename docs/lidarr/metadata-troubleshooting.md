@@ -12,8 +12,9 @@ tags:
 
 # Metadata Troubleshooting
 
-!!! info
-    Why can't I add or update this album? This page walks through the most common MusicBrainz-related problems in Lidarr — propagation lag, unknown release statuses, bad matches, and the cache-bust process — and helps decide whether to retry, wait, or fix data upstream.
+:::note
+Why can't I add or update this album? This page walks through the most common MusicBrainz-related problems in Lidarr — propagation lag, unknown release statuses, bad matches, and the cache-bust process — and helps decide whether to retry, wait, or fix data upstream.
+:::
 
 If you're new to how Lidarr depends on MusicBrainz, read [Concepts](concepts.md#dependence-on-musicbrainz) first. This page assumes you already know that MusicBrainz is the source of truth and Lidarr reads from it through a cache.
 
@@ -52,8 +53,9 @@ Statuses Lidarr can import, depending on the **Release Statuses** selected in yo
 
 The fix is to update the status at MusicBrainz — typically to `Official`. See [Updating MusicBrainz](#updating-musicbrainz) below for the tools.
 
-!!! info
-    The `unknown` status is the single most common reason a release visible on `musicbrainz.org` doesn't appear in Lidarr. Check the status on the MusicBrainz release page before concluding there is a bug on the Lidarr side.
+:::note
+The `unknown` status is the single most common reason a release visible on `musicbrainz.org` doesn't appear in Lidarr. Check the status on the MusicBrainz release page before concluding there is a bug on the Lidarr side.
+:::
 
 ### 3. Wrong release matched
 
@@ -128,8 +130,9 @@ The Servarr metadata server occasionally holds onto stale data past the normal r
 - Example: `!refresh album/96eacc6a-b618-490b-91f2-6e58b57b57aa` or `!refresh artist/9255f594-b912-4bdf-87a2-ada04502a459`.
 - The cache-bust forces a pull from MusicBrainz on the next refresh — it doesn't skip Lidarr's own refresh schedule. After the bot confirms, still expect to wait one Lidarr refresh cycle before seeing the change locally.
 
-!!! warning
-    **Release ID vs. Release Group ID.** MusicBrainz has two IDs that look similar but point to different things. The *release group* is the album (for example, *Kid A*); the *release* is a specific pressing of it (for example, the 2000 UK CD vs. the 2017 remaster). Lidarr treats albums as release groups — so the ID you want for `!refresh album/…` is the one shown on the MusicBrainz **release group** page, not the individual release page.
+:::caution
+**Release ID vs. Release Group ID.** MusicBrainz has two IDs that look similar but point to different things. The *release group* is the album (for example, *Kid A*); the *release* is a specific pressing of it (for example, the 2000 UK CD vs. the 2017 remaster). Lidarr treats albums as release groups — so the ID you want for `!refresh album/…` is the one shown on the MusicBrainz **release group** page, not the individual release page.
+:::
 
 <div id="refresh-releases-task"></div>
 
@@ -160,8 +163,9 @@ Use Harmony when:
 
 The MusicBrainz community maintains a set of browser userscripts that assist with editing and importing — see the [MusicBrainz Userscripts guide](https://musicbrainz.org/doc/Guides/Userscripts). These are useful for bulk imports from specific sources (Bandcamp, Discogs, streaming services, etc.).
 
-!!! warning
-    **Caveat for Lidarr users.** Some userscripts don't copy every field from the upstream source. The field that most often gets missed is the **album type** — if the imported release lands at MusicBrainz without a primary type, it shows up as `unknown` and Lidarr won't add it. After any scripted import, verify the release's type on MusicBrainz before submitting, and expect to fix it manually if the script left it blank.
+:::caution
+**Caveat for Lidarr users.** Some userscripts don't copy every field from the upstream source. The field that most often gets missed is the **album type** — if the imported release lands at MusicBrainz without a primary type, it shows up as `unknown` and Lidarr won't add it. After any scripted import, verify the release's type on MusicBrainz before submitting, and expect to fix it manually if the script left it blank.
+:::
 
 ### MusicBrainz web editor
 
@@ -189,8 +193,9 @@ Cover art **isn't pulled directly by Lidarr** — the Servarr metadata server se
 - Lidarr displays whatever cover URL the metadata server hands it; if the server hasn't yet picked up the new upload, Lidarr won't either.
 - Plan on days, not hours. If a cover still hasn't appeared after a full week, a cache-bust request is the right next step.
 
-!!! info
-    This page doesn't cover MusicBrainz's style guidelines or the review process. If you have never edited MusicBrainz before, start with [How to Contribute](https://musicbrainz.org/doc/How_to_Contribute) on the MusicBrainz wiki.
+:::note
+This page doesn't cover MusicBrainz's style guidelines or the review process. If you have never edited MusicBrainz before, start with [How to Contribute](https://musicbrainz.org/doc/How_to_Contribute) on the MusicBrainz wiki.
+:::
 
 ## Spotify import list rate limiting
 
@@ -208,8 +213,9 @@ When you hit the rate limit, Lidarr won't add affected albums to its queue until
 
 To add a Spotify relationship on MusicBrainz, open the release and go to **Edit** → **Add Relationship**. Set the type to **stream for free** (Spotify) or the appropriate streaming relationship type, then paste the Spotify album URL. The cache will pick it up on the next metadata server refresh cycle.
 
-!!! info
-    A 429 from Spotify doesn't mean anything is wrong with your Lidarr setup — it's a server-side rate limit on lookups. Checking Lidarr's logs at Debug level will show the 429 responses if you want to confirm that's the cause.
+:::note
+A 429 from Spotify doesn't mean anything is wrong with your Lidarr setup — it's a server-side rate limit on lookups. Checking Lidarr's logs at Debug level will show the 429 responses if you want to confirm that's the cause.
+:::
 
 ## Retry or wait
 

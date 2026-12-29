@@ -6,12 +6,12 @@ body:
   - type: markdown
     attributes:
       value: |
-        Ask maintainers to sync from [Servarr/Wiki](https://github.com/Servarr/Wiki) and re-run the WikiJS → MkDocs conversion.
+        Ask maintainers to sync from [Servarr/Wiki](https://github.com/Servarr/Wiki) and re-run the WikiJS → Starlight conversion.
 
         ```bash
         git fetch upstream master
         bash scripts/sync_upstream_wiki.sh upstream/master
-        mkdocs build
+        npm run build
         ```
   - type: input
     id: upstream_ref

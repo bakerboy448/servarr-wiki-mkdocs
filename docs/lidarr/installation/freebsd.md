@@ -28,8 +28,9 @@ The FreeBSD community also maintains installation instructions, and anyone with 
     - [x] allow_mlock
     - [x] allow_raw_sockets
 
-    !!! info
-        `allow_raw_sockets` is helpful for troubleshooting (for example, ping, traceroute) but isn't needed.
+    :::note
+    `allow_raw_sockets` is helpful for troubleshooting (for example, ping, traceroute) but isn't needed.
+    :::
 
 1. Configure Network Properties to your liking
 1. Configure Custom Properties to your liking
@@ -48,10 +49,13 @@ Back on the jails list, find your newly created jail for `lidarr` and click **Sh
 
 To install Lidarr:
 
-!!! warning
-    - Ensure your pkg repo pulls packages from `/latest` and not `/quarterly`
-    - Check `/usr/local/etc/pkg/repos/FreeBSD.conf`
-    - If that file doesn't exist, copy `/etc/pkg/FreeBSD.conf` to that location, open it, and replace `quarterly` with `latest`
+:::caution
+
+- Ensure your pkg repo pulls packages from `/latest` and not `/quarterly`
+- Check `/usr/local/etc/pkg/repos/FreeBSD.conf`
+- If that file doesn't exist, copy `/etc/pkg/FreeBSD.conf` to that location, open it, and replace `quarterly` with `latest`
+
+:::
 
 ```shell
 pkg install lidarr
@@ -107,5 +111,6 @@ You can now close the shell.
 - `System.NET.Sockets.SocketException (43): Protocol not supported`
     - Make sure you have `VNET` turned on for your jail, ip6=inherit, or ip6=new
 
-!!! info
-    The service script works around the lack of VNET and/or IP6, so VNET or ip6=inherit isn't required.
+:::note
+The service script works around the lack of VNET and/or IP6, so VNET or ip6=inherit isn't required.
+:::

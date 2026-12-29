@@ -1,21 +1,22 @@
 ---
 title: Lidarr Reverse Proxy
-description:
 ---
 
 ## Reverse Proxy Configuration
 
 Sample config examples for configuring Lidarr to be accessible through a reverse proxy.
 
-!!! info
-    These examples assume the default port of `8686` and a baseurl of `lidarr`. They also assume your web server (nginx) and Lidarr run on the same server, accessible at `localhost`. If not, use the host IP address or a FQDN for the proxy pass.
+:::note
+These examples assume the default port of `8686` and a baseurl of `lidarr`. They also assume your web server (nginx) and Lidarr run on the same server, accessible at `localhost`. If not, use the host IP address or a FQDN for the proxy pass.
+:::
 
 ## NGINX
 
 Add the following configuration to `nginx.conf` in the root of your Nginx configuration. Place the code block inside the `server` context. [Full example of a typical Nginx configuration](https://www.nginx.com/resources/wiki/start/topics/examples/full/)
 
-!!! warning
-    If you're using a non-standard http/https server port, make sure your `X-Forwarded-Host` header also includes it, for example: `proxy_set_header X-Forwarded-Host $host:$server_port` or `proxy_set_header X-Forwarded-Host $http_host`
+:::caution
+If you're using a non-standard http/https server port, make sure your `X-Forwarded-Host` header also includes it, for example: `proxy_set_header X-Forwarded-Host $host:$server_port` or `proxy_set_header X-Forwarded-Host $http_host`
+:::
 
 ```nginx
 location ^~ /lidarr {
@@ -55,16 +56,19 @@ Create a `subfolders-enabled` directory next to your `nginx.conf`, add a `.conf`
 
 To use a subdomain instead, visit `lidarr.yourdomain.tld`. Configure an `A record` or `CNAME record` in your DNS.
 
-!!! warning
-    Many free DNS providers don't support this.
+:::caution
+Many free DNS providers don't support this.
+:::
 
 Nginx includes the `sites-enabled` folder by default. Check `nginx.conf` and add it via the [include directive](http://nginx.org/en/docs/ngx_core_module.html#include) if it's missing — it must be inside the `http` context. Create a config file in `sites-enabled` with the following:
 
-!!! info
-    For subdomain configuration, set baseurl to `''` (empty). This assumes the default port `8686` and Lidarr on localhost (127.0.0.1). Line 5 sets the subdomain to `lidarr`.
+:::note
+For subdomain configuration, set baseurl to `''` (empty). This assumes the default port `8686` and Lidarr on localhost (127.0.0.1). Line 5 sets the subdomain to `lidarr`.
+:::
 
-!!! warning
-    If you're using a non-standard http/https server port, make sure your `X-Forwarded-Host` header also includes it, for example: `proxy_set_header X-Forwarded-Host $host:$server_port` or `proxy_set_header X-Forwarded-Host $http_host`
+:::caution
+If you're using a non-standard http/https server port, make sure your `X-Forwarded-Host` header also includes it, for example: `proxy_set_header X-Forwarded-Host $host:$server_port` or `proxy_set_header X-Forwarded-Host $http_host`
+:::
 
 ```nginx
 server {
@@ -92,8 +96,9 @@ Restart Nginx and Lidarr should be available at your selected subdomain.
 
 Add this within an existing VirtualHost site. To use the root of a domain or subdomain, remove `lidarr` from the `Location` block and use `/` as the location.
 
-!!! warning
-    Don't remove the baseurl from ProxyPass and ProxyPassReverse if you use `/` as the location.
+:::caution
+Don't remove the baseurl from ProxyPass and ProxyPassReverse if you use `/` as the location.
+:::
 
 ```none
 <Location /lidarr>

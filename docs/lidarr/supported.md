@@ -13,8 +13,9 @@ tags:
 
 This page is the disambiguation target for all **More Info** links in the Lidarr UI. Each entry corresponds to a specific integration type.
 
-!!! info
-    Lidarr includes these integrations natively. Add more download clients and indexers (including slskd, Deezer, Tidal, and others) via [plugins](plugins.md).
+:::note
+Lidarr includes these integrations natively. Add more download clients and indexers (including slskd, Deezer, Tidal, and others) via [plugins](plugins.md).
+:::
 
 <div id="downloadclient"></div>
 
@@ -98,8 +99,9 @@ This page is the disambiguation target for all **More Info** links in the Lidarr
     - [Refer to the Settings Page](settings.md#indexer-settings)
 - <span id="iptorrents"></span>IP Torrents
     - Private tracker.
-    !!! info
-        IP Torrents' native implementation doesn't support Search.
+    :::note
+    IP Torrents' native implementation doesn't support Search.
+    :::
     - [Refer to the Settings Page](settings.md#indexer-settings)
 - <span id="nyaa"></span>Nyaa
     - Public Japanese torrent indexer. Covers anime, manga, and music.
@@ -109,8 +111,9 @@ This page is the disambiguation target for all **More Info** links in the Lidarr
     - [Refer to the Settings Page](settings.md#indexer-settings)
 - <span id="torrentrssindexer"></span>Torrent RSS Feed
     - Generic torrent RSS feed parser.
-    !!! info
-        The RSS feed must contain a `pubdate`. The release size is recommended as well.
+    :::note
+    The RSS feed must contain a `pubdate`. The release size is recommended as well.
+    :::
     - [Refer to the Settings Page](settings.md#indexer-settings)
 - <span id="torrentleech"></span>TorrentLeech
     - Private tracker.
@@ -131,8 +134,9 @@ This page is the disambiguation target for all **More Info** links in the Lidarr
     - Sends notifications to a Discord channel via webhook. One of the most commonly used notification integrations.
 - <span id="email"></span>Email
     - Sends notification emails. If you use Gmail, enable App Passwords under your Google account security settings rather than using your main password.
-    !!! info
-        You can use a display name with the address: `Your Name <email@example.com>`
+    :::note
+    You can use a display name with the address: `Your Name <email@example.com>`
+    :::
 - <span id="mediabrowser"></span>Emby / Jellyfin
     - Notifies an Emby or Jellyfin server to refresh its music library after a track is imported or upgraded.
 - <span id="gotify"></span>Gotify

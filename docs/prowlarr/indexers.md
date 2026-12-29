@@ -21,14 +21,17 @@ To add an indexer, first click on `Indexers` on the left, then <kb>+</kb> `Add I
 
 Choose your indexer from the list, or type a partial name in the box to find your indexer. If your indexer is not listed, you may be able to use "Generic Newznab" (for Usenet) or "Generic Torznab" (for torrents). Otherwise visit our [Indexer Request site](https://requests.prowlarr.com/).
 
-!!! info
-    Using `Generic Newznab` or `Generic Torznab` assumes your indexer supports standardized *znab formats. If it doesn't, then this will not work
+:::note
+Using `Generic Newznab` or `Generic Torznab` assumes your indexer supports standardized *znab formats. If it doesn't, then this will not work
+:::
 
-!!! warning
-    Note: almost every Usenet site is compatible with Generic Newznab.
+:::caution
+Note: almost every Usenet site is compatible with Generic Newznab.
+:::
 
-!!! info
-    If your tracker or indexer is not listed and not on our [supported indexers](supported-indexers.md) page, you can request it be added via our [Indexer Requests Site](https://requests.prowlarr.com)
+:::note
+If your tracker or indexer is not listed and not on our [supported indexers](supported-indexers.md) page, you can request it be added via our [Indexer Requests Site](https://requests.prowlarr.com)
+:::
 
 # Editing an Indexer
 
@@ -58,13 +61,15 @@ Once you've selected your indexer, there will be a pop-up containing further inf
 - Enable - Check the box to enable this indexer.
 - Redirect - If enabled, this will pass the grab link directly to the application rather than proxying it via Prowlarr. Redirect is **required** for all Usenet (Newznab) indexers and cannot be disabled for them. For torrent indexers it is optional and only needed for a small number of specific trackers to avoid being banned.
 
-!!! warning
-    Redirect is mandatory for all Usenet indexers. Attempting to save a Usenet indexer with Redirect disabled will result in a validation error.
+:::caution
+Redirect is mandatory for all Usenet indexers. Attempting to save a Usenet indexer with Redirect disabled will result in a validation error.
+:::
 
 - Sync Profile - Select your Sync Profile here. These can be created in [`Settings` => `Apps`](settings.md#applications). The Standard default, profile already exists, and looks like this:
 
-!!! info
-    You can have different settings per app by creating multiple instances of the indexer
+:::note
+You can have different settings per app by creating multiple instances of the indexer
+:::
 
 ![ind_3_settingsapps.png](../assets/prowlarr/ind_3_settingsapps.png)
 
@@ -108,8 +113,9 @@ Once you've selected your indexer, there will be a pop-up containing further inf
     - Create your custom definition '.yml'
     - Save your [Cardigann compatible YML file](cardigann-yml-definition.md) within the custom definition folder and ensure Prowlarr has permissions to access it.
 
-!!! info
-    The file name and id in the definition must be unique and cannot conflict with any other existing definitions.  It's strongly advised to have the name in the definition to be unique as well.
+:::note
+The file name and id in the definition must be unique and cannot conflict with any other existing definitions.  It's strongly advised to have the name in the definition to be unique as well.
+:::
 
 # Supported Indexers
 

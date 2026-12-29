@@ -9,41 +9,46 @@ tags:
   - prowlarr
 ---
 
-# Servarr Installation Script
+<div id="servarr-installation-script"></div>
 
 This is a community created and community supported **unofficial** [script to handle installation of Servarr Apps (Lidarr/Prowlarr/Radarr)](https://github.com/Servarr/Wiki/blob/master/servarr/servarr-install-script.sh) on a Linux operating system - commonly targeted towards Debian & Ubuntu or similar distributions.
 
 Sonarr has its own [official installation script](sonarr/installation/linux.md#easy-install).
 
-!!! info
-    **Note:** Readarr is not included in this script as it is a retired application no longer in active development.
+:::note
+**Note:** Readarr is not included in this script as it is a retired application no longer in active development.
+:::
 
 *It is assumed you have a basic knowledge of linux or the ability to google / learn as necessary. Otherwise it is suggested to use an OS you know and understand*
 
 ## Installing
 
-!!! info
-    This will install the selected application to /opt. It will run application as the user and group you configure.
-    For Lidarr/Radarr - you should use a common group that is the same that your download client runs as and media server runs as to ensure ownership and permissions are sane and all files are accessible.
+:::note
+This will install the selected application to /opt. It will run application as the user and group you configure.
+For Lidarr/Radarr - you should use a common group that is the same that your download client runs as and media server runs as to ensure ownership and permissions are sane and all files are accessible.
+:::
 
 Please be aware of the following common mistake around permissions.
 
-!!! warning
-    Two things to keep in mind are that Lidarr/Radarr require read and write access to your download client's download directory and whatever folder you'll configure as your root (library or media) folder.
-    Ideally each app is running as its own user and common group of `media` with permissions of `775` and `664` which is a UMask of `002`
-    \* Your download clients and media server run as and are a part of the group you input
-    \* Your paths used by your download clients and media server are accessible (read/write) to the group you input
+:::caution
+Two things to keep in mind are that Lidarr/Radarr require read and write access to your download client's download directory and whatever folder you'll configure as your root (library or media) folder.
+Ideally each app is running as its own user and common group of `media` with permissions of `775` and `664` which is a UMask of `002`
+\* Your download clients and media server run as and are a part of the group you input
+\* Your paths used by your download clients and media server are accessible (read/write) to the group you input
+:::
 
 Be aware of the following:
 
-!!! danger
-    This will remove any existing Installations installed to /opt. it will not uninstall existing installations from any other location; please ensure you have a backup of your settings using Backup from within the app (System => Backup). The script won't delete your settings (application data), but be safe.
+:::danger
+This will remove any existing Installations installed to /opt. it will not uninstall existing installations from any other location; please ensure you have a backup of your settings using Backup from within the app (System => Backup). The script won't delete your settings (application data), but be safe.
+:::
 
 - (Optional) Ensure you have [set a static IP Address](https://www.cyberciti.biz/faq/add-configure-set-up-static-ip-address-on-debianlinux/), it'll will make your life easier.
 - SSH into your Debian (Raspbian / Raspberry Pi OS) / Ubuntu box and become or login as root.
 
-!!! info
-    SSH in using Putty, mRemoteNG, or any other SSH tool. Note that most tools support saving your connection.
+:::note
+SSH in using Putty, mRemoteNG, or any other SSH tool. Note that most tools support saving your connection.
+:::
 
 - Once SSHed in type the command below to download the installation script in your current directory
 
@@ -59,13 +64,15 @@ sudo bash servarr-install-script.sh
 
 ## Uninstalling
 
-!!! danger
-    The Servarr Community Uninstall Script is beta. Use at your own risk.
+:::danger
+The Servarr Community Uninstall Script is beta. Use at your own risk.
+:::
 
 SSH into your Debian (Raspbian / Raspberry Pi OS) / Ubuntu box and become or login as root.
 
-!!! info
-    SSH in using Putty, mRemoteNG, or any other SSH tool. Note that most tools support saving your connection.
+:::note
+SSH in using Putty, mRemoteNG, or any other SSH tool. Note that most tools support saving your connection.
+:::
 
 - Once SSHed in type the command below to download the installation script in your current directory
 

@@ -16,8 +16,9 @@ Lidarr plugins allow users to extend the capability of Lidarr to include new ind
 
 Plug-in capabilities are part of Lidarr 3.1.6.5079 and newer, including the stable `master` branch. An individual plugin can require a newer build or the `nightly` branch, so check its README first.
 
-!!! danger
-    You may not be able to go back to an older Lidarr build, or from `nightly` to `master`/`develop`, without restoring a database backup from before the switch. Errors will be relating to the protocol such as `Error parsing column 10 (Protocol=TorrentDownloadProtocol - String)` or being unable to enable torrent/usenet in a Delay Profile
+:::danger
+You may not be able to go back to an older Lidarr build, or from `nightly` to `master`/`develop`, without restoring a database backup from before the switch. Errors will be relating to the protocol such as `Error parsing column 10 (Protocol=TorrentDownloadProtocol - String)` or being unable to enable torrent/usenet in a Delay Profile
+:::
 
 ### How To Install Plugins
 
@@ -25,7 +26,7 @@ If you already run 3.1.6.5079 or newer, go to [Post Install](#post-install). Swi
 
 <div id="native-installs--windows-mac-and-linux"></div>
 
-### Native Installs -Windows, Mac, and Linux
+### Native Installs -Windows, Mac, and Linux {#native-installs-windows-mac-and-linux}
 
 - Navigate to `/settings/general`
 - Show Advanced if not already enabled
@@ -63,13 +64,15 @@ image: lscr.io/linuxserver/lidarr:nightly
 - Install the plugin to Lidarr using the new Plugin Lidarr Page and the plugin's documentation.
 - Restart Lidarr to complete plugin installation
 
-!!! info
-    Plugin updates don't occur automatically
+:::note
+Plugin updates don't occur automatically
+:::
 
 # Plugins
 
-!!! info
-    Both plugins and this documentation are community-driven. No official recommendations exist. Each developer supports their own plugin.
+:::note
+Both plugins and this documentation are community-driven. No official recommendations exist. Each developer supports their own plugin.
+:::
 
 ## jtstothard/UniqueSingles
 
@@ -94,8 +97,9 @@ Removes duplicate singles when the same track already exists on a monitored albu
 - **Title-only match action:** what happens when titles match but durations don't. Options: flag for review (default), skip, or autoclean
 - **Scan interval (minutes):** how often to sweep the full library (default 1440 = 24 hours)
 
-!!! info
-    The scheduled scan appears under **Settings → Metadata** rather than Tasks. It's cosmetic and works fine.
+:::note
+The scheduled scan appears under **Settings → Metadata** rather than Tasks. It's cosmetic and works fine.
+:::
 
 ## jtstothard/lidarr-plugin-bandcamp
 
@@ -220,8 +224,9 @@ Slskd is now available for both automatic and interactive searches. During Lidar
 - *Example:* Find the development version at:
     `https://github.com/TypNull/Tubifarry/tree/develop`
 
-!!! info
-    See the [Tubifarry README](https://github.com/TypNull/Tubifarry) for advanced configuration, troubleshooting, and feature deep-dives.
+:::note
+See the [Tubifarry README](https://github.com/TypNull/Tubifarry) for advanced configuration, troubleshooting, and feature deep-dives.
+:::
 
 ## TrevTV
 

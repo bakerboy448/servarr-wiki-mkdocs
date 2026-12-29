@@ -44,16 +44,16 @@ Note that the following will only be logged for custom scripts:
 | `sonarr_series_type`                    | Type of the series (`Anime`, `Daily`, or `Standard`)                                         |
 | `sonarr_series_year`                    | Year of the series                                                                           |
 | `sonarr_series_originallanguage`        | Original language of the series                                                              |
-| `sonarr_series_genres`                  | <code>&#124;</code>-delimited list of genres                                                                |
-| `sonarr_series_tags`                    | <code>&#124;</code>-delimited list of tags                                                                  |
+| `sonarr_series_genres`                  | `\|`-delimited list of genres                                                                |
+| `sonarr_series_tags`                    | `\|`-delimited list of tags                                                                  |
 | `sonarr_release_episodecount`           | Number of episodes in the release                                                            |
 | `sonarr_release_seasonnumber`           | Season number from release                                                                   |
 | `sonarr_release_episodenumbers`         | Comma-delimited list of episode numbers                                                      |
 | `sonarr_release_absoluteepisodenumbers` | Comma-delimited list of absolute episode numbers                                             |
 | `sonarr_release_episodeairdates`        | Comma-delimited list of air dates from original network                                      |
 | `sonarr_release_episodeairdatesutc`     | Comma-delimited list of air dates in UTC                                                     |
-| `sonarr_release_episodetitles`          | <code>&#124;</code>-delimited list of episode titles                                                        |
-| `sonarr_release_episodeoverviews`       | <code>&#124;</code>-delimited list of episode overview descriptions                                         |
+| `sonarr_release_episodetitles`          | `\|`-delimited list of episode titles                                                        |
+| `sonarr_release_episodeoverviews`       | `\|`-delimited list of episode overview descriptions                                         |
 | `sonarr_release_title`                  | Torrent/NZB title                                                                            |
 | `sonarr_release_indexer`                | Indexer from which the release was grabbed                                                   |
 | `sonarr_release_indexerflags`           | Indexer flags for the release (e.g. `Freeleech`)                                             |
@@ -62,7 +62,7 @@ Note that the following will only be logged for custom scripts:
 | `sonarr_release_qualityversion`         | `1` is the default, `2` is for proper, and `3`+ could be used for anime versions             |
 | `sonarr_release_releasegroup`           | Release group (empty if unknown)                                                             |
 | `sonarr_release_releasetype`            | Release type (`Unknown`, `SingleEpisode`, `MultiEpisode`, `SeasonPack`)                                                 |
-| `sonarr_release_customformat`           | <code>&#124;</code>-delimited list of custom formats                                                        |
+| `sonarr_release_customformat`           | `\|`-delimited list of custom formats                                                        |
 | `sonarr_release_customformatscore`      | Numerical score of the custom formats of the release                                         |
 | `sonarr_download_client`                | Download client                                                                              |
 | `sonarr_download_client_type`           | Download client type                                                                         |
@@ -87,8 +87,8 @@ Note that the following will only be logged for custom scripts:
 | `sonarr_series_type`                              | Type of the series (`Anime`, `Daily`, or `Standard`)                                         |
 | `sonarr_series_year`                              | Year of the series                                                                           |
 | `sonarr_series_originallanguage`                  | Original language of the series                                                              |
-| `sonarr_series_genres`                            | <code>&#124;</code>-delimited list of genres                                                                |
-| `sonarr_series_tags`                              | <code>&#124;</code>-delimited list of tags                                                                  |
+| `sonarr_series_genres`                            | `\|`-delimited list of genres                                                                |
+| `sonarr_series_tags`                              | `\|`-delimited list of tags                                                                  |
 | `sonarr_episodefile_id`                           | Internal ID of the episode file                                                              |
 | `sonarr_episodefile_episodecount`                 | Number of episodes in the file                                                               |
 | `sonarr_episodefile_relativepath`                 | Path to the episode file, relative to the series path                                        |
@@ -98,8 +98,8 @@ Note that the following will only be logged for custom scripts:
 | `sonarr_episodefile_episodenumbers`               | Comma-delimited list of episode numbers                                                      |
 | `sonarr_episodefile_episodeairdates`              | Comma-delimited list of air dates from original network                                      |
 | `sonarr_episodefile_episodeairdatesutc`           | Comma-delimited list of air dates in UTC                                                     |
-| `sonarr_episodefile_episodetitles`                | <code>&#124;</code>-delimited list of episode titles                                                        |
-| `sonarr_episodefile_episodeoverviews`             | <code>&#124;</code>-delimited list of episode overview descriptions                                         |
+| `sonarr_episodefile_episodetitles`                | `\|`-delimited list of episode titles                                                        |
+| `sonarr_episodefile_episodeoverviews`             | `\|`-delimited list of episode overview descriptions                                         |
 | `sonarr_episodefile_quality`                      | Quality name of the episode file, as detected by Sonarr                                      |
 | `sonarr_episodefile_qualityversion`               | `1` is the default, `2` is for proper, and `3`+ could be used for anime versions             |
 | `sonarr_episodefile_releasegroup`                 | Release group (empty if unknown)                                                             |
@@ -115,7 +115,7 @@ Note that the following will only be logged for custom scripts:
 | `sonarr_episodefile_mediainfo_subtitles`          | Subtitle languages of the episode file (space/slash-delimited)                              |
 | `sonarr_episodefile_mediainfo_videocodec`         | Video codec of the episode file                                                              |
 | `sonarr_episodefile_mediainfo_videodynamicrangetype` | Dynamic range type of the episode file (e.g. `HDR`, `SDR`)                               |
-| `sonarr_episodefile_customformat`                 | <code>&#124;</code>-delimited list of custom formats                                                        |
+| `sonarr_episodefile_customformat`                 | `\|`-delimited list of custom formats                                                        |
 | `sonarr_episodefile_customformatscore`            | Numerical score of the custom formats of the episode file                                    |
 | `sonarr_download_client`                          | Download client                                                                              |
 | `sonarr_download_client_type`                     | Download client type                                                                         |
@@ -124,10 +124,10 @@ Note that the following will only be logged for custom scripts:
 | `sonarr_release_size`                             | Size of the release, as reported by the indexer (in bytes)                                   |
 | `sonarr_release_title`                            | Torrent/NZB title                                                                            |
 | `sonarr_release_releasetype`                      | Release type (`Unknown`, `SingleEpisode`, `MultiEpisode`, `SeasonPack`)                                                 |
-| `sonarr_deletedrelativepaths`                     | <code>&#124;</code>-delimited list of files that were deleted to import this file                           |
-| `sonarr_deletedpaths`                             | <code>&#124;</code>-delimited list of full paths of files that were deleted to import this file             |
-| `sonarr_deleteddateadded`                         | <code>&#124;</code>-delimited list of dates the deleted files were added (only set when upgrading)          |
-| `sonarr_deletedrecyclebinpaths`                   | <code>&#124;</code>-delimited list of recycle bin paths for deleted files (only set when upgrading)         |
+| `sonarr_deletedrelativepaths`                     | `\|`-delimited list of files that were deleted to import this file                           |
+| `sonarr_deletedpaths`                             | `\|`-delimited list of full paths of files that were deleted to import this file             |
+| `sonarr_deleteddateadded`                         | `\|`-delimited list of dates the deleted files were added (only set when upgrading)          |
+| `sonarr_deletedrecyclebinpaths`                   | `\|`-delimited list of recycle bin paths for deleted files (only set when upgrading)         |
 
 ## On Import Complete
 
@@ -147,23 +147,23 @@ Note that the following will only be logged for custom scripts:
 | `sonarr_series_type`                    | Type of the series (`Anime`, `Daily`, or `Standard`)                                         |
 | `sonarr_series_year`                    | Year of the series                                                                           |
 | `sonarr_series_originallanguage`        | Original language of the series                                                              |
-| `sonarr_series_genres`                  | <code>&#124;</code>-delimited list of genres                                                                |
-| `sonarr_series_tags`                    | <code>&#124;</code>-delimited list of tags                                                                  |
-| `sonarr_episodefile_ids`                | <code>&#124;</code>-delimited list of internal IDs of the imported episode files                           |
+| `sonarr_series_genres`                  | `\|`-delimited list of genres                                                                |
+| `sonarr_series_tags`                    | `\|`-delimited list of tags                                                                  |
+| `sonarr_episodefile_ids`                | `\|`-delimited list of internal IDs of the imported episode files                           |
 | `sonarr_episodefile_count`              | Number of episode files imported                                                             |
-| `sonarr_episodefile_relativepaths`      | <code>&#124;</code>-delimited list of relative paths of the episode files                                   |
-| `sonarr_episodefile_paths`              | <code>&#124;</code>-delimited list of full paths of the episode files                                       |
+| `sonarr_episodefile_relativepaths`      | `\|`-delimited list of relative paths of the episode files                                   |
+| `sonarr_episodefile_paths`              | `\|`-delimited list of full paths of the episode files                                       |
 | `sonarr_episodefile_episodeids`         | Comma-delimited list of internal episode IDs                                                 |
 | `sonarr_episodefile_seasonnumber`       | Season number of the episodes                                                                |
 | `sonarr_episodefile_episodenumbers`     | Comma-delimited list of episode numbers                                                      |
 | `sonarr_episodefile_episodeairdates`    | Comma-delimited list of air dates from original network                                      |
 | `sonarr_episodefile_episodeairdatesutc` | Comma-delimited list of air dates in UTC                                                     |
-| `sonarr_episodefile_episodetitles`      | <code>&#124;</code>-delimited list of episode titles                                                        |
-| `sonarr_episodefile_episodeoverviews`   | <code>&#124;</code>-delimited list of episode overview descriptions                                         |
-| `sonarr_episodefile_qualities`          | <code>&#124;</code>-delimited list of quality names for each episode file                                   |
-| `sonarr_episodefile_qualityversions`    | <code>&#124;</code>-delimited list of quality versions for each episode file                                |
-| `sonarr_episodefile_releasegroups`      | <code>&#124;</code>-delimited list of release groups for each episode file                                  |
-| `sonarr_episodefile_scenenames`         | <code>&#124;</code>-delimited list of original release names for each episode file                          |
+| `sonarr_episodefile_episodetitles`      | `\|`-delimited list of episode titles                                                        |
+| `sonarr_episodefile_episodeoverviews`   | `\|`-delimited list of episode overview descriptions                                         |
+| `sonarr_episodefile_qualities`          | `\|`-delimited list of quality names for each episode file                                   |
+| `sonarr_episodefile_qualityversions`    | `\|`-delimited list of quality versions for each episode file                                |
+| `sonarr_episodefile_releasegroups`      | `\|`-delimited list of release groups for each episode file                                  |
+| `sonarr_episodefile_scenenames`         | `\|`-delimited list of original release names for each episode file                          |
 | `sonarr_download_client`                | Download client                                                                              |
 | `sonarr_download_client_type`           | Download client type                                                                         |
 | `sonarr_download_id`                    | Hash of the torrent/NZB file (used to uniquely identify the download in the download client) |
@@ -197,13 +197,13 @@ Note that the following will only be logged for custom scripts:
 | `sonarr_series_type`                      | Type of the series (`Anime`, `Daily`, or `Standard`)         |
 | `sonarr_series_year`                      | Year of the series                                           |
 | `sonarr_series_originallanguage`          | Original language of the series                              |
-| `sonarr_series_genres`                    | <code>&#124;</code>-delimited list of genres                                |
-| `sonarr_series_tags`                      | <code>&#124;</code>-delimited list of tags                                  |
+| `sonarr_series_genres`                    | `\|`-delimited list of genres                                |
+| `sonarr_series_tags`                      | `\|`-delimited list of tags                                  |
 | `sonarr_episodefile_ids`                  | Comma-delimited list of internal IDs of the renamed files    |
-| `sonarr_episodefile_relativepaths`        | <code>&#124;</code>-delimited list of new relative paths of renamed files   |
-| `sonarr_episodefile_paths`                | <code>&#124;</code>-delimited list of new full paths of renamed files       |
-| `sonarr_episodefile_previousrelativepaths`| <code>&#124;</code>-delimited list of old relative paths of renamed files   |
-| `sonarr_episodefile_previouspaths`        | <code>&#124;</code>-delimited list of old full paths of renamed files       |
+| `sonarr_episodefile_relativepaths`        | `\|`-delimited list of new relative paths of renamed files   |
+| `sonarr_episodefile_paths`                | `\|`-delimited list of new full paths of renamed files       |
+| `sonarr_episodefile_previousrelativepaths`| `\|`-delimited list of old relative paths of renamed files   |
+| `sonarr_episodefile_previouspaths`        | `\|`-delimited list of old full paths of renamed files       |
 
 ## On Episode File Delete
 
@@ -224,8 +224,8 @@ Note that the following will only be logged for custom scripts:
 | `sonarr_series_type`                    | Type of the series (`Anime`, `Daily`, or `Standard`)                             |
 | `sonarr_series_year`                    | Year of the series                                                               |
 | `sonarr_series_originallanguage`        | Original language of the series                                                  |
-| `sonarr_series_genres`                  | <code>&#124;</code>-delimited list of genres                                                    |
-| `sonarr_series_tags`                    | <code>&#124;</code>-delimited list of tags                                                      |
+| `sonarr_series_genres`                  | `\|`-delimited list of genres                                                    |
+| `sonarr_series_tags`                    | `\|`-delimited list of tags                                                      |
 | `sonarr_episodefile_id`                 | Internal ID of the episode file                                                  |
 | `sonarr_episodefile_episodecount`       | Number of episodes in the file                                                   |
 | `sonarr_episodefile_relativepath`       | Path to the episode file, relative to the series' path                           |
@@ -235,8 +235,8 @@ Note that the following will only be logged for custom scripts:
 | `sonarr_episodefile_episodenumbers`     | Comma-delimited list of episode numbers                                          |
 | `sonarr_episodefile_episodeairdates`    | Comma-delimited list of air dates from original network                          |
 | `sonarr_episodefile_episodeairdatesutc` | Comma-delimited list of air dates in UTC                                         |
-| `sonarr_episodefile_episodetitles`      | <code>&#124;</code>-delimited list of episode titles                                            |
-| `sonarr_episodefile_episodeoverviews`   | <code>&#124;</code>-delimited list of episode overview descriptions                             |
+| `sonarr_episodefile_episodetitles`      | `\|`-delimited list of episode titles                                            |
+| `sonarr_episodefile_episodeoverviews`   | `\|`-delimited list of episode overview descriptions                             |
 | `sonarr_episodefile_quality`            | Quality name of the episode file, as detected by Sonarr                          |
 | `sonarr_episodefile_qualityversion`     | `1` is the default, `2` is for proper, and `3`+ could be used for anime versions |
 | `sonarr_episodefile_releasegroup`       | Release group (empty if unknown)                                                 |
@@ -260,8 +260,8 @@ Note that the following will only be logged for custom scripts:
 | `sonarr_series_type`             | Type of the series (`Anime`, `Daily`, or `Standard`)         |
 | `sonarr_series_year`             | Year of the series                                           |
 | `sonarr_series_originallanguage` | Original language of the series                              |
-| `sonarr_series_genres`           | <code>&#124;</code>-delimited list of genres                                |
-| `sonarr_series_tags`             | <code>&#124;</code>-delimited list of tags                                  |
+| `sonarr_series_genres`           | `\|`-delimited list of genres                                |
+| `sonarr_series_tags`             | `\|`-delimited list of tags                                  |
 
 ## On Series Delete
 
@@ -281,8 +281,8 @@ Note that the following will only be logged for custom scripts:
 | `sonarr_series_type`             | Type of the series (`Anime`, `Daily`, or `Standard`)                     |
 | `sonarr_series_year`             | Year of the series                                                       |
 | `sonarr_series_originallanguage` | Original language of the series                                          |
-| `sonarr_series_genres`           | <code>&#124;</code>-delimited list of genres                                            |
-| `sonarr_series_tags`             | <code>&#124;</code>-delimited list of tags                                              |
+| `sonarr_series_genres`           | `\|`-delimited list of genres                                            |
+| `sonarr_series_tags`             | `\|`-delimited list of tags                                              |
 | `sonarr_series_deletedfiles`     | `True` when the delete files option has been selected, otherwise `False` |
 
 ## On Health Issue
@@ -338,8 +338,8 @@ Note that the following will only be logged for custom scripts:
 | `sonarr_series_type`             | Type of the series (`Anime`, `Daily`, or `Standard`)                                         |
 | `sonarr_series_year`             | Year of the series                                                                           |
 | `sonarr_series_originallanguage` | Original language of the series                                                              |
-| `sonarr_series_genres`           | <code>&#124;</code>-delimited list of genres                                                                         |
-| `sonarr_series_tags`             | <code>&#124;</code>-delimited list of tags                                                                           |
+| `sonarr_series_genres`           | `\|`-delimited list of genres                                                                         |
+| `sonarr_series_tags`             | `\|`-delimited list of tags                                                                           |
 | `sonarr_download_client`         | Download client name                                                                         |
 | `sonarr_download_client_type`    | Download client type                                                                         |
 | `sonarr_download_id`             | Hash of the torrent/NZB file (used to uniquely identify the download in the download client) |

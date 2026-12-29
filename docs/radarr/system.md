@@ -103,15 +103,17 @@ tags:
 
 - Radarr stores its data in an SQLite database. The SQLite3 library installed on your system is too old. Radarr requires at least version 3.9.0.
 
-!!! info
-    Note that Radarr uses `libSQLite3.so` which may or may not be contained in a SQLite3 upgrade package.
+:::note
+Note that Radarr uses `libSQLite3.so` which may or may not be contained in a SQLite3 upgrade package.
+:::
 
 #### New update is available
 
 - Rejoice, the developers have released a new update. This generally means awesome new features and squashed piles of bugs (right?). Apparently you don’t have Auto-Updating enabled, so you’ll have to figure out how to update on your platform. Pressing the Install button on the System => Updates page is probably a good starting point.
 
-!!! info
-    This warning will not appear if your current version is less than 14 days old
+:::note
+This warning will not appear if your current version is less than 14 days old
+:::
 
 #### Cannot install update because startup folder is in an App Translocation folder
 
@@ -166,9 +168,10 @@ tags:
  proxy_set_header Connection $http_connection;
 ```
 
-!!! warning
-    Make sure you do not include proxy_set_header Connection "Upgrade"; as suggested by the nginx documentation. THIS WILL NOT WORK
-    See <https://github.com/aspnet/AspNetCore/issues/17081>
+:::caution
+Make sure you do not include proxy_set_header Connection "Upgrade"; as suggested by the nginx documentation. THIS WILL NOT WORK
+See <https://github.com/aspnet/AspNetCore/issues/17081>
+:::
 
 ##### Apache2
 
@@ -315,8 +318,9 @@ Note: you will also need to add the websocket directive to your radarr configura
 - It is suggested to use paths like `\data\media\` for your root folder/library and `\data\downloads\` for your downloads.
 - Review our [Docker Guide](../docker-guide.md) and TRaSH's [Hard links and Instant Moves (Atomic-Moves) Guide](https://trash-guides.info/hardlinks/) for more information on the correct and optimal path setup. Note that the concepts apply for docker and non-docker
 
-!!! warning
-    Your download folder where your download client places the downloads and your root/library folder MUST be separate. \*Arr will import the file(s) from your download client's folder into your library. The download client should not move anything or download anything to your library.
+:::caution
+Your download folder where your download client places the downloads and your root/library folder MUST be separate. \*Arr will import the file(s) from your download client's folder into your library. The download client should not move anything or download anything to your library.
+:::
 
 #### Bad Download Client Settings
 
@@ -511,8 +515,9 @@ A mount containing a movie path is read only and is not writable by the user Rad
 
 - Application Check Update - This will run every on the displayed schedule in the UI, checking to see if Radarr is on the most current version. It installs an update only if automatic updates are enabled or you run the task manually. Settings => General => Updates
 
-!!! warning
-    Note: If on Docker this will not update your container as a new image will need to be downloaded.
+:::caution
+Note: If on Docker this will not update your container as a new image will need to be downloaded.
+:::
 
 - Backup - This will run a backup of your Radarr's database on a set schedule more details on this can be found here. More information about backups can be found System => Backup.
 - Clear Expired Cache - This removes expired entries from Radarr's internal cache
@@ -526,8 +531,9 @@ A mount containing a movie path is read only and is not writable by the user Rad
 - Refresh Movie - This goes through and refreshes all the metadata for all monitored and unmonitored movies
 - RSS Sync - This will run the RSS Sync. This can be changed in Settings => Indexers => Options. More information on the RSS function can be found on our FAQ
 
-!!! info
-    All these tasks can be ran manually outside their scheduled times by hitting the icon to the far right of each of the tasks.
+:::note
+All these tasks can be ran manually outside their scheduled times by hitting the icon to the far right of each of the tasks.
+:::
 
 ## Queue
 
@@ -535,8 +541,9 @@ A mount containing a movie path is read only and is not writable by the user Rad
 
 # Backup
 
-!!! info
-    If you're looking for how to back/restore your Radarr instance click [the Radarr backup FAQ](faq.md).
+:::note
+If you're looking for how to back/restore your Radarr instance click [the Radarr backup FAQ](faq.md).
+:::
 
 - Within the Backup section you will be presented with previous backups (unless you have a fresh install that hasn't made any backups).
 
@@ -554,15 +561,17 @@ A mount containing a movie path is read only and is not writable by the user Rad
 - The update screen will show the past 5 updates that have been made as well as the current version you are on.
 - This page will also display the update notes from the Developers telling you what has been fixed or added to Radarr (Rejoice!)
 
-!!! info
-    A Maintenance Release contains bug fixes and other various improvements. Take a look at the commit history for specifics.
+:::note
+A Maintenance Release contains bug fixes and other various improvements. Take a look at the commit history for specifics.
+:::
 
 # Events
 
 - The events tab will show you what has been happening within your Radarr. This can be used to diagnose some light issues. However, this does not replace Trace Logs discussed in Logging.
 
-!!! info
-    Events are the equivalent of INFO Logs.
+:::note
+Events are the equivalent of INFO Logs.
+:::
 
 - Components - This column will tell you what component within Radarr has been triggered
 - Message - This column will tell you what message as been sent from the component from the previous column.
@@ -581,8 +590,9 @@ A mount containing a movie path is read only and is not writable by the user Rad
     - Log Files - The bread and butter of any support issue more on log files can be found here.
     - Updater Log Files - This will show the log files associated with Radarr's updater script
 
-!!! info
-    If you're on docker this will be empty as you should be updating by downloading a new docker image
+:::note
+If you're on docker this will be empty as you should be updating by downloading a new docker image
+:::
 
 - Refresh - This will refresh the current page and display any newly created logs
 - Clear - This will clear all logs allowing you to start from fresh

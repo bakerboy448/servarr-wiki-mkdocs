@@ -9,12 +9,13 @@ tags:
   - tagging
 ---
 
-# Lidarr Audio Tags Reference
+<div id="lidarr-audio-tags-reference"></div>
 
 This page lists every metadata field Lidarr can write into an audio file, and the conditions under which it writes them. It's a companion to the [Write Metadata to Audio Files](settings.md#write-metadata-to-audio-files) setting: that page explains the on/off/sync options, this page lists what actually lands in the file once tagging is enabled.
 
-!!! warning
-    Tag writing is off by default. Nothing in this page applies until you set **Tag Audio Files with Metadata** to something other than **Never** in [Settings → Metadata](settings.md#write-metadata-to-audio-files).
+:::caution
+Tag writing is off by default. Nothing in this page applies until you set **Tag Audio Files with Metadata** to something other than **Never** in [Settings → Metadata](settings.md#write-metadata-to-audio-files).
+:::
 
 # When Lidarr writes tags
 
@@ -89,8 +90,9 @@ Most fields above map to the standard tag for the format in use, for example Tit
 
 Lidarr also handles APEv2 (Monkey's Audio, WavPack), ASF (WMA), and MP4/M4A container tags for these same fields, using each format's native equivalent of the boxes above.
 
-!!! info
-    ID3v2.3 can't store a full original release date, only a year. If a file uses ID3v2.3 and the original release date isn't January 1, Lidarr's retag preview shows this as an "Original Year" change instead of an "Original Release Date" change.
+:::note
+ID3v2.3 can't store a full original release date, only a year. If a file uses ID3v2.3 and the original release date isn't January 1, Lidarr's retag preview shows this as an "Original Year" change instead of an "Original Release Date" change.
+:::
 
 # See also
 

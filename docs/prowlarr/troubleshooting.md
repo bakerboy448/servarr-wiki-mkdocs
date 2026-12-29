@@ -43,22 +43,24 @@ tags:
 
 Do you need help? That's okay, everyone needs help sometimes. You can get real time help via chat on
 
-- [:fontawesome-brands-discord:&emsp;Discord *Official Prowlarr Discord*](https://prowlarr.com/discord)
-- [:fontawesome-brands-reddit:&emsp;Reddit *Official Prowlarr Subreddit*](https://reddit.com/r/prowlarr)
+- [Discord *Official Prowlarr Discord*](https://prowlarr.com/discord)
+- [Reddit *Official Prowlarr Subreddit*](https://reddit.com/r/prowlarr)
 
 But before you go there and post, be sure your request for help is the best it can be. Clearly describe the problem and briefly describe your setup, including things like your OS/distribution, version of .NET, version of Prowlarr, download client and its version. **If you are using [Docker](https://www.docker.com/) please run through [Docker Guide](../docker-guide.md) first as that will solve common and frequent path/permissions issues. Otherwise please have a [docker compose](../docker-guide.md#docker-compose) handy. [How to Generate a Docker Compose](https://trash-guides.info/compose)** Tell us about what you've tried already, what you've looked at. Use the [Logging and Log Files section](#logging-and-log-files) to turn your logging up to trace, recreate the issue, pastebin the relevant context and include a link to it in your post. Maybe even include some screen shots to highlight the issue.
 
 The more we know, the easier it is to help you.
 
-!!! info
-    Please note we only support builds created by the servarr build platform
+:::note
+Please note we only support builds created by the servarr build platform
+:::
 
 # Logging and Log Files
 
 It is likely beneficial to also review the [Indexer, Application, and Download Client Issues Common Problems](#indexer-application-and-download-client-issues).
 
-!!! info
-    If asked to provide the indexer response for development or debugging continue reading this blue section...otherwise continue to the steps below. For debugging indexer responses, it is likely helpful to go to `settings/development` (hidden page) in Prowlarr and temporarily enable Enhanced Indexer Logging to log the Indexer's Response.  It should not be kept on all the time
+:::note
+If asked to provide the indexer response for development or debugging continue reading this blue section...otherwise continue to the steps below. For debugging indexer responses, it is likely helpful to go to `settings/development` (hidden page) in Prowlarr and temporarily enable Enhanced Indexer Logging to log the Indexer's Response.  It should not be kept on all the time
+:::
 
 If you're asked for debug logs your logs will contain `debug` and if you're asked for trace logs your logs will contain `trace`. If the logs you are providing do not contain either then they are not the logs requested.
 
@@ -68,8 +70,9 @@ If you're asked for debug logs your logs will contain `debug` and if you're aske
 
 To provide good and useful logs for sharing:
 
-!!! warning
-    Ensure a spammy task is NOT running such as an RSS refresh
+:::caution
+Ensure a spammy task is NOT running such as an RSS refresh
+:::
 
 1. [Turn Logging up to Trace (Settings => General => Log Level or Edit The Config File)](#tracedebug-logs)
 2. [Clear Logs (System => Log Files => Delete or Delete all the Logs in the Log Folder)](#clearing-logs)
@@ -110,8 +113,9 @@ To provide good and useful logs for sharing:
 
 The log files are located in Prowlarr's [Appdata Directory](appdata-directory.md), inside the logs/ folder. You can also access the log files from the UI at System => Log Files.
 
-!!! info
-    Note: The Logs ("Events") Table in the UI is not the same as the log files and isn't as useful. If you're asked for logs, please copy/paste from the log files and not the table.
+:::note
+Note: The Logs ("Events") Table in the UI is not the same as the log files and isn't as useful. If you're asked for logs, please copy/paste from the log files and not the table.
+:::
 
 ## Update Logs Location
 
@@ -181,8 +185,9 @@ While Processing: "ALTER TABLE "QualityProfiles" ADD COLUMN "Items" TEXT"
 
 In the event of a migration issue there is not much you can do immediately, if the issue is specific to you (or there are not yet any pinned github issues), please swing by our [discord](https://prowlarr.com/discord). If there are others with the same issue, then rest assured we are working on it.
 
-!!! info
-    Please ensure you did not try to use a database from `nightly` on the stable version. Branch hopping is ill-advised.
+:::note
+Please ensure you did not try to use a database from `nightly` on the stable version. Branch hopping is ill-advised.
+:::
 
 ### Permissions Issues
 
@@ -210,8 +215,9 @@ If you have any different `proxy_set_header` you must replace it with the line a
 - If you use application sync, Prowlarr also needs to be able to talk to your applications and the applications need to be able to talk to Prowlarr.
 - If you have a download client in Prowlarr for manual in-Prowlarr downloads, Prowlarr will need to be able to talk with your download client.
 
-!!! info
-    Note that logs indicating querying indexer ID 0: The 0 ID is a generic test endpoint that allows us to test if \*Arr can call back and connect to Prowlarr without actually relying on an indexer working.
+:::note
+Note that logs indicating querying indexer ID 0: The 0 ID is a generic test endpoint that allows us to test if \*Arr can call back and connect to Prowlarr without actually relying on an indexer working.
+:::
 
 ## DNS SSL Connection Issues
 
@@ -240,7 +246,7 @@ The indexer or application server terminated the connection unexpectedly during 
 
 <div id="isp-dns-interference--many-isps-intercept-or-block-dns-requests-to-certain-sites"></div>
 
-#### ISP DNS interference – Many ISPs intercept or block DNS requests to certain sites
+#### ISP DNS interference – Many ISPs intercept or block DNS requests to certain sites {#isp-dns-interference-many-isps-intercept-or-block-dns-requests-to-certain-sites}
 
 - Connection Refused or Timeouts are likely DNS issues.
 
@@ -286,8 +292,9 @@ The indexer or application server terminated the connection unexpectedly during 
 
 ---
 
-!!! info
-    ISP interference with DNS/SSL is increasingly common. Start with DNS server changes, as this resolves most connection issues.
+:::note
+ISP interference with DNS/SSL is increasingly common. Start with DNS server changes, as this resolves most connection issues.
+:::
 
 ## Cannot determine the frame size or a corrupted frame was received
 
@@ -338,8 +345,9 @@ This is typically caused by:
 
 ## Searches Indexers and Trackers
 
-!!! info
-    Refer to the first FAQ question for the \*Arrs for how they work - searches are not automatically executed. For other troubleshooting, refer to the articles below.
+:::note
+Refer to the first FAQ question for the \*Arrs for how they work - searches are not automatically executed. For other troubleshooting, refer to the articles below.
+:::
 
 - [Lidarr Searching & Indexers](../lidarr/troubleshooting.md#searches-indexers-and-trackers)
 - [Radarr Searching & Indexers](../radarr/troubleshooting.md#searches-indexers-and-trackers)

@@ -78,10 +78,11 @@ may have to change your paths here.
         - Delay: 120000 ms
             (2 minutes, can be longer if update fails to complete in time)
 
-!!! warning
-    Note that **Arguments** points to the *new* folder created in step 1.
-    This is crucial, as it keeps all the data files from both instances in
-    separate locations.
+:::caution
+Note that **Arguments** points to the *new* folder created in step 1.
+This is crucial, as it keeps all the data files from both instances in
+separate locations.
+:::
 
 3. Click *Install service*. The window should close and the service
     will now be available to run.
@@ -130,10 +131,11 @@ may have to change your paths here.
 - In config.xml change update branch to `<Branch>nonexistent</Branch>`
 - If one Radarr instance is updated, both instances will shutdown and only the updated one will start again. To fix this, you will have to manually start the other instance, or you may want to look into using the below powershell script to address the problem.
 
-!!! info
-    Configuring the [NSSM Exit Action](#creating-radarr-4k-service) correctly should allow Radarr to update and restart multiple instances with no additional scripts.
-    If the restart delay is not configured by default it will restart the instance immediately.
-    This can prevent updates from being applied and can result in the following error `Radarr was restarted prematurely by external process.`
+:::note
+Configuring the [NSSM Exit Action](#creating-radarr-4k-service) correctly should allow Radarr to update and restart multiple instances with no additional scripts.
+If the restart delay is not configured by default it will restart the instance immediately.
+This can prevent updates from being applied and can result in the following error `Radarr was restarted prematurely by external process.`
+:::
 
 #### Windows Port Checker and Restarter PowerShell Script
 
@@ -280,8 +282,9 @@ Write-Log 'END ====================='
     - Temporarily stop your first instance, so you can change the second instance's port `systemctl stop radarr`
     - Disable automatic updates on one of your Radarr Instances`
 
-!!! danger
-    Below is an example script to create a Radarr4K instance. The below systemd creation script will use a data directory of `/var/lib/radarr4k/`. Ensure the directory exists or modify it as needed.
+:::danger
+Below is an example script to create a Radarr4K instance. The below systemd creation script will use a data directory of `/var/lib/radarr4k/`. Ensure the directory exists or modify it as needed.
+:::
 
 ```shell
 cat << EOF | sudo tee /etc/systemd/system/radarr4k.service > /dev/null

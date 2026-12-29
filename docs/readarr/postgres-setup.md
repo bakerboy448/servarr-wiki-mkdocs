@@ -28,23 +28,27 @@ The Servarr Team
 
 This document will go over the key points of migrating and setting up Postgres support in Readarr.
 
-!!! info
-    Readarr v0.1.1.1408 or newer required
+:::note
+Readarr v0.1.1.1408 or newer required
+:::
 
 This guide was been created by the amazing [Roxedus](https://github.com/Roxedus).
 
-!!! danger
-    Postgres databases are NOT backed up by Readarr, any backups must be implemented and maintained by the user
+:::danger
+Postgres databases are NOT backed up by Readarr, any backups must be implemented and maintained by the user
+:::
 
-!!! info
-    Note that while the community migration guide is only written for **Postgres 14**. Users have **reported no issues with Postgres 15-17 inclusive**. Please note that the migration details below may not work with Postgres 15+.  **If one wishes to use a newer Postgres version than 14 they should start the application's database from scratch OR upgrade after the unsupported community migration is executed**.
+:::note
+Note that while the community migration guide is only written for **Postgres 14**. Users have **reported no issues with Postgres 15-17 inclusive**. Please note that the migration details below may not work with Postgres 15+.  **If one wishes to use a newer Postgres version than 14 they should start the application's database from scratch OR upgrade after the unsupported community migration is executed**.
+:::
 
 ## Setting up Postgres
 
 First, we need a Postgres instance. This guide is written for usage of the `postgres:14` Docker image.
 
-!!! danger
-    Do not even think about using the `latest` tag!
+:::danger
+Do not even think about using the `latest` tag!
+:::
 
 ```bash
 docker create --name=postgres14 \
@@ -64,8 +68,9 @@ Readarr needs three databases, the default names of these are:
 - `readarr-log`    This is used to store events that produce a logentry
 - `readarr-cache`    This is used to store GoodReads cache
 
-!!! warning
-    Readarr will not create the databases for you. Make sure you create them ahead of time
+:::caution
+Readarr will not create the databases for you. Make sure you create them ahead of time
+:::
 
 Create the databases mentioned above using your favorite method - for example [pgAdmin](https://www.pgadmin.org/) or [Adminer](https://www.adminer.org/).
 
@@ -94,11 +99,13 @@ Only **after creating** all three databases you can start the Readarr migration 
 
 ## Migrating data
 
-!!! info
-    If you do not want to migrate a existing SQLite database to Postgres then you are already finished with this guide!
+:::note
+If you do not want to migrate a existing SQLite database to Postgres then you are already finished with this guide!
+:::
 
-!!! warning
-    Migrating an existing sqlite3 database is unsupported, and this script may not work without modifications which we cannot assist you with. We support only new installs using postgres.
+:::caution
+Migrating an existing sqlite3 database is unsupported, and this script may not work without modifications which we cannot assist you with. We support only new installs using postgres.
+:::
 
 To migrate data we can use [PGLoader](https://github.com/dimitri/pgloader). It does, however, have some gotchas:
 
@@ -106,8 +113,9 @@ To migrate data we can use [PGLoader](https://github.com/dimitri/pgloader). It d
 - The version packaged in Debian and Ubuntu's apt repo are too old for newer versions of Postgres (Roxedus has not tested packages in other distros).
     Roxedus [built a binary](https://github.com/Roxedus/Pgloader-bin) to enable this support (no code modification was needed, simply had to be built with updated dependencies).
 
-!!! danger
-    Do not drop any tables in the Postgres instance
+:::danger
+Do not drop any tables in the Postgres instance
+:::
 
 Before starting a migration please ensure that you have run Readarr against the created Postgres databases **at least once** successfully. Begin the migration by doing the following:
 
@@ -132,11 +140,13 @@ DELETE FROM "MetadataProfiles";
     docker run --rm -v /absolute/path/to/readarr.db:/readarr.db:ro --network=host ghcr.io/roxedus/pgloader --with "quote identifiers" --with "data only" /readarr.db "postgresql://qstick:qstick@localhost/readarr-main"
     ```
 
-    !!! warning
-        If you experience an error using pgloader it could be due to your DB being too large, to resolve this try adding `--with "prefetch rows = 100" --with "batch size = 1MB"` to the above command
+    :::caution
+    If you experience an error using pgloader it could be due to your DB being too large, to resolve this try adding `--with "prefetch rows = 100" --with "batch size = 1MB"` to the above command
+    :::
 
-    !!! info
-        With these handled, it is pretty straightforward after telling it to not mess with the scheme using `--with "data only"`
+    :::note
+    With these handled, it is pretty straightforward after telling it to not mess with the scheme using `--with "data only"`
+    :::
 
 2. For those having the issues POST-MIGRATION from SQLite run the following:
 

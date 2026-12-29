@@ -93,8 +93,9 @@ This page lists health check results. Lidarr runs these checks periodically and 
 
 - A new version of Lidarr is available. If autoupdating is enabled, Lidarr will install it automatically. Otherwise, go to `System => Updates` and press Install Latest.
 
-!!! info
-    This warning won't appear if your current version is less than 14 days old.
+:::note
+This warning won't appear if your current version is less than 14 days old.
+:::
 
 <div id="cannot-install-update-because-startup-folder-is-in-an-app-translocation-folder-macos"></div>
 
@@ -143,9 +144,10 @@ This page lists health check results. Lidarr runs these checks periodically and 
  proxy_set_header Connection $http_connection;
 ```
 
-!!! warning
-    Make sure you don't include `proxy_set_header Connection "Upgrade";` as suggested by the nginx documentation. THIS WON'T WORK
-    See <https://github.com/aspnet/AspNetCore/issues/17081>
+:::caution
+Make sure you don't include `proxy_set_header Connection "Upgrade";` as suggested by the nginx documentation. THIS WON'T WORK
+See <https://github.com/aspnet/AspNetCore/issues/17081>
+:::
 
 ##### Apache
 
@@ -207,8 +209,9 @@ RewriteRule /(.*) ws://127.0.0.1:8686/$1 [P,L]
 chmod +x /opt/Lidarr/fpcalc
 ```
 
-!!! info
-    The below information is for legacy v0.8.0 builds only.
+:::note
+The below information is for legacy v0.8.0 builds only.
+:::
 
 - To fix this on a native Linux instance, install the appropriate package using your package manager and confirm that fpcalc is on your PATH by running `which fpcalc` and checking that it returns the correct location:
 
@@ -234,8 +237,9 @@ chmod +x /opt/Lidarr/fpcalc
 
 - One or more Lidarr plugins failed to load. Check the Lidarr log for details on which plugins failed and why.
 
-!!! info
-    See [Plugins](plugins.md) for how to install and remove them.
+:::note
+See [Plugins](plugins.md) for how to install and remove them.
+:::
 
 #### Allowed Hosts Not Configured
 
@@ -299,8 +303,9 @@ chmod +x /opt/Lidarr/fpcalc
 - It's suggested to use paths like `\data\media\` for your root folder/library and `\data\downloads\` for your downloads.
 - Review the [Docker Guide](../docker-guide.md) and TRaSH's [Hard links and Instant Moves (Atomic-Moves) Guide](https://trash-guides.info/hardlinks/) for more information on the correct and optimal path setup. Note that the concepts apply for docker and non-docker
 
-!!! warning
-    Your download folder where your download client places the downloads and your root/library folder MUST be separate. Lidarr will import files from your download client's folder into your library. The download client shouldn't move anything or download anything to your library.
+:::caution
+Your download folder where your download client places the downloads and your root/library folder MUST be separate. Lidarr will import files from your download client's folder into your library. The download client shouldn't move anything or download anything to your library.
+:::
 
 #### Bad Download Client Settings
 
@@ -489,8 +494,9 @@ chmod +x /opt/Lidarr/fpcalc
 - Rescan Folders - This rescans all root folders for changes to the library on the displayed schedule.
 - Rss Sync - This will run the RSS Sync. Change this in Settings => Indexers => Options. Find more information on the RSS function in the FAQ.
 
-!!! info
-    You can run all these tasks manually outside their scheduled times by hitting the icon to the far right of each of the tasks.
+:::note
+You can run all these tasks manually outside their scheduled times by hitting the icon to the far right of each of the tasks.
+:::
 
 ## Queue
 
@@ -498,8 +504,9 @@ chmod +x /opt/Lidarr/fpcalc
 
 # Backup
 
-!!! info
-    If you're looking for how to back up or restore your Lidarr instance, see the [Lidarr backup FAQ](faq.md).
+:::note
+If you're looking for how to back up or restore your Lidarr instance, see the [Lidarr backup FAQ](faq.md).
+:::
 
 The Backup section shows your previous backups (unless you have a fresh install with no backups yet).
 
@@ -518,8 +525,9 @@ If you have previous backups and want to download them, select a backup file to 
 The update screen shows the five most recent updates and the version you're running.
 It also displays the developer release notes for each version.
 
-!!! info
-    A Maintenance Release contains bug fixes and other improvements. Take a look at the commit history for specifics.
+:::note
+A Maintenance Release contains bug fixes and other improvements. Take a look at the commit history for specifics.
+:::
 
 # Events
 
@@ -542,8 +550,9 @@ The top row has options to control your log files.
     - Log Files - The bread and butter of any support issue; find more on log files here.
     - Updater Log Files - This will show the log files associated with Lidarr's updater script
 
-!!! info
-    If you're on docker this will be empty as you should be updating by downloading a new docker image
+:::note
+If you're on docker this will be empty as you should be updating by downloading a new docker image
+:::
 
 - Refresh - This will refresh the current page and display any newly created logs
 - Clear - This will clear all logs allowing you to start from fresh

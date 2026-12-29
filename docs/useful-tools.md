@@ -76,8 +76,9 @@ Note that the application's database can be found in the Application Data Direct
 - [Readarr Appdata Directory](readarr/appdata-directory.md)
 - [Sonarr Appdata Directory](sonarr/appdata-directory.md)
 
-!!! info
-    There are two options to recover the database which are listed below.
+:::note
+There are two options to recover the database which are listed below.
+:::
 
 - [Using DB Browser for SQLite and using the UI](#recovering-a-corrupt-db-ui-windows)
 - [Using Sqlite's `.recover` function](#command-line-db-recovery)
@@ -88,11 +89,13 @@ Note that the application's database can be found in the Application Data Direct
 
 ## Recovering a Corrupt DB (UI) (Windows)
 
-!!! info
-    Note this effectively does the same as `.recover` which requires Sqlite v3.29 | [Please refer to the Sqlite docs for more details on the `.recover` command](https://www.sqlite.org/cli.html#recover_data_from_a_corrupted_database). The steps to do so are linked below
+:::note
+Note this effectively does the same as `.recover` which requires Sqlite v3.29 | [Please refer to the Sqlite docs for more details on the `.recover` command](https://www.sqlite.org/cli.html#recover_data_from_a_corrupted_database). The steps to do so are linked below
+:::
 
-!!! info
-    [DB Browser for SQLite (DB4S)](https://SQLitebrowser.org/) is a high quality, visual, open source tool to create, design, and edit database files compatible with SQLite. DB4S is for users and developers who want to create, search, and edit databases. DB4S uses a familiar spreadsheet-like interface, and complicated SQL commands do not have to be learned.
+:::note
+[DB Browser for SQLite (DB4S)](https://SQLitebrowser.org/) is a high quality, visual, open source tool to create, design, and edit database files compatible with SQLite. DB4S is for users and developers who want to create, search, and edit databases. DB4S uses a familiar spreadsheet-like interface, and complicated SQL commands do not have to be learned.
+:::
 
 1. Stop the application
 1. Make a copy of your corrupt database (`.db`) and copy any `.shm` and `.wal` files with it
@@ -125,11 +128,13 @@ Please note that the gif does not cover the `VACUUM;` command
 
 The below instructions are for \*Nix Operating Systems, but the concept will be similar on Windows Command Line.
 
-!!! info
-    This uses the [sqlite3 `.recover` command](https://www.sqlite.org/cli.html#recover_data_from_a_corrupted_database), which is ideal. Note that it requires Sqlite 3.29+
+:::note
+This uses the [sqlite3 `.recover` command](https://www.sqlite.org/cli.html#recover_data_from_a_corrupted_database), which is ideal. Note that it requires Sqlite 3.29+
+:::
 
-!!! info
-    The `sqlite3` command-line tool (Debian/Ubuntu package `sqlite3`) provides the `.recover` command and is separate from the SQLite library the \*Arrs ship with. Install it with `sudo apt install sqlite3`, or the equivalent package on other distributions. Check your version with `sqlite3 --version`; if it is older than 3.29 upgrade sqlite3 or use [the UI method above](#recovering-a-corrupt-db-ui) instead.
+:::note
+The `sqlite3` command-line tool (Debian/Ubuntu package `sqlite3`) provides the `.recover` command and is separate from the SQLite library the \*Arrs ship with. Install it with `sudo apt install sqlite3`, or the equivalent package on other distributions. Check your version with `sqlite3 --version`; if it is older than 3.29 upgrade sqlite3 or use [the UI method above](#recovering-a-corrupt-db-ui) instead.
+:::
 
 1. Stop the application
 1. SSH into your box or otherwise get a shell up
@@ -159,8 +164,9 @@ The below instructions are for \*Nix Operating Systems, but the concept will be 
 1. Paste your copied cookie string to that box
 1. Click Save
 
-!!! info
-    If user agent is required for your tracker, it can be found in the Request Headers
+:::note
+If user agent is required for your tracker, it can be found in the Request Headers
+:::
 
 ### Notes
 
@@ -236,7 +242,7 @@ The config namespaces are currently predictable and shared between all apps. It 
 
 <div id="other-projects-and-programs---request-apps-arrs"></div>
 
-# Other Projects and Programs - Request Apps \*Arrs
+# Other Projects and Programs - Request Apps \*Arrs {#other-projects-and-programs-request-apps-arrs}
 
 ## Notifiarr (fka Discord Notifier)
 
@@ -270,7 +276,7 @@ The app is built to appear instantly familiar and intuitive to even the most tec
 
 <div id="other-projects-and-programs---arr-related"></div>
 
-# Other Projects and Programs - \*Arr Related
+# Other Projects and Programs - \*Arr Related {#other-projects-and-programs-arr-related}
 
 ## Remote Control
 
@@ -284,13 +290,13 @@ The app is built to appear instantly familiar and intuitive to even the most tec
 
 <div id="radarr--sonarr-companion---android-app"></div>
 
-### Radarr & Sonarr Companion - Android App
+### Radarr & Sonarr Companion - Android App {#radarr-sonarr-companion-android-app}
 
 Add new movies/shows to your system easily with your phone. App available at [Google Play](https://play.google.com/store/apps/details?id=easy.radarr)
 
 <div id="nzb360---android-app"></div>
 
-### nzb360 - Android App
+### nzb360 - Android App {#nzb360-android-app}
 
 nzb360 provides management of Sonarr, Radarr, Lidarr, torrents, usenet, and other services. App available at [Google Play](https://play.google.com/store/apps/details?id=com.kevinforeman.nzb360) Check [official website](https://nzb360.com/) for more info.
 
@@ -318,7 +324,7 @@ nzb360 provides management of Sonarr, Radarr, Lidarr, torrents, usenet, and othe
 
 <div id="other-projects-and-programs---torrentsdownloading"></div>
 
-# Other Projects and Programs - Torrents/Downloading
+# Other Projects and Programs - Torrents/Downloading {#other-projects-and-programs-torrentsdownloading}
 
 ## Cross-Seed
 
@@ -357,8 +363,9 @@ nzb360 provides management of Sonarr, Radarr, Lidarr, torrents, usenet, and othe
 
 [Jdupes](https://codeberg.org/jbruchon/jdupes) is a program for identifying and taking actions upon duplicate files.
 
-!!! info
-    TRaSH [has a guide](https://trash-guides.info/jdupes) as well
+:::note
+TRaSH [has a guide](https://trash-guides.info/jdupes) as well
+:::
 
 - `jdupes -M -r "/data/tv/" "/data/tv/.torrents/"` <= this would check for double files and print a summary of the results
 

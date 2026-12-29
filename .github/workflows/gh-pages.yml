@@ -23,10 +23,15 @@ jobs:
 
       - uses: ./.github/actions/build-site
 
+      # The deploy replaces the whole branch, so that removed pages go away.
+      - name: Keep the pull request previews
+        run: |
+          git fetch --depth=1 origin gh-pages
+          git archive FETCH_HEAD pr-preview | tar -x -C site
+
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./site
-          keep_files: true
           cname: servarrwiki.bakerflix.xyz

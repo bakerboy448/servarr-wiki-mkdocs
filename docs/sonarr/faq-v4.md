@@ -3,7 +3,7 @@ title: Sonarr v4 FAQ
 description: Sonarr v4 FAQ
 ---
 
-# Sonarr v4 FAQ
+<div id="sonarr-v4-faq"></div>
 
 ## What Changed
 
@@ -65,15 +65,17 @@ Must Contain and Must Not Contain remain in the release profile settings as was 
 The `{Preferred Words}` naming token used the term matched on the regex entry for naming in files.
 The `{Custom Formats}` naming token uses the Custom Format Name for naming in files.
 
-!!! warning
-    It's recommended to screenshot or remove your Preferred Words release profiles PRIOR to upgrading.  Every Preferred Word line will become it's own Custom Format post migration.
+:::caution
+It's recommended to screenshot or remove your Preferred Words release profiles PRIOR to upgrading.  Every Preferred Word line will become it's own Custom Format post migration.
+:::
 
 ## Where have language profiles gone
 
 Languages are handled differently in Sonarr v4. They are no longer managed via the old Language Profiles system, but are now part of Custom Formats. You will need to create custom formats for languages that you desire to grab, and then add these custom formats to your quality profiles with a rating appropriate to enforce a grab of that language.
 
-!!! info
-    See TRaSH Guide's [How to setup Language Custom Formats](https://trash-guides.info/Sonarr/Tips/How-to-setup-language-custom-formats/) for more information
+:::note
+See TRaSH Guide's [How to setup Language Custom Formats](https://trash-guides.info/Sonarr/Tips/How-to-setup-language-custom-formats/) for more information
+:::
 
 ### Only English
 

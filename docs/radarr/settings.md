@@ -122,13 +122,15 @@ Also, note that for each individual settings page, there are some options at the
 
 # Media Management
 
-!!! info
-    Some of these settings are only visible through `Show Advanced Settings` which is on the top bar under the search bar
+:::note
+Some of these settings are only visible through `Show Advanced Settings` which is on the top bar under the search bar
+:::
 
 ## Community Naming Suggestions
 
-!!! info
-    Below are some Community Naming Suggestions from [TRaSH's Guides](https://trash-guides.info/Radarr/Radarr-recommended-naming-scheme/)
+:::note
+Below are some Community Naming Suggestions from [TRaSH's Guides](https://trash-guides.info/Radarr/Radarr-recommended-naming-scheme/)
+:::
 
 ### Movie Files
 
@@ -210,8 +212,9 @@ Also, note that for each individual settings page, there are some options at the
 - `{ImdbId}` = tt12345
 - `{TmdbId}` = 123456
 
-!!! info
-    Imdb Tags used in Plex naming format will conditionally hide when value is blank `{imdb-{ImdbId}}`
+:::note
+Imdb Tags used in Plex naming format will conditionally hide when value is blank `{imdb-{ImdbId}}`
+:::
 
 ### Quality
 
@@ -238,17 +241,21 @@ Also, note that for each individual settings page, there are some options at the
 - `{MediaInfo VideoDynamicRangeType}` = DV HDR10
 - `{MediaInfo 3D}` = 3D
 
-!!! info
-    `MediaInfo Full`, `AudioLanguages`, and `SubtitleLanguages` support a `:EN+DE` suffix allowing you to filter the languages included in the filename. Use `-DE` to exclude specific languages. Appending <kb>+</kb> (e.g.: `:EN+`) will output `[EN]`,`[EN+--]` or `[--]` depending on excluded languages. For example - `{MediaInfo Full:EN+DE}`.
+:::note
+`MediaInfo Full`, `AudioLanguages`, and `SubtitleLanguages` support a `:EN+DE` suffix allowing you to filter the languages included in the filename. Use `-DE` to exclude specific languages. Appending <kb>+</kb> (e.g.: `:EN+`) will output `[EN]`,`[EN+--]` or `[--]` depending on excluded languages. For example - `{MediaInfo Full:EN+DE}`.
+:::
 
-!!! info
-    `MediaInfo VideoDynamicRangeType` will give possible values of: DV, DV HDR10, DV HLG, DV SDR, HDR10, HDR10Plus, HLG, and PQ.
+:::note
+`MediaInfo VideoDynamicRangeType` will give possible values of: DV, DV HDR10, DV HLG, DV SDR, HDR10, HDR10Plus, HLG, and PQ.
+:::
 
-!!! info
-    `MediaInfo AudioLanguages` excludes English if it is the only language. Use `MediaInfo AudioLanguagesAll` to include English-only.
+:::note
+`MediaInfo AudioLanguages` excludes English if it is the only language. Use `MediaInfo AudioLanguagesAll` to include English-only.
+:::
 
-!!! info
-    `MediaInfo Video` and `MediaInfo Audio` are aliases of `MediaInfo VideoCodec` and `MediaInfo AudioCodec` respectively.
+:::note
+`MediaInfo Video` and `MediaInfo Audio` are aliases of `MediaInfo VideoCodec` and `MediaInfo AudioCodec` respectively.
+:::
 
 ### Release Group
 
@@ -258,27 +265,31 @@ Also, note that for each individual settings page, there are some options at the
 
 - `{Edition Tags}` = IMAX
 
-!!! info
-    As of v4.2.2.6489, Edition Tags used in Radarr following Plex's naming format of `{edition-{Edition Tags}}` will conditionally hide like `{-Group}` does when the Edition Tags value is blank
+:::note
+As of v4.2.2.6489, Edition Tags used in Radarr following Plex's naming format of `{edition-{Edition Tags}}` will conditionally hide like `{-Group}` does when the Edition Tags value is blank
+:::
 
 ### Custom Formats (Naming)
 
 - `{Custom Formats}` = Surround Sound x264
 - `{Custom Format:FormatName}` = AMZN
 
-!!! info
-    `{Custom Formats}` outputs every Custom Format that matched the release and has "Include Custom Format when Renaming" enabled, separated by spaces. Add an optional name filter to narrow it: `{Custom Formats:NameA,NameB}` includes only those formats, while `{Custom Formats:-NameA,NameB}` excludes them.
+:::note
+`{Custom Formats}` outputs every Custom Format that matched the release and has "Include Custom Format when Renaming" enabled, separated by spaces. Add an optional name filter to narrow it: `{Custom Formats:NameA,NameB}` includes only those formats, while `{Custom Formats:-NameA,NameB}` excludes them.
+:::
 
-!!! info
-    `{Custom Format:FormatName}` outputs a single Custom Format by name. `FormatName` is a placeholder — replace it with the exact name of the Custom Format you want, for example `{Custom Format:AMZN}`. It outputs nothing unless a Custom Format with that name exists, matched the release, and has "Include Custom Format when Renaming" enabled.
+:::note
+`{Custom Format:FormatName}` outputs a single Custom Format by name. `FormatName` is a placeholder — replace it with the exact name of the Custom Format you want, for example `{Custom Format:AMZN}`. It outputs nothing unless a Custom Format with that name exists, matched the release, and has "Include Custom Format when Renaming" enabled.
+:::
 
 ### Original
 
 - `{Original Title}` = Movie.Title.HDTV.x264-EVOLVE
 - `{Original Filename}` = Movie.title.hdtv.x264-EVOLVE
 
-!!! info
-    `Original Title` is the release name and it is what is suggested to be used.
+:::note
+`Original Title` is the release name and it is what is suggested to be used.
+:::
 
 >`Original Filename` is not recommended. It is the literal original filename and may be obfuscated `t1i0p3s7i8yuti`.
 
@@ -320,8 +331,9 @@ Here you will set the naming convention for the folder that contains the movie f
 
     - For more information on this click [TRaSH Guides hardlinks documentation](https://trash-guides.info/hardlinks)
 
-!!! warning
-    Rarely - but possibly -, file locks may prevent renaming files that are being seeded. You may temporarily disable seeding and use Radarr's rename function as a work around.
+:::caution
+Rarely - but possibly -, file locks may prevent renaming files that are being seeded. You may temporarily disable seeding and use Radarr's rename function as a work around.
+:::
 
 - Import Extra Files - Import matching extra files (subtitles, nfo, etc) after importing a file
 
@@ -334,12 +346,14 @@ Here you will set the naming convention for the folder that contains the movie f
     - Do Not Upgrade Automatically - Rank repacks and propers higher than non-repacks and non-propers. Do not treat new repacks and propers as upgrade to current releases.
     - Do Not Prefer - Effectively this ignores repacks and propers. You'll need to manage any preference for those with [Custom Formats](#custom-formats).
 
-!!! info
-    \* `PROPER` - means there was a problem with the previous release. Downloads tagged as PROPER shows that the problems have been fixed in that release. This is done by a Group that did not release the original.
-    \* `REPACK` - means there was a problem with the previous release and is corrected by the original Group. Downloads tagged as REPACK shows that the problems have been fixed in that release. This is done by a Group that did release the original.
+:::note
+\* `PROPER` - means there was a problem with the previous release. Downloads tagged as PROPER shows that the problems have been fixed in that release. This is done by a Group that did not release the original.
+\* `REPACK` - means there was a problem with the previous release and is corrected by the original Group. Downloads tagged as REPACK shows that the problems have been fixed in that release. This is done by a Group that did release the original.
+:::
 
-!!! info
-    [Use custom formats for automatic upgrades to propers/repacks](https://trash-guides.info/Radarr/Radarr-collection-of-custom-formats/)
+:::note
+[Use custom formats for automatic upgrades to propers/repacks](https://trash-guides.info/Radarr/Radarr-collection-of-custom-formats/)
+:::
 
 - Analyze video files - Extract file information such as resolution, runtime and codec information from files. This requires Radarr to read parts of the file which may cause high disk or network activity during scans.
 - Rescan Movie Folder after Refresh
@@ -353,24 +367,28 @@ Here you will set the naming convention for the folder that contains the movie f
 - Recycling Bin - Movie files will go here when deleted instead of being permanently deleted
 - Recycling Bin Cleanup - This is how old a given file can be, in days, before it is deleted permanently (default `7`, `0` disables cleanup)
 
-!!! warning
-    Files in the recycle bin older than the selected number of days will be cleaned up automatically
+:::caution
+Files in the recycle bin older than the selected number of days will be cleaned up automatically
+:::
 
 ## Permissions
 
 - Set Permissions - Should `chmod` be run when files are imported/renamed?
     - chmod Folder - Octal, applied during import/rename to media folders and files (without execute bits)
 
-!!! info
-    The drop down box has a preset list of very commonly used permissions that can be used. However, you can manually enter a folder octal if you wish.
+:::note
+The drop down box has a preset list of very commonly used permissions that can be used. However, you can manually enter a folder octal if you wish.
+:::
 
-!!! warning
-    This only works if the user running `Radarr` is the owner of the file. It's better to ensure the download client sets the permissions properly.
+:::caution
+This only works if the user running `Radarr` is the owner of the file. It's better to ensure the download client sets the permissions properly.
+:::
 
 - chown Group - Group name or GID. Use GID for remote file systems
 
-!!! warning
-    This only works if the user running `Radarr` is the owner of the file. It's better to ensure the download client sets the permissions properly.
+:::caution
+This only works if the user running `Radarr` is the owner of the file. It's better to ensure the download client sets the permissions properly.
+:::
 
 ## Root Folders
 
@@ -378,15 +396,17 @@ Here you will set the naming convention for the folder that contains the movie f
 - Free Space - This is the free space being reported to Radarr from the system
 - Unmapped Folders - These are folders that do not have a Movie associated to it
 
-!!! info
-    The `X` at the end will remove this root path
+:::note
+The `X` at the end will remove this root path
+:::
 
 - Add Root Folder - This allows you to select a root path for a place to either place new imported downloads into this folder or to allow Radarr to scan existing media.
 
-!!! warning
-    Non-Windows Users:
-    \* If you're using an NFS mount ensure `nolock` is enabled.
-    \* If you're using an SMB mount ensure `nobrl` is enabled.
+:::caution
+Non-Windows Users:
+\* If you're using an NFS mount ensure `nolock` is enabled.
+\* If you're using an SMB mount ensure `nobrl` is enabled.
+:::
 
 # Profiles
 
@@ -394,11 +414,13 @@ Here you will set the naming convention for the folder that contains the movie f
 
 - Set profiles for the quality of movies you're looking to download.
 
-!!! info
-    When selecting an existing profile or adding an additional profile a new window will appear
+:::note
+When selecting an existing profile or adding an additional profile a new window will appear
+:::
 
-!!! info
-    Note: The quality which has a blue box is the quality at which any media with this profile will continue to be upgraded to.
+:::note
+Note: The quality which has a blue box is the quality at which any media with this profile will continue to be upgraded to.
+:::
 
 - Plus icon (<kb>+</kb>) - Create a new quality profile
 
@@ -406,16 +428,18 @@ Here you will set the naming convention for the folder that contains the movie f
 - Upgrades Allowed - When this option is checked and you tell Radarr to download a `WEB 1080p` as it is the first release of a specific movie then later somebody is able to upload a `Bluray-1080p` Radarr will automatically upgrade to the better quality ***if*** `Upgrade Until` has that quality selected
 - Upgrade Until - Once this quality is reached Radarr will no longer download movies after the custom format cutoff score is met or exceeded
 
-!!! warning
-    Note: This is only applicable if you have `Bluray-1080p` higher than `WEB 1080p` within the `Qualities` section
+:::caution
+Note: This is only applicable if you have `Bluray-1080p` higher than `WEB 1080p` within the `Qualities` section
+:::
 
 - Qualities - Qualities higher in the list are more preferred even if not checked. Qualities within the same group are equal. Only checked qualities are wanted.
     - Edit Groups - Some qualities are grouped together to reduce the size of the list as well grouping like releases. Prime example of this is `WebDL` and `WebRip` as these are very similar and typically have similar bitrates. When editing the groups you can change the preference within each of the groups. [See TRaSH's Guide for how to Merge Qualities](https://trash-guides.info/merge-quality)
 
     - [See Qualities](#qualities-defined)
 
-!!! info
-    By default the qualities are set from lowest (bottom) to highest (top)
+:::note
+By default the qualities are set from lowest (bottom) to highest (top)
+:::
 
 - Minimum Custom Format Score - Minimum custom format score allowed to download
 - Upgrade Until Custom Format Score - Once the quality cutoff is met or exceeded and this score is reached, Radarr will no longer grab or import upgrades
@@ -447,15 +471,17 @@ Delay profiles are also helpful if you want to emphasize one protocol (Usenet or
 
 The timer begins as soon as Radarr detects a movie has a release available. This release will show up in your Queue with a clock icon to indicate that it is under a delay.
 
-!!! info
-    The clock starts from the releases uploaded time and not from the time Radarr sees it.
+:::note
+The clock starts from the releases uploaded time and not from the time Radarr sees it.
+:::
 
 During the delay period, any new releases that become available will be noted by Radarr. When the delay timer expires, Radarr will download the single release which best matches your quality preferences.
 
 The timer period can be different for Usenet and Torrents. Each profile can be associated with one or more tags to allow you to customize which movies have which profiles. A delay profile with no tag is considered the default and applies to all movies that do not have a specific tag.
 
-!!! warning
-    Delay profiles start from the timestamp that the indexer reports the release was uploaded. This means that any content older than the number of minutes you have set are not impacted in any way by your delay profile, and will be downloaded immediately. In addition, **any manual searches** for content (non-RSS feed searches) will ignore delay profile settings.
+:::caution
+Delay profiles start from the timestamp that the indexer reports the release was uploaded. This means that any content older than the number of minutes you have set are not impacted in any way by your delay profile, and will be downloaded immediately. In addition, **any manual searches** for content (non-RSS feed searches) will ignore delay profile settings.
+:::
 
 #### Examples
 
@@ -559,8 +585,9 @@ The timer period can be different for Usenet and Torrents. Each profile can be a
 - Name - The Name of the Custom Format
 - Include Custom Format when Renaming - Include the Name of the Custom Format in Renaming?
 
-!!! info
-    Custom Formats have no influence on what is searched - only how the results are evaluated. It is also not possible to modify in any form the search Radarr uses.
+:::note
+Custom Formats have no influence on what is searched - only how the results are evaluated. It is also not possible to modify in any form the search Radarr uses.
+:::
 
 Profiles is where Custom Format Scores are configured.
 
@@ -573,8 +600,9 @@ Profiles is where Custom Format Scores are configured.
 
 ### Conditions
 
-!!! info
-    **Different Condition Types** act as `and` within the same Custom Format.  **Multiple Conditions of the same type** act as `or` unless Required is used
+:::note
+**Different Condition Types** act as `and` within the same Custom Format.  **Multiple Conditions of the same type** act as `or` unless Required is used
+:::
 
 - **Any conditions that use RegEx are case insensitive**
 - Release Title - This is a regular expression matched against the release title and, after download, the filename on disk.
@@ -605,13 +633,13 @@ Profiles is where Custom Format Scores are configured.
 
 <div id="importing--exporting-custom-formats"></div>
 
-#### Importing / Exporting Custom Formats
+#### Importing / Exporting Custom Formats {#importing-exporting-custom-formats}
 
 - [Please see TRaSH's Guides for how to import/export custom formats.](https://trash-guides.info/Radarr/Radarr-import-custom-formats/) However, one is able to import and export custom formats.
 
 <div id="importing--updating-existing-custom-formats"></div>
 
-#### Importing / Updating Existing Custom Formats
+#### Importing / Updating Existing Custom Formats {#importing-updating-existing-custom-formats}
 
 - [Please see TRaSH's Guides for how to import or update existing custom formats.](https://trash-guides.info/Radarr/Radarr-how-to-update-custom-formats/)
 
@@ -621,8 +649,9 @@ Profiles is where Custom Format Scores are configured.
 
 # Indexers
 
-!!! info
-    Information on supported indexers can be found at the [More Info (Supported)](supported.md#indexers) page for this section
+:::note
+Information on supported indexers can be found at the [More Info (Supported)](supported.md#indexers) page for this section
+:::
 
 ## Supported Indexers
 
@@ -712,16 +741,18 @@ Profiles is where Custom Format Scores are configured.
 - RSS Sync interval - Interval in minutes. Set to zero to disable (this will stop all automatic release grabbing) Minimum: 10 minutes Maximum: 120 minutes
     - Please see [How does Radarr find movies?](faq.md#how-does-radarr-find-movies) for a better understanding of how RSS Sync will help you
 
-!!! info
-    If Radarr has been offline for an extended period of time, Radarr will attempt to page back to find the last release it processed in an attempt to avoid missing a release. As long as your indexer supports paging and it hasn’t been too long will be able to process the releases it would have missed and avoid you needing to perform a search for the missed releases.
+:::note
+If Radarr has been offline for an extended period of time, Radarr will attempt to page back to find the last release it processed in an attempt to avoid missing a release. As long as your indexer supports paging and it hasn’t been too long will be able to process the releases it would have missed and avoid you needing to perform a search for the missed releases.
+:::
 
 - Whitelisted Subtitle Tags - Tags entered here will not be considered hardcoded subtitles.
 - Allow Hardcoded Subs - If enabled, allow releases with hardcoded subtitles to be downloaded automatically
 
 # Download Clients
 
-!!! info
-    Information on supported download clients can be found at the [More Info (Supported)](supported.md#download-clients) page for this section
+:::note
+Information on supported download clients can be found at the [More Info (Supported)](supported.md#download-clients) page for this section
+:::
 
 ## Overview
 
@@ -803,22 +834,23 @@ Select the download client you wish to add, and there will be a pop-up box to en
 
 |      Client       |       Ratio        |                                    Time                                    |
 | :---------------: | :----------------: | :------------------------------------------------------------------------: |
-|       Aria2       |        :x:         |                                    :x:                                     |
-|      Deluge       | :white_check_mark: |                                    :x:                                     |
-| Download Station  |        :x:         |                                    :x:                                     |
-|       Flood       | :white_check_mark: |                             :white_check_mark:                             |
-|  Freebox Download | :white_check_mark: |                                    :x:                                     |
-|     Hadouken      |        :x:         |                                    :x:                                     |
-|    qBittorrent    | :white_check_mark: |                             :white_check_mark:                             |
-|       RQBit       | :white_check_mark: |                             :white_check_mark:                             |
-|     rTorrent      | :white_check_mark: |                             :white_check_mark:                             |
-| Torrent Blackhole |        :x:         |                                    :x:                                     |
-|   Transmission    | :white_check_mark: | ![Idle Limit](https://img.shields.io/badge/Supported-Idle%20Limit*-blue)\* |
-|     uTorrent      | :white_check_mark: |                             :white_check_mark:                             |
-|       Vuze        | :white_check_mark: |                             :white_check_mark:                             |
+|       Aria2       |        ❌         |                                    ❌                                     |
+|      Deluge       | ✅ |                                    ❌                                     |
+| Download Station  |        ❌         |                                    ❌                                     |
+|       Flood       | ✅ |                             ✅                             |
+|  Freebox Download | ✅ |                                    ❌                                     |
+|     Hadouken      |        ❌         |                                    ❌                                     |
+|    qBittorrent    | ✅ |                             ✅                             |
+|       RQBit       | ✅ |                             ✅                             |
+|     rTorrent      | ✅ |                             ✅                             |
+| Torrent Blackhole |        ❌         |                                    ❌                                     |
+|   Transmission    | ✅ | ![Idle Limit](https://img.shields.io/badge/Supported-Idle%20Limit*-blue)\* |
+|     uTorrent      | ✅ |                             ✅                             |
+|       Vuze        | ✅ |                             ✅                             |
 
-!!! info
-    ![Idle Limit](https://img.shields.io/badge/Supported-Idle%20Limit*-blue) - Transmission internally has an Idle Time check, but Radarr compares it with the seeding time if the idle limit is set on a per-torrent basis. This is done as workaround to Transmission’s api limitations.
+:::note
+![Idle Limit](https://img.shields.io/badge/Supported-Idle%20Limit*-blue) - Transmission internally has an Idle Time check, but Radarr compares it with the seeding time if the idle limit is set on a per-torrent basis. This is done as workaround to Transmission’s api limitations.
+:::
 
 ## Completed Download Handling
 
@@ -873,13 +905,15 @@ If you download using a BitTorrent client, the process is slightly different:
 - If the error message about a bad path does not contain the REPLACED value, then the path mapping is not working as you expect.  The typical solution is to add and remove the mapping.
 - [See TRaSH's Tutorial for additional information regarding remote path mapping](https://trash-guides.info/Radarr/Radarr-remote-path-mapping/)
 
-!!! info
-    If both \*Arr and your Download Client are Docker Containers it is rare a remote path map is needed. It is suggested you [review the Docker Guide](../docker-guide.md) and/or [follow TRaSH's Tutorial](https://trash-guides.info/hardlinks)
+:::note
+If both \*Arr and your Download Client are Docker Containers it is rare a remote path map is needed. It is suggested you [review the Docker Guide](../docker-guide.md) and/or [follow TRaSH's Tutorial](https://trash-guides.info/hardlinks)
+:::
 
 # Import Lists
 
-!!! info
-    Information on supported list types can be found at the [More Info (Supported)](supported.md#lists) page for this section
+:::note
+Information on supported list types can be found at the [More Info (Supported)](supported.md#lists) page for this section
+:::
 
 ## Lists
 
@@ -908,8 +942,9 @@ Import lists are a part of Radarr that allow you to follow a given list creator.
 
 # Connect
 
-!!! info
-    Information on supported connection types can be found at the [More Info (Supported)](supported.md#notifications) page for this section
+:::note
+Information on supported connection types can be found at the [More Info (Supported)](supported.md#notifications) page for this section
+:::
 
 ## Connections
 
@@ -943,8 +978,9 @@ Connections are how you want Radarr to communicate with the outside world.
 
 ## Metadata Consumers
 
-!!! info
-    Information on supported metadata consumers can be found at the [More Info (Supported)](supported.md#metadata) page for this section
+:::note
+Information on supported metadata consumers can be found at the [More Info (Supported)](supported.md#metadata) page for this section
+:::
 
 Here you can select the type of metadata that will be consumed by your media player
 
@@ -971,11 +1007,13 @@ Kodi will be one of the most commonly used options here if that is the software 
 
 Auto Tagging rules on the same page add tags to movies that match their conditions, and can remove them again when `Remove Tags Automatically` is enabled.
 
-!!! warning
-    A Movie will use both indexers that have matching tags and indexers that have have no tags.
+:::caution
+A Movie will use both indexers that have matching tags and indexers that have have no tags.
+:::
 
-!!! info
-    Note: Tags do not influence any "Custom Formats", "Quality Profiles" or any other aspect not mentioned above.
+:::note
+Note: Tags do not influence any "Custom Formats", "Quality Profiles" or any other aspect not mentioned above.
+:::
 
 # General
 
@@ -987,13 +1025,15 @@ Auto Tagging rules on the same page add tags to movies that match their conditio
     - Any other IP (e.g. 1.2.3.4) - only that IP (1.2.3.4) can connect
 - Port Number - The port number that you are wanting to use to access the webUI for Radarr (default `7878`)
 
-!!! warning
-    Note: If using Docker do not touch this setting.
+:::caution
+Note: If using Docker do not touch this setting.
+:::
 
 - URL Base - For reverse proxy support, default is empty
 
-!!! info
-    Note: If using a reverse proxy (example: mydomain.com/radarr) you would enter '/radarr' for URL Base.
+:::note
+Note: If using a reverse proxy (example: mydomain.com/radarr) you would enter '/radarr' for URL Base.
+:::
 
 - Allowed Hosts - Which hostnames (including FQDN, Fully Qualified Domain Names) or IP Addresses Radarr will accept as a valid host. This setting is required if Authentication Required is not set to `Enabled`. This is the host portion of the address you enter in your address bar of your browser to access Radarr.
     - IP Address: `192.168.50.1`
@@ -1007,8 +1047,9 @@ Auto Tagging rules on the same page add tags to movies that match their conditio
 - (Advanced Option) Application URL - The external URL of Radarr, including `http(s)://`, port, and URL base
 - (Advanced Option) Enable SSL - If you have SSL credentials and would like to secure communication to and from your Radarr enable this option.
 
-!!! warning
-    Note: Do not use this unless you know what you're doing.
+:::caution
+Note: Do not use this unless you know what you're doing.
+:::
 
 - (Advanced Option) SSL Port - Port for HTTPS (default `9898`). Shown when Enable SSL is on.
 - (Advanced Option) SSL Cert Path - Path to a `pfx` or `pem` file. Shown when Enable SSL is on.
@@ -1030,8 +1071,9 @@ Auto Tagging rules on the same page add tags to movies that match their conditio
     - Disabled for Local Addresses - Skip authentication for requests Radarr identifies as coming from localhost or the LAN
     - Disabled for Localhost - Skip authentication only for requests from a loopback address
 
-!!! warning
-    With Authentication Required set to `Disabled for Local Addresses`, a request that spoofs the `X-Forwarded-For` header can appear local and skip authentication unless Radarr is behind a properly configured reverse proxy whose address is listed under Trusted Networks below. Radarr only trusts `X-Forwarded-For` from addresses in that list. If you do not run a trusted reverse proxy, set Authentication Required to `Enabled`, or put Radarr behind a VPN or Tailscale rather than exposing it directly.
+:::caution
+With Authentication Required set to `Disabled for Local Addresses`, a request that spoofs the `X-Forwarded-For` header can appear local and skip authentication unless Radarr is behind a properly configured reverse proxy whose address is listed under Trusted Networks below. Radarr only trusts `X-Forwarded-For` from addresses in that list. If you do not run a trusted reverse proxy, set Authentication Required to `Enabled`, or put Radarr behind a VPN or Tailscale rather than exposing it directly.
+:::
 
 - API Key - This is how other programs would communicate or have Radarr communicate to other programs. This key if given to the wrong person with access could do all kinds of things to your library. This is why in the logs the API key is redacted
 - Certificate Validation - Change how strict HTTPS certification validation is
@@ -1040,8 +1082,9 @@ Auto Tagging rules on the same page add tags to movies that match their conditio
     - Disabled - Do not validate any HTTPS certificates
 - Trusted Networks - Comma-separated list of IP addresses or CIDR networks that trusted reverse proxies are on (for example `172.17.0.1`, `10.0.0.0/8`, or `fc00::/7`). Radarr only trusts the `X-Forwarded-For` header from these addresses. Only add proxies that are properly configured to send the correct headers.
 
-!!! info
-    Trust CGNAT IP Addresses - Not exposed in the UI. Set via `config.xml` or the `RADARR__AUTH__TRUSTCGNATIPADDRESSES` environment variable (default `false`). When enabled, Radarr treats CGNAT addresses (`100.64.0.0/10`, the range Tailscale uses) as local for the Authentication Required `Disabled for Local Addresses` check. It has no effect with any other Authentication Required or Authentication setting.
+:::note
+Trust CGNAT IP Addresses - Not exposed in the UI. Set via `config.xml` or the `RADARR__AUTH__TRUSTCGNATIPADDRESSES` environment variable (default `false`). When enabled, Radarr treats CGNAT addresses (`100.64.0.0/10`, the range Tailscale uses) as local for the Authentication Required `Disabled for Local Addresses` check. It has no effect with any other Authentication Required or Authentication setting.
+:::
 
 ## Proxy
 
@@ -1090,8 +1133,9 @@ Proxy - This option allows you to run the information your Radarr pulls and sear
 - (Advanced Option) Interval - How often would you like Radarr to make a backup (default: every 7 days)
 - (Advanced Option) Retention - How long would you like Radarr to hold on to each backup. After a new backup is made the oldest backup will be removed (default: 28 days)
 
-!!! info
-    Manual backups are retained forever, stored in the same folder, and are named differently.
+:::note
+Manual backups are retained forever, stored in the same folder, and are named differently.
+:::
 
 # UI
 

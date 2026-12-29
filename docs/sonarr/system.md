@@ -99,8 +99,9 @@ tags:
 
 - A newer version of Sonarr is available. This warning fires once your installed build is more than 14 days old and a newer release exists, regardless of whether Auto-Updating is enabled. On a native install, go to System => Updates and press Install. On Docker, do not press Install inside the container; instead pull the new image tag and recreate the container.
 
-!!! info
-    This warning will not appear if your current version is less than 14 days old
+:::note
+This warning will not appear if your current version is less than 14 days old
+:::
 
 <div id="cannot-install-update-because-ui-folder-is-not-writable-by-the-user"></div>
 
@@ -221,8 +222,9 @@ If you no longer use this download client, disable it in Sonarr to prevent the e
 - It is suggested to use paths like `/data/media/` for your root folder/library and `/data/downloads/` for your downloads.
 - Review our [Docker Guide](../docker-guide.md) and TRaSH's [Hard links and Instant Moves (Atomic-Moves) Guide](https://trash-guides.info/hardlinks/) for more information on the correct and optimal path setup. Note that the concepts apply for docker and non-docker
 
-!!! warning
-    Your download folder where your download client places the downloads and your root/library folder MUST be separate. \*Arr will import the file(s) from your download client's folder into your library. The download client should not move anything or download anything to your library.
+:::caution
+Your download folder where your download client places the downloads and your root/library folder MUST be separate. \*Arr will import the file(s) from your download client's folder into your library. The download client should not move anything or download anything to your library.
+:::
 
 #### Bad Download Client Settings
 
@@ -261,9 +263,10 @@ If you no longer use this download client, disable it in Sonarr to prevent the e
     - The user will need to manually unmonitor or configure an On Grab custom script to unmonitor episodes.
     - FlexGet is likely a better tools for one's usecase if they do not wish to use Sonarr's media library management functionalities and simply require something to parse rss feeds and send releases to the download client
 
-!!! warning
-    \* Completed Download Handling only works properly if the download client and Sonarr are on the same machine since it gets the path to be imported directly from the download client otherwise a remote map is needed.
-    \* Completed Download Handling requires Sonarr has read and write access to the completed download directory
+:::caution
+\* Completed Download Handling only works properly if the download client and Sonarr are on the same machine since it gets the path to be imported directly from the download client otherwise a remote map is needed.
+\* Completed Download Handling requires Sonarr has read and write access to the completed download directory
+:::
 
 #### Download Client Removes Completed Downloads
 
@@ -344,7 +347,7 @@ If you no longer use this download client, disable it in Sonarr to prevent the e
 
 <div id="media--lists"></div>
 
-### Media & Lists
+### Media & Lists {#media-lists}
 
 #### Series Removed from TheTVDB
 
@@ -428,8 +431,9 @@ A mount containing a series path is read only and is not writable by the user So
 
 - Application Update Check - This will run every on the displayed schedule in the UI, checking to see if Sonarr is on the most current version. If automatic updates are enabled, or you run the task manually, it then updates Sonarr with the configured update mechanism. Settings => General => Updates
 
-!!! warning
-    Note: If on Docker this will not update your container as a new image will need to be downloaded.
+:::caution
+Note: If on Docker this will not update your container as a new image will need to be downloaded.
+:::
 
 - Backup - This will run a backup of your Sonarr's database on a set schedule more details on this can be found here. More information about backups can be found System => Backups.
 - Check Health - Check Health will run on the displayed schedule in the UI checking the overall health of your Sonarr. To see a list of possible health related issues see the Wiki Entry on Health Checks.
@@ -442,8 +446,9 @@ A mount containing a series path is read only and is not writable by the user So
 - RSS Sync - This will run the RSS Sync. This can be changed in Settings => Indexers => Options. More information on the RSS function can be found on our [FAQ](faq.md)
 - Update Scene Mapping - On the displayed schedule in the UI this downloads the latest scene mappings and series aliases
 
-!!! info
-    All these tasks can be ran manually outside their scheduled times by hitting the icon to the far right of each of the tasks.
+:::note
+All these tasks can be ran manually outside their scheduled times by hitting the icon to the far right of each of the tasks.
+:::
 
 ## Queue
 
@@ -451,8 +456,9 @@ The queue will show you running and upcoming tasks as well as a history of recen
 
 # Backup
 
-!!! info
-    If you're looking for how to back/restore your Sonarr instance click [the Sonarr backup FAQ](faq.md).
+:::note
+If you're looking for how to back/restore your Sonarr instance click [the Sonarr backup FAQ](faq.md).
+:::
 
 Within the Backup section you will be presented with previous backups (unless you have a fresh install that hasn't made any backups).
 
@@ -471,15 +477,17 @@ Within the Backup section you will be presented with previous backups (unless yo
 The update screen will show the past 5 updates that have been made as well as the current version you are on.
 This page will also display the update notes from the Developers telling you what has been fixed or added to Sonarr (Rejoice!)
 
-!!! info
-    A Maintenance Release contains bug fixes and other various improvements. Take a look at the commit history on Github for specifics.
+:::note
+A Maintenance Release contains bug fixes and other various improvements. Take a look at the commit history on Github for specifics.
+:::
 
 # Events
 
 The events tab will show you what has been happening within your Sonarr. This can be used to diagnose some light issues. However, this does not replace Trace Logs discussed in Logging.
 
-!!! info
-    Events are the equivalent of INFO Logs.
+:::note
+Events are the equivalent of INFO Logs.
+:::
 
 - Components - This column will tell you what component within Sonarr has been triggered
 - Message - This column will tell you what message as been sent from the component from the previous column.
@@ -498,8 +506,9 @@ The events tab will show you what has been happening within your Sonarr. This ca
     - Log Files - The bread and butter of any support issue more on log files can be found here.
     - Updater Log Files - This will show the log files associated with Sonarr's updater script
 
-!!! info
-    If you're on docker this will be empty as you should be updating by downloading a new docker image
+:::note
+If you're on docker this will be empty as you should be updating by downloading a new docker image
+:::
 
 - Refresh - This will refresh the current page and display any newly created logs
 - Delete - This will clear all logs allowing you to start from fresh

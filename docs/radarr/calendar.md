@@ -35,8 +35,9 @@ Events on the calendar are color coded to indicate their status:
 - Queued
 - Unreleased
 
-!!! info
-    The cutoff-unmet icon is only shown when the **Icon for Cutoff Unmet** calendar option is enabled.
+:::note
+The cutoff-unmet icon is only shown when the **Icon for Cutoff Unmet** calendar option is enabled.
+:::
 
 ## Calendar Options
 
@@ -62,5 +63,6 @@ The feed link can be generated in the calendar via the iCal feed button, where y
 - **Release Types** - Which release dates to include: Cinema Release, Digital Release, and/or Physical Release (`releaseTypes`)
 - **Tags** - Limit the feed to movies with the selected tag(s) (`tags`)
 
-!!! warning
-    Google Calendar has internal issues that result in it no longer updating. This is a Google issue and not a Radarr issue. It can often be resolved by removing and re-adding the calendar.
+:::caution
+Google Calendar has internal issues that result in it no longer updating. This is a Google issue and not a Radarr issue. It can often be resolved by removing and re-adding the calendar.
+:::
