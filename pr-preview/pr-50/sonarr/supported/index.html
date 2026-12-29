@@ -1,0 +1,453 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Sonarr Supported | Community Wiki for Servarr Apps</title><link rel="canonical" href="https://servarrwiki.bakerflix.xyz/pr-preview/pr-50/sonarr/supported/"/><link rel="sitemap" href="/pr-preview/pr-50/sitemap-index.xml"/><script>try { if (localStorage.getItem('starlight-theme') === null) localStorage.setItem('starlight-theme', 'dark'); } catch {}</script><link rel="shortcut icon" href="/pr-preview/pr-50/images/export/servarr_dark_favicon.ico" type="image/x-icon"/><meta name="generator" content="Astro v7.5.3"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="Sonarr Supported"/><meta property="og:type" content="article"/><meta property="og:url" content="https://servarrwiki.bakerflix.xyz/pr-preview/pr-50/sonarr/supported/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Comprehensive list of supported indexers, download clients, and services for Sonarr"/><meta property="og:site_name" content="Community Wiki for Servarr Apps"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Comprehensive list of supported indexers, download clients, and services for Sonarr"/><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/pr-preview/pr-50/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/pr-preview/pr-50/_astro/common.BHjkOgat.css"><script type="module" src="/pr-preview/pr-50/_astro/page.Bqi_3Aqh.js"></script></head><body data-astro-cid-g5ptsecz><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-by6fddyj><div class="title-wrapper sl-flex" data-astro-cid-by6fddyj><a href="/pr-preview/pr-50/" class="site-title sl-flex" data-astro-cid-6rvad3va><img alt src="/pr-preview/pr-50/_astro/servarr_dark_icon_135.VeMZH17r.png" width="135" height="136" data-astro-cid-6rvad3va><span translate="no" data-astro-cid-6rvad3va>Community Wiki for Servarr Apps</span></a></div><div class="sl-flex print:hidden" data-astro-cid-by6fddyj><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Cancel</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/pr-preview/pr-50/_astro/Search.astro_astro_type_script_index_0_lang.t2__4IJq.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-by6fddyj><div class="sl-flex social-icons" data-astro-cid-by6fddyj><a href="https://github.com/bakerboy448/servarr-wiki-mkdocs" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e)),r=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function i(t){document.querySelectorAll(`starlight-theme-select select`).forEach(e=>{e.value=t}),document.documentElement.dataset.theme=t===`auto`?r():t,function(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}(t)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&i(`auto`)});var a=class extends HTMLElement{constructor(){super(),i(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&i(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,a);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="0hhbnnw" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Home</span></a></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Sonarr</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/sonarr/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr</span></a></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>installation</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/sonarr/installation/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/sonarr/installation/docker/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Docker Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/sonarr/installation/freebsd/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr FreeBSD Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/sonarr/installation/linux/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Linux Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/sonarr/installation/macos/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr MacOS Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/sonarr/installation/multiple-instances/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Multiple Instances</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/sonarr/installation/reverse-proxy/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Reverse Proxy Configuration</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/sonarr/installation/synology/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Synology Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/sonarr/installation/windows/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Windows Installation</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/sonarr/activity/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Activity</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/sonarr/appdata-directory/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Appdata Directory</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/sonarr/calendar/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Calendar</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/sonarr/contributing/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Contributing</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/sonarr/custom-scripts/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Custom Scripts</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/sonarr/environment-variables/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Environment Variables</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/sonarr/faq/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr FAQ</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/sonarr/faq-v4/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr v4 FAQ</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/sonarr/faq-v5/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr v5 FAQ</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/sonarr/library/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Library</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/sonarr/postgres-setup/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Configuring PostgreSQL Database</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/sonarr/quick-start-guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Quick Start Guide</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/sonarr/settings/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Settings</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/sonarr/supported/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Supported</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/sonarr/system/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr System</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/sonarr/tips-and-tricks/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Tips and Tricks</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/sonarr/troubleshooting/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Troubleshooting</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/sonarr/wanted/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sonarr Wanted</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/sonarr/xem-guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>TheXEM Moderation Guide</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Radarr</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/radarr/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr</span></a></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>installation</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/radarr/installation/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/radarr/installation/docker/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Docker Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/radarr/installation/freebsd/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr FreeBSD Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/radarr/installation/linux/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Linux Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/radarr/installation/macos/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr MacOS Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/radarr/installation/multiple-instances/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Multiple Instances</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/radarr/installation/reverse-proxy/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Reverse Proxy</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/radarr/installation/windows/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Windows Installation</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/radarr/activity/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Activity</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/radarr/appdata-directory/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Appdata Directory</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/radarr/calendar/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Calendar</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/radarr/contributing/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Contributing</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/radarr/custom-scripts/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Custom Scripts</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/radarr/environment-variables/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Environment Variables</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/radarr/faq/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr FAQ</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/radarr/library/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Library</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/radarr/postgres-setup/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Configuring PostgreSQL Database</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/radarr/quick-start-guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Quick Start Guide</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/radarr/settings/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Settings</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/radarr/supported/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Supported</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/radarr/system/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr System</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/radarr/tips-and-tricks/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Tips and Tricks</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/radarr/troubleshooting/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Radarr Troubleshooting</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Lidarr</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr</span></a></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>installation</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/installation/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/installation/docker/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Docker Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/installation/freebsd/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr FreeBSD Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/installation/linux/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Linux Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/installation/macos/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr MacOS Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/installation/reverse-proxy/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Reverse Proxy</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/installation/windows/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Windows Installation</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/activity/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Activity</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/appdata-directory/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Appdata Directory</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/beets-integration/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr and beets Integration</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/calendar/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Calendar</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/community-guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Community Guide</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/concepts/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Concepts</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/contributing/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Contributing</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/custom-scripts/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Custom Scripts</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/environment-variables/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Environment Variables</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/faq/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr FAQ</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/import-troubleshooting/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Import Troubleshooting</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/importing-existing-library/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Importing an Existing Library</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/library/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Library</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/lidarr-tag-reference/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Audio Tags Reference</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/metadata-troubleshooting/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Metadata Troubleshooting</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/naming-guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr File Naming Guide</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/plugins/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Plugins</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/plugins-install/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Plugins: Install and Manage</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/postgres-setup/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Configuring PostgreSQL Database</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/quick-start-guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Quick Start</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/settings/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Settings</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/supported/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Supported</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/system/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr System</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/tips-and-tricks/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Tips and Tricks</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/troubleshooting/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Troubleshooting</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/lidarr/wanted/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lidarr Wanted</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Readarr</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="6"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/readarr/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>installation</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="7"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/readarr/installation/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Installation (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/readarr/installation/docker/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Docker Installation (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/readarr/installation/freebsd/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr FreeBSD Installation (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/readarr/installation/linux/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Linux Installation (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/readarr/installation/macos/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr MacOS Installation (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/readarr/installation/multiple-instances/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Multiple Instances (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/readarr/installation/reverse-proxy/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Reverse Proxy Configuration (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/readarr/installation/windows/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Windows Installation (Retired)</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/readarr/activity/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Activity (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/readarr/appdata-directory/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Appdata Directory (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/readarr/calendar/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Calendar (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/readarr/custom-scripts/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Custom Scripts (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/readarr/environment-variables/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Environment Variables (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/readarr/faq/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr FAQ (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/readarr/installation-redir/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Installation Redirect (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/readarr/library/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Library (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/readarr/metadata-issues/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Metadata Issues (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/readarr/postgres-setup/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Configuring PostgreSQL Database (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/readarr/quick-start-guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Quick Start Guide (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/readarr/settings/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Settings (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/readarr/status/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Status (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/readarr/supported/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Supported (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/readarr/system/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr System (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/readarr/tips-and-tricks/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Tips and Tricks (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/readarr/troubleshooting/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Troubleshooting (Retired)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/readarr/wanted/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Readarr Wanted (Retired)</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Prowlarr</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="8"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/prowlarr/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr</span></a></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>installation</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="9"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/prowlarr/installation/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/prowlarr/installation/docker/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Docker Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/prowlarr/installation/freebsd/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr FreeBSD Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/prowlarr/installation/linux/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Linux Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/prowlarr/installation/macos/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr MacOS Installation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/prowlarr/installation/reverse-proxy/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Reverse Proxy</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/prowlarr/installation/windows/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Windows Installation</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/prowlarr/appdata-directory/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Appdata Directory</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/prowlarr/cardigann-yml-definition/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Cardigann YML Definition</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/prowlarr/contributing/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Contributing</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/prowlarr/custom-scripts/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Custom Scripts</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/prowlarr/environment-variables/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Environment Variables</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/prowlarr/faq/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr FAQ</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/prowlarr/history/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr History</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/prowlarr/indexers/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Indexers</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/prowlarr/postgres-setup/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Configuring  PostgreSQL Database</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/prowlarr/quick-start-guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Quick Start Guide</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/prowlarr/search/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Search</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/prowlarr/settings/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Settings</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/prowlarr/supported/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Supported</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/prowlarr/supported-indexers/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Supported Indexers</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/prowlarr/system/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr System</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/prowlarr/troubleshooting/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prowlarr Troubleshooting</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Shared guides</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="10"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/servarr/troubleshooting/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Servarr Troubleshooting</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/definitions/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Definitions (Redirect)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/useful-tools/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Useful Tools</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/permissions-and-networking/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Networking and Permissions Troubleshooting Guide</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/docker-guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Docker Guide</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/docker-arm-synology/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Installing Docker on a Synology ARM NAS</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/synology-packages/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Synology Packages</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/install-script/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Servarr Installation Script</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/vpn/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>VPN Guide</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/donate/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Donate</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-50/bug-report/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Report a Bug</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh><a href="https://github.com/bakerboy448/servarr-wiki-mkdocs" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="1" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>On this page<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#download-clients" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Download Clients</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#indexers" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Indexers</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#usenet" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Usenet</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#torrents" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Torrents</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#notifications" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Notifications</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#deprecated-notifications" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Deprecated Notifications</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#lists" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Lists</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#metadata" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Metadata</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/pr-preview/pr-50/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.Dzdv2VBQ.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="1" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#download-clients" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Download Clients</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#indexers" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Indexers</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#usenet" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Usenet</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#torrents" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Torrents</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#notifications" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Notifications</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#deprecated-notifications" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Deprecated Notifications</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#lists" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Lists</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#metadata" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Metadata</span></a></li></ul></nav></starlight-toc><script type="module" src="/pr-preview/pr-50/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz><div class="sl-banner" data-pagefind-ignore data-astro-cid-ofbg3qve>Community-maintained. Not run by the Servarr team. The Servarr team's wiki is <a href="https://wiki.servarr.com/">wiki.servarr.com</a>.</div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><h1 id="_top" data-astro-cid-bebwqqxs>Sonarr Supported</h1></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><starlight-image-zoom data-astro-cid-uhbei7rv="true"><template data-astro-cid-uhbei7rv><dialog class="starlight-image-zoom-dialog" data-astro-cid-uhbei7rv><button aria-label="Unzoom image" class="starlight-image-zoom-control" data-astro-cid-uhbei7rv><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" data-astro-cid-uhbei7rv><use href="#starlight-image-zoom-icon-unzoom" data-astro-cid-uhbei7rv></use></svg></button><figure data-astro-cid-uhbei7rv></figure></dialog></template><svg xmlns="http://www.w3.org/2000/svg" style="display:none" data-astro-cid-uhbei7rv><symbol id="starlight-image-zoom-icon-zoom" viewBox="0 0 24 24" data-astro-cid-uhbei7rv><path d="M9.79 12.79 4 18.59V17a1 1 0 0 0-2 0v4a1 1 0 0 0 .08.38 1 1 0 0 0 .54.54A1 1 0 0 0 3 22h4a1 1 0 0 0 0-2H5.41l5.8-5.79a1 1 0 0 0-1.42-1.42ZM21.92 2.62a1 1 0 0 0-.54-.54A1 1 0 0 0 21 2h-4a1 1 0 0 0 0 2h1.59l-5.8 5.79a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0L20 5.41V7a1 1 0 0 0 2 0V3a1 1 0 0 0-.08-.38Z" data-astro-cid-uhbei7rv></path></symbol><symbol id="starlight-image-zoom-icon-unzoom" viewBox="0 0 24 24" data-astro-cid-uhbei7rv><path d="M21.71 2.29a1 1 0 0 0-1.42 0l-5.79 5.8V6.5a1 1 0 0 0-2 0v4a1 1 0 0 0 .08.38 1 1 0 0 0 .54.54 1 1 0 0 0 .38.08h4a1 1 0 0 0 0-2h-1.59l5.8-5.79a1 1 0 0 0 0-1.42ZM10.88 12.58a1 1 0 0 0-.38-.08h-4a1 1 0 0 0 0 2h1.59l-5.8 5.79a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l5.79-5.8v1.59a1 1 0 0 0 2 0v-4a1 1 0 0 0-.08-.38 1 1 0 0 0-.54-.54Z" data-astro-cid-uhbei7rv></path></symbol></svg></starlight-image-zoom><script type="module" src="/pr-preview/pr-50/_astro/ImageZoom.astro_astro_type_script_index_0_lang.B9UTi2aA.js"></script><div class="sl-markdown-content"><aside aria-label="Caution" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"></path></svg>Caution</p><div class="starlight-aside__content"><p>This page is a work in progress and requires additional effort.</p></div></aside>
+<p>This page is the disambiguation page for all "supported" wiki links (i.e. typically <code dir="auto">More Info</code> in the UI).</p>
+<div id="downloadclient"></div>
+<div class="sl-heading-wrapper level-h1"><h1 id="download-clients">Download Clients</h1><a class="sl-anchor-link" href="#download-clients"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Download Clients”</span></a></div>
+<ul>
+<li><span id="aria2"></span>Aria2
+<ul>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#download-clients">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="deluge"></span>Deluge
+<ul>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#download-clients">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="torrentdownloadstation"></span>Download Station
+<ul>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#download-clients">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="usenetdownloadstation"></span>Download Station
+<ul>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#download-clients">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="flood"></span>Flood
+<ul>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#download-clients">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="hadouken"></span>Hadouken
+<ul>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#download-clients">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="nzbget"></span>NZBGet
+<ul>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#download-clients">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="nzbvortex"></span>NZBVortex
+<ul>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#download-clients">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="pneumatic"></span>Pneumatic
+<ul>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#download-clients">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="qbittorrent"></span>qBittorrent
+<ul>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#download-clients">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="rqbit"></span>RQBit
+<ul>
+<li>Added in Sonarr v5.0.0.2569 (pre-release). <a href="/pr-preview/pr-50/sonarr/settings/#download-clients">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="rtorrent"></span>rTorrent
+<ul>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#download-clients">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="sabnzbd"></span>SABnzbd
+<ul>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#download-clients">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="torrentfreeboxdownload"></span>Freebox Download
+<ul>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#download-clients">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="torrentblackhole"></span>Torrent Blackhole
+<ul>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#download-clients">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="transmission"></span>Transmission
+<ul>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#download-clients">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="usenetblackhole"></span>Usenet Blackhole
+<ul>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#download-clients">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="utorrent"></span>uTorrent
+<ul>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#download-clients">Refer to the Settings Page</a></li>
+<li>Due to uTorrent being adware and formerly spyware, it is not recommended. Most users use Qbittorrent</li>
+</ul>
+</li>
+<li><span id="vuze"></span>Vuze
+<ul>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#download-clients">Refer to the Settings Page</a></li>
+</ul>
+</li>
+</ul>
+<div id="indexer"></div>
+<div class="sl-heading-wrapper level-h1"><h1 id="indexers">Indexers</h1><a class="sl-anchor-link" href="#indexers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Indexers”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="usenet">Usenet</h2><a class="sl-anchor-link" href="#usenet"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Usenet”</span></a></div>
+<ul>
+<li><span id="fanzub"></span>Fanzub
+<ul>
+<li>Usenet Indexer for Japanese Media (Anime) exclusively.</li>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#indexer-settings">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="newznab"></span>Newznab
+<ul>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#indexer-settings">Refer to the Settings Page</a></li>
+<li>Newznab is a standardized API used by many usenet indexing sites. Many presets are available, but all require an API key to be accessible.</li>
+<li>Indexer Applications like <a href="/pr-preview/pr-50/prowlarr/">Prowlarr</a> and <a href="https://github.com/theotherp/nzbhydra2">NZBHydra2</a> can provide advanced capabilities such as stat tracking.</li>
+</ul>
+</li>
+<li><span id="omgwtfnzbs"></span>omgwtfnzbs
+<ul>
+<li>The native omgwtfnzbs implementation has been removed from Sonarr. Add it via the generic Newznab indexer instead.</li>
+</ul>
+</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="torrents">Torrents</h2><a class="sl-anchor-link" href="#torrents"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Torrents”</span></a></div>
+<ul>
+<li><span id="broadcasthenet"></span>BroadcasTheNet (BTN)
+<ul>
+<li>Private Tracker</li>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#indexer-settings">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="filelist"></span>FileList
+<ul>
+<li>Private Tracker</li>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#indexer-settings">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="hdbits"></span>HDBits
+<ul>
+<li>Private Tracker</li>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#indexer-settings">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="iptorrents"></span>IP Torrents
+<ul>
+<li>Private Tracker</li>
+</ul>
+<p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"></path></svg>Note</p><div class="starlight-aside__content"><p>IP Torrents' native implementation does not support Search. Use it via Prowlarr or Jackett as torznab instead</p></div>
+<ul>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#indexer-settings">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="nyaa"></span>Nyaa
+<ul>
+<li>Torrent Tracker for Japanese Media (Anime) exclusively.</li>
+<li>Nyaa searches by absolute episode number for Anime Series Types. Season and episode number searches need Anime Standard Format Search enabled on the indexer. Daily episode searches are not supported</li>
+</ul>
+<p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"></path></svg>Caution</p><div class="starlight-aside__content"><ul>
+<li>
+<blockquote>
+<p>Nyaa frowns upon automation and frequently will ban your IP.</p>
+</blockquote>
+</li>
+</ul></div>
+<ul>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#indexer-settings">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="torrentrssindexer"></span>Torrent RSS Feed
+<ul>
+<li>Generic torrent RSS feed parser.</li>
+</ul>
+<p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"></path></svg>Note</p><div class="starlight-aside__content"><p>The RSS feed must contain a <code dir="auto">pubdate</code>. The release size is recommended as well.</p></div>
+<ul>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#indexer-settings">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="torrentleech"></span>TorrentLeech
+<ul>
+<li>Private Indexer</li>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#indexer-settings">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="torznab"></span>Torznab
+<ul>
+<li>Torznab is a wordplay on Torrent and Newznab. It uses the same structure and syntax as the Newznab API specification, but exposing torrent-specific attributes and .torrent files. Thus supports a recent RSS feed AND backlog searching capabilities. The specification is not maintained nor supported by the Newznab organization. (The same API  specification is shared with nZEDb)</li>
+<li>This is primarily only supported by <a href="/pr-preview/pr-50/prowlarr/">Prowlarr</a> and <a href="https://github.com/Jackett/Jackett">Jackett</a></li>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#indexer-settings">Refer to the Settings Page</a></li>
+</ul>
+</li>
+</ul>
+<aside aria-label="Caution" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"></path></svg>Caution</p><div class="starlight-aside__content"><p>Many torrent trackers thrive on the community and may have rules in place that mandate site visits, karma, votes, comments, etc.<br>
+Please review your tracker rules and etiquette, keep your community alive.<br>
+We’re not responsible if your account is banned for disobeying rules or accruing Hit and Runs (HnRs)/low-ratio.</p></div></aside>
+<div id="notification"></div>
+<div class="sl-heading-wrapper level-h1"><h1 id="notifications">Notifications</h1><a class="sl-anchor-link" href="#notifications"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Notifications”</span></a></div>
+<ul>
+<li><span id="apprise"></span>Apprise</li>
+<li><span id="customscript"></span>Custom Script
+<ul>
+<li>This allows you to make a custom script for when a particular action happens this script will run. See <a href="/pr-preview/pr-50/sonarr/custom-scripts/">Custom Scripts</a> for more details.</li>
+</ul>
+</li>
+<li><span id="discord"></span>Discord
+<ul>
+<li>By far one of the most common ways to push notifications of actions happening on your Sonarr</li>
+<li>Supported field types for On Grab:<br>
+<code dir="auto">Overview, Rating, Genres, Quality, Group, Size, Links, Release, Poster, Fanart, Indexer, CustomFormats, CustomFormatScore</code></li>
+<li>Supported field types for import notifications:<br>
+<code dir="auto">Overview, Rating, Genres, Quality, Codecs, Group, Size, Languages, Subtitles, Links, Release, Poster, Fanart, CustomFormats, CustomFormatScore</code></li>
+<li>Supported field types for On Manual Interaction Required:<br>
+<code dir="auto">Overview, Rating, Genres, Quality, Group, Size, Links, DownloadTitle, Poster, Fanart</code></li>
+</ul>
+</li>
+<li><span id="email"></span>Email
+<ul>
+<li>Simply send yourself or somebody you want to annoy with email. If you're using Gmail, less secure apps are no longer supported. Turn on 2-Step Verification and use an App Password.</li>
+</ul>
+</li>
+</ul>
+<aside aria-label="Note" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"></path></svg>Note</p><div class="starlight-aside__content"><p>You can use a "pretty address" like <code dir="auto">SomePrettyName &lt;email@example.org&gt;</code></p></div></aside>
+<ul>
+<li>
+<p><span id="mediabrowser"></span>Emby / Jellyfin</p>
+</li>
+<li>
+<p><span id="gotify"></span>Gotify</p>
+</li>
+<li>
+<p><span id="join"></span>Join</p>
+</li>
+<li>
+<p><span id="xbmc"></span>Kodi</p>
+<ul>
+<li>Kodi spawned from the love of media. It is an entertainment hub that brings all your digital media together into a beautiful and user friendly package. It is 100% free and open source, very customizable and runs on a wide variety of devices. It is supported by a dedicated team of volunteers and a huge community. By adding Kodi as a connection you can update Kodi's library when a new episode has been added to Sonarr.</li>
+</ul>
+</li>
+<li>
+<p><span id="mailgun"></span>Mailgun</p>
+</li>
+<li>
+<p><span id="notifiarr"></span>Notifiarr</p>
+</li>
+<li>
+<p><span id="ntfy"></span>Ntfy.sh</p>
+</li>
+<li>
+<p><span id="plexserver"></span>Plex Media Server</p>
+<ul>
+<li>The server for your self hosted Plex system, Enabling this is much like Kodi will allow you to push an update to your plex server notifying it that a new/upgraded episode is available.</li>
+<li>This is rarely needed and is only required if Plex is unable to watch the file system for changes.</li>
+<li>In the handful of situations where Plex is unable to watch the file system using ionotify - such as certain types of remote mounts and a handful of older network mounts - it is suggested to use the app plexautoscan rather than the Plex connection</li>
+</ul>
+</li>
+</ul>
+<aside aria-label="Caution" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"></path></svg>Caution</p><div class="starlight-aside__content"><p>Note that this may trigger a full library scan for the library/root folder the series is in.  It is strongly suggested to use the native Plex functionality that just watches the file system or to use a tool like <a href="https://github.com/l3uddz/plex_autoscan">plexautoscan</a></p></div></aside>
+<ul>
+<li><span id="prowl"></span>Prowl</li>
+<li><span id="pushbullet"></span>Pushbullet</li>
+<li><span id="pushcut"></span>Pushcut</li>
+<li><span id="pushover"></span>Pushover</li>
+<li><span id="sendgrid"></span>SendGrid</li>
+<li><span id="signal"></span>Signal
+<ul>
+<li>Requires a <a href="https://github.com/bbernhard/signal-cli-rest-api">signal-cli REST API</a> server, which uses <a href="https://github.com/AsamK/signal-cli">Signal-CLI</a></li>
+</ul>
+</li>
+<li><span id="simplepush"></span>Simplepush</li>
+<li><span id="slack"></span>Slack</li>
+<li><span id="synologyindexer"></span>Synology Indexer</li>
+<li><span id="telegram"></span>Telegram</li>
+<li><span id="trakt"></span>Trakt</li>
+<li><span id="twitter"></span>Twitter
+<ul>
+<li>See this <a href="/pr-preview/pr-50/useful-tools/#twitter-connect">Tips and Tricks entry</a></li>
+</ul>
+</li>
+<li><span id="webhook"></span>Webhook</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="deprecated-notifications">Deprecated Notifications</h2><a class="sl-anchor-link" href="#deprecated-notifications"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Deprecated Notifications”</span></a></div>
+<p>These are no longer available in Sonarr.</p>
+<ul>
+<li><span id="boxcar"></span>Boxcar</li>
+<li><span id="plexhometheater"></span>Plex Home Theater</li>
+<li><span id="plexclient"></span>Plex Media Center</li>
+</ul>
+<div id="importlist"></div>
+<div class="sl-heading-wrapper level-h1"><h1 id="lists">Lists</h1><a class="sl-anchor-link" href="#lists"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Lists”</span></a></div>
+<ul>
+<li><span id="anilistimport"></span>AniList
+<ul>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#import-lists">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="customimport"></span>Custom Lists
+<ul>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#import-lists">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="imdblistimport"></span>IMDb Lists
+<ul>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#import-lists">Refer to the Settings Page</a></li>
+<li>The IMDb import list was removed in Sonarr v5.0.0.2569 (pre-release) because IMDb changed how <code dir="auto">ls</code>-number lists are served and the feature became defunct. Sonarr v4 still shows this option, but it will not function.</li>
+</ul>
+</li>
+<li><span id="myanimelistimport"></span>MyAnimeList
+<ul>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#import-lists">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="pleximport"></span>Plex Watchlist
+<ul>
+<li>Simply add a Plex watchlist for the authenticated Plex user to Sonarr. Note that it's required that your list contain shows on it.</li>
+<li>To have multiple user's watchlists you'll need to add each user's lists and authenticate with their Plex user.</li>
+</ul>
+</li>
+<li><span id="plexrssimport"></span>Plex Watchlist RSS
+<ul>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#import-lists">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="simkluserimport"></span>Simkl
+<ul>
+<li><a href="/pr-preview/pr-50/sonarr/settings/#import-lists">Refer to the Settings Page</a></li>
+</ul>
+</li>
+<li><span id="sonarrimport"></span>Sonarr
+<ul>
+<li>TRaSH has <a href="https://trash-guides.info/Sonarr/Tips/Sync-2-radarr-sonarr/">a guide</a> for syncing two instances</li>
+</ul>
+</li>
+<li><span id="traktlistimport"></span>Trakt List
+<ul>
+<li>Username - Ensure you enter the actual username of the user and not the user's name</li>
+<li>List - Ensure you use the list name as presented in the list URL</li>
+<li>Example: <code dir="auto">https://trakt.tv/users/some-user-name/lists/trakt-list-name?sort=rank,asc</code>
+<ul>
+<li>Username: <code dir="auto">some-user-name</code></li>
+<li>List: <code dir="auto">trakt-list-name</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><span id="traktpopularimport"></span>Trakt Popular List</li>
+<li><span id="traktuserimport"></span>Trakt User</li>
+</ul>
+<aside aria-label="Note" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"></path></svg>Note</p><div class="starlight-aside__content"><p>Trakt lists should contain shows, not individual episodes. Sonarr will only match and add shows.</p></div></aside>
+<div class="sl-heading-wrapper level-h1"><h1 id="metadata">Metadata</h1><a class="sl-anchor-link" href="#metadata"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Metadata”</span></a></div>
+<ul>
+<li><span id="kometametadata"></span>Kometa
+<ul>
+<li>Enable - Enable metadata file creation for this metadata type</li>
+</ul>
+<p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"></path></svg>Caution</p><div class="starlight-aside__content"><p>Kometa metadata is deprecated in Sonarr v4 and removed in Sonarr v5.0.0.2569 (pre-release).</p></div></li>
+<li><span id="xbmcmetadata"></span>Kodi (XBMC) / Emby
+<ul>
+<li>Enable - Enable metadata file creation for this metadata type</li>
+<li>Series Metadata - Create a <code dir="auto">tvshow.nfo</code> with full series metadata</li>
+<li>(Advanced Option) Series Metadata URL - Create tvshow.nfo with TheTVDb series URL</li>
+<li>(Advanced Option) Series Metadata Episode Guide - Include a JSON formatted episode guide element in <code dir="auto">tvshow.nfo</code>. Requires Series Metadata</li>
+<li>(Advanced Option) Episode Metadata Image Thumbs - Include image thumb tags in <code dir="auto">&lt;filename&gt;.nfo</code>. Requires Episode Metadata</li>
+<li>Episode Metadata - Create <code dir="auto">&lt;filename&gt;.nfo</code> for each episode</li>
+<li>Series Images - Create various Series images including posters and banners named as <code dir="auto">poster.jpg</code> and <code dir="auto">banner.jpg</code></li>
+<li>Season Images - Create various Season images including posters and banners named as <code dir="auto">season##-poster.jpg</code> and <code dir="auto">season##-banner.jpg</code></li>
+<li>Episode Images - Create various Episode images such as thumnbnails named as named as <code dir="auto">&lt;filename&gt;-thumb.jpg</code></li>
+</ul>
+</li>
+<li><span id="plexmetadata"></span>Plex
+<ul>
+<li>Enable - Enable metadata file creation for this metadata type</li>
+<li>Series Metadata - Create a <code dir="auto">.plexmatch</code> file in the series root folder</li>
+<li>Episode Mappings - Include episode mappings for all files in the <code dir="auto">.plexmatch</code> file</li>
+</ul>
+</li>
+<li><span id="roksboxmetadata"></span>Roksbox
+<ul>
+<li>Enable - Enable metadata file creation for this metadata type</li>
+<li>Episode Metadata - Create <code dir="auto">Season##\&lt;filename&gt;.xml</code> for each episode</li>
+<li>Series Images - Create <code dir="auto">Series Title.jpg</code></li>
+<li>Season Images - Create <code dir="auto">Season ##.jpg</code></li>
+<li>Episode Images - Create <code dir="auto">Season##\&lt;filename&gt;.jpg</code></li>
+</ul>
+</li>
+<li><span id="wdtvmetadata"></span>WDTV
+<ul>
+<li>Enable - Enable metadata file creation for this metadata type</li>
+<li>Episode Metadata - Create <code dir="auto">Season##\&lt;filename&gt;.xml</code> for each episode</li>
+<li>Series Images - Create <code dir="auto">folder.jpg</code></li>
+<li>Season Images - Create <code dir="auto">Season ##\folder.jpg</code></li>
+<li>Episode Images - Create <code dir="auto">Season##\&lt;filename&gt;.metathumb</code></li>
+</ul>
+</li>
+</ul>
+</div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k><a href="https://github.com/bakerboy448/servarr-wiki-mkdocs/edit/main/docs/sonarr/supported.md" class="sl-flex print:hidden" data-astro-cid-qlekgd3o><svg data-astro-cid-qlekgd3o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-hkc32dio><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a><p>Last updated: <time datetime="2026-12-29T03:46:51.000Z">Dec 29, 2026</time></p></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/pr-preview/pr-50/sonarr/settings/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Sonarr Settings</span></span></a><a href="/pr-preview/pr-50/sonarr/system/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Sonarr System</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
