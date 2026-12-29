@@ -1,6 +1,6 @@
 ---
 title: Servarr Installation Script
-description: Community Installation Script for the Servarr Suite of Applications (excludes retired Readarr)
+description: Community Installation Script for the Servarr Suite of Applications
 tags:
   - installation
   - scripts
@@ -14,10 +14,6 @@ tags:
 This is a community created and community supported **unofficial** [script to handle installation of Servarr Apps (Lidarr/Prowlarr/Radarr)](https://github.com/Servarr/Wiki/blob/master/servarr/servarr-install-script.sh) on a Linux operating system - commonly targeted towards Debian & Ubuntu or similar distributions.
 
 Sonarr has its own [official installation script](sonarr/installation/linux.md#easy-install).
-
-:::note
-**Note:** Readarr is not included in this script as it is a retired application no longer in active development.
-:::
 
 *It is assumed you have a basic knowledge of linux or the ability to google / learn as necessary. Otherwise it is suggested to use an OS you know and understand*
 

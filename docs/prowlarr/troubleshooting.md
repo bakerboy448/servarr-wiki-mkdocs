@@ -351,5 +351,4 @@ Refer to the first FAQ question for the \*Arrs for how they work - searches are 
 
 - [Lidarr Searching & Indexers](../lidarr/troubleshooting.md#searches-indexers-and-trackers)
 - [Radarr Searching & Indexers](../radarr/troubleshooting.md#searches-indexers-and-trackers)
-- [Readarr Searching & Indexers](../readarr/troubleshooting.md#searches-indexers-and-trackers)
 - [Sonarr Searching & Indexers](../sonarr/troubleshooting.md#searches-indexers-and-trackers)

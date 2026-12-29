@@ -28,8 +28,6 @@ Prowlarr can automatically sync indexers with various applications
     - [Refer to the Settings Page](settings.md#applications)
 - <span id="radarr"></span>Radarr
     - [Refer to the Settings Page](settings.md#applications)
-- <span id="readarr"></span>Readarr
-    - [Refer to the Settings Page](settings.md#applications)
 - <span id="sonarr"></span>Sonarr
     - [Refer to the Settings Page](settings.md#applications)
 - <span id="whisparr"></span>Whisparr

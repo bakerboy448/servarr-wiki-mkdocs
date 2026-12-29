@@ -17,7 +17,6 @@ body:
         - Lidarr
         - Prowlarr
         - Radarr
-        - Readarr
         - Sonarr
         - General / Multiple
         - Site-wide (not app-specific)

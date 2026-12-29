@@ -5,7 +5,6 @@ tags:
   - radarr
   - sonarr
   - lidarr
-  - readarr
   - prowlarr
   - troubleshooting
   - installation

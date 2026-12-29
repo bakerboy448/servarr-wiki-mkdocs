@@ -34,7 +34,7 @@ export default defineConfig({
     starlight({
       title: 'Community Wiki for Servarr Apps',
       description:
-        'Community-maintained documentation for Lidarr, Prowlarr, Radarr, Readarr, and Sonarr. Not run by the Servarr team.',
+        'Community-maintained documentation for Lidarr, Prowlarr, Radarr, and Sonarr. Not run by the Servarr team.',
       logo: { src: './docs/images/export/servarr_dark_icon_135.png', alt: '' },
       favicon: '/images/export/servarr_dark_favicon.ico',
       social: [
@@ -79,7 +79,6 @@ export default defineConfig({
         app('Sonarr', 'sonarr'),
         app('Radarr', 'radarr'),
         app('Lidarr', 'lidarr'),
-        app('Readarr', 'readarr'),
         app('Prowlarr', 'prowlarr'),
         {
           label: 'Shared guides',

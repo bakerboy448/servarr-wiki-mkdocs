@@ -152,13 +152,13 @@ See [TRaSH's Guides on "How to setup FlareSolverr"](https://trash-guides.info/Pr
 - Prowlarr only syncs if Add and Remove or Full Sync is enabled for the app.
 - An indexer is only synced to an App if the App has no tags, or the App and Indexer have a matching tag
 - Indexers are synced based on the capabilities/categories they claim to support.
-    - If an indexer supports only TV categories it will not be synced to Lidarr, Radarr, and Readarr.
+    - If an indexer supports only TV categories it will not be synced to Lidarr or Radarr.
     - It will only be synced to Sonarr.
 - Sync Categories can be selected as an advanced setting on a per app basis.
 - Indexers will not be attempted to be synced if the specific Categories supported by the Indexer are not selected in Settings => Apps => {App} => Sync Categories (Advanced Settings) and logs will not show any indication of a sync attempt.
 - The most common cause for this is that the \*Arrs only accept indexers whose test queries return results containing at least one of the configured categories. In other words, if you're syncing to an App and your indexer's empty query does not return results with any release within the categories configured for the App then it will be unable to add the indexer to \*Arr.
 - The specific error will be an HTTP 400 from \*Arr stating `Query successful, but no results in the configured categories were returned from your indexer. This may be an issue with the indexer or your indexer category settings.`
-    - Possibly that indexer simply cannot be used with that \*Arr. This is common for attempting to use public trackers or usenet indexers with Readarr and Lidarr.
+    - Possibly that indexer simply cannot be used with that \*Arr. This is common for attempting to use public trackers or usenet indexers with Lidarr.
     - Adjust the categories synced in the advanced settings for the \*Arr application within Prowlarr
         - Note that certain Trackers - primarily "crappy" public trackers - require one to select and sync the `8000 - Other` category. This is often - but not always - noted within the Tracker's details within Prowlarr.
     - Try again later
@@ -231,7 +231,6 @@ When Full Sync is enabled, Prowlarr compares the following settings between the 
 
 ### Other Apps
 
-- Readarr compares the same settings as Lidarr.
 - Whisparr compares the same settings as Sonarr, except Anime Categories and Anime Standard Format Search.
 - LazyLibrarian and Mylar compare the address, API key, name, categories, and enabled state. LazyLibrarian also compares priority, seed ratio, seed time, and minimum seeders.
 

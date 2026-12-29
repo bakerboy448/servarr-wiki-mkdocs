@@ -6,7 +6,6 @@ tags:
   - lidarr
   - prowlarr
   - radarr
-  - readarr
   - scripts
   - sonarr
 ---
@@ -66,7 +65,6 @@ Note that the application's database can be found in the Application Data Direct
 - [Lidarr Appdata Directory](lidarr/appdata-directory.md)
 - [Prowlarr Appdata Directory](prowlarr/appdata-directory.md)
 - [Radarr Appdata Directory](radarr/appdata-directory.md)
-- [Readarr Appdata Directory](readarr/appdata-directory.md)
 - [Sonarr Appdata Directory](sonarr/appdata-directory.md)
 
 :::note
@@ -219,7 +217,6 @@ For detailed environment variable documentation for each app, see:
 - [Sonarr Environment Variables](sonarr/environment-variables.md)
 - [Radarr Environment Variables](radarr/environment-variables.md)
 - [Lidarr Environment Variables](lidarr/environment-variables.md)
-- [Readarr Environment Variables](readarr/environment-variables.md)
 - [Prowlarr Environment Variables](prowlarr/environment-variables.md)
 
 The app name that should be used is simply the app name that the environment variable is passed to: `RADARR`, `SONARR`, `PROWLARR`, etc.

@@ -1,6 +1,6 @@
 # servarr-wiki-mkdocs
 
-Community-maintained documentation for Lidarr, Prowlarr, Radarr, Readarr, and Sonarr, published at <https://servarrwiki.bakerflix.xyz/>.
+Community-maintained documentation for Lidarr, Prowlarr, Radarr, and Sonarr, published at <https://servarrwiki.bakerflix.xyz/>.
 
 **This site is not run by the Servarr team.** Their wiki is [wiki.servarr.com](https://wiki.servarr.com), and every page here carries a banner that says so.
 

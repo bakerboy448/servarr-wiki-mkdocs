@@ -6,7 +6,6 @@ tags:
   - lidarr
   - prowlarr
   - radarr
-  - readarr
   - scripts
   - sonarr
   - synology
@@ -26,7 +25,7 @@ These packages can be considered "beta". They are not maintained/developed by th
 :::
 
 - The Servarr Team now creates and maintains Synology Packages
-- The newest package release is [v78 (July 2022)](https://github.com/Servarr/spksrc/releases). It ships Lidarr 1.0.2, Prowlarr 0.4.2, Radarr 4.1.0, Readarr 0.1.1, and Sonarr 3.0.8
+- The newest package release is [v78 (July 2022)](https://github.com/Servarr/spksrc/releases). It ships Lidarr 1.0.2, Prowlarr 0.4.2, Radarr 4.1.0, and Sonarr 3.0.8
 - Installation instructions are noted below for the specific DSM versions
 
 :::caution
@@ -39,14 +38,14 @@ SynoCommunity has a list of [NAS by Architecture](https://github.com/SynoCommuni
 
 # DSM 6.x
 
-- The Lidarr-Official, Prowlarr-Official, Radarr-Official, Readarr-Official, and Sonarr packages should *just work*.
+- The Lidarr-Official, Prowlarr-Official, Radarr-Official, and Sonarr packages should *just work*.
 - Note that the standalone Mono package from the SynoCommunity is not required anymore, it currently is bundled within our package.
 - Download the release of the application for your NAS's architecture from [the Servarr Synology Package GitHub](https://github.com/Servarr/spksrc/releases) and [manually install the package](https://kb.synology.com/en-us/DSM/tutorial/How_to_install_applications_with_Package_Center#x_anchor_id6) via package manager.
 
 # DSM 7.x
 
-- The Lidarr-Official, Prowlarr-Official, Radarr-Official, and Readarr-Official packages should *just work* for most architectures.
-    - Note that a NAS with `comcerto2k` requires additional steps for Lidarr, Prowlarr, Radarr, and Readarr; [see the instructions](#bubblewrap-installation-on-dsm-7x).
+- The Lidarr-Official, Prowlarr-Official, and Radarr-Official packages should *just work* for most architectures.
+    - Note that a NAS with `comcerto2k` requires additional steps for Lidarr, Prowlarr, and Radarr; [see the instructions](#bubblewrap-installation-on-dsm-7x).
 - Note that the Sonarr package requires additional steps for **all** architectures.
 - Note that the standalone Mono package from the SynoCommunity is not required anymore, it currently is bundled within our package.
 

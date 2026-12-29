@@ -120,7 +120,7 @@ Each indexer uses at most one HTTP or SOCKS proxy and one FlareSolverr proxy, ev
 Information on supported applications can be found at the [More Info (Supported)](supported.md#applications) page for this section
 :::
 
-Here is where you will add the applications that use Prowlarr (Radarr, Sonarr, Lidarr, Readarr, etc.) and how they stay in sync with Prowlarr.
+Here is where you will add the applications that use Prowlarr (Radarr, Sonarr, Lidarr, etc.) and how they stay in sync with Prowlarr.
 
 - Click on `Settings` => `Apps`, and then click the <kb>+</kb> to add an app.
 - Sync App Indexers - Trigger a sync of all indexers to all applications
@@ -133,7 +133,7 @@ All programs you can add are listed. You should only add programs you currently 
 ![addlidarr.png](../assets/prowlarr/addlidarr.png)
 
 :::note
-Note: Indexers are synced based on the capabilities/categories they claim to support. If an indexer supports only `tv` categories it will not be synced to Lidarr, Radarr, and Readarr. It will only be synced to Sonarr "Supported" Categories can be selected as an advanced setting on a per app basis. **Also note that the \*Arrs only accept indexers whose test queries return results containing at least one of the configured categories.**
+Note: Indexers are synced based on the capabilities/categories they claim to support. If an indexer supports only `tv` categories it will not be synced to Lidarr or Radarr. It will only be synced to Sonarr "Supported" Categories can be selected as an advanced setting on a per app basis. **Also note that the \*Arrs only accept indexers whose test queries return results containing at least one of the configured categories.**
 :::
 
 ## Application Settings
@@ -162,7 +162,7 @@ Note that if you're using a reverse proxy, you need to add the URL Base to this!
     - Indexer Custom Categories get mapped into the Standard Torznab/Newznab  categories, so searching for the Standardized Categories includes all underlying custom categories. Indexer Custom Categories are listed for fine tuning if you don't want them all at once.
 - (Advanced Setting) Anime Sync Categories (Sonarr only) - Select the categories to sync to Sonarr for anime
 - (Advanced Setting) Sync Anime Standard Format Search (Sonarr only) - Also search for anime with standard numbering
-- (Advanced Setting) Sync Reject Blocklisted Torrent Hashes While Grabbing (Sonarr, Radarr, Lidarr, Readarr, and Whisparr only) - Sync this indexer setting to the app
+- (Advanced Setting) Sync Reject Blocklisted Torrent Hashes While Grabbing (Sonarr, Radarr, Lidarr, and Whisparr) - Sync this indexer setting to the app
 
 ## Testing the Application
 

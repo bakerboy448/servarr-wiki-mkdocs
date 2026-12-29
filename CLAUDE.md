@@ -2,7 +2,7 @@
 
 ## Overview
 
-Community-maintained wiki for the Servarr apps (lidarr, prowlarr, radarr, readarr, sonarr), not run by the Servarr team. Corrections land here first and are also offered to Servarr/Wiki. Never word anything so that the site looks official. Built with Astro Starlight.
+Community-maintained wiki for the Servarr apps (lidarr, prowlarr, radarr, sonarr), not run by the Servarr team. Corrections land here first and are also offered to Servarr/Wiki. Never word anything so that the site looks official. Built with Astro Starlight.
 
 ## Key Files / Layout
 

@@ -5,7 +5,6 @@ tags:
   - lidarr
   - prowlarr
   - radarr
-  - readarr
   - scripts
   - sonarr
 ---
