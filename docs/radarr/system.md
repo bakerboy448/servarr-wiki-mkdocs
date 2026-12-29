@@ -170,7 +170,7 @@ This warning will not appear if your current version is less than 14 days old
 
 :::caution
 Make sure you do not include proxy_set_header Connection "Upgrade"; as suggested by the nginx documentation. THIS WILL NOT WORK
-See <https://github.com/aspnet/AspNetCore/issues/17081>
+See <https://github.com/dotnet/aspnetcore/issues/17081>
 :::
 
 ##### Apache2

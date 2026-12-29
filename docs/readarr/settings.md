@@ -292,7 +292,7 @@ This does not apply if Calibre is used as Calibre handles file/folder naming usi
 ### Other
 
 - `{Release Group}` = Rls Grp
-- `{Preferred Words}` = iNTERNAL
+- `{Custom Formats}` = iNTERNAL
 
 ### Original
 
@@ -356,10 +356,10 @@ If you are using Readarr for audiobooks, you should add .cue to this list, as it
 ![mm_filemgmt.png](../assets/readarr/mm_filemgmt.png)
 
 - Ignore Deleted Books - Check this box to unmonitor books detected as deleted or inaccessible from Readarr's root folder.
-- Download Proper & Repacks - Whether or not to automatically upgrade to Propers/Repacks. Use `Do not Prefer` to sort by preferred word score over propers/repacks
+- Download Proper & Repacks - Whether or not to automatically upgrade to Propers/Repacks. Use `Do not Prefer` to sort by custom format score over propers/repacks
     - Prefer and Upgrade - Rank repacks and propers higher than non-repacks and non-propers. Treat new repacks and propers as upgrade to current releases.
     - Do Not Upgrade Automatically - Rank repacks and propers higher than non-repacks and non-propers. Do not treat new repacks and propers as upgrade to current releases.
-    - Do Not Prefer - Effectively this ignores repacks and propers. You'll need to manage any preference for those with [Preferred Words](#release-profiles).
+    - Do Not Prefer - Effectively this ignores repacks and propers. You'll need to manage any preference for those with a custom format score.
 
 :::note
 \* `PROPER` - means there was a problem with the previous release. Downloads tagged as PROPER shows that the problems have been fixed in that release. This is done by a Group that did not release the original.
@@ -369,7 +369,7 @@ If you are using Readarr for audiobooks, you should add .cue to this list, as it
 - (Advanced Option) Watch Root Folders for file changes - Check this box to trigger a rescan when it is detected that the root folder had changes.
 - (Advanced Option) Rescan Author Folder after Refresh -  Choose when to rescan an author folder after refreshing the author.
     - Always - This will rescan author folders based upon Tasks Schedule
-    - After Manual Refresh - You will have to manually rescan the disk
+    - After Manual Refresh - Rescan only after a refresh that you start yourself
     - Never - Just as it says, never rescan the author folders.
 - (Advanced Option) Allow Fingerprinting - Choose how to handle fingerprinting, which allows increased accuracy for book matching, at the expense of CPU/disk time.
     - Always - Always use fingerprinting if possible
@@ -478,18 +478,6 @@ Release profiles are used to determine if indexer release names qualify for down
 - Enable Profile - Check the box to enable this profile.
 - Must Contain - Add a list of words or phrases that MUST be in the release name in order to be considered valid.
 - Must Not Contain - Add a list of words or phrases that MUST NOT be in the release name in order to be considered valid.
-- Preferred (Words) - Here you can add terms or regex with scores (positive and negative) to be considered more or less preferable. For example, you may prefer "unabridged" with a positive score.
-
-:::note
-Releases with a higher preferred word score than the existing file are ALWAYS an upgrade!
-:::
-
-- Include Preferred when Renaming Check this box to include your preferred words (or regex matches) in the `{Preferred Words}` file naming assignment token.
-
-:::caution
-You should include `{Preferred Words}` in your file naming, and check this box if you're using them, because otherwise you can end up in a download loop.
-:::
-
 - Indexer - In this drop-down, you can limit this release profile to a single indexer. This should almost always be left at `(any)`
 - Tags - Enter a tag here, to be able to apply this tag to authors with the same tag. If you do not apply a tag here, then this profile applies to ALL authors.
 
@@ -564,10 +552,9 @@ Delay profiles start from the time stamp that the indexer reports the release wa
 
 - Quality - The scene quality name (hardcoded)
 - Title - The name of the Quality in the GUI (configurable)
-- Megabytes Per Minute - Self Explanatory
 - Size Limit - Self Explanatory
-- Min - The minimum Bytes or Kilobytes per Second (b/s|kb/s) a quality can have.
-- Max - The maximum Bytes or Kilobytes per Second (b/s|kb/s) a quality can have.
+- (Advanced Option) Min - The minimum kilobits per second a quality can have.
+- (Advanced Option) Max - The maximum kilobits per second a quality can have.
 
 ## Qualities Defined
 
@@ -609,7 +596,6 @@ Information on supported indexers can be found at the [More Info (Supported)](su
 - Enable Interactive Search - If enabled, use this indexer for manual interactive searches.
 - URL - The indexer provided URL of the indexer such as `https://api.nzbgeek.info`.
 - API Path - The indexer provided path to the api. This is typically `/api`
-- Multi Languages - Set what languages `MULTI` are for this indexer.
 - API Key - The indexer provided key to access the API.
 - Categories - Default categories will be used unless edited. It is likely these default categories are suboptimal. Upon editing this setting, Readarr queries the indexer for its available categories and displays them in a selectable a list. The stale defaults will clear as soon as a category is toggled.
 - (Advanced Option) Early Download Limit - Time before release date Readarr will download from this indexer, leave blank for no limit. This is similar to availability in Radarr.
@@ -620,9 +606,9 @@ Information on supported indexers can be found at the [More Info (Supported)](su
 
 - As with Usenet there are an assortment of prefilled out Torrent tracker information. If you are not a member of any of these these specific trackers they will not do you any good.
 - One of the simplest ways to utilize Torrent trackers with Readarr is by using a second program such as [Prowlarr](../prowlarr.md) or [Jackett](https://github.com/Jackett/Jackett). These software pair well with Readarr and act as a search indexer that houses all your information and sends it to Readarr.
-- Torznab - This option will set you up with a Jackett preset, if you utilize multiple trackers you will need to have each entry have a unique name
+- Torznab - Readarr has no Torznab presets, so enter the URL and API key yourself. If you utilize multiple trackers you will need to have each entry have a unique name
 - Torznab Indexer
-- Choose from the presets or add a custom indexer (such as Jackett)
+- Add a custom indexer (such as Jackett)
 - Name - The name of the indexer in Readarr
 - Enable RSS - If enabled, use this indexer to watch for files that are wanted and missing or have not yet reached their cutoff.
 - Enable Automatic Search - If enabled, use this indexer for automatic searches including Search on Add
@@ -630,7 +616,6 @@ Information on supported indexers can be found at the [More Info (Supported)](su
 - URL - The indexer provided URL such as `http://localhost:9117/jackett/api/v2.0/indexers/torrentdb/results/torznab/`.
 - API Path - The indexer provided path to the api. This is typically `/api`
 - API Key - The indexer provided key to access the API.
-- Multi Languages - Set what languages `MULTI` are for this indexer.
 - Categories - Default categories will be used unless edited. It is likely these default categories are suboptimal. Upon editing this setting, Readarr queries the indexer for its available categories and displays them in a selectable a list. The stale defaults will clear as soon as a category is toggled.
 - (Advanced Option) Early Download Limit - Time before release date Readarr will download from this indexer, leave blank for no limit. This is similar to availability in Radarr.
 - (Advanced Option) Additional Parameters - Additional Newznab parameters to add to the query link
@@ -768,8 +753,7 @@ If you download using a BitTorrent client, the process is slightly different:
 
 ### Failed Download Handling
 
-- Failed Download Handling is only compatible with SABnzbd and NZBGet.
-- Failed Downloading Handling does not apply to Torrents nor are there plans to add such functionality.
+- Failed Download Handling works with the clients that report a failed download to Readarr: SABnzbd, NZBGet, NZBVortex, Download Station (Usenet and torrent), and Aria2.
 
 - There are several components that make up the failed download handling process:
 
@@ -832,7 +816,7 @@ In this instance, we're going to add a GoodReads Bookshelf list.
 
 > This is going to add all authors, and ALL BOOKS from that author, to Readarr!
 
-- Monitor - Select your monitoring level for things added. Valid options are `None`, `Selected book`, and `All Author Books`. All books are added to Readarr, but will be monitored or unmonitored based on this selection.
+- Monitor - Select your monitoring level for things added. Valid options are `None`, `Specific Book`, and `All Author Books`. All books are added to Readarr, but will be monitored or unmonitored based on this selection.
 - Search for New Items - If enabled have Readarr initiate a search for missing monitored items when they are added from a list. If you're adding a lot of authors/monitored books, this may overload your system!
 - Root Folder - Choose the root folder for authors added from this list
 - Quality Profile - Choose your quality profile for authors added from this list
@@ -841,7 +825,7 @@ In this instance, we're going to add a GoodReads Bookshelf list.
 
 > It is highly recommended that you add a descriptive tag here. Otherwise, you will not know what list added these items to Readarr, and once they're added you can never get this information again! This info is not logged!
 
-Lists sync by default every 24 hours, but can be triggered manually from the `Settings` => `Tasks` page. You cannot automate this process any quicker than that.
+Goodreads lists refresh at most every 12 hours. Readarr and LazyLibrarian lists refresh at most every 15 minutes. You can also start the list sync from the `System` => `Tasks` page.
 
 # Connect
 
@@ -974,10 +958,10 @@ Note: Do not use this unless you know what you're doing.
 
 ![genproxy.png](../assets/readarr/genproxy.png)
 
-- Proxy - This option allows you to run the information your Radarr pulls and searches for through a proxy. This can be useful if you're in a country that does not allow the downloading of Torrent files
+- Proxy - This option allows you to run the information your Readarr pulls and searches for through a proxy. This can be useful if you're in a country that does not allow the downloading of Torrent files
 
 - Use Proxy - Enable to use a Proxy
-- Proxy Type - Select your proxy type (HTTPS, Socks4, or Socks5)
+- Proxy Type - Select your proxy type (HTTP(S), Socks4, or Socks5)
 - Hostname - Enter your proxy hostname (Do not include http/https or any other protocol)
 - Port - Enter your proxy port
 - Username - Enter your proxy username if applicable
@@ -1060,4 +1044,4 @@ This page allows you to customize the user interface display options.
 
 ![callanguage.png](../assets/readarr/callanguage.png)
 
-- UI Language - Select the Language for Radarr to use within the application UI
+- UI Language - Select the Language for Readarr to use within the application UI

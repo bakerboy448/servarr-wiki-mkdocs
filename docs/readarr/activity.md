@@ -35,7 +35,7 @@ When something is actively downloading and not yet imported into \*Arr, it will 
 The queue shows all items the application can recognize that is in the specified download client's category (Settings => Download Client => Category). To view all releases Options => Show Unknown. The queue is not stored anywhere within the application, but is updated via your Download Client's API responses.
 
 :::caution
-For Usenet Clients, \*Arr will only look 60 items deep in the queue for potential imports! It is important not to exceed this, or you will need to clean up with manual imports when your system gets overloaded and starts missing items!.
+For Usenet Clients, \*Arr will only look 60 items deep in the client history for potential imports! It is important not to exceed this, or you will need to clean up with manual imports when your system gets overloaded and starts missing items!.
 Remove Completed Downloads should be enabled for your Download Client as well.
 :::
 

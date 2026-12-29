@@ -264,7 +264,6 @@ Write-Log 'END ====================='
 
 ## Linux Multiple Instances
 
-- [Swizzin Users](https://github.com/ComputerByte/readarr-audiobooks)
 - Non-Swizzin Users
     - Ensure your first instance has the `-data=` argument passed.
     - Temporarily stop your first instance, so you can change the second instance's port `systemctl stop readarr`

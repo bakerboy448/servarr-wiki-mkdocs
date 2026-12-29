@@ -117,6 +117,6 @@ set READARR__SERVER__URLBASE=/readarr
 ## Notes
 
 - Environment variables override config.xml entries
-- Variable names are case-sensitive
+- Readarr ignores upper and lower case in variable names
 - Restart Readarr after changing environment variables
 - These variables are particularly useful for Docker deployments and automation

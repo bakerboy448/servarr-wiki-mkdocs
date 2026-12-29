@@ -126,10 +126,10 @@ If you are using Readarr for audiobooks, you should add .cue to this list, as it
 - Books deleted from disk are automatically unmonitored in Readarr.
 
 - Ignore Deleted Books - Check this box to unmonitor books detected as deleted or inaccessible from Readarr's root folder.
-- Download Proper & Repacks - Whether or not to automatically upgrade to Propers/Repacks. Use `Do not Prefer` to sort by preferred word score over propers/repacks
+- Download Proper & Repacks - Whether or not to automatically upgrade to Propers/Repacks. Use `Do not Prefer` to sort by custom format score over propers/repacks
     - Prefer and Upgrade - Rank repacks and propers higher than non-repacks and non-propers. Treat new repacks and propers as upgrade to current releases.
     - Do Not Upgrade Automatically - Rank repacks and propers higher than non-repacks and non-propers. Do not treat new repacks and propers as upgrade to current releases.
-    - Do Not Prefer - Effectively this ignores repacks and propers. You'll need to manage any preference for those with [Preferred Words](settings.md#release-profiles).
+    - Do Not Prefer - Effectively this ignores repacks and propers. You'll need to manage any preference for those with a custom format score.
 
 :::note
 \* `PROPER` - means there was a problem with the previous release. Downloads tagged as PROPER shows that the problems have been fixed in that release. This is done by a Group that did not release the original.
@@ -139,7 +139,7 @@ If you are using Readarr for audiobooks, you should add .cue to this list, as it
 - (Advanced Option) Watch Root Folders for file changes - Check this box to trigger a rescan when it is detected that the root folder had changes.
 - (Advanced Option) Rescan Author Folder after Refresh -  Choose when to rescan an author folder after refreshing the author.
     - Always - This will rescan author folders based upon Tasks Schedule
-    - After Manual Refresh - You will have to manually rescan the disk
+    - After Manual Refresh - Rescan only after a refresh that you start yourself
     - Never - Just as it says, never rescan the author folders.
 - (Advanced Option) Allow Fingerprinting - Choose how to handle fingerprinting, which allows increased accuracy for book matching, at the expense of CPU/disk time.
     - Always - Always use fingerprinting if possible

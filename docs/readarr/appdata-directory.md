@@ -53,9 +53,9 @@ The installation instructions specify `/var/lib/readarr`
 
 # Synology
 
-`/usr/local/Readarr/var/.config/Readarr`
+DSM 7: `/volume1/@appdata/readarr/.config/Readarr`
 
-`/volume1/@appstore/Readarr/var/.config/Readarr`
+DSM 6: `/volume1/@appstore/readarr/var/.config/Readarr`
 
 # QNAP
 

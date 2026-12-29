@@ -89,4 +89,4 @@ To install and use these Docker images, you will need to keep the above in mind 
 Temporarily, you will need to use the :nightly or :develop tags with docker images, as there is no master branch. [See this FAQ entry for the meaning of the branches](../faq.md#how-do-i-update-readarr)
 :::
 
-- [lscr.io/linuxserver/readarr](https://docs.linuxserver.io/images/docker-readarr)
+- [lscr.io/linuxserver/readarr](https://docs.linuxserver.io/deprecated_images/docker-readarr/) (deprecated by LinuxServer.io, gets no more updates)

@@ -80,9 +80,6 @@ This page is the disambiguation page for all "supported" wiki links (i.e. typica
     - [Refer to the Settings Page](settings.md#indexer-settings)
     - Newznab is a standardized API used by many usenet indexing sites. Many presets are available, but all require an API key to be accessible.
     - Indexer Applications like [Prowlarr](../prowlarr.md) and [NZBHydra2](https://github.com/theotherp/nzbhydra2) can provide advanced capabilities such as stat tracking.
-- <span id="omgwtfnzbs"></span>omgwtfnzbs
-    - A Private usenet indexer
-    - [Refer to the Settings Page](settings.md#indexer-settings)
 
 ## Torrents
 
@@ -120,7 +117,6 @@ This page is the disambiguation page for all "supported" wiki links (i.e. typica
 
 # Notifications
 
-- <span id="boxcar"></span>Boxcar
 - <span id="customscript"></span>Custom Script
     - This allows you to make a custom script for when a particular action happens this script will run. See [Custom Scripts](custom-scripts.md) for more details.
 - <span id="discord"></span>Discord

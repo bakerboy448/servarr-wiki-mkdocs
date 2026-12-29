@@ -81,7 +81,7 @@ REPACKS and PROPERs are v2 of Qualities and thus rank above a non-repack of the 
 #### Using file system directly
 
 - Find the location of the AppData directory for Sonarr
-    - Via the Sonarr UI go to System => About
+    - Via the Sonarr UI go to System => Status
     - [Sonarr Appdata Directory](appdata-directory.md)
 - Stop Sonarr - This will prevent the database from being corrupted
 - Copy the contents to a safe location
@@ -106,7 +106,7 @@ Restoring to an OS that uses different paths will not work (Windows to Linux, Li
 
 - Re-install Sonarr (if applicable / not already installed)
 - Find the location of the AppData directory for Sonarr
-    - Running Sonarr once and via the UI go to System => About
+    - Running Sonarr once and via the UI go to System => Status
     - [Sonarr Appdata Directory](appdata-directory.md)
 - Stop Sonarr
 - Delete the contents of the AppData directory **(Including the .db-wal/.db-journal files if they exist)**
@@ -122,7 +122,7 @@ CAUTION: Restoring on a Synology requires knowledge of Linux and Root SSH access
 
 - Re-install Sonarr (if applicable / not already installed)
 - Find the location of the AppData directory for Sonarr
-    - Running Sonarr once and via the UI go to System => About
+    - Running Sonarr once and via the UI go to System => Status
     - [Sonarr Appdata Directory](appdata-directory.md)
 - Stop Sonarr
 - Connect to the Synology NAS through SSH and log in as root

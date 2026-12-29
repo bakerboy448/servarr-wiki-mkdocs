@@ -770,6 +770,6 @@ proxy_set_header Connection $http_connection;
 ```
 
 - Make sure you **do not** include `proxy_set_header Connection "Upgrade";` as suggested by the nginx documentation. **THIS WILL NOT WORK**
-- [See this ASP.NET Core issue](https://github.com/aspnet/AspNetCore/issues/17081)
+- [See this ASP.NET Core issue](https://github.com/dotnet/aspnetcore/issues/17081)
 - If you are using a CDN like Cloudflare ensure websockets are enabled to allow websocket connections.
 - If you have unexpected redirects, ensure your host header is being forwarded.

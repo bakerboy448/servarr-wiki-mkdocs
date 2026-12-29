@@ -36,7 +36,6 @@ The Servarr Team
         - [System Warnings](#system-warnings)
             - [Servarr - Metadata Issues Message](#servarr---metadata-issues-message)
             - [Branch is not a valid release branch](#branch-is-not-a-valid-release-branch)
-            - [Currently installed SQLite version is not supported](#currently-installed-sqlite-version-is-not-supported)
             - [New update is available](#new-update-is-available)
             - [Cannot install update because startup folder is not writable by the user](#cannot-install-update-because-startup-folder-is-not-writable-by-the-user)
             - [Updating will not be possible to prevent deleting AppData on Update](#updating-will-not-be-possible-to-prevent-deleting-appdata-on-update)
@@ -106,14 +105,6 @@ The Servarr Team
 
 - The branch you have set is not a valid release branch. You will not receive updates. Please change to one of the [current release branches](faq.md#how-do-i-update-readarr)
 
-#### Currently installed SQLite version is not supported
-
-- Readarr stores its data in an SQLite database. The SQLite3 library installed on your system is too old. Readarr requires at least version 3.9.0. Note that Readarr uses `libSQLite3.so` which may or may not be contained in a SQLite3 upgrade package.
-
-:::note
-Note that Readarr uses `libSQLite3.so` which may or may not be contained in a SQLite3 upgrade package.
-:::
-
 #### New update is available
 
 Rejoice, the developers have released a new update. This generally means awesome new features and squashed piles of bugs (right?). Apparently you don’t have Auto-Updating enabled, so you’ll have to figure out how to update on your platform. Pressing the Install button on the System => Updates page is probably a good starting point.
@@ -130,7 +121,7 @@ This warning will not appear if your current version is less than 14 days old
 
 - Readarr detected that AppData folder for your Operating System is located inside the directory that contains the Readarr binaries. Normally it would be C:\ProgramData for Windows and, ~/.config for linux.
 
-- Please look at System => Info to see the current AppData & Startup directories.
+- Please look at System => Status to see the current AppData & Startup directories.
 - This means Readarr will be unable to update itself without risking data-loss.
 - If you’re on linux, you’ll probably have to change the home directory for the user that is running Readarr and copy the current contents of the ~/.config/Readarr directory to preserve your database.
 
@@ -157,7 +148,7 @@ This warning will not appear if your current version is less than 14 days old
 
 :::caution
 Make sure you do not include proxy_set_header Connection "Upgrade"; as suggested by the nginx documentation. THIS WILL NOT WORK
-See <https://github.com/aspnet/AspNetCore/issues/17081>
+See <https://github.com/dotnet/aspnetcore/issues/17081>
 :::
 
 For Apache2 reverse proxy, you need to enable the following modules: proxy, proxy_http, and proxy_wstunnel. Then, add this websocket tunnel directive to your vhost configuration:
@@ -262,7 +253,7 @@ Your download folder where your download client places the downloads and your ro
 
 #### Bad Remote Path Mapping
 
-- The location your download client is downloading files to is causing problems. Check the logs for further information. This may be permissions or attempting to go from windows to linux or linux to windows without a remote path map. See [TRaSH's Remote Path Guide](https://trash-guides.info/Readarr/Readarr-remote-path-mapping/) for more information.
+- The location your download client is downloading files to is causing problems. Check the logs for further information. This may be permissions or attempting to go from windows to linux or linux to windows without a remote path map. See [TRaSH's Remote Path Guide](https://trash-guides.info/Radarr/Radarr-remote-path-mapping/) for more information.
 
 #### Permissions Error
 

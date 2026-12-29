@@ -98,7 +98,7 @@ If Readarr is exposed so that the UI can be accessed from outside your local net
 
 As of Readarr v1, Authentication is Mandatory.
 
-- `AuthenticationType` and `AuthenticationMethod` are mandatory required attributes in the configuration file.
+- `AuthenticationMethod` and `AuthenticationRequired` are mandatory required attributes in the configuration file.
 
 ### Authentication Method
 
@@ -110,8 +110,8 @@ As of Readarr v1, Authentication is Mandatory.
 ### Authentication Required
 
 - If you do not expose the app externally and/or do not wish to have auth required for local (e.g. LAN) access then change in Settings => General Security => Authentication Required to `Disabled For Local Addresses`
-    - The config file equivalent of this is `<AuthenticationType>DisabledForLocalAddresses</AuthenticationType>`
-- `<AuthenticationType>Enabled</AuthenticationType>` is also a valid value
+    - The config file equivalent of this is `<AuthenticationRequired>DisabledForLocalAddresses</AuthenticationRequired>`
+- `<AuthenticationRequired>Enabled</AuthenticationRequired>` is also a valid value
 
 ## How does Readarr find books
 
@@ -130,7 +130,7 @@ Generally Quality Trumps All. If you wish to have Quality not be the main priori
 - As of 2022-01-23 the logic is as follows:
 
 1. Quality
-1. Preferred Word Score
+1. Custom Format Score
 1. Protocol (as configured in the relevant Delay Profile)
 1. Indexer Priority
 1. Seeds/Peers (If Torrent)
@@ -162,7 +162,7 @@ Generally Quality Trumps All. If you wish to have Quality not be the main priori
 
 Lists never were nor are intended to be `add it now` they are `hey I want this, add it eventually` tools.
 
-You can trigger a list refresh manually, script it and trigger it via the API, or add the books directly to Readarr. Lists will otherwise refresh every 24 hours.
+You can trigger a list refresh manually, script it and trigger it via the API, or add the books directly to Readarr. Goodreads lists otherwise refresh every 12 hours, and Readarr and LazyLibrarian lists every 15 minutes.
 
 This change was due to not have our server get killed by people updating lists every 10 minutes.
 
@@ -238,7 +238,7 @@ The same process applies for moving/changing Author paths as well
 |                                                           | `master` (stable) ![Current Stable](https://img.shields.io/badge/dynamic/json?color=f5f5f5&style=flat-square&label=Master&query=%24%5B0%5D.version&url=https://readarr.servarr.com/v1/update/master/changes) | `develop` (beta) ![Current Develop/Beta](https://img.shields.io/badge/dynamic/json?color=f5f5f5&style=flat-square&label=Develop&query=%24%5B0%5D.version&url=https://readarr.servarr.com/v1/update/develop/changes) | `nightly` (unstable) ![Current Nightly/Alpha](https://img.shields.io/badge/dynamic/json?color=f5f5f5&style=flat-square&label=Nightly&query=%24%5B0%5D.version&url=https://readarr.servarr.com/v1/update/nightly/changes) |
 | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | hotio                                                     | no stable release yet                                                                                                                                                                                        | `testing`                                                                                                                                                                                                           | `nightly`                                                                                                                                                                                                                |
-| [lsio](https://docs.linuxserver.io/images/docker-readarr) | no stable release yet                                                                                                                                                                                        | `develop`                                                                                                                                                                                                           | `nightly`                                                                                                                                                                                                                |
+| [lsio](https://docs.linuxserver.io/deprecated_images/docker-readarr/) (deprecated) | no stable release yet                                                                                                                                                                                        | `develop`                                                                                                                                                                                                           | `nightly`                                                                                                                                                                                                                |
 
 ### Can I update Readarr inside my Docker container
 
@@ -265,7 +265,7 @@ The same process applies for moving/changing Author paths as well
 
 ## I am getting an error: Database disk image is malformed
 
-- **Errors of `Error creating log database` indicate issues with log.db**
+- **Errors of `Error creating log database` indicate issues with logs.db**
     - This can quickly be resolved by renaming or removing the database. The logs database contains unimportant information regarding commands history and update install history, and Info, Warn, and Error entries
 - **Errors of `Error creating main database` or generic `database disk image is malformed` with no specified database indicate issues with readarr.db**
     - Continue with the steps noted below
@@ -290,7 +290,7 @@ The same process applies for moving/changing Author paths as well
 #### Using file system directly
 
 - Find the location of the AppData directory for Readarr
-    - Via the Readarr UI go to System => About
+    - Via the Readarr UI go to System => Status
     - [Readarr Appdata Directory](appdata-directory.md)
 - Stop Readarr - This will prevent the database from being corrupted
 - Copy the contents to a safe location
@@ -315,7 +315,7 @@ Restoring to an OS that uses different paths will not work (Windows to Linux, Li
 
 - Re-install Readarr (if applicable / not already installed)
 - Find the location of the AppData directory for Readarr
-    - Running Readarr once and via the UI go to System => About
+    - Running Readarr once and via the UI go to System => Status
     - [Readarr Appdata Directory](appdata-directory.md)
 - Stop Readarr
 - Delete the contents of the AppData directory **(Including the .db-wal/.db-journal files if they exist)**
@@ -331,27 +331,27 @@ CAUTION: Restoring on a Synology requires knowledge of Linux and Root SSH access
 
 - Re-install Readarr (if applicable / not already installed)
 - Find the location of the AppData directory for Readarr
-    - Running Readarr once and via the UI go to System => About
+    - Running Readarr once and via the UI go to System => Status
     - [Readarr Appdata Directory](appdata-directory.md)
 - Stop Readarr
 - Connect to the Synology NAS through SSH and log in as root
 
 :::note
-On some installations, the user is different than the below commands: `chown -R sc-Readarr:Readarr *`
+These commands are for the SynoCommunity package on DSM 7 and volume 1. On DSM 6 the folder is `/usr/local/readarr/var/.config/Readarr` and the owner is `sc-readarr:sc-download`. If yours differs, use the folder shown in Readarr and the owner of the existing files (`ls -l`).
 :::
 
 - Execute the following commands:
 
 ```shell
-rm -r /usr/local/Readarr/var/.config/Readarr/Readarr.db
-cp -f /tmp/Readarr_backup/* /usr/local/Readarr/var/.config/Readarr/
+rm -r /volume1/@appdata/readarr/.config/Readarr/readarr.db
+cp -f /tmp/Readarr_backup/* /volume1/@appdata/readarr/.config/Readarr/
 ```
 
 - Update permissions on the files:
 
 ```shell
-cd /usr/local/Readarr/var/.config/Readarr/
-chown -R Readarr:users *
+cd /volume1/@appdata/readarr/.config/Readarr/
+chown -R sc-readarr:synocommunity *
 chmod -R 0644 *
 ```
 

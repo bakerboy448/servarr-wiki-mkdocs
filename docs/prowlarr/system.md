@@ -123,7 +123,7 @@ The three "Cannot install update" checks only run when Automatic is enabled, the
 
 :::caution
 Make sure you do not include proxy_set_header Connection "Upgrade"; as suggested by the nginx documentation. THIS WILL NOT WORK
-See <https://github.com/aspnet/AspNetCore/issues/17081>
+See <https://github.com/dotnet/aspnetcore/issues/17081>
 :::
 
 - For Apache2 reverse proxy, you need to enable the following modules: proxy, proxy_http, and proxy_wstunnel. Then, add this websocket tunnel directive to your vhost configuration:
