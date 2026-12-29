@@ -143,7 +143,7 @@ cp -f /tmp/Sonarr_backup/* /volume1/@appdata/sonarr/.config/Sonarr/
 ```shell
 cd /volume1/@appdata/sonarr/.config/Sonarr/
 chown -R sc-sonarr:synocommunity *
-chmod -R 0644 *
+chmod -R u=rwX,go=rX *
 ```
 
 - Start Sonarr

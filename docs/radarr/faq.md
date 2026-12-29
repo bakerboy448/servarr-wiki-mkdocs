@@ -328,7 +328,7 @@ These commands are for the SynoCommunity package on DSM 7 and volume 1. On DSM 6
     ```shell
         cd /volume1/@appdata/radarr/.config/Radarr/
         chown -R sc-radarr:synocommunity *
-        chmod -R 0644 *
+        chmod -R u=rwX,go=rX *
     ```
 
 - Start Radarr
