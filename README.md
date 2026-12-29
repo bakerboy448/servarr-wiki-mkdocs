@@ -1,10 +1,10 @@
 # servarr-wiki-mkdocs
 
-MkDocs Material build of the [Servarr Wiki](https://github.com/Servarr/Wiki) (Lidarr, Radarr, Readarr, Sonarr, Whisparr, Prowlarr).
+Community-maintained documentation for Lidarr, Prowlarr, Radarr, Readarr, and Sonarr, published at <https://servarrwiki.bakerflix.xyz/>.
 
-This is an unofficial preview. The official wiki is [wiki.servarr.com](https://wiki.servarr.com). Every page carries a banner that says so, and `robots.txt` and a robots meta tag keep the preview out of search engines.
+**This site is not run by the Servarr team.** Their wiki is [wiki.servarr.com](https://wiki.servarr.com), and every page here carries a banner that says so.
 
-Upstream WikiJS markdown is converted to MkDocs Material (admonitions, icons, relative links, tabsets) and published from this repository.
+The pages started as a copy of [Servarr/Wiki](https://github.com/Servarr/Wiki), converted from Wiki.js markdown to MkDocs Material. Corrections land in this repository first and are also offered to Servarr/Wiki.
 
 > **Upstream sync:** Servarr/Wiki `65d6a9a8` (2026-12-28), plus the open corrections in [Servarr/Wiki#492](https://github.com/Servarr/Wiki/pull/492) at `5fd7a6af`
 
@@ -31,11 +31,11 @@ git fetch upstream master
 bash scripts/sync_upstream_wiki.sh upstream/master
 ```
 
-This refreshes `docs/` from upstream and runs `scripts/wikijs_to_mkdocs.py`.
+This converts the upstream changes since the commit in `scripts/upstream-ref` with `scripts/wikijs_to_mkdocs.py` and merges them into `docs/`. Corrections made here are kept. Commit your work first, because the script needs a clean `docs/`. A page that both sides changed gets normal Git conflict markers.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Prefer fixing content upstream in [Servarr/Wiki](https://github.com/Servarr/Wiki) when possible; this repo focuses on the MkDocs presentation layer and sync tooling.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Fix page content here first, then offer the same fix to [Servarr/Wiki](https://github.com/Servarr/Wiki).
 
 Issue and PR templates live under [`.github/`](.github/). Use **Content bug** vs **Site / tooling bug** so maintainers can route work correctly.
 
@@ -50,7 +50,7 @@ GitHub Pages needs no secrets beyond the default `GITHUB_TOKEN`, so a fork needs
 
 ## License
 
-Build tooling and repository configuration are MIT — see [LICENSE](LICENSE). Wiki page content is mirrored from Servarr/Wiki.
+Build tooling and repository configuration are MIT — see [LICENSE](LICENSE). Wiki page content is derived from Servarr/Wiki.
 
 ## Development
 

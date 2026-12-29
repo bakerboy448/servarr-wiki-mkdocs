@@ -1,5 +1,5 @@
 name: Upstream sync request
-description: Request a pull of newer Servarr/Wiki content into this MkDocs fork
+description: Request a pull of newer Servarr/Wiki content into this site
 title: "[sync] "
 labels: ["sync", "content"]
 body:

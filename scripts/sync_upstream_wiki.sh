@@ -1,136 +1,122 @@
 #!/usr/bin/env bash
-# Sync Servarr/Wiki upstream content into docs/ and convert WikiJS -> MkDocs.
+# Merge Servarr/Wiki changes into docs/, converted from Wiki.js to MkDocs.
+#
+# Usage: sync_upstream_wiki.sh [ref]     (default: upstream/master)
+#
+# Corrections land in docs/ first, so this is a three-way merge, not a copy:
+#   base   = the last synced upstream commit (scripts/upstream-ref), converted
+#   theirs = the requested upstream ref, converted
+#   ours   = docs/ at HEAD
+#
+# Both conversions run in temporary worktrees. docs/ changes only in the last step.
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-UPSTREAM_REF="${1:-upstream/master}"
-TMP="$(mktemp -d)"
-PRESERVE_TMP="$(mktemp -d)"
-trap 'rm -rf "$TMP" "$PRESERVE_TMP"' EXIT
+cd "$(dirname "$0")/.."
+ROOT="$PWD"
+NEW_REF="$(git rev-parse --verify "${1:-upstream/master}^{commit}")"
+BASE_REF="$(cat scripts/upstream-ref)"
 
-cd "$ROOT"
-
-echo "==> Exporting ${UPSTREAM_REF}"
-git archive "$UPSTREAM_REF" | tar -x -C "$TMP"
-
-# Wiki.js saves page edits made since 2026-12-17 under en/ and serves them at the
-# address of the root page. Merge each one into its root page; a plain copy would
-# drop edits that were made to the root file. home.md is left out because docs/index.md
-# is this site's own page.
-echo "==> Merging en/ page edits into their root pages"
-if [[ -d "$TMP/en" ]]; then
-  while IFS= read -r -d '' src; do
-    rel="${src#"$TMP/en/"}"
-    [[ "$rel" == home.md ]] && continue
-    if [[ -f "$TMP/$rel" ]]; then
-      added="$(git log --diff-filter=A --format=%H "$UPSTREAM_REF" -- "en/$rel" | tail -1)"
-      git show "$added^:$rel" >"$TMP/merge-base"
-      git merge-file -q "$TMP/$rel" "$TMP/merge-base" "$src" || {
-        echo "ERROR: en/$rel conflicts with $rel" >&2
-        exit 1
-      }
-    else
-      mkdir -p "$(dirname "$TMP/$rel")"
-      cp -a "$src" "$TMP/$rel"
-    fi
-  done < <(find "$TMP/en" -type f -name '*.md' -print0)
-  rm -rf "$TMP/en" "$TMP/merge-base"
-fi
-
-echo "==> Preserving mkdocs-only paths"
-PRESERVE_LIST=(
-  "stylesheets"
-  "llms.txt"
-  "robots.txt"
-  ".pages"
-  "sonarr/.pages"
-  "radarr/.pages"
-  "lidarr/.pages"
-  "readarr/.pages"
-  "prowlarr/.pages"
-  "servarr/.pages"
-)
-for path in "${PRESERVE_LIST[@]}"; do
-  if [[ -e "$ROOT/docs/$path" ]]; then
-    mkdir -p "$PRESERVE_TMP/$(dirname "$path")"
-    cp -a "$ROOT/docs/$path" "$PRESERVE_TMP/$path"
-  fi
-done
-
-echo "==> Replacing docs content from upstream"
-# Remove regenerable content; keep nothing else under docs except we'll restore preserve list
-find "$ROOT/docs" -mindepth 1 -maxdepth 1 -exec rm -rf {} +
-
-mkdir -p "$ROOT/docs/assets" "$ROOT/docs/images" "$ROOT/docs/servarr"
-
-if [[ -d "$TMP/assets" ]]; then
-  cp -a "$TMP/assets/." "$ROOT/docs/assets/"
-fi
-if [[ -d "$TMP/images" ]]; then
-  cp -a "$TMP/images/." "$ROOT/docs/images/"
-  mkdir -p "$ROOT/images"
-  cp -a "$TMP/images/." "$ROOT/images/"
-fi
-if [[ -d "$TMP/servarr" ]]; then
-  # scripts + any wiki pages under servarr/
-  cp -a "$TMP/servarr/." "$ROOT/docs/servarr/"
-fi
-if [[ -f "$TMP/dbrecover.gif" ]]; then
-  cp -a "$TMP/dbrecover.gif" "$ROOT/dbrecover.gif"
-  cp -a "$TMP/dbrecover.gif" "$ROOT/docs/dbrecover.gif"
-fi
-
-# App-scoped binary assets (e.g. lidarr/images/*.png) live beside markdown upstream
-for app in lidarr radarr readarr sonarr whisparr prowlarr; do
-  if [[ -d "$TMP/$app" ]]; then
-    while IFS= read -r -d '' f; do
-      rel="${f#"$TMP/"}"
-      mkdir -p "$ROOT/docs/$(dirname "$rel")"
-      cp -a "$f" "$ROOT/docs/$rel"
-    done < <(find "$TMP/$app" -type f ! -name '*.md' -print0)
-  fi
-done
-
-PYTHON="$ROOT/scripts/wikijs_to_mkdocs.py"
-converted=0
-skipped=0
-
-while IFS= read -r -d '' src; do
-  rel="${src#"$TMP/"}"
-  case "$rel" in
-    home.md) dest_rel="index.md" ;;
-    README.md | CONTRIBUTING.md)
-      skipped=$((skipped + 1))
-      continue
-      ;;
-    *) dest_rel="$rel" ;;
-  esac
-  # servarr/*.sh already copied; only convert markdown under servarr/
-  dest="$ROOT/docs/$dest_rel"
-  mkdir -p "$(dirname "$dest")"
-  python3 "$PYTHON" "$src" --source-rel "$dest_rel" -o "$dest"
-  converted=$((converted + 1))
-done < <(find "$TMP" -type f -name '*.md' -print0)
-
-echo "==> Restoring mkdocs-only paths"
-for path in "${PRESERVE_LIST[@]}"; do
-  if [[ -e "$PRESERVE_TMP/$path" ]]; then
-    mkdir -p "$ROOT/docs/$(dirname "$path")"
-    rm -rf "$ROOT/docs/$path"
-    cp -a "$PRESERVE_TMP/$path" "$ROOT/docs/$path"
-  fi
-done
-
-echo "==> Converted ${converted} markdown files (skipped ${skipped})"
-echo "==> Checking for WikiJS leakage"
-set +e
-leaks="$(rg -n --glob '*.md' \
-  '\{\.is-[a-zA-Z0-9_-]+\}|<i class="fa|^(published|dateCreated|editor):' \
-  "$ROOT/docs" 2>/dev/null)"
-set -e
-if [[ -n "${leaks}" ]]; then
-  echo "$leaks" >&2
-  echo "ERROR: WikiJS markers remain after conversion" >&2
+if [[ -n "$(git status --porcelain -- docs)" ]]; then
+  echo "ERROR: commit or remove your changes in docs/ first" >&2
   exit 1
 fi
-echo "==> Sync complete from ${UPSTREAM_REF} ($(git rev-parse --short "$UPSTREAM_REF"))"
+
+WORK="$(mktemp -d)"
+cleanup() {
+  local tree
+  for tree in site upstream-base upstream-new; do
+    if [[ -d "$WORK/$tree" ]]; then
+      git -C "$ROOT" worktree remove --force "$WORK/$tree"
+    fi
+  done
+}
+trap cleanup EXIT
+git worktree add -q --detach "$WORK/site" HEAD
+
+# convert_ref <upstream commit> <export directory> <converter>
+# Replace docs/ in the temporary site worktree with the converted commit.
+convert_ref() {
+  local ref="$1" src="$2" converter="$3" docs="$WORK/site/docs"
+  local file rel dest added leaks
+
+  git worktree add -q --detach "$src" "$ref"
+  git -C "$WORK/site" rm -r -q --ignore-unmatch docs
+
+  # Wiki.js saves page edits made since 2026-12-17 under en/ and serves them at the
+  # address of the root page. Merge each one into its root page; a plain copy would
+  # drop edits that were made to the root file. home.md is left out because
+  # docs/index.md is this site's own page.
+  while IFS= read -r file; do
+    rel="${file#en/}"
+    [[ "$rel" == home.md ]] && continue
+    if [[ -f "$src/$rel" ]]; then
+      added="$(git log --diff-filter=A --format=%H "$ref" -- "$file" | tail -1)"
+      git show "$added^:$rel" >"$WORK/en-base"
+      if ! git merge-file -q "$src/$rel" "$WORK/en-base" "$src/$file"; then
+        echo "ERROR: $file conflicts with $rel" >&2
+        exit 1
+      fi
+    else
+      mkdir -p "$(dirname "$src/$rel")"
+      cp "$src/$file" "$src/$rel"
+    fi
+  done < <(git ls-tree -r --name-only "$ref" -- en)
+
+  while IFS= read -r -d '' file; do
+    rel="${file#"$src/"}"
+    case "$rel" in
+      .git | .git/* | .github/* | .vscode/* | en/* | README.md | CONTRIBUTING.md) continue ;;
+      home.md) dest="$docs/index.md" ;;
+      *.md | */* | dbrecover.gif) dest="$docs/$rel" ;;
+      *) continue ;; # repository settings
+    esac
+    mkdir -p "$(dirname "$dest")"
+    if [[ "$rel" == *.md ]]; then
+      python3 "$converter" "$file" --source-rel "${dest#"$docs/"}" -o "$dest"
+    else
+      cp -p "$file" "$dest"
+    fi
+  done < <(find "$src" -type f -print0)
+
+  leaks="$(rg -n --glob '*.md' \
+    '\{\.(is-|links-list|tabset)|<i class="fa|^(published|dateCreated|editor):' \
+    "$docs" || true)"
+  if [[ -n "$leaks" ]]; then
+    echo "$leaks" >&2
+    echo "ERROR: Wiki.js markers remain after conversion" >&2
+    exit 1
+  fi
+
+  # Pages are committed in the form this hook leaves, so both sides need it too.
+  (
+    cd "$WORK/site"
+    find docs -name '*.md' -print0 \
+      | xargs -0 pre-commit run markdownlint --files >/dev/null || true
+  )
+}
+
+# snapshot <parent> <message>: print a commit that holds the converted docs/.
+snapshot() {
+  git -C "$WORK/site" add -A docs
+  git commit-tree "$(git -C "$WORK/site" write-tree)" -p "$1" -m "$2"
+}
+
+# The base uses the committed converter. To apply a converter change to every page,
+# run this script for the ref in scripts/upstream-ref before you commit the change.
+git show HEAD:scripts/wikijs_to_mkdocs.py >"$WORK/base_converter.py"
+echo "==> Converting base ${BASE_REF}"
+convert_ref "$BASE_REF" "$WORK/upstream-base" "$WORK/base_converter.py"
+base="$(snapshot HEAD "sync base")"
+echo "==> Converting ${NEW_REF}"
+convert_ref "$NEW_REF" "$WORK/upstream-new" "$ROOT/scripts/wikijs_to_mkdocs.py"
+theirs="$(snapshot "$base" "docs(sync): Servarr/Wiki ${NEW_REF}")"
+
+echo "$NEW_REF" >scripts/upstream-ref
+if [[ "$(git rev-parse "$base^{tree}")" == "$(git rev-parse "$theirs^{tree}")" ]]; then
+  echo "==> No page changes since ${BASE_REF}"
+elif git cherry-pick --no-commit "$theirs"; then
+  echo "==> Merged ${NEW_REF}. Review docs/, then commit it with scripts/upstream-ref"
+else
+  echo "==> Merged ${NEW_REF} with conflicts. Resolve them in docs/, then commit" >&2
+  exit 1
+fi

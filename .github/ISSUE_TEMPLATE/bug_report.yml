@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Use this for problems with page **content**. Prefer fixing factual issues in [Servarr/Wiki](https://github.com/Servarr/Wiki) when the upstream Markdown is wrong.
+        Use this for problems with page **content**. Corrections land here first and are then offered to [Servarr/Wiki](https://github.com/Servarr/Wiki).
 
         For MkDocs build, theme, conversion, or CI problems, use **Site / tooling bug** instead.
   - type: dropdown
@@ -19,7 +19,6 @@ body:
         - Radarr
         - Readarr
         - Sonarr
-        - Whisparr
         - General / Multiple
         - Site-wide (not app-specific)
     validations:
@@ -29,7 +28,7 @@ body:
     attributes:
       label: Page URL or path
       description: Published URL and/or path under `docs/`.
-      placeholder: "e.g. docs/radarr/settings.md or https://wiki.servarr.com/radarr/settings"
+      placeholder: "e.g. docs/radarr/settings.md or https://servarrwiki.bakerflix.xyz/radarr/settings/"
     validations:
       required: true
   - type: dropdown
@@ -52,7 +51,7 @@ body:
       description: Has this been checked against Servarr/Wiki?
       options:
         - Same issue exists upstream
-        - Only present in this MkDocs fork
+        - Only present on this site
         - Not sure / not checked
     validations:
       required: true

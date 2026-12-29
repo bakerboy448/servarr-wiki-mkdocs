@@ -1,6 +1,6 @@
-site_name: Servarr Wiki
-site_description: Unofficial preview of the Servarr wiki for Lidarr, Radarr, Readarr, Sonarr, Whisparr, and Prowlarr
-site_author: Servarr
+site_name: Community Wiki for Servarr Apps
+site_description: Community-maintained documentation for Lidarr, Prowlarr, Radarr, Readarr, and Sonarr. Not run by the Servarr team.
+site_author: servarr-wiki-mkdocs contributors
 site_url: https://servarrwiki.bakerflix.xyz/
 repo_url: https://github.com/bakerboy448/servarr-wiki-mkdocs
 repo_name: bakerboy448/servarr-wiki-mkdocs
@@ -113,6 +113,4 @@ markdown_extensions:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/Servarr
-    - icon: fontawesome/brands/discord
-      link: https://wiki.servarr.com/discord
+      link: https://github.com/bakerboy448/servarr-wiki-mkdocs

@@ -1,11 +1,14 @@
 # Contributing to servarr-wiki-mkdocs
 
-## Prefer upstream for content
+## Fixes land here first
 
-Factual wiki corrections usually belong in [Servarr/Wiki](https://github.com/Servarr/Wiki). This repository mirrors that content into MkDocs Material.
+Open every correction as a pull request in this repository. This site is community-maintained and is not run by the Servarr team.
 
-Use this repo for:
+Offer a page correction to [Servarr/Wiki](https://github.com/Servarr/Wiki) too, so that readers of wiki.servarr.com get it. The fix here does not wait for the upstream review.
 
+This repository takes:
+
+- Page corrections and new pages in `docs/`
 - MkDocs / theme / navigation changes
 - WikiJS → MkDocs conversion fixes (`scripts/wikijs_to_mkdocs.py`)
 - Sync scripting and CI / deploy (GitHub Pages, Cloudflare Pages)
@@ -31,7 +34,9 @@ mkdocs serve
 
 ## Writing documentation
 
-- Source pages live in `docs/` after conversion.
+- Source pages live in `docs/`. Edit them directly.
+- Check a fact against the app or its source code before you change it, and say in the pull request how you checked.
+- Describe the apps by name. Never word a page so that this site looks like it belongs to the Servarr team.
 - Use [MkDocs Material](https://squidfunk.github.io/mkdocs-material/) syntax.
 - Admonitions use `!!! type` syntax (not WikiJS `{.is-*}` blockquotes).
 - Tabs use `=== "Tab Title"` syntax.
@@ -44,6 +49,8 @@ git fetch upstream master
 bash scripts/sync_upstream_wiki.sh upstream/master
 mkdocs build
 ```
+
+The script merges the upstream changes since `scripts/upstream-ref` into `docs/` and keeps the corrections made here. Resolve any conflict markers, then commit `docs/` and `scripts/upstream-ref` together.
 
 ## Building
 

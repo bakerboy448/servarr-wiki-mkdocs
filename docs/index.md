@@ -1,6 +1,6 @@
 ---
-title: Servarr
-description: Official wiki for Lidarr, Radarr, Readarr, and Sonarr
+title: Community Wiki for Servarr Apps
+description: Community-maintained documentation for Lidarr, Prowlarr, Radarr, Readarr, and Sonarr. Not run by the Servarr team.
 tags:
   - docker
   - installation
@@ -14,11 +14,9 @@ tags:
   - troubleshooting
 ---
 
-Welcome to the consolidated wiki for Lidarr, Prowlarr, Radarr, Readarr, and Sonarr. Collectively they are referred to as "\*Arr", "\*Arrs", "Starr", or "Starrs". They are designed to automatically grab, sort, organize, and monitor your Music, Movie, E-Book, or TV Show collections for Lidarr, Radarr, Readarr, and Sonarr; and to manage your indexers and keep them in sync with the aforementioned apps for Prowlarr.
+Welcome to the community-maintained wiki for Lidarr, Prowlarr, Radarr, Readarr, and Sonarr. It is not run by the Servarr team, whose wiki is [wiki.servarr.com](https://wiki.servarr.com/). Collectively they are referred to as "\*Arr", "\*Arrs", "Starr", or "Starrs". They are designed to automatically grab, sort, organize, and monitor your Music, Movie, E-Book, or TV Show collections for Lidarr, Radarr, Readarr, and Sonarr; and to manage your indexers and keep them in sync with the aforementioned apps for Prowlarr.
 
-Contributions are welcome via Pull Requests on our [repository](https://github.com/Servarr/Wiki).
-
-At times, one may be able to edit on the Wiki directly, just authenticate with Github first.
+Contributions are welcome via Pull Requests on this site's [repository](https://github.com/bakerboy448/servarr-wiki-mkdocs). The edit button on each page opens that page on GitHub.
 
 # Applications
 
