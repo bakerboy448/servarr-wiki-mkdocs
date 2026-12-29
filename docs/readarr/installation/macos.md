@@ -23,9 +23,9 @@ Thank you for being part of the Readarr journey. For any inquiries or assistance
 Sincerely,
 The Servarr Team
 
-# MacOS (OSX)
+<div id="OSX"></div>
 
-{#OSX}
+# MacOS (OSX)
 
 !!! warning
     Readarr is not compatible with OSX versions < 10.15 (Catalina) due to .NET incompatibilities.

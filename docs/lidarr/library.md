@@ -72,8 +72,6 @@ When adding an artist you will set:
 
 ## Monitor
 
-{#monitor}
-
 **Monitor** is a one-time action, applied to whatever albums Lidarr already has on file at the moment it runs, whether that's when you first add the artist, or later via the **Update Monitoring** bulk action. It does not reach forward to catch albums added to MusicBrainz afterward; that's what [Monitor New Items](#monitor-new-items) is for.
 
 | Option | Sets monitored to true for |
@@ -91,8 +89,6 @@ When adding an artist you will set:
 
 ## Monitor New Items
 
-{#monitor-new-items}
-
 **Monitor New Items** is an ongoing, artist-level setting. Unlike **Monitor** above, it doesn't run once — it fires every time a metadata refresh finds an album for this artist that isn't already in Lidarr's database.
 
 | Option | Behavior |
@@ -106,9 +102,9 @@ When adding an artist you will set:
 !!! warning
     **Monitor** and **Monitor New Items** are easy to conflate, and setting **Monitor = Future Albums** does not give you the same result as **Monitor New Items = New Albums**. **Monitor** only ever looks at albums Lidarr already knows about at the instant it runs. If MusicBrainz adds a new future release to an artist's discography afterward, **Monitor** won't touch it; only **Monitor New Items** decides what happens to it when Lidarr's next refresh picks it up.
 
-### Automatic search for newly found albums
+<div id="search-newly-found-albums"></div>
 
-{#search-newly-found-albums}
+### Automatic search for newly found albums
 
 When a metadata refresh adds a monitored album to an artist that's already in your library, Lidarr searches for it once the refresh finishes. The search only runs when all the following are true:
 

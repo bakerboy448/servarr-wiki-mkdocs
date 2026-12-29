@@ -29,128 +29,128 @@ The Servarr Team
 
 This page is the disambiguation page for all "supported" wiki links (i.e. typically `More Info` in the UI).
 
+<div id="downloadclient"></div>
+
 # Download Clients
 
-{#downloadclient}
-
-- Aria2 {#aria2}
+- <span id="aria2"></span>Aria2
     - [Refer to the Settings Page](settings.md#download-clients)
-- Deluge {#deluge}
+- <span id="deluge"></span>Deluge
     - [Refer to the Settings Page](settings.md#download-clients)
-- Download Station {#torrentdownloadstation}
+- <span id="torrentdownloadstation"></span>Download Station
     - [Refer to the Settings Page](settings.md#download-clients)
-- Download Station {#usenetdownloadstation}
+- <span id="usenetdownloadstation"></span>Download Station
     - [Refer to the Settings Page](settings.md#download-clients)
-- Flood {#flood}
+- <span id="flood"></span>Flood
     - [Refer to the Settings Page](settings.md#download-clients)
-- Hadouken {#hadouken}
+- <span id="hadouken"></span>Hadouken
     - [Refer to the Settings Page](settings.md#download-clients)
-- NZBGet {#nzbget}
+- <span id="nzbget"></span>NZBGet
     - [Refer to the Settings Page](settings.md#download-clients)
-- NZBVortex {#nzbvortex}
+- <span id="nzbvortex"></span>NZBVortex
     - [Refer to the Settings Page](settings.md#download-clients)
-- Pneumatic {#pneumatic}
+- <span id="pneumatic"></span>Pneumatic
     - [Refer to the Settings Page](settings.md#download-clients)
-- qBittorrent {#qbittorrent}
+- <span id="qbittorrent"></span>qBittorrent
     - [Refer to the Settings Page](settings.md#download-clients)
-- rTorrent {#rtorrent}
+- <span id="rtorrent"></span>rTorrent
     - [Refer to the Settings Page](settings.md#download-clients)
-- SABnzbd {#sabnzbd}
+- <span id="sabnzbd"></span>SABnzbd
     - [Refer to the Settings Page](settings.md#download-clients)
-- Torrent Blackhole {#torrentblackhole}
+- <span id="torrentblackhole"></span>Torrent Blackhole
     - [Refer to the Settings Page](settings.md#download-clients)
-- Transmission {#transmission}
+- <span id="transmission"></span>Transmission
     - [Refer to the Settings Page](settings.md#download-clients)
-- Usenet Blackhole {#usenetblackhole}
+- <span id="usenetblackhole"></span>Usenet Blackhole
     - [Refer to the Settings Page](settings.md#download-clients)
-- uTorrent {#utorrent}
+- <span id="utorrent"></span>uTorrent
     - [Refer to the Settings Page](settings.md#download-clients)
     - Due to uTorrent being adware and formerly spyware, it is not reconmended. Most users use qBittorrent
-- Vuze {#vuze}
+- <span id="vuze"></span>Vuze
     - [Refer to the Settings Page](settings.md#download-clients)
+
+<div id="indexer"></div>
 
 # Indexers
 
-{#indexer}
-
 ## Usenet
 
-- Newznab {#newznab}
+- <span id="newznab"></span>Newznab
     - [Refer to the Settings Page](settings.md#indexer-settings)
     - Newznab is a standardized API used by many usenet indexing sites. Many presets are available, but all require an API key to be accessible.
     - Indexer Applications like [Prowlarr](../prowlarr.md) and [NZBHydra2](https://github.com/theotherp/nzbhydra2) can provide advanced capabilities such as stat tracking.
-- omgwtfnzbs {#omgwtfnzbs}
+- <span id="omgwtfnzbs"></span>omgwtfnzbs
     - A Private usenet indexer
     - [Refer to the Settings Page](settings.md#indexer-settings)
 
 ## Torrents
 
-- FileList {#filelist}
+- <span id="filelist"></span>FileList
     - [Refer to the Settings Page](settings.md#indexer-settings)
-- Gazelle API {#gazelle}
+- <span id="gazelle"></span>Gazelle API
     - [Refer to the Settings Page](settings.md#indexer-settings)
-- IP Torrents {#iptorrents}
+- <span id="iptorrents"></span>IP Torrents
     - Private Tracker
-  !!! info
-      IP Torrents' native implementation does not support Search
+    !!! info
+        IP Torrents' native implementation does not support Search
     - [Refer to the Settings Page](settings.md#indexer-settings)
-- Nyaa {#nyaa}
+- <span id="nyaa"></span>Nyaa
     - Torrent Tracker for Japanese Media (Anime) exclusively.
-  !!! info
-      Nyaa frowns upon automation and frequently will ban your IP.
+    !!! info
+        Nyaa frowns upon automation and frequently will ban your IP.
     - [Refer to the Settings Page](settings.md#indexer-settings)
-- Torrent RSS Feed {#torrentrssindexer}
+- <span id="torrentrssindexer"></span>Torrent RSS Feed
     - Generic torrent RSS feed parser.
-  !!! info
-      The RSS feed must contain a `pubdate`. The release size is recommended as well.
+    !!! info
+        The RSS feed must contain a `pubdate`. The release size is recommended as well.
     - [Refer to the Settings Page](settings.md#indexer-settings)
-- TorrentLeech {#torrentleech}
+- <span id="torrentleech"></span>TorrentLeech
     - Private Indexer
     - [Refer to the Settings Page](settings.md#indexer-settings)
-- Torznab {#torznab}
+- <span id="torznab"></span>Torznab
     - Torznab is a wordplay on Torrent and Newznab. It uses the same structure and syntax as the Newznab API specification, but exposing torrent-specific attributes and .torrent files. Thus supports a recent RSS feed AND backlog searching capabilities. The specification is not maintained nor supported by the Newznab organization. (The same API  specification is shared with nZEDb)
     - This is primarily only supported by [Prowlarr](../prowlarr.md) and [Jackett](https://github.com/Jackett/Jackett)
     - [Refer to the Settings Page](settings.md#indexer-settings)
 
+<div id="notification"></div>
+
 # Notifications
 
-{#notification}
-
-- Boxcar {#boxcar}
-- Custom Script {#customscript}
+- <span id="boxcar"></span>Boxcar
+- <span id="customscript"></span>Custom Script
     - This allows you to make a custom script for when a particular action happens this script will run. See [Custom Scripts](custom-scripts.md) for more details.
-- Discord {#discord}
+- <span id="discord"></span>Discord
     - By far one of the most common ways to push notifications of actions happening on your Readarr
-- Email {#email}
+- <span id="email"></span>Email
     - Simply send yourself or somebody you want to annoy with email. If you're using Gmail, you need to enable less secure apps. If you're using Gmail and have 2-factor authentication enabled you need to use an App Specific password.
 
- !!! info
-     You can use a "pretty address" like `SomePrettyName <email@example.org>`
+!!! info
+    You can use a "pretty address" like `SomePrettyName <email@example.org>`
 
-- GoodReads Bookshelves {#goodreadsbookshelf}
-- GoodReads Owned Books {#goodreadsownedbooks}
-- Gotify {#gotify}
-- Join {#join}
-- Mailgun {#mailgun}
-- Notifiarr {#notifiarr}
+- <span id="goodreadsbookshelf"></span>GoodReads Bookshelves
+- <span id="goodreadsownedbooks"></span>GoodReads Owned Books
+- <span id="gotify"></span>Gotify
+- <span id="join"></span>Join
+- <span id="mailgun"></span>Mailgun
+- <span id="notifiarr"></span>Notifiarr
     - See the entry on [Useful Tools - Notifiarr](../useful-tools.md#notifiarr-fka-discord-notifier)
-- Prowl {#prowl}
-- Pushbullet {#pushbullet}
-- Pushover {#pushover}
-- SendGrid {#sendgrid}
-- Slack {#slack}
-- Subsonic {#subsonic}
-- Synology Indexer {#synologyindexer}
-- Telegram {#telegram}
-- Twitter {#twitter}
+- <span id="prowl"></span>Prowl
+- <span id="pushbullet"></span>Pushbullet
+- <span id="pushover"></span>Pushover
+- <span id="sendgrid"></span>SendGrid
+- <span id="slack"></span>Slack
+- <span id="subsonic"></span>Subsonic
+- <span id="synologyindexer"></span>Synology Indexer
+- <span id="telegram"></span>Telegram
+- <span id="twitter"></span>Twitter
     - See this [Tips and Tricks entry](../useful-tools.md#twitter-connect)
-- Webhook {#webhook}
+- <span id="webhook"></span>Webhook
+
+<div id="importlist"></div>
 
 # Lists
 
-{#importlist}
-
-- GoodReads Bookshelves {#goodreadsbookshelf}
+- <span id="goodreadsbookshelf"></span>GoodReads Bookshelves
     - (Advanced Option) User Id - Enter a userid here if it is not your userid you're added.
     - Bookshelves - Select which bookshelves to import from GoodReads
     - Authenticate with GoodReads - Click the button to authenticate with GoodReads.
@@ -158,7 +158,7 @@ This page is the disambiguation page for all "supported" wiki links (i.e. typica
 !!! info
     Multiple GoodReads users may be added as separate lists. In addition to using an authenticated user other users can be added by enabling advanced options and entering the User ID, then clicking Authenticate with GoodReads to fetch the user's shelves.
 
-- GoodReads Owned Books {#goodreadsownedbooks}
+- <span id="goodreadsownedbooks"></span>GoodReads Owned Books
     - (Advanced Option) User Id - Enter a userid here if it is not your userid you're added.
     - Bookshelves - Select which bookshelves to import from GoodReads
     - Authenticate with GoodReads - Click the button to authenticate with GoodReads.
@@ -166,14 +166,14 @@ This page is the disambiguation page for all "supported" wiki links (i.e. typica
 !!! info
     Multiple GoodReads users may be added as separate lists. In addition to using an authenticated user other users can be added by enabling advanced options and entering the User ID, then clicking Authenticate with GoodReads to fetch the user's shelves.
 
-- GoodReads Lists {#goodreadslistimportlist}
+- <span id="goodreadslistimportlist"></span>GoodReads Lists
     - List ID - Enter the GoodReads public List ID to add as a list
-- GoodReads Series {#goodreadsseriesimportlist}
+- <span id="goodreadsseriesimportlist"></span>GoodReads Series
     - Series ID - Enter the GoodReads Series ID to add as a list
-- LazyLibrarian {#lazylibrarianimport}
+- <span id="lazylibrarianimport"></span>LazyLibrarian
     - Url - URL of your LazyLibrarian Instance
     - API Key - API Key of your LazyLibrarian Instance
-- Readarr {#readarrimport}
+- <span id="readarrimport"></span>Readarr
     - Full Url - Full URL of the Readarr instance to import from e.g. `http://localhost:8787/readarr`
     - API Key - API Key of the Readarr Instance to import from
     - Profiles - Profiles from the Readarr instance to import from
@@ -181,9 +181,7 @@ This page is the disambiguation page for all "supported" wiki links (i.e. typica
 
 # Metadata
 
-{#metadata}
-
-- Calibre {#calibre}
+- <span id="calibre"></span>Calibre
     - [Refer to the Settings page](settings.md#write-metadata-to-book-files)
 - Audio Tagging  #audiotagging}
     - [Refer to the Settings page](settings.md#write-metadata-to-book-files)

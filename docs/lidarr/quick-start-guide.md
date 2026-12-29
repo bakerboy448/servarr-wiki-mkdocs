@@ -67,9 +67,11 @@ Leave everything else at defaults.
 
 If you already have music files here, stop — see [Importing an Existing Library](importing-existing-library.md) before saving this root folder.
 
+<div id="profiles--quality"></div>
+
 ### Profiles & Quality
 
-`Settings → Profiles` and `Settings → Quality` — leave both at defaults. They're good enough to get to a first download. You can refine them later; see [Settings → Profiles](settings.md#profiles) and [Settings → Quality](settings.md#quality).
+`Settings → Profiles` and `Settings → Quality` — leave both at defaults. They're good enough to get to a first download. You can refine them later; see [Settings → Profiles](settings.md#metadata-profiles) and [Settings → Quality](settings.md#quality).
 
 ### Indexers
 

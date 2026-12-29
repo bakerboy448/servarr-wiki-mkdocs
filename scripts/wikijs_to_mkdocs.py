@@ -57,6 +57,18 @@ TABSET_HEADING_RE = re.compile(
 )
 TABSET_TOC_RE = re.compile(r"^\s*-\s*\[\{\.tabset\}\]\(#tabset\)\s*$")
 EMPTY_TAGS_RE = re.compile(r"(?m)^tags:\s*$")
+LINKS_LIST_RE = re.compile(r"(?m)(^[ >]*|&emsp;)?\{\.links-list\}[ ]*(\n|$)")
+FENCE_RE = re.compile(r"^[\s>]*(?:(?:[-*+]|\d+[.)])\s+)*(`{3,}|~{3,})")
+LIST_ITEM_RE = re.compile(r"^(?P<indent> *)(?P<marker>[-*+]|\d{1,9}[.)])(?P<gap> +)(?=\S)")
+HEADING_RE = re.compile(r"^#{1,6}\s+(?P<title>.+?)\s*$")
+HEADING_ID_RE = re.compile(r"\s*\{#(?P<id>[^}\s]+)\}$")
+ANCHOR_LINE_RE = re.compile(r"^(?P<indent>\s*)\{#(?P<id>[^}\s]+)\}\s*$")
+LIST_ANCHOR_RE = re.compile(
+    r"^(?P<head>\s*(?:[-*+]|\d+[.)])\s+)(?P<text>[^\[].*?)\s*\{#(?P<id>[^}\s]+)\}\s*$"
+)
+CELL_ANCHOR_RE = re.compile(r"\|(?P<text>[^|\[\]{}]+?)\s*\{#(?P<id>[^}\s]+)\}(?=\s*\|)")
+# Wiki.js cuts heading ids at this length.
+MAX_HEADING_ID = 100
 
 
 def split_frontmatter(text: str) -> tuple[dict[str, str] | None, str]:
@@ -189,6 +201,197 @@ def convert_absolute_links(text: str, source_rel: PurePosixPath) -> str:
     return ABS_LINK_RE.sub(repl, text)
 
 
+class FenceTracker:
+    """Tell whether each line, read in order, belongs to a fenced code block."""
+
+    def __init__(self) -> None:
+        self.fence = ""
+
+    def is_code(self, line: str) -> bool:
+        match = FENCE_RE.match(line)
+        if self.fence:
+            closing = line.strip(" >\t")
+            if closing.startswith(self.fence) and not closing.strip(self.fence[0]):
+                self.fence = ""
+            return True
+        if match:
+            self.fence = match.group(1)
+            return True
+        return False
+
+
+def normalize_lists(text: str) -> str:
+    """Re-indent list content from CommonMark columns to four spaces per level.
+
+    Wiki.js nests content at the column where the text of the list item starts.
+    Python-Markdown nests it only at multiples of four, so "1. a" followed by three
+    spaces would end the list. Also add the blank line that Python-Markdown needs
+    between a paragraph and a list.
+    """
+    out: list[str] = []
+    stack: list[tuple[int, int]] = []  # (marker column, content column) per level
+    fence = FenceTracker()
+    fence_shift = 0
+    fence_tabs = False
+    after_blank = True
+    loose_text = False  # the line before is paragraph text outside an item's first line
+
+    for line in text.splitlines():
+        in_fence = bool(fence.fence)
+        is_code = fence.is_code(line)
+        if in_fence:
+            if fence_tabs:
+                code = line.lstrip("\t")
+                line = "    " * (len(line) - len(code)) + code
+            if fence_shift >= 0:
+                out.append(" " * fence_shift + line if line.strip() else "")
+            else:
+                drop = min(-fence_shift, len(line) - len(line.lstrip(" ")))
+                out.append(line[drop:])
+            after_blank = loose_text = False
+            continue
+        if not line.strip():
+            out.append("")
+            after_blank, loose_text = True, False
+            continue
+
+        body = line.lstrip()
+        if is_code:
+            fence_tabs = line.startswith("\t")
+        line = line[: len(line) - len(body)].expandtabs(4) + body
+        column = len(line) - len(body)
+        item = LIST_ITEM_RE.match(line)
+        starts_block = bool(item) or is_code or body[0] in "#>|<{"
+        if after_blank or starts_block:
+            while stack and column < stack[-1][1]:
+                stack.pop()
+        base = stack[-1][1] if stack else 0
+        extra = max(column - base, 0)
+        if extra < 4:
+            extra = 0
+        else:
+            item = None  # indented code
+        indent = 4 * len(stack) + extra
+        if item and is_code:
+            # Python-Markdown cannot open a code block on the line of the list marker.
+            if not after_blank:
+                out.append("")
+            fence_shift = indent - item.end()
+            out.append(" " * indent + line[item.end() :])
+            after_blank = loose_text = False
+            continue
+        if item:
+            first = item.group("marker") in ("1.", "1)") or not item.group(
+                "marker"
+            )[0].isdigit()
+            if loose_text and first:
+                out.append("")
+            gap = len(item.group("gap"))
+            width = len(item.group("marker")) + (gap if gap <= 4 else 1)
+            stack.append((column, column + width))
+            loose_text = False
+        else:
+            loose_text = not starts_block and (after_blank or loose_text or not stack)
+        fence_shift = indent - column
+        out.append(" " * indent + line[column:])
+        after_blank = False
+    return "\n".join(out) + ("\n" if text.endswith("\n") else "")
+
+
+def heading_text(title: str) -> str:
+    """Return the visible text of a heading."""
+    title = re.sub(r":fontawesome-[a-z0-9-]+:", "", title)
+    title = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", title)
+    title = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", title)
+    return re.sub(r"<[^>]+>|&[a-z]+;", "", title).rstrip()
+
+
+def convert_anchors(text: str) -> str:
+    """Keep every anchor that wiki.servarr.com serves, because the apps link to them.
+
+    An explicit id goes on a heading only when it differs from the MkDocs one.
+    Other addresses of a heading become empty elements above it: the uncollapsed
+    "a---b" form that older Wiki.js versions and the apps use, the form that is cut
+    at 100 characters, and {#id} lines under the heading.
+    """
+    out: list[str] = []
+    seen: dict[str, int] = {}
+    fence = FenceTracker()
+    heading_at: int | None = None
+    heading_ids: set[str] = set()
+    cell_ids: set[str] = set()
+
+    for line in text.splitlines():
+        if fence.is_code(line):
+            out.append(line)
+            heading_at = None
+            continue
+
+        line = line.replace("\\&", "&")
+        anchor = ANCHOR_LINE_RE.match(line)
+        if anchor:
+            new_id = anchor.group("id")
+            element = f'<div id="{new_id}"></div>'
+            if heading_at is None:
+                out.append(anchor.group("indent") + element)
+                continue
+            if new_id not in heading_ids:
+                heading_ids.add(new_id)
+                out[heading_at:heading_at] = [element, ""]
+                heading_at += 2
+            # Leave one blank line where the anchor line was.
+            while out[-1] == "":
+                out.pop()
+            continue
+
+        if line.startswith("|"):
+            # The indexer table repeats an id for each preset. Browsers use the first.
+            def cell(match: re.Match[str]) -> str:
+                new = match.group("id") not in cell_ids
+                cell_ids.add(match.group("id"))
+                element = f'<span id="{match.group("id")}"></span>' if new else ""
+                return f"|{element}{match.group('text')}"
+
+            line = CELL_ANCHOR_RE.sub(cell, line)
+
+        list_anchor = LIST_ANCHOR_RE.match(line)
+        if list_anchor:
+            line = '{head}<span id="{id}"></span>{text}'.format(
+                **list_anchor.groupdict()
+            )
+
+        heading = HEADING_RE.match(line)
+        if not heading:
+            if line.strip():
+                heading_at = None
+            out.append(line)
+            continue
+
+        title = heading.group("title")
+        explicit = HEADING_ID_RE.search(title)
+        plain = re.sub(r"[^\w\s-]", "", heading_text(HEADING_ID_RE.sub("", title)).lower())
+        legacy = re.sub(r"\s", "-", plain)
+        full = re.sub(r"[-\s]+", "-", plain.replace("_", "")).strip("-")
+        count = seen.get(full, 0)
+        seen[full] = count + 1
+        heading_ids = {full} if not count else {f"{full}-{count}"}
+        if explicit:
+            heading_ids = {explicit.group("id")}
+        elif count:
+            line += f" {{#{full}-{count}}}"
+        elif full != re.sub(r"[-\s]+", "-", plain.strip()):
+            line += f" {{#{full}}}"
+        if not explicit and "tabset" not in title:
+            suffix = f"-{count}" if count else ""
+            for alias in (legacy + suffix, full[:MAX_HEADING_ID]):
+                if alias and alias not in heading_ids and alias not in seen:
+                    heading_ids.add(alias)
+                    out.extend([f'<div id="{alias}"></div>', ""])
+        heading_at = len(out)
+        out.append(line)
+    return "\n".join(out) + ("\n" if text.endswith("\n") else "")
+
+
 def indent_block(body: str, indent: str, content_indent: str = "    ") -> str:
     lines = body.splitlines() or [""]
     out = []
@@ -301,7 +504,7 @@ def convert_callouts(text: str) -> str:
                 body_lines = [strip_blockquote_prefix(bl) for bl in block]
                 while body_lines and body_lines[-1].strip() == "":
                     body_lines.pop()
-                body = "\n".join(body_lines).strip("\n")
+                body = normalize_lists("\n".join(body_lines).strip("\n"))
                 out.append(
                     f"{indent}!!! {CALLOUT_TYPES.get(kind, DEFAULT_CALLOUT_TYPE)}"
                 )
@@ -315,7 +518,7 @@ def convert_callouts(text: str) -> str:
 
         # Non-blockquote line that still carries an inline callout marker
         im = INLINE_CALLOUT_RE.match(line)
-        if im and not im.group("body").lstrip().startswith(">"):
+        if im and im.group("body").strip() and not im.group("body").lstrip().startswith(">"):
             indent = im.group("indent")
             kind = im.group("kind")
             body = im.group("body").strip()
@@ -336,8 +539,7 @@ def convert_callouts(text: str) -> str:
 
 
 def convert_tabsets(text: str) -> str:
-    # Drop TOC placeholder entries for tabsets
-    lines = [ln for ln in text.splitlines() if not TABSET_TOC_RE.match(ln)]
+    lines = text.splitlines()
     out: list[str] = []
     i = 0
     while i < len(lines):
@@ -383,7 +585,7 @@ def convert_tabsets(text: str) -> str:
             cm = child_re.match(lines[i])
             if cm:
                 flush()
-                current_name = cm.group("tab").strip()
+                current_name = HEADING_ID_RE.sub("", cm.group("tab").strip())
                 i += 1
                 continue
             if current_name is None:
@@ -395,6 +597,9 @@ def convert_tabsets(text: str) -> str:
             i += 1
         flush()
 
+        for name, _ in tabs:
+            tab_id = re.sub(r"[-\s]+", "-", re.sub(r"[^a-z0-9\s-]", "", name.lower()))
+            out.extend([f'{indent}<div id="{tab_id}"></div>', ""])
         for name, body in tabs:
             # Trim surrounding blank lines
             while body and body[0].strip() == "":
@@ -422,7 +627,12 @@ def normalize_whitespace(text: str) -> str:
 
 def convert_file(content: str, source_rel: PurePosixPath) -> str:
     meta, body = split_frontmatter(content)
+    # Drop TOC placeholder entries for tabsets
+    body = "\n".join(ln for ln in body.split("\n") if not TABSET_TOC_RE.match(ln))
+    body = LINKS_LIST_RE.sub("\n", body)
     body = convert_icons(body)
+    body = normalize_lists(body)
+    body = convert_anchors(body)
     body = convert_callouts(body)
     body = convert_tabsets(body)
     body = convert_absolute_links(body, source_rel)

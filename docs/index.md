@@ -26,12 +26,10 @@ Contributions are welcome via Pull Requests on this site's [repository](https://
 - [![16.png](assets/radarr/logos/16.png)&emsp;Radarr *Movies*](radarr.md)
 - [![16.png](assets/readarr/logos/16.png)&emsp;Readarr *Books*](readarr.md)
 - [![16.png](assets/sonarr/logos/16.png)&emsp;Sonarr *TV*](sonarr.md)
-{.links-list}
 
 ## Indexer Management
 
 - [![16.png](assets/prowlarr/logos/16.png)&emsp;Prowlarr *Indexers*](prowlarr.md)
-{.links-list}
 
 # Other
 
@@ -39,18 +37,17 @@ Contributions are welcome via Pull Requests on this site's [repository](https://
 
 - [:fontawesome-regular-life-ring:&emsp;General Permissions & Network Troubleshooting](permissions-and-networking.md)
 - [:fontawesome-solid-shield-alt:&emsp;VPN Guide *When and how to use VPNs properly*](vpn.md)
-{.links-list}
 
 ## Docker
 
 - [:fontawesome-brands-docker:&emsp;Docker Guide](docker-guide.md)
 - [:fontawesome-solid-box-open:&emsp;Installing Docker on an ARM-based Synology NAS](docker-arm-synology.md)
-{.links-list}
 
 ## XEM
 
 - [:fontawesome-brands-xing:&emsp;XEM Moderation Guide *Guide for how to map various scenarios in XEM*](sonarr/xem-guide.md)
-{.links-list}
+
+<div id="guides--tools"></div>
 
 ## Guides & Tools
 
@@ -58,4 +55,3 @@ Contributions are welcome via Pull Requests on this site's [repository](https://
 - [:fontawesome-solid-trash-alt:&emsp;TRaSH's Guides *Tutorials and Guides for Radarr, Sonarr, Docker, and Download Clients*](https://trash-guides.info/)
 - [:fontawesome-solid-swatchbook:&emsp;Lidarr Community Guide *Davo's TRaSH Guide for Lidarr*](lidarr/community-guide.md)
 - [![16.png](assets/servarr/servarr_dark_fav_16.png)&emsp;Community \*Arr Install Script *Unofficial Community Script for Servarr Apps*](install-script.md)
-{.links-list}

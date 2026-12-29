@@ -94,9 +94,11 @@ The Servarr Team
 
 ### System Warnings
 
-#### Servarr - Metadata Issues Message
+<div id="servarr---metadata-issues-message"></div>
 
-{#we-are-currently-experiencing-issues-with-our-metadata-provider-this-will-prevent-user-searches-and-author-refreshes-from-working-we-are-working-to-solve-the-issue}
+<div id="we-are-currently-experiencing-issues-with-our-metadata-provider-this-will-prevent-user-searches-and-author-refreshes-from-working-we-are-working-to-solve-the-issue"></div>
+
+#### Servarr - Metadata Issues Message
 
 - Please see [Readarr Metadata Issue](metadata-issues.md)
 
@@ -201,9 +203,9 @@ Note: you will also need to add the websocket directive to your readarr configur
 - The Port number of that your download client is using these are filled out with the default port number but if you've changed it you will need to have the same one entered into Readarr.
 - Ensure SSL encryption is not turned on if you're using both your Readarr instance and your download client on a local network. See the SSL FAQ entry for more information.
 
-#### Download clients are unavailable due to failure
+<div id="download-clients-are-unavailable-due-to-failures"></div>
 
-{#download-clients-are-unavailable-due-to-failures}
+#### Download clients are unavailable due to failure
 
 - One or more of your download clients is not responding to requests made by Readarr. Therefore Readarr has decided to temporarily stop querying the download client on it’s normal 1 minute cycle, which is normally used to track active downloads and import finished ones. However, Readarr will continue to attempt to send downloads to the client, but will in all likeliness fail.
 - You should inspect System=>Logs to see what the reason is for the failures.
@@ -235,9 +237,9 @@ Note: you will also need to add the websocket directive to your readarr configur
 
 - If you are getting this error with Calibre then Redarr is unable to access Calibre's Library.  The resolution is the same - correct the inconsistent mounts for your containers.  Alternatively, create a remote path mapping to map the Calibre Library path to the Readarr accessible path.  A remote path map is only ever needed if crossing operating systems or servers.  If everything is in Docker it is preferred to correct your mounts instead.
 
-#### Downloading into Root Folder
+<div id="downloads-in-root-folder"></div>
 
-{#downloads-in-root-folder}
+#### Downloading into Root Folder
 
 - Within the application, a root folder is defined as the configured media library folder. This is not the root folder of a mount. Your download client has an incomplete or complete (or is moving completed downloads) into your root (library) folder.
 - This frequently causes issues - including data loss - and should not be done. To fix this change your download client so it is not placing downloads within your root folder. Note that 'placing' also includes if your download client category is set to your root folder or if NZBGet/SABnzbd have sort enabled and are sorting to your root folder.
@@ -262,9 +264,9 @@ Note: you will also need to add the websocket directive to your readarr configur
 
 - Readarr or the user readarr is running as cannot access the location your download client is downloading files to. This is typically a permission issue.
 
-#### Author Mount is Read Only
+<div id="author-mount-ro"></div>
 
-{#author-mount-ro}
+#### Author Mount is Read Only
 
 - Mount containing a author path is mounted read-only. Check your mount settings and ownership/permissions.
 
@@ -286,13 +288,13 @@ Note: you will also need to add the websocket directive to your readarr configur
 
 #### Download Client Removes Completed Downloads
 
-{#download-client-removes-completed-downloads}
-
 - It's required that your download client retain its history of completed downloads until Readarr has imported them. If history retention is disabled then \*Arr may not see the completed download before it is removed from the download client. Your download client should be set to keep (usenet) and pause not remove (torrents) downloads after completion: **either indefinitely or for at least 14 days**.
     - Sabnzbd: Switches => Post Processing => Keep Jobs **must** be set to 14 days or greater OR be set to Keep All History
 - Removing completed downloads from your client can be managed by Readarr and enabled via the download client settings in \*Arr. Thus \*Arr can ensure that your download client history is cleaned up.
 
 ### Indexers
+
+<div id="no-indexers-available-with-automatic-search-enabled-readarr-will-not-provide-any-automatic-search-re"></div>
 
 #### No indexers available with automatic search enabled, Readarr will not provide any automatic search results
 

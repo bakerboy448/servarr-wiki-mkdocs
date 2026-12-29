@@ -96,27 +96,27 @@ This page lists health check results. Lidarr runs these checks periodically and 
 !!! info
     This warning won't appear if your current version is less than 14 days old.
 
-#### Can’t install update because startup folder is in an App Translocation folder (macOS)
+<div id="cannot-install-update-because-startup-folder-is-in-an-app-translocation-folder-macos"></div>
 
-{#cannot-install-update-because-startup-folder-is-in-an-app-translocation-folder-macos}
+#### Can’t install update because startup folder is in an App Translocation folder (macOS)
 
 - macOS has moved Lidarr’s startup folder into an App Translocation path. This prevents Lidarr from updating itself. Remove the quarantine attribute or move Lidarr out of the Translocation folder and re-launch it from its permanent location.
 
-#### Can’t install update because startup folder isn’t writable by the user
+<div id="cannot-install-update-because-startup-folder-is-not-writable-by-the-user"></div>
 
-{#cannot-install-update-because-startup-folder-is-not-writable-by-the-user}
+#### Can’t install update because startup folder isn’t writable by the user
 
 - This means Lidarr will be unable to update itself. You’ll have to update Lidarr manually or set the permissions on Lidarr’s Startup directory (the installation directory) to allow Lidarr to update itself.
 
-#### Can’t install update because UI folder isn’t writable by the user
+<div id="cannot-install-update-because-ui-folder-is-not-writable-by-the-user"></div>
 
-{#cannot-install-update-because-ui-folder-is-not-writable-by-the-user}
+#### Can’t install update because UI folder isn’t writable by the user
 
 - This means Lidarr will be unable to update itself. You’ll have to update Lidarr manually or set the permissions on Lidarr’s UI directory to allow Lidarr to update itself.
 
-#### Updating won’t be possible to prevent deleting AppData on Update
+<div id="updating-will-not-be-possible-to-prevent-deleting-appdata-on-update"></div>
 
-{#updating-will-not-be-possible-to-prevent-deleting-appdata-on-update}
+#### Updating won’t be possible to prevent deleting AppData on Update
 
 - Lidarr detected that the AppData folder sits inside the directory that contains the Lidarr binaries. Normally it would be `C:\ProgramData` for Windows and `~/.config` for Linux.
 
@@ -124,9 +124,9 @@ This page lists health check results. Lidarr runs these checks periodically and 
 - This means Lidarr will be unable to update itself without risking data loss.
 - If you’re on linux, you’ll probably have to change the home directory for the user that's running Lidarr and copy the current contents of the `~/.config/Lidarr` directory to preserve your database.
 
-#### Couldn't connect to signalR
+<div id="could-not-connect-to-signalr"></div>
 
-{#could-not-connect-to-signalr}
+#### Couldn't connect to signalR
 
 - signalR drives the dynamic UI updates, so if your browser can't connect to signalR on your server you won’t see any real time updates in the UI.
 
@@ -169,37 +169,35 @@ RewriteRule /(.*) ws://127.0.0.1:8686/$1 [P,L]
  }
 ```
 
-#### Failed to resolve the IP Address for the Configured Proxy Host
+<div id="proxy-failed-resolve-ip"></div>
 
-{#proxy-failed-resolve-ip}
+#### Failed to resolve the IP Address for the Configured Proxy Host
 
 - Review your proxy settings and ensure they're accurate
 - Ensure your proxy is up, running, and accessible
 
 #### Proxy Failed Test
 
-{#proxy-failed-test}
-
 - Your configured proxy failed to test successfully, review the HTTP error provided and/or check logs for more details.
 
-#### System Time is off by more than 1 day
+<div id="system-time-off"></div>
 
-{#system-time-off}
+#### System Time is off by more than 1 day
 
 - System time is off by more than 1 day. Scheduled tasks may not run correctly until you correct the time
 - Review your system time and ensure it's synced to an authoritative time server and accurate
 
-#### FPcalc is missing
+<div id="fpcalc-missing"></div>
 
-{#fpcalc-missing}
+#### FPcalc is missing
 
 - Lidarr uses chromaprint audio fingerprinting to identify tracks. This depends on an external binary `fpcalc`. Audio fingerprinting has been disabled because `fpcalc` could not be found on your system.
 - Ensure the fpcalc binary bundled with Lidarr is present and executable. Look for it in Lidarr's installation directory (for example `/opt/Lidarr/fpcalc`).
 - On Linux, you may need to install `libchromaprint-tools` (Debian/Ubuntu) or the equivalent package for your distribution.
 
-#### FPcalc needs updating
+<div id="fpcalc-upgrade"></div>
 
-{#fpcalc-upgrade}
+#### FPcalc needs updating
 
 - Lidarr uses chromaprint audio fingerprinting to identify tracks. This depends on an external binary `fpcalc`. The installed `fpcalc` is too old; Lidarr requires at least version 1.4.3. Lidarr v1 ships `fpcalc` for Windows, Linux, and macOS, but freeBSD requires you to provide it separately.
 - Ensure the fpcalc binary bundled with Lidarr is executable (755 permissions). Look for it in Lidarr's installation directory (for example `/opt/Lidarr/fpcalc`). If it isn't executable, correct its permissions with the command below and restart Lidarr.
@@ -222,21 +220,17 @@ chmod +x /opt/Lidarr/fpcalc
 |   OpenSUSE    |  chromaprint-fpcalc  |
 |   Synology    |     chromaprint      |
 
-#### API Key is too short
+<div id="invalid-api-key"></div>
 
-{#invalid-api-key}
+#### API Key is too short
 
 - Your Lidarr API key must be at least 20 characters long. Go to `Settings => General` and generate a new API key, or update the existing one to be at least 20 characters.
 
 #### Package Maintainer Message
 
-{#package-maintainer-message}
-
 - Your package maintainer has provided a message. This may be an informational notice, a warning, or an error from the team that packages Lidarr for your platform.
 
 #### Plugins failed to load
-
-{#plugins-failed-to-load}
 
 - One or more Lidarr plugins failed to load. Check the Lidarr log for details on which plugins failed and why.
 
@@ -244,8 +238,6 @@ chmod +x /opt/Lidarr/fpcalc
     Plugins are only available on the develop (pre-release) branch and are not included in stable releases.
 
 #### Allowed Hosts Not Configured
-
-{#allowed-hosts-not-configured}
 
 - Allowed Hosts is not configured, so Lidarr will accept requests for any hostname. Set [Allowed Hosts](settings.md#host) to a comma-separated list of the hostnames and IP addresses Lidarr should answer to; use `*.` as a wildcard for subdomains (for example `*.example.com`). When Authentication Required is not `Enabled`, at least one host is required and Lidarr rejects a blank value on save; a blank value is accepted only when Authentication Required is `Enabled`.
 - This warning only appears when Authentication Required is not set to `Enabled`, because restricting hostnames adds no protection once every request must authenticate. The check runs at startup and whenever the config is saved.
@@ -264,9 +256,9 @@ chmod +x /opt/Lidarr/fpcalc
     - The Port number that your download client is using - these default to the standard port number, but if you've changed it you will need to enter the same one in Lidarr.
     - Ensure that SSL encryption isn't turned on if you're using both your Lidarr instance and your download client on a local network (that is, over plain HTTP). See the SSL FAQ entry for more information.
 
-#### Download clients are unavailable due to failure
+<div id="download-clients-are-unavailable-due-to-failures"></div>
 
-{#download-clients-are-unavailable-due-to-failures}
+#### Download clients are unavailable due to failure
 
 - One or more of your download clients isn't responding to requests made by Lidarr. Lidarr has temporarily stopped querying the download client on its normal 1-minute cycle, which is normally used to track active downloads and import finished ones. Lidarr will still attempt to send downloads to the client, but will likely fail.
 - You should inspect `System=>Logs` to see what the reason is for the failures.
@@ -295,9 +287,9 @@ chmod +x /opt/Lidarr/fpcalc
 - For more detail, see the [Docker Guide](../docker-guide.md) and TRaSH's [Hard links and Instant Moves (Atomic-Moves)](https://trash-guides.info/hardlinks/) guide.
 - If you're crossing operating systems or native and docker then you need a remote path map. See [TRaSH's Remote Path Guide for Radarr](https://trash-guides.info/Radarr/Radarr-remote-path-mapping/) and [Sonarr](https://trash-guides.info/Sonarr/sonarr-remote-path-mapping/) for more information.
 
-#### Downloading into Root Folder
+<div id="downloads-in-root-folder"></div>
 
-{#downloads-in-root-folder}
+#### Downloading into Root Folder
 
 - Within the application, the configured media library folder is the root folder. This isn't the root folder of a mount. Your download client has an incomplete or complete (or is moving completed downloads) into your root (library) folder.
 - This frequently causes issues - including data loss - and you shouldn't do it. To fix this, change your download client so it isn't placing downloads within your root folder. Note that 'placing' also includes if your download client category points to your root folder or if NZBGet/SABnzbd have sort enabled and are sorting to your root folder.
@@ -322,21 +314,21 @@ chmod +x /opt/Lidarr/fpcalc
 
 - Lidarr (or the user lidarr is running as) can't access the location your download client is downloading files to. This is typically a permission issue.
 
-#### Remote File was removed part way through processing
+<div id="remote-path-file-removed"></div>
 
-{#remote-path-file-removed}
+#### Remote File was removed part way through processing
 
 - A file accessible via a remote path map appears to have disappeared before processing completed.
 
-#### Remote Path is Used and Import Failed
+<div id="remote-path-import-failed"></div>
 
-{#remote-path-import-failed}
+#### Remote Path is Used and Import Failed
 
 - Check your logs for more info. Refer to the [Troubleshooting Guides](troubleshooting.md).
 
-#### Download Folder Same as Library Folder
+<div id="download-folder-and-library-folder-not-different-folders"></div>
 
-{#download-folder-and-library-folder-not-different-folders}
+#### Download Folder Same as Library Folder
 
 - This warning is triggered by the download client's own automatic sorting feature (for example TV, Movie, or Date sorting) being enabled for the category Lidarr uses, not by the download folder and library folder being the same path.
 - Disable the automatic sorting option in your download client for the category Lidarr uses, and let Lidarr handle organizing completed downloads into your library instead.
@@ -349,24 +341,22 @@ chmod +x /opt/Lidarr/fpcalc
 
 #### Download Client Removes Completed Downloads
 
-{#download-client-removes-completed-downloads}
-
 - Your download client must keep its history of completed downloads until Lidarr imports them. If you disable history retention, Lidarr may not see the completed download before the client removes it. Configure your download client to keep (usenet) and pause, not remove, torrents after completion: **either indefinitely or for at least 14 days**.
     - Sabnzbd: Switches => Post Processing => Keep Jobs **must** be 14 days or greater OR Keep All History
 - Lidarr can manage removing completed downloads from your client via the download client settings in Lidarr. This lets Lidarr clean up your download client history.
 
 ### Indexers
 
-#### No indexers available with automatic search enabled, Lidarr won't provide any automatic search results
+<div id="no-indexers-available-with-automatic-search-enabled-lidarr-will-not-provide-any-automatic-search-results"></div>
 
-{#no-indexers-available-with-automatic-search-enabled-lidarr-will-not-provide-any-automatic-search-results}
+#### No indexers available with automatic search enabled, Lidarr won't provide any automatic search results
 
 - None of your indexers allow automatic searches.
 - Go into `Settings => Indexers`, select an indexer you'd like to allow Automatic Searches and then click save.
 
-#### No indexers available with RSS sync enabled, Lidarr won't grab new releases automatically
+<div id="no-indexers-available-with-rss-sync-enabled-lidarr-will-not-grab-new-releases-automatically"></div>
 
-{#no-indexers-available-with-rss-sync-enabled-lidarr-will-not-grab-new-releases-automatically}
+#### No indexers available with RSS sync enabled, Lidarr won't grab new releases automatically
 
 - Lidarr uses the RSS feed to pick up new releases as they come along.
 - To correct this issue, go to `Settings => Indexers`, select an indexer, and enable RSS Sync.
@@ -407,8 +397,6 @@ chmod +x /opt/Lidarr/fpcalc
 
 #### Invalid Indexer Download Client Setting
 
-{#invalid-indexer-download-client-setting}
-
 - One or more of your indexers have a download client specified that no longer exists or is no longer enabled. Go to `Settings => Indexers` and for each affected indexer, either clear the download client setting or set it to an enabled download client.
 
 #### Redacted Configured as Gazelle Indexer
@@ -433,8 +421,6 @@ chmod +x /opt/Lidarr/fpcalc
 
 #### Artist Mount is Read Only
 
-{#artist-mount-is-read-only}
-
 - A mount containing an artist folder is mounted as read-only. Lidarr cannot import files into a read-only mount. Check your mount configuration and ensure that Lidarr has write access to the artist folders listed in the health check message.
 
 #### Artist Removed from MusicBrainz
@@ -442,8 +428,6 @@ chmod +x /opt/Lidarr/fpcalc
 - One or more artists in your library have been removed from MusicBrainz. Lidarr cannot update metadata for removed artists. Review the affected artists and either remove them from Lidarr or update them if the MusicBrainz data has moved to a different entry.
 
 #### Import List Missing Root Folder
-
-{#import-list-missing-root-folder}
 
 - One or more of your import lists reference a root folder path that does not exist or is not configured in Lidarr. Go to `Settings => Import Lists` and update the affected list(s) to use a valid root folder.
 
@@ -458,15 +442,13 @@ chmod +x /opt/Lidarr/fpcalc
 
 #### Notifications are unavailable due to failures
 
-{#notifications-are-unavailable-due-to-failures}
-
 - One or more of your configured notification connections is failing. Lidarr will back off from attempting to contact the failing notification service and retry after a period of time. Review `System => Events` or your logs for more details on the failure.
 
 ### Recycling Bin
 
-#### Cannot Write to Recycle Bin
+<div id="cannot-write-recycle-bin"></div>
 
-{#cannot-write-recycle-bin}
+#### Cannot Write to Recycle Bin
 
 - Lidarr cannot write to the configured Recycle Bin path. Check that the path exists and that Lidarr (or the user it runs as) has write permission to the directory.
 
@@ -495,17 +477,17 @@ chmod +x /opt/Lidarr/fpcalc
 
     - Application Check Update - This runs on the displayed schedule in the UI, checking whether Lidarr is on the most current version and triggering the update script if needed. Settings=> Update
 
-  > Note: If on Docker this won't update your container as you'll need to pull a new image.
+    > Note: If on Docker this won't update your container as you'll need to pull a new image.
 
-    - Backup - This will run a backup of your Lidarr's database on a set schedule; find more details here. More information about backups is at System => Backups.
-    - Check Health - Check Health will run on the displayed schedule in the UI checking the health of your Lidarr. To see a list of possible health related issues see the Wiki Entry on Health Checks.
-    - Housekeeping - On the displayed schedule, Lidarr optimizes the database, removes orphaned records, and performs other routine maintenance tasks.
-    - Import List Sync - On the displayed schedule in the UI this will run your Lists and import any possible new artists. Find more info about lists at Settings => Lists.
-    - Messaging Cleanup - On the displayed schedule in the UI this cleans up those messages that appear in the bottom left corner of Lidarr
-    - Refresh Monitored Downloads - This goes through and refreshes the downloads queue located under Activity. Essentially pinging your download client to check for finished downloads.
-    - Refresh Artist - This goes through and refreshes all the metadata for all monitored and unmonitored artists
-    - Rescan Folders - This rescans all root folders for changes to the library on the displayed schedule.
-    - Rss Sync - This will run the RSS Sync. Change this in Settings => Options. Find more information on the RSS function in the FAQ.
+- Backup - This will run a backup of your Lidarr's database on a set schedule; find more details here. More information about backups is at System => Backups.
+- Check Health - Check Health will run on the displayed schedule in the UI checking the health of your Lidarr. To see a list of possible health related issues see the Wiki Entry on Health Checks.
+- Housekeeping - On the displayed schedule, Lidarr optimizes the database, removes orphaned records, and performs other routine maintenance tasks.
+- Import List Sync - On the displayed schedule in the UI this will run your Lists and import any possible new artists. Find more info about lists at Settings => Lists.
+- Messaging Cleanup - On the displayed schedule in the UI this cleans up those messages that appear in the bottom left corner of Lidarr
+- Refresh Monitored Downloads - This goes through and refreshes the downloads queue located under Activity. Essentially pinging your download client to check for finished downloads.
+- Refresh Artist - This goes through and refreshes all the metadata for all monitored and unmonitored artists
+- Rescan Folders - This rescans all root folders for changes to the library on the displayed schedule.
+- Rss Sync - This will run the RSS Sync. Change this in Settings => Options. Find more information on the RSS function in the FAQ.
 
 !!! info
     You can run all these tasks manually outside their scheduled times by hitting the icon to the far right of each of the tasks.
@@ -575,9 +557,9 @@ The top row has options to control your log files.
 
 These health checks only appear on unsupported, end-of-life builds (legacy Mono or x86, before the switch to .NET) and are not present in current releases. If you see one of them, your install is on an unsupported build. [Update to a supported release](faq.md#how-do-i-update-lidarr).
 
-## Update to .NET version
+<div id="update-to-net-core-version"></div>
 
-{#update-to-net-core-version}
+## Update to .NET version
 
 Unsupported legacy mono build. [Update to a supported release](faq.md#how-do-i-update-lidarr).
 

@@ -28,11 +28,10 @@ The following requirements should be noted:
 - [Windows Multiple Instances](#windows-multi)
 - [Linux Multiple Instances](#linux-multi)
 - [Docker Multiple Instances](#docker-multi)
-{.links-list}
+
+<div id="windows-multi"></div>
 
 ## Windows Multiple Instances
-
-{#windows-multi}
 
 This guide will show you how to run multiple instances of Radarr on Windows using only one base installation. This guide was put together using Windows 10; if you are using a previous version of Windows (7, 8, etc.) you may need to adjust some things. This guide also assumes that you have installed Radarr to the default directory, and your second instance of Radarr will be called Radarr-4K. Feel free to change things to fit your own installations, though.
 
@@ -71,22 +70,22 @@ may have to change your paths here.
     install Radarr-4K`. A popup window will open where you can type your
     parameters for the new instance. For this example, we will use the
     following:
-      - Path: `C:\ProgramData\Radarr\bin\Radarr.exe`
-      - Startup directory: `C:\ProgramData\Radarr\bin`
-      - Arguments: `-data=C:\ProgramData\Radarr-4K`
-      - Exit Actions Tab
+    - Path: `C:\ProgramData\Radarr\bin\Radarr.exe`
+    - Startup directory: `C:\ProgramData\Radarr\bin`
+    - Arguments: `-data=C:\ProgramData\Radarr-4K`
+    - Exit Actions Tab
         - Restart: Restart Application
         - Delay: 120000 ms
-        (2 minutes, can be longer if update fails to complete in time)
+            (2 minutes, can be longer if update fails to complete in time)
 
 !!! warning
     Note that **Arguments** points to the *new* folder created in step 1.
     This is crucial, as it keeps all the data files from both instances in
     separate locations.
 
-1. Click *Install service*. The window should close and the service
+3. Click *Install service*. The window should close and the service
     will now be available to run.
-2. Continue to [Configuring Radarr-4k](#windows-multi-config-second)
+4. Continue to [Configuring Radarr-4k](#windows-multi-config-second)
 
 ### Tray App (Windows)
 
@@ -98,7 +97,7 @@ may have to change your paths here.
 1. Navigate to the Startup Folder for the current user `%appdata%\Microsoft\Windows\Start Menu\Programs\Startup` and edit the existing shortcut if needed.
 2. Assuming you installed Radarr with default settings, on the C drive, it will look like this:
 
-   C:\ProgramData\Radarr\bin\Radarr.exe /data=C:\ProgramData\Radarr
+    C:\ProgramData\Radarr\bin\Radarr.exe /data=C:\ProgramData\Radarr
 
 #### Creating Radarr-4K Tray App
 
@@ -107,10 +106,10 @@ may have to change your paths here.
 2. Next we go to the startup folder. Go to “Run” and enter `%appdata%\Microsoft\Windows\Start Menu\Programs\Startup` and then OK.
 
 3. Create the Radarr-4K Tray App.
-   Right click the Radarr shortcut, and Create New Shortcut.
-   Rename the shortcut “Radarr-4K.” Edit the target field of the new shortcut:
+    Right click the Radarr shortcut, and Create New Shortcut.
+    Rename the shortcut “Radarr-4K.” Edit the target field of the new shortcut:
 
-   `C:\ProgramData\Radarr\bin\Radarr.exe /data=C:\ProgramData\Radarr-4K`
+    `C:\ProgramData\Radarr\bin\Radarr.exe /data=C:\ProgramData\Radarr-4K`
 
 4. Double click the new shortcut to run and test. Continue to “Configuring Radarr-4K.”- Continue to [Configuring Radarr-4k](#windows-multi-config-second)
 
@@ -150,11 +149,11 @@ may have to change your paths here.
 
 - Otherwise the script will be unable to manipulate services
 
-1. Trigger: `On Launch`
-2. Repeat task every: `5` or `10` minutes
-3. Action: `Start a Program`
-4. Program/script: `powershell`
-5. Argument: `-File D:\RadarrInstancesChecker.ps1`
+5. Trigger: `On Launch`
+6. Repeat task every: `5` or `10` minutes
+7. Action: `Start a Program`
+8. Program/script: `powershell`
+9. Argument: `-File D:\RadarrInstancesChecker.ps1`
 
 - Be sure to use the full path to your script's location
 
@@ -271,9 +270,9 @@ $instances | ForEach-Object {
 Write-Log 'END ====================='
 ```
 
-## Linux Multiple Instances
+<div id="linux-multi"></div>
 
-{#linux-multi}
+## Linux Multiple Instances
 
 - [Swizzin Users](https://github.com/ComputerByte/radarr4k)
 - Non-Swizzin Users
@@ -315,8 +314,8 @@ sudo systemctl -q daemon-reload
 sudo systemctl enable --now -q radarr4k
 ```
 
-## Docker Multiple Instances
+<div id="docker-multi"></div>
 
-{#docker-multi}
+## Docker Multiple Instances
 
 - Simply spin up a second Docker container with a different name, ensuring the [above requirements](#prerequisites)are met.

@@ -25,11 +25,11 @@ The FreeBSD community also maintains installation instructions, and anyone with 
 1. Release: 12.2-Release (or newer)
 1. Configure Basic Properties to your liking
 1. Configure Jail Properties to your liking but add:
-   - [x] allow_mlock
-   - [x] allow_raw_sockets
+    - [x] allow_mlock
+    - [x] allow_raw_sockets
 
-   !!! info
-       `allow_raw_sockets` is helpful for troubleshooting (for example, ping, traceroute) but isn't needed.
+    !!! info
+        `allow_raw_sockets` is helpful for troubleshooting (for example, ping, traceroute) but isn't needed.
 
 1. Configure Network Properties to your liking
 1. Configure Custom Properties to your liking

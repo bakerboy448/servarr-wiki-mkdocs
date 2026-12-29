@@ -49,7 +49,6 @@ The Servarr Team
     - [Book Match is not Close Enough: XX% vs YY% \[book\]](#book-match-is-not-close-enough-xx-vs-yy-book)
     - [How can I rename my author folders?](#how-can-i-rename-my-author-folders)
     - [How can I mass delete authors from the wanted list?](#how-can-i-mass-delete-authors-from-the-wanted-list)
-    - [Why doesn't Readarr work behind a reverse proxy](#why-doesnt-readarr-work-behind-a-reverse-proxy)
     - [How do I update Readarr?](#how-do-i-update-readarr)
         - [Can I update Readarr inside my Docker container?](#can-i-update-readarr-inside-my-docker-container)
         - [Installing a newer version](#installing-a-newer-version)
@@ -79,7 +78,6 @@ The Servarr Team
     - [How do I stop the browser from launching on startup?](#how-do-i-stop-the-browser-from-launching-on-startup)
     - [Weird UI Issues](#weird-ui-issues)
     - [VPNs, Jackett, and the \*ARRs](#vpns-jackett-and-the-arrs)
-        - [Use of a VPN](#use-of-a-vpn)
     - [Jackett's /all Endpoint](#jacketts-all-endpoint)
         - [Jackett /All Solutions](#jackett-all-solutions)
     - [Why are there two files? | Why is there a file left in downloads?](#why-are-there-two-files--why-is-there-a-file-left-in-downloads)
@@ -185,9 +183,9 @@ This change was due to not have our server get killed by people updating lists e
 - Currently, this is 80% [1-_bookThreshold](https://github.com/Readarr/Readarr/blob/develop/src/NzbDrone.Core/MediaFiles/BookImport/Specifications/CloseAlbumMatchSpecification.cs#L11)
 - The development team is considering lowering this to somewhere in the 70%s. If you have false negative matches between 70% and 80% please share them with us on discord.
 
-## How can I rename my author folders
+<div id="rename-folders"></div>
 
-{#rename-folders}
+## How can I rename my author folders
 
 !!! info
     The same process applies for moving/changing Author paths as well
@@ -202,9 +200,9 @@ This change was due to not have our server get killed by people updating lists e
 
 - Use Author Editor from the Author tab => Select authors you want to delete => Delete
 
-## How do I update Readarr
+<div id="how-do-I-update-my-readarr"></div>
 
-{#how-do-I-update-my-readarr}
+## How do I update Readarr
 
 - Go to Settings and then the General tab and show advanced settings (use the toggle by the save button).
 
@@ -341,7 +339,7 @@ cp -f /tmp/Readarr_backup/* /usr/local/Readarr/var/.config/Readarr/
 
 - Update permissions on the files:
 
- ```shell
+```shell
 cd /usr/local/Readarr/var/.config/Readarr/
 chown -R Readarr:users *
 chmod -R 0644 *
@@ -386,6 +384,8 @@ chmod -R 0644 *
     - If you're using an SMB mount ensure nobrl is enabled for your mount.
 - For Windows: In short: the user \*Arr is running as (if service) or under (if tray app) cannot access the file path on the remote server. This can be for various reasons, but the most common is \*Arr  is running as a service, which causes the issues described below.
 
+<div id="readarr-runs-under-the-localservice-account-by-default-which-doesnt-have-access-to-protected-remote-"></div>
+
 ### Readarr runs under the LocalService account by default which doesn't have access to protected remote file shares
 
 - Run Readarr service as another user that has access to that share
@@ -400,17 +400,17 @@ chmod -R 0644 *
 - Change your paths to UNC paths (`\\server\share`)
 - Run Readarr.exe via the Startup Folder
 
-## Help I have locked myself out
+<div id="help-i-have-forgotten-my-password"></div>
 
-{#help-i-have-forgotten-my-password}
+## Help I have locked myself out
 
 To disable authentication (to reset your forgotten username or password) you will need need to edit `config.xml` which will be inside the [Readarr Appdata Directory](appdata-directory.md)
 
 1. Stop Readarr
 1. Open config.xml in a text editor
 1. Find the authentication method line - will be
-`<AuthenticationMethod>Basic</AuthenticationMethod>` or `<AuthenticationMethod>Forms</AuthenticationMethod>`
-***(Be sure you do not have two AuthenticationMethod entries in your file!)***
+    `<AuthenticationMethod>Basic</AuthenticationMethod>` or `<AuthenticationMethod>Forms</AuthenticationMethod>`
+    ***(Be sure you do not have two AuthenticationMethod entries in your file!)***
 1. Remove the entire `AuthenticationMethod` line
 1. Start Readarr
 1. Readarr will now be accessible without a password. When you open the Web UI, you should be prompted to set a new password and authentication method
@@ -439,9 +439,9 @@ Depending on your OS, there are multiple possible ways.
 
 - **Many private trackers will ban you for using or accessing them (i.e. using Jackett or Prowlarr) via a VPN.**
 
-## Jackett's /all Endpoint
+<div id="jackett-all-endpoint"></div>
 
-{#jackett-all-endpoint}
+## Jackett's /all Endpoint
 
 - The Jackett `/all` endpoint is convenient, but that is its only benefit. Everything else is potential problems, so adding each tracker individually is required. Alternatively, you may wish to check out the Jackett & NZBHydra2 alternative [Prowlarr](../prowlarr.md)
 - **January 20 2022 Update: Jackett `/all` endpoint is no longer supported (e.g. warnings will occur) as of 0.1.0.1188 due to the fact it only causes issues.**
@@ -460,6 +460,8 @@ Depending on your OS, there are multiple possible ways.
 - Add each tracker in Jackett manually as an indexer in \*Arr
 - Check out [Prowlarr](../prowlarr.md) which can sync indexers to \*Arr and from the Lidarr/Radarr/Readarr development team.
 - Check out [NZBHydra2](https://github.com/theotherp/nzbhydra2) which can sync indexers to \*Arr. But do not use their single aggregate endpoint and use `multi` if sync will be used.
+
+<div id="why-are-there-two-files--why-is-there-a-file-left-in-downloads"></div>
 
 ## Why are there two files? | Why is there a file left in downloads
 

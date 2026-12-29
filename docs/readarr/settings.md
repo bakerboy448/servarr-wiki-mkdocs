@@ -117,11 +117,7 @@ This page will go through all the settings available in Readarr and how they wor
 
 To get to the Settings page, please choose Settings from the left menu. The following sub-menu options will be available:
 
-![settings_1_menu.png](../assets/readarr/settings_1_menu.png)
-
 Also, note that for each individual settings page, there are some options at the top of the menu:
-
-![settings_2_topmenu.png](../assets/readarr/settings_2_topmenu.png)
 
 - Hide/Show advanced is important for any items that are marked below as `(Advanced Option)`, otherwise they will not show up. These menu items are shown in orange in the screenshots.
 
@@ -144,7 +140,7 @@ Also, note that for each individual settings page, there are some options at the
     - Note that this must be different than the location your download client places files.
     - If you are using docker and Calibre integration, the mounts must be the same to your books folder.
 
-{#calibre}
+<div id="calibre"></div>
 
 - Calibre Specific Settings (Only if Use Calibre is enabled)
     - Use Calibre - Enable / Disable the use of Calibre Content Server to manage your Root Folder.
@@ -307,7 +303,7 @@ Commonly used naming schema are:
 !!! info
     This does not apply if Calibre is used as Calibre handles file/folder naming using its own internal schema.
 
-### Author
+### Author {#author-1}
 
 - `{Author Name}` = Author's Name
 - `{Author NameThe}` = Author's Name, The
@@ -346,7 +342,7 @@ Commonly used naming schema are:
 
 ## File Management
 
-  ![mm_filemgmt.png](../assets/readarr/mm_filemgmt.png)
+![mm_filemgmt.png](../assets/readarr/mm_filemgmt.png)
 
 - Ignore Deleted Books - Check this box to unmonitor books detected as deleted or inaccessible from Readarr's root folder.
 - Download Proper & Repacks - Whether or not to automatically upgrade to Propers/Repacks. Use `Do not Prefer` to sort by preferred word score over propers/repacks
@@ -534,7 +530,7 @@ The timer period can be different for Usenet and Torrents. Each profile can be a
 
 - If the first release is from BitTorrent, Readarr will set a 60 minute timer. If any qualifying Usenet release is detected during that timer, the BitTorrent release will be ignored and the Usenet release will be grabbed.
 
-# Quality
+# Quality {#quality-1}
 
 ![qualitydefinitions.png](../assets/readarr/qualitydefinitions.png)
 
@@ -656,7 +652,7 @@ The timer period can be different for Usenet and Torrents. Each profile can be a
 - Hard links are enabled by default. [A hard link will allow not use any additional disk space.](https://trash-guides.info/Hardlinks/Hardlinks-and-Instant-Moves/) The file system and mounts must be the same for your completed download directory and your media library. If the hard link creation fails or your setup does not support hard links then Readarr will fall back and copy the file.
 - If the "Completed Download Handling - Remove" option is enabled in Readarr's settings, Readarr will delete the original file and torrent from your client, but only if the client reports that seeding is complete and torrent is stopped.
 
-## Download Clients
+## Download Clients {#download-clients-1}
 
 Click on `Settings =>`Download Clients`, and then click the <kb>+</kb> to add a new download client. Your download client should already be configured and running.
 
@@ -760,7 +756,7 @@ If you download using a BitTorrent client, the process is slightly different:
 - Redownload - Controls whether or not Readarr will search for the same file after a failure
 - (Advanced Option) Remove - Whether or not the download should automatically be removed from Download Client when the failure is detected
 
-## Remote Path Mappings
+## Remote Path Mappings {#remote-path-mappings-1}
 
 - Remote Path Mapping acts as a dumb find Remote Path and replace with Local Path This is primarily used for either merged local/remote setups using mergerfs or similar or is used for when the application and download client are not on the same server.
 - A remote path mapping is used when your download client is reporting a path for completed data either on another server or in a way that \*Arr doesn't address that folder.
@@ -781,7 +777,7 @@ Import lists allow you to add items to Readarr automatically from your GoodReads
 
 ![importlists.png](../assets/readarr/importlists.png)
 
-## Import Lists
+## Import Lists {#import-lists-1}
 
 This shows you the lists you currently have, and allows you to add new lists. Adding lists is covered below in more detail.
 
@@ -844,9 +840,9 @@ Connections are how you want Readarr to communicate with the outside world.
 - On Health Issue - Be notified on health check failures
     - Include Health Warnings - Be notified on health warnings in addition to errors.
 
-# Metadata
+<div id="write-metadata-to-book-files"></div>
 
-{#write-metadata-to-book-files}
+# Metadata
 
 !!! info
     Information on supported metadata consumers can be found at the [More Info (Supported)](supported.md#metadata) page for this section
@@ -970,7 +966,7 @@ This page is for general Readarr settings that are not covered in other sections
 
 ![genupdates.png](../assets/readarr/genupdates.png)
 
-## Updates
+## Updates {#updates-1}
 
 - (Advanced Option) Branch - This is the branch of Readarr that you are running on.
     - [Please see this FAQ entry for more information](faq.md#how-do-i-update-readarr)

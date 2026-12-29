@@ -45,7 +45,6 @@ Do you need help? That's okay, everyone needs help sometimes. You can get real t
 
 - [:fontawesome-brands-discord:&emsp;Discord *Official Prowlarr Discord*](https://prowlarr.com/discord)
 - [:fontawesome-brands-reddit:&emsp;Reddit *Official Prowlarr Subreddit*](https://reddit.com/r/prowlarr)
-{.links-list}
 
 But before you go there and post, be sure your request for help is the best it can be. Clearly describe the problem and briefly describe your setup, including things like your OS/distribution, version of .NET, version of Prowlarr, download client and its version. **If you are using [Docker](https://www.docker.com/) please run through [Docker Guide](../docker-guide.md) first as that will solve common and frequent path/permissions issues. Otherwise please have a [docker compose](../docker-guide.md#docker-compose) handy. [How to Generate a Docker Compose](https://trash-guides.info/compose)** Tell us about what you've tried already, what you've looked at. Use the [Logging and Log Files section](#logging-and-log-files) to turn your logging up to trace, recreate the issue, pastebin the relevant context and include a link to it in your post. Maybe even include some screen shots to highlight the issue.
 
@@ -239,6 +238,8 @@ The indexer or application server terminated the connection unexpectedly during 
 - DNS resolution failures
 - SSL/TLS certificate problems
 
+<div id="isp-dns-interference--many-isps-intercept-or-block-dns-requests-to-certain-sites"></div>
+
 #### ISP DNS interference – Many ISPs intercept or block DNS requests to certain sites
 
 - Connection Refused or Timeouts are likely DNS issues.
@@ -257,23 +258,23 @@ The indexer or application server terminated the connection unexpectedly during 
     ```
 
 1. Stop using your ISP’s DNS servers.
-   - **Solution**: Use public resolvers.
-     - Google DNS: `8.8.8.8`, `8.8.4.4`
-     - Cloudflare DNS: `1.1.1.1`, `1.0.0.1`
-     - Quad9 DNS: `9.9.9.9`, `149.112.112.112`
+    - **Solution**: Use public resolvers.
+        - Google DNS: `8.8.8.8`, `8.8.4.4`
+        - Cloudflare DNS: `1.1.1.1`, `1.0.0.1`
+        - Quad9 DNS: `9.9.9.9`, `149.112.112.112`
 2. **DNS over HTTPS/TLS** – For persistent DNS blocking or ISP interference such as in several European Countries
-   - **Solution**: Configure DNS over TLS or HTTPS on your router or system
-   - Encrypts DNS queries to prevent ISP interference
+    - **Solution**: Configure DNS over TLS or HTTPS on your router or system
+    - Encrypts DNS queries to prevent ISP interference
 3. **IPv6 issues** – IPv6 may be enabled but non-functional
-   - **Solution**: Disable IPv6 in network settings if not properly configured
+    - **Solution**: Disable IPv6 in network settings if not properly configured
 4. **Flaresolverr dependency** – If using indexers protected by Cloudflare
-   - Flaresolverr and Byparr (and alternatives) are actively being fought by Cloudflare's Development Team.
-   - Prowlarr does not endorse specific replacements
-   - Encourage your indexer to remove Cloudflare protection. Often this is done for load due to scraping and can be resolved by the indexer implementing a proper API for automation use by Jackett and Prowlarr.
+    - Flaresolverr and Byparr (and alternatives) are actively being fought by Cloudflare's Development Team.
+    - Prowlarr does not endorse specific replacements
+    - Encourage your indexer to remove Cloudflare protection. Often this is done for load due to scraping and can be resolved by the indexer implementing a proper API for automation use by Jackett and Prowlarr.
 5. **VPN/Proxy solutions** – For persistent connection issues
-   - SOCKS5 proxy: Configure per problematic indexer
-   - VPN: Route Prowlarr traffic through VPN (last resort)
-   - See [VPNs, Jackett, and the Arrs](faq.md#vpns-jackett-and-the-arrs) for important considerations
+    - SOCKS5 proxy: Configure per problematic indexer
+    - VPN: Route Prowlarr traffic through VPN (last resort)
+    - See [VPNs, Jackett, and the Arrs](faq.md#vpns-jackett-and-the-arrs) for important considerations
 
 ### Troubleshooting Steps
 
@@ -344,4 +345,3 @@ This is typically caused by:
 - [Radarr Searching & Indexers](../radarr/troubleshooting.md#searches-indexers-and-trackers)
 - [Readarr Searching & Indexers](../readarr/troubleshooting.md#searches-indexers-and-trackers)
 - [Sonarr Searching & Indexers](../sonarr/troubleshooting.md#searches-indexers-and-trackers)
-{.links-list}

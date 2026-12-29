@@ -28,9 +28,9 @@ Unless otherwise specified Sonarr will store it's application data in the home f
 !!! info
     For installs made with the Debian / Ubuntu install script, it defaults to `/var/lib/sonarr`
 
-# MacOS (OSX)
+<div id="os-x"></div>
 
-{#os-x}
+# MacOS (OSX)
 
 `/Users/$USER/.config/Sonarr` or `~/.config/Sonarr`
 

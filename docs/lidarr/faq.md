@@ -73,8 +73,6 @@ A few common causes:
 
 ### Search by MBID
 
-{#search-by-mbid}
-
 Lidarr supports three prefixes for direct MBID lookup. All three work the same way and are case-insensitive:
 
 | Prefix | Example |
@@ -107,7 +105,7 @@ To apply a changed profile to existing artists, go to Library, select the artist
 1. Search the artist, release group, or release on [MusicBrainz](https://musicbrainz.org/search). For albums, set the search type to **Release Group**.
 2. Open the entity page. The MBID appears under the **Details** tab, or at the end of the URL (the UUID after the last slash).
 
-![musicbrainz_id_detail_tab.png](../images/musicbrainz-id-detail-tab.png)
+![musicbrainz_id_detail_tab.png](../images/musicbrainz_id_detail_tab.png)
 
 See [Search by MBID](#search-by-mbid) for how to use the MBID directly in Lidarr's search box.
 
@@ -148,9 +146,9 @@ To import files you obtained outside of Lidarr (a Bandcamp download, for example
 
 Lidarr then moves the files into the root folder itself, registers them in its database, and tracks them normally from that point on.
 
-### How can I rename my artist folders
+<div id="rename-folders"></div>
 
-{#rename-folders}
+### How can I rename my artist folders
 
 !!! info
     The same process applies for moving or changing artist paths.
@@ -195,8 +193,6 @@ If a file with a supported extension still isn't importing, the issue is typical
 
 ### Can Lidarr prefer a specific pressing or format during import
 
-{#can-lidarr-prefer-a-specific-pressing-or-format-during-import}
-
 **No, not automatically.** Lidarr's import matcher selects the MusicBrainz release (pressing) that scores closest to the files on disk using tags, filenames, track counts, and durations. Format (CD / Digital Media / Vinyl / Cassette) isn't a preference signal when comparing candidates of similar quality. Lidarr matches a web rip to whichever pressing best fits the file metadata, regardless of whether MusicBrainz lists that pressing as "Digital Media" or "CD."
 
 **Why:** Lidarr's distance scoring gives heavy weight to MusicBrainz Recording and Release IDs (weights 10.0 and 5.0 respectively), artist/album/title text (3.0 each), track count, and duration. The `media_format` field carries a weight of only 1.0 and only penalises releases whose format MusicBrainz marks as `Unknown`. Files tagged with accurate MBIDs override almost everything else. Files without MBIDs fall back to text matching.
@@ -236,6 +232,8 @@ For lyrics, use a tag-aware companion tool:
 - [MusicBrainz Picard](https://picard.musicbrainz.org/) — has community plugins for lyrics and extra tag sources.
 
 These can run alongside Lidarr against the same library. Run them after Lidarr imports so they don't fight over file ownership.
+
+<div id="what-about-custom-scripts--custom-formats--post-processing"></div>
 
 ### What about Custom Scripts / Custom Formats / post-processing
 
@@ -300,9 +298,9 @@ As of Lidarr v2, **authentication is mandatory.** The config file must include `
 
 If the UI only needs auth on remote access (not on LAN), set **Settings → General → Security → Authentication Required** to *Disabled For Local Addresses*. In the config file that's `<AuthenticationRequired>DisabledForLocalAddresses</AuthenticationRequired>`. The other valid value is `Enabled`.
 
-### Help I have locked myself out
+<div id="help-i-have-forgotten-my-password"></div>
 
-{#help-i-have-forgotten-my-password}
+### Help I have locked myself out
 
 To reset a forgotten username or password, disable authentication by editing `config.xml` in your [Lidarr Appdata Directory](appdata-directory.md):
 
@@ -337,9 +335,9 @@ Most likely one of the databases is corrupt — a known macOS issue when the sys
 
 If the database isn't the cause and Lidarr still won't start, post in the [subreddit](https://reddit.com/r/lidarr) or [Discord](https://lidarr.audio/discord) with the logs.
 
-### Why can't Lidarr see my files on a remote server
+<div id="why-can-lidarr-not-see-my-files-on-a-remote-server"></div>
 
-{#why-can-lidarr-not-see-my-files-on-a-remote-server}
+### Why can't Lidarr see my files on a remote server
 
 For all operating systems, the user Lidarr runs as must have both read and write access to the remote share.
 
@@ -355,9 +353,9 @@ Lidarr installed as a service runs under `LocalService` by default. `LocalServic
 Two fixes:
 
 1. **Run the Lidarr service as a user that has share access.**
-   - Administrative Tools → Services → stop the Lidarr service.
-   - Right-click → Properties → Log On tab.
-   - Change the service user to a domain or local account with access to the share.
-   - Start the service.
+    - Administrative Tools → Services → stop the Lidarr service.
+    - Right-click → Properties → Log On tab.
+    - Change the service user to a domain or local account with access to the share.
+    - Start the service.
 
 2. **Use a UNC path instead of a mapped drive.** Mapped drives are per-user. `LocalService` can't see `Z:` even if your desktop session can. Configure Lidarr paths as `\\server\share\path` instead, and make sure the share allows access to whichever user the service runs as.

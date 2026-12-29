@@ -132,7 +132,7 @@ cp -f /tmp/Sonarr_backup/* /usr/local/Sonarr/var/.config/Sonarr/
 
 - Update permissions on the files:
 
- ```shell
+```shell
 cd /usr/local/Sonarr/var/.config/Sonarr/
 chown -R Sonarr:users *
 chmod -R 0644 *
@@ -140,9 +140,9 @@ chmod -R 0644 *
 
 - Start Sonarr
 
-## Help I have locked myself out
+<div id="help-i-have-forgotten-my-password"></div>
 
-{#help-i-have-forgotten-my-password}
+## Help I have locked myself out
 
 !!! info
     Authentication is now mandatory in v4 of Sonarr and the `AuthenticationMethod` type `None` is no longer valid - please see this [v4 FAQ - Forced Authentication](faq-v4.md#forced-authentication)
@@ -152,11 +152,13 @@ To disable authentication (to reset your forgotten username or password) you wil
 1. Stop Sonarr
 1. Open config.xml in a text editor
 1. Find the authentication method line - will be
-`<AuthenticationMethod>Basic</AuthenticationMethod>` or `<AuthenticationMethod>Forms</AuthenticationMethod>`
-***(Be sure that you do not have two AuthenticationMethod entries in your file)***
+    `<AuthenticationMethod>Basic</AuthenticationMethod>` or `<AuthenticationMethod>Forms</AuthenticationMethod>`
+    ***(Be sure that you do not have two AuthenticationMethod entries in your file)***
 1. Remove the entire `AuthenticationMethod` line
 1. Restart Sonarr
 1. Sonarr will now be accessible without a password. When you open the Web UI, you should be prompted to set a new password and authentication method
+
+<div id="why-are-there-two-files--why-is-there-a-file-left-in-downloads"></div>
 
 ## Why are there two files? \| Why is there a file left in downloads
 
@@ -176,6 +178,8 @@ Sonarr consists of two main branches of code, `main` and `develop`.
 
 - `main`is released periodically, when the `develop` branch is stable
 - `develop` is for pre-release testing and people willing to live on the edge. When a feature is marked as in `develop` it will only be available to users running the `develop` branch, once it has been move to live (in `main`) it is officially released.
+
+<div id="episode-progress---how-is-it-calculated"></div>
 
 ## Episode Progress - How is it calculated
 
@@ -258,9 +262,9 @@ Logs will show `Searching indexers for [The Witcher : S01E09 (09)]`
 - \[Coalgirls\] Human X Monkey **148** (1920x1080 Blu-ray FLAC) \[63B8AC67\]
 - \[KaiDubs\] Series x Title (2011) - **142** \[1080p\] \[English Dub\] \[CC\] \[AS-DL\] \[A24AB2E5\]
 
-## How can I rename my series folders
+<div id="rename-folders"></div>
 
-{#rename-folders}
+## How can I rename my series folders
 
 !!! info
     The same process applies for moving/changing Series paths as well
@@ -337,6 +341,8 @@ If you have adjusted your Series Name format after Sonarr has already created so
         - `ID does not match a known language Parameter name: id`
         - Other similar database errors around missing columns or tables.
 
+<div id="sonarr-and-series-issues--metadata"></div>
+
 # Sonarr and Series Issues + Metadata
 
 ## How does Sonarr handle scene numbering issues (American Dad!, etc)
@@ -355,7 +361,6 @@ If you have adjusted your Series Name format after Sonarr has already created so
 
 - [Services Requested Mappings *Review and ensure the alias and release have not already been requested or added*](https://docs.google.com/spreadsheet/ccc?key=0Atcf2VZ47O8tdGdQN1ZTbjFRanhFSTBlU0xhbzhuMGc#gid=0)
 - [Services Scene Mapping Request Form *Make a new request for an alias. Ensure the form is filled out in full*](https://docs.google.com/forms/d/15S6FKZf5dDXOThH4Gkp3QCNtS9Q-AmxIiOpEBJJxi-o/viewform)
-{.links-list}
 
 ### Problematic Shows
 
@@ -363,37 +368,39 @@ If you have adjusted your Series Name format after Sonarr has already created so
     This by no means is an all inclusive list of shows that have known issues with scene mapping; however, these are some common ones.
 
 - This is an incomplete list of the known shows and how/why they're problematic:
-- American Dad {#problemshow-americandad}
+- <span id="problemshow-americandad"></span>American Dad
     - Due to network season changes, American Dad is typically off by 1 season between releases and TVDb. Refer to the XEM map for details
     - [American Dad](https://thexem.info/xem/show/4948) is currently on S19 based on TVDb or S18 based on Scene at the time of this writing. So searching in Sonarr for Season 19 will **only** return Season 18 results because of the XEM map.
     - If you have an indexer / release groups with Season 19 episodes, please submit them via the scene mapping form and ensure they are not already requested
         - [Services Requested Mappings *Review and ensure the alias and release have not already been requested or added*](https://docs.google.com/spreadsheet/ccc?key=0Atcf2VZ47O8tdGdQN1ZTbjFRanhFSTBlU0xhbzhuMGc#gid=0)
         - [Services Scene Mapping Request Form *Make a new request for an alias. Ensure the form is filled out in full*](https://docs.google.com/forms/d/15S6FKZf5dDXOThH4Gkp3QCNtS9Q-AmxIiOpEBJJxi-o/viewform)
-   {.links-list}
-- Paw Patrol {#problemshow-pawpatrol}
+
+- <span id="problemshow-pawpatrol"></span>Paw Patrol
     - Double episode files vs single episode TVDb but also not all episodes are doubles so the map can get added wrong pointing to which ones are singles vs doubles
-- Pokémon {#problemshow-pokemon}
+- <span id="problemshow-pokemon"></span>Pokémon
     - On TheXem, [Pokemon](http://thexem.info/xem/show/4638) is tracking *dubbed* episodes. So if you want subbed episodes, you may be out of luck. If certain release groups are following TVDb and not XEM mapping, please submit them via the scene mapping form and ensure they are not already requested
         - [Services Requested Mappings *Review and ensure the alias and release have not already been requested or added*](https://docs.google.com/spreadsheet/ccc?key=0Atcf2VZ47O8tdGdQN1ZTbjFRanhFSTBlU0xhbzhuMGc#gid=0)
         - [Services Scene Mapping Request Form *Make a new request for an alias. Ensure the form is filled out in full*](https://docs.google.com/forms/d/15S6FKZf5dDXOThH4Gkp3QCNtS9Q-AmxIiOpEBJJxi-o/viewform)
-   {.links-list}
-- La Casa de Papel / Money Heist  {#problemshow-moneyheist}
+
+- <span id="problemshow-moneyheist"></span>La Casa de Papel / Money Heist
     - TVDb has the original airing order from the Spanish network, but Netflix bought the rights and re-cut the series into a different episode count. This is causing "season 5" to be imported over existing "season 3" episodes. [Additional information can be found on this reddit thread](https://old.reddit.com/r/sonarr/comments/pdrr6l/money_heist_mess/)
-- Kamen Rider {#problemshow-kamenrider}
+- <span id="problemshow-kamenrider"></span>Kamen Rider
     - The anthology entry ([TVDb ID 74096](https://thetvdb.com/series/kamen-rider)) should be used in Sonarr for automation
- as this show has both an anthology entry (collecting all seasons) and the individual seasons listed as separate entries on TVDb. Due to the anthology entry having individual season name mappings on [TheXEM](https://thexem.info/xem/show/5376) it is not possible to add the individual season entries to Sonarr without manually downloading and importing releases.
-- Bleach: Thousand-Year Blood War {#problemshow-bleach}
+        as this show has both an anthology entry (collecting all seasons) and the individual seasons listed as separate entries on TVDb. Due to the anthology entry having individual season name mappings on [TheXEM](https://thexem.info/xem/show/5376) it is not possible to add the individual season entries to Sonarr without manually downloading and importing releases.
+- <span id="problemshow-bleach"></span>Bleach: Thousand-Year Blood War
     - The newest season of Bleach: Thousand-Year Blood War is being released with a variety of different naming schemes making it difficult to automate and potentially overwriting some of your existing episodes. It can only be automated if your release group is either:
         - Releasing the episodes as S17Exx numbering, or
         - Releasing them with the correct Season 2 series title (found here <https://thexem.info/xem/show/5476>) and have began this new arc at absolute episode number 1.
-- Great Asian Railway Journeys {#problemshow-greatasianrail}
+- <span id="problemshow-greatasianrail"></span>Great Asian Railway Journeys
     - Great Asian Railway Journeys was first aired as 20 smaller episodes, but was later re-aired as 10 long episodes. These longer combined episodes were added as Specials, and should be named accordingly. (S00E01, etc, ...)
-- Horizon {#problemshow-horizon}
+- <span id="problemshow-horizon"></span>Horizon
     - A show that sporadically airs episodes since 1964. This makes mapping particularly difficult, as you can see on [TheXEM](https://thexem.info/xem/show/5495). Those interested can find the original discussion [on the Sonarr discord server](https://discord.com/channels/383686866005917708/649018968559845376/1046898050909622312).
-- Kaleidoscope (2023) {#problemshow-kaleidoscope}
+- <span id="problemshow-kaleidoscope"></span>Kaleidoscope (2023)
     - Kaleidoscope (2023) was released on Netflix as a non-linear show meaning that every user got a different order when watching the series. This causes an issue for Sonarr as release groups have different episode orders for the show. In order to prevent incorrect mapping of episodes Sonarr will not automatically grab episodes and you will need to grab and import the episodes manually. You can match them based on episode title, or by previewing the first few seconds and seeing the episode 'color' matching the title.
 
 Some examples of other shows that commonly have issues, most of which may be resolved by TheXEM mappings are: Arrested Development, Kitchen Nightmares (US), Mythbusters, Pawn Stars.
+
+<div id="why-cant-sonarr-import-episode-files-for-series-x--why-cant-sonarr-find-releases-for-series-x"></div>
 
 ## Why can't Sonarr import episode files for series X? / Why can't Sonarr find releases for series X
 
@@ -407,9 +414,9 @@ There can be multiple reasons why Sonarr is not able to find or import episodes 
 - The Scene Mapping Table is what is primarily to be used for series aliases for non-Anime series only. This table is manual. Please search first to be sure your request has not been made, and provide a release name example with your request. [This](https://docs.google.com/spreadsheet/ccc?key=0Atcf2VZ47O8tdGdQN1ZTbjFRanhFSTBlU0xhbzhuMGc#gid=0) is the current list of previous requests for your review. [This](https://docs.google.com/forms/d/15S6FKZf5dDXOThH4Gkp3QCNtS9Q-AmxIiOpEBJJxi-o/viewform) is the form for requesting new mappings. Requests to this table are added manually by devs, and can take up to 2 weeks to take effect. *Please remember that all aliases must be searched by all Sonarr users for every episode/season search, which can dramatically increase search times and API hits.*
 - We are aware that some series are just plain difficult. You may also wish to review the [FAQ Entry for Problematic Shows and Release Group vs. TVDb numbering issues](#how-does-sonarr-handle-scene-numbering-issues-american-dad-etc).
 
-## TVDb is updated why isn't Sonarr
+<div id="tvdb"></div>
 
-{#tvdb}
+## TVDb is updated why isn't Sonarr
 
 - TVDb has a 1-3 hour cache on their API.
 - TVDb's API then needs to populate through their CDN cache which takes up to an hour.
@@ -418,13 +425,13 @@ There can be multiple reasons why Sonarr is not able to find or import episodes 
 - Therefore for a change on TVDb to get into Sonarr automatically it will typically take between 3 and 19 hours (3 + 1 + 3 + 12)
 - Episode titles in English are the only titles synced. If there is no English translation, then the episode title will be TBA.
 
-{#missing-episodes}
+<div id="missing-episodes"></div>
 
 - If you know a TVDb update was made more than 24 hours ago, and you have refreshed the series in Sonarr, then please come discuss on our [Discord](https://discord.sonarr.tv/).
 
-## Why can I not add a series
+<div id="why-can-i-not-add-a-new-series"></div>
 
-{#why-can-i-not-add-a-new-series}
+## Why can I not add a series
 
 - In the event that TheTVDb is unavailable Sonarr is unable to get search results and you will be unable to add any new series by searching. You may be able to add a new series by the TVDbID if you know what it is, the UI explains how to add it by an ID.
 - Sonarr cannot add any series that does not have an English language title. If you try to add a series via TVDb ID that does not have an English title. If no English title exists for that series on TheTVDb it will need to be added and then [one will need to wait for TVDb's cache to clear](#tvdb).
@@ -434,9 +441,9 @@ There can be multiple reasons why Sonarr is not able to find or import episodes 
     - Some series/seasons known are:
     - [Dexter New Blood was Season 9](https://thetvdb.com/series/dexter/seasons/official/9) but it is now [it's own series](https://thetvdb.com/series/dexter-new-blood)
 
-## Why can I not add a series when I know the TVDb ID
+<div id="why-cant-i-add-a-new-series-when-i-know-the-tvdb-id"></div>
 
-{#why-cant-i-add-a-new-series-when-i-know-the-tvdb-id}
+## Why can I not add a series when I know the TVDb ID
 
 - Sonarr cannot add any series that does not have an English language title. If you try to add a series via TVDb ID that does not have an English title then the series will not be found. If no English title exists for that series on TheTVDb it will need to be added (if available).
 - Check the URL / series - Sonarr does not support movies; use [Radarr](../radarr.md) for movies
@@ -483,6 +490,8 @@ There can be multiple reasons why Sonarr is not able to find or import episodes 
     - Options => Add path as a column
     - Sort and find the series at the noted problematic path.
 - Alternatively, delete the series using the existing path from Sonarr
+
+<div id="system--logs-loads-forever"></div>
 
 ## System & Logs loads forever
 
@@ -550,7 +559,7 @@ Depending on your OS, there are multiple possible ways.
 ## Help, my Mac says Sonarr cannot be opened because the developer cannot be verified
 
 - This is simple, please see this link for more information [in the Mac help documentation](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac)
-[![Developer Cannot be verified](../assets/general/faq_1_mac.png)]
+    [![Developer Cannot be verified](../assets/general/faq_1_mac.png)]
 
 ## Help, my Mac says Sonarr.app is damaged and cannot be opened
 
@@ -587,6 +596,8 @@ Depending on your OS, there are multiple possible ways.
     - If you're using an SMB mount ensure `nobrl` is enabled for your mount.
 - For Windows: In short: the user \*Arr is running as (if service) or under (if tray app) cannot access the file path on the remote server. This can be for various reasons, but the most common is \*Arr  is running as a service, which causes the issues described below.
 
+<div id="sonarr-runs-under-the-localservice-account-by-default-which-doesnt-have-access-to-protected-remote-f"></div>
+
 ### Sonarr runs under the LocalService account by default which doesn't have access to protected remote file shares
 
 - Run Sonarr's service as another user that has access to that share
@@ -618,11 +629,15 @@ chmod +x /Applications/Sonarr.app/Contents/MacOS/Sonarr
 
 - You were likely passing arguments in your connection\...that is not supported.
 - To correct this:
-  1. Change your argument to be your path
-  1. Make sure the shebang in your script maps to your pwsh path (if you do not have a shebang definition in there, add it)
-  1. Make sure the pwsh script is executable
+    1. Change your argument to be your path
+    1. Make sure the shebang in your script maps to your pwsh path (if you do not have a shebang definition in there, add it)
+    1. Make sure the pwsh script is executable
+
+<div id="sonarr-searching--downloading-common-problems"></div>
 
 # Sonarr Searching & Downloading Common Problems
+
+<div id="query-successful---no-results-returned"></div>
 
 ## Query Successful - No Results Returned
 
@@ -637,6 +652,8 @@ First, make sure you read and understand the section above called ["How does Son
 1. **If there is at least one valid manual search result from step 2**, then an automatic download should have happened. If it didn't, the most likely reason is a temporary communication problem preventing an RSS Sync from your indexer. It is recommended to have several indexers set up for best results.
 1. **If there is no manual result from a show, but you can find it when you browse your indexer's website** - This can be caused by a number of reasons, for example the release is not properly tagged on your indexer causing it to not be returned to sonarr in an automatic search. This [troubleshooting entry](troubleshooting.md#searches-indexers-and-trackers) provides some tips on how to determine the cause. Having several indexers active can help solve this by providing more sources to the same content.
 
+<div id="found-matching-series-via-grab-history-but-release-was-matched-to-series-by-id-automatic-import-is-n"></div>
+
 ## Found matching series via grab history, but release was matched to series by ID. Automatic import is not possible
 
 - A release that omits the year from a series title, such as `Example Show (2025)`, can trigger this warning. A scene-mapping alias, sometimes restricted to a release group, can resolve the mismatch. See [this troubleshooting entry](troubleshooting.md#found-matching-series-via-grab-history-but-release-was-matched-to-series-by-id-automatic-import-is-not-possible) for checking the file and requesting an alias.
@@ -650,9 +667,9 @@ First, make sure you read and understand the section above called ["How does Son
 
 - See the [Why can't Sonarr import episode files for series X? / Why can't Sonarr find releases for series X?](faq.md#why-cant-sonarr-import-episode-files-for-series-x-why-cant-sonarr-find-releases-for-series-x) entry
 
-## Jackett's /all Endpoint
+<div id="jackett-all-endpoint"></div>
 
-{#jackett-all-endpoint}
+## Jackett's /all Endpoint
 
 - The Jackett `/all` endpoint is convenient, but that is its only benefit. Everything else is potential problems, so adding each tracker individually is required. Alternatively, you may wish to check out the Jackett & NZBHydra2 alternative [Prowlarr](../prowlarr.md)
 

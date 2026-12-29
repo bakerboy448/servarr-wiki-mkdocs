@@ -157,8 +157,6 @@ If manual import fails, the reason will be one of the above — a filesystem or 
 
 ## Controlling which pressing gets matched
 
-{#controlling-which-pressing-gets-matched}
-
 Lidarr's automatic import matcher picks the MusicBrainz release (pressing) that scores closest to the files on disk. It doesn't prefer one pressing over another based on format (CD / Digital Media / Vinyl). The `media_format` signal has a low weight in the distance model and only penalises releases whose format is `Unknown` in MusicBrainz. If you want Lidarr to match a specific pressing rather than whichever one scored closest, you have three options.
 
 **Option 1 — Tag with the correct MusicBrainz Release MBID.** The `album_id` distance signal (weight 5.0) is the second-strongest signal in the model after Recording IDs. If your files carry the `MusicBrainz Album Id` tag set to the Release MBID for the pressing you want, the automatic matcher will select it. Use [MusicBrainz Picard](https://picard.musicbrainz.org/), [beets](https://beets.io/), or [Harmony](https://harmony.pulsewidth.org.uk/) to write the tag before the import runs. Make sure you use the **Release MBID**, not the Release Group MBID — those are different IDs.

@@ -24,23 +24,27 @@ fi
 WORK="$(mktemp -d)"
 cleanup() {
   local tree
-  for tree in site upstream-base upstream-new; do
+  for tree in site-base site-new upstream-base upstream-new; do
     if [[ -d "$WORK/$tree" ]]; then
       git -C "$ROOT" worktree remove --force "$WORK/$tree"
     fi
   done
 }
 trap cleanup EXIT
-git worktree add -q --detach "$WORK/site" HEAD
 
-# convert_ref <upstream commit> <export directory> <converter>
-# Replace docs/ in the temporary site worktree with the converted commit.
+# convert_ref <upstream commit> <base|new> <converter>
+# Replace docs/ in a temporary worktree of this repository with the converted commit.
 convert_ref() {
-  local ref="$1" src="$2" converter="$3" docs="$WORK/site/docs"
-  local file rel dest added leaks
+  local ref="$1" src="$WORK/upstream-$2" site="$WORK/site-$2" converter="$3"
+  local docs="$site/docs"
+  local file rel dest added
 
   git worktree add -q --detach "$src" "$ref"
-  git -C "$WORK/site" rm -r -q --ignore-unmatch docs
+  git worktree add -q --detach "$site" HEAD
+  git -C "$site" rm -r -q --ignore-unmatch docs
+  if [[ "$2" == new ]]; then
+    cp "$ROOT/.markdownlint.json" "$site/"
+  fi
 
   # Wiki.js saves page edits made since 2026-12-17 under en/ and serves them at the
   # address of the root page. Merge each one into its root page; a plain copy would
@@ -65,7 +69,7 @@ convert_ref() {
   while IFS= read -r -d '' file; do
     rel="${file#"$src/"}"
     case "$rel" in
-      .git | .git/* | .github/* | .vscode/* | en/* | README.md | CONTRIBUTING.md) continue ;;
+      .git | .git/* | .github/* | .vscode/* | scripts/* | en/* | README.md | CONTRIBUTING.md) continue ;;
       home.md) dest="$docs/index.md" ;;
       *.md | */* | dbrecover.gif) dest="$docs/$rel" ;;
       *) continue ;; # repository settings
@@ -78,38 +82,37 @@ convert_ref() {
     fi
   done < <(find "$src" -type f -print0)
 
-  leaks="$(rg -n --glob '*.md' \
-    '\{\.(is-|links-list|tabset)|<i class="fa|^(published|dateCreated|editor):' \
-    "$docs" || true)"
-  if [[ -n "$leaks" ]]; then
-    echo "$leaks" >&2
-    echo "ERROR: Wiki.js markers remain after conversion" >&2
-    exit 1
-  fi
-
   # Pages are committed in the form this hook leaves, so both sides need it too.
   (
-    cd "$WORK/site"
+    cd "$site"
     find docs -name '*.md' -print0 \
       | xargs -0 pre-commit run markdownlint --files >/dev/null || true
   )
 }
 
-# snapshot <parent> <message>: print a commit that holds the converted docs/.
+# snapshot <base|new> <parent> <message>: print a commit that holds the converted docs/.
 snapshot() {
-  git -C "$WORK/site" add -A docs
-  git commit-tree "$(git -C "$WORK/site" write-tree)" -p "$1" -m "$2"
+  git -C "$WORK/site-$1" add -A docs
+  git commit-tree "$(git -C "$WORK/site-$1" write-tree)" -p "$2" -m "$3"
 }
 
-# The base uses the committed converter. To apply a converter change to every page,
+# The base uses the committed converter and lint rules. To apply a change in them to every page,
 # run this script for the ref in scripts/upstream-ref before you commit the change.
 git show HEAD:scripts/wikijs_to_mkdocs.py >"$WORK/base_converter.py"
 echo "==> Converting base ${BASE_REF}"
-convert_ref "$BASE_REF" "$WORK/upstream-base" "$WORK/base_converter.py"
-base="$(snapshot HEAD "sync base")"
+convert_ref "$BASE_REF" base "$WORK/base_converter.py"
+base="$(snapshot base HEAD "sync base")"
 echo "==> Converting ${NEW_REF}"
-convert_ref "$NEW_REF" "$WORK/upstream-new" "$ROOT/scripts/wikijs_to_mkdocs.py"
-theirs="$(snapshot "$base" "docs(sync): Servarr/Wiki ${NEW_REF}")"
+convert_ref "$NEW_REF" new "$ROOT/scripts/wikijs_to_mkdocs.py"
+leaks="$(rg -n --glob '*.md' \
+  '\{\.(is-|links-list|tabset)|<i class="fa|^(published|dateCreated|editor):' \
+  "$WORK/site-new/docs" || true)"
+if [[ -n "$leaks" ]]; then
+  echo "$leaks" >&2
+  echo "ERROR: Wiki.js markers remain after conversion" >&2
+  exit 1
+fi
+theirs="$(snapshot new "$base" "docs(sync): Servarr/Wiki ${NEW_REF}")"
 
 echo "$NEW_REF" >scripts/upstream-ref
 if [[ "$(git rev-parse "$base^{tree}")" == "$(git rev-parse "$theirs^{tree}")" ]]; then

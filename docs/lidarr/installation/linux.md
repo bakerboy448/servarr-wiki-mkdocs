@@ -9,6 +9,8 @@ tags:
 
 # Linux
 
+<div id="debian--ubuntu"></div>
+
 ## Debian / Ubuntu
 
 !!! info
@@ -23,6 +25,8 @@ If you want an easy life, follow this community provided and maintained `Easy In
 **For the official installation instructions that are 'Hands on' follow the [Debian / Ubuntu Hands on Install](#debian--ubuntu-hands-on-install) steps further below.**
 
 [Please see the \*Arr Community Installation Script](../../install-script.md)
+
+<div id="debian--ubuntu-hands-on-install"></div>
 
 ### Debian / Ubuntu Hands on Install
 
@@ -168,9 +172,9 @@ sudo systemctl -q daemon-reload
 
 # Troubleshooting
 
-## SQLite version workaround on older systems
+<div id="sqlite-version-workaround"></div>
 
-{#sqlite-version-workaround}
+## SQLite version workaround on older systems
 
 !!! warning
     This workaround is only for older end-of-standard-support systems with outdated GLIBC / SQLite. It is **not** a fix for SQLite corruption errors — those have a completely different recovery path; see [FAQ → Database disk image is malformed](../faq.md#i-am-getting-an-error-database-disk-image-is-malformed).

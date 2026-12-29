@@ -78,11 +78,7 @@ On `Grabbed` statuses, you can click on the `i` icon on the right to see more de
 
 The blocklist page shows you items that are blocklisted so they won't be downloaded again. These are failures from the automatic process or manually marked failed items. Items remain in the blocklist forever unless you manually remove them.
 
-![blocklist1.png](../assets/readarr/blocklist1.png)
-
 Clicking on the `i` icon on the far right shows you more details about the blocklisted entry, and whether it was manually marked as failed or automatically failed during download.
-
-![blocklist2.png](../assets/readarr/blocklist2.png)
 
 Clicking on the `x` on the far right removes the item from the blocklist, so that you can potentially grab it again, if it was added in error.
 

@@ -30,5 +30,127 @@ class FrontmatterTest(unittest.TestCase):
         self.assertEqual(out, "---\ntitle: T\ntags:\n  - a\n  - b\n---\n\nBody\n")
 
 
+class HeadingAnchorTest(unittest.TestCase):
+    """Heading ids must match the ones wiki.servarr.com serves, because the apps link to them."""
+
+    def test_unique_heading_needs_no_id(self):
+        self.assertEqual(convert("## Invalid API Key\n"), "## Invalid API Key\n")
+
+    def test_repeated_heading_gets_a_dash_suffix(self):
+        self.assertEqual(
+            convert("## Tags\n\n## Tags\n\n## Tags\n"),
+            "## Tags\n\n## Tags {#tags-1}\n\n## Tags {#tags-2}\n",
+        )
+
+    def test_underscore_is_dropped_and_the_old_id_stays_reachable(self):
+        self.assertEqual(
+            convert("## re_replace\n"),
+            '<div id="re_replace"></div>\n\n## re_replace {#rereplace}\n',
+        )
+
+    def test_heading_that_starts_with_an_image(self):
+        self.assertEqual(
+            convert("## ![x](a.svg) Full mapping\n"),
+            '<div id="-full-mapping"></div>\n\n## ![x](a.svg) Full mapping\n',
+        )
+
+    def test_tab_names_stay_reachable(self):
+        self.assertEqual(
+            convert("## {.tabset}\n\n### Usenet\n\nA\n\n### BitTorrent\n\nB\n"),
+            '<div id="usenet"></div>\n\n<div id="bittorrent"></div>\n\n'
+            '=== "Usenet"\n\n    A\n\n=== "BitTorrent"\n\n    B\n',
+        )
+
+    def test_old_dash_run_and_100_character_ids_stay_reachable(self):
+        self.assertEqual(
+            convert("## nzb360 - App\n"),
+            '<div id="nzb360---app"></div>\n\n## nzb360 - App\n',
+        )
+        title = "a" * 99 + " bcd"
+        self.assertEqual(
+            convert(f"## {title}\n"),
+            f'<div id="{"a" * 99}-"></div>\n\n## {title}\n',
+        )
+
+    def test_anchor_line_under_heading_moves_above_it(self):
+        self.assertEqual(
+            convert("## One\n\n{#other}\n\nText\n"),
+            '<div id="other"></div>\n\n## One\n\nText\n',
+        )
+
+    def test_anchor_line_that_repeats_the_heading_id_is_dropped(self):
+        self.assertEqual(convert("## One\n\n{#one}\n\nText\n"), "## One\n\nText\n")
+
+    def test_list_item_anchor(self):
+        self.assertEqual(
+            convert("- Webhook {#webhook}\n"), '- <span id="webhook"></span>Webhook\n'
+        )
+
+    def test_table_cell_anchor_is_kept_once(self):
+        self.assertEqual(
+            convert("| a |\n|---|\n|A {#newznab}|\n|B{#newznab}|\n|[C](x){#c}|\n"),
+            '| a |\n|---|\n|<span id="newznab"></span>A|\n|B|\n|[C](x){#c}|\n',
+        )
+
+    def test_code_is_left_alone(self):
+        text = "```bash\n# Tags\n# Tags\n- a\n  - b\n{#x}\n```\n"
+        self.assertEqual(convert(text), text)
+
+
+class EscapeTest(unittest.TestCase):
+    def test_escaped_ampersand(self):
+        """Python-Markdown would print the backslash."""
+        self.assertEqual(convert("A \\& B\n"), "A & B\n")
+
+
+class ListTest(unittest.TestCase):
+    """Python-Markdown nests list content only at four spaces per level."""
+
+    def test_nested_content_is_indented_by_four(self):
+        self.assertEqual(
+            convert("1. a\n   - b\n     - c\n\n   text\n\n   ```sh\n   x\n     y\n   ```\n\n2. d\n"),
+            "1. a\n    - b\n        - c\n\n    text\n\n    ```sh\n    x\n      y\n    ```\n\n2. d\n",
+        )
+
+    def test_four_space_source_is_unchanged(self):
+        text = "- a\n    - b\n        - c\n- d\n"
+        self.assertEqual(convert(text), text)
+
+    def test_list_after_paragraph_gets_a_blank_line(self):
+        self.assertEqual(convert("Text:\n- a\n- b\n"), "Text:\n\n- a\n- b\n")
+
+    def test_list_in_callout(self):
+        self.assertEqual(
+            convert("> Note:\n> - a\n>   - b\n{.is-info}\n"),
+            "!!! info\n    Note:\n\n    - a\n        - b\n",
+        )
+
+    def test_tab_indented_content_stays_in_the_list(self):
+        self.assertEqual(
+            convert("1. a\n\n\t![x](b.png)\n\n1. c\n"),
+            "1. a\n\n    ![x](b.png)\n\n1. c\n",
+        )
+
+    def test_tab_indented_code_block_stays_in_the_list(self):
+        self.assertEqual(
+            convert("1. a\n\n\t```sql\n\tx\n\t```\n\n1. c\n"),
+            "1. a\n\n    ```sql\n    x\n    ```\n\n1. c\n",
+        )
+
+    def test_code_block_as_list_item_becomes_item_content(self):
+        self.assertEqual(
+            convert("1. a\n   - ```bash\n     x\n     ```\n   - ```bash\n     y\n     ```\n"),
+            "1. a\n\n    ```bash\n    x\n    ```\n\n    ```bash\n    y\n    ```\n",
+        )
+
+    def test_callout_marker_after_a_nested_list_makes_no_empty_callout(self):
+        self.assertEqual(
+            convert("- a\n  - b\n  {.is-warning}\n- c\n"), "- a\n    - b\n- c\n"
+        )
+
+    def test_links_list_marker_is_dropped(self):
+        self.assertEqual(convert("- a\n- b\n{.links-list}\n"), "- a\n- b\n")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -82,8 +82,6 @@ If an artist is showing no image or a wrong image:
 
 ### Missing album images
 
-{#missing-album-images}
-
 Lidarr pulls album cover art from MusicBrainz's [Cover Art Archive](https://coverartarchive.org/) via the Servarr metadata server.
 
 1. Open the release group on MusicBrainz and check whether cover art is present in the Cover Art Archive.
@@ -99,14 +97,14 @@ Use **Library → Artist Editor** (formerly "Mass Editor"):
 1. Select the artists to remove (Shift-click for ranges; Ctrl/Cmd-click for individual additions).
 2. Click **Delete** at the bottom of the screen.
 3. Choose whether to also delete files on disk.
-   - *Remove from Lidarr only* keeps your files; use this when you added the artist by mistake but want to keep the music.
-   - *Remove from Lidarr and delete files* is destructive and irreversible. Make sure you have a backup first if in doubt.
+    - *Remove from Lidarr only* keeps your files; use this when you added the artist by mistake but want to keep the music.
+    - *Remove from Lidarr and delete files* is destructive and irreversible. Make sure you have a backup first if in doubt.
 
 The same flow works for bulk changes that aren't deletion — root folder moves, quality profile swaps, monitoring toggles — via the other bulk-action buttons at the bottom of Artist Editor.
 
-### Renaming or moving files outside Lidarr
+<div id="renaming-moving-outside-lidarr"></div>
 
-{#renaming-moving-outside-lidarr}
+### Renaming or moving files outside Lidarr
 
 Lidarr tracks every managed file by its absolute path. That path is stored in the `TrackFile` table in `lidarr.db`. There is no content hash, inode, or fingerprint involved in ongoing tracking after import -- the path is the only handle Lidarr has on a file.
 
@@ -329,8 +327,6 @@ Set **Minimum Custom Format Score** to `1` in the profile. This means a release 
 
 ## Testing release title parsing
 
-{#testing-release-title-parsing}
-
 Two ways to check how Lidarr will parse a release name before building profiles around it:
 
 **In Lidarr:** Go to **Settings → Custom Formats** and use the **Test Parsing** button. Enter a release title and Lidarr shows the parsed fields (source, quality, release group, etc.) alongside which custom formats match and their combined score.
@@ -339,9 +335,9 @@ Two ways to check how Lidarr will parse a release name before building profiles 
 
 Both tools give the same parser output. Use either when writing a custom format specification, debugging a release that isn't scoring as expected, or confirming a release group pattern matches before adding it to a profile.
 
-## Backup and restore
+<div id="backup-restore"></div>
 
-{#backup-restore}
+## Backup and restore
 
 Lidarr's entire state lives in its [AppData directory](appdata-directory.md). Backing up means capturing that directory at rest. Restoring means putting it back in place with matching permissions and paths. There's nothing in the database that's meaningful without the matching `config.xml` and vice-versa — back up the whole folder, not individual files.
 
@@ -399,21 +395,21 @@ As long as the root folder paths in the backup are still valid on the destinatio
 4. SSH to the NAS as root.
 5. Replace the database and restore:
 
-   ```shell
-   rm -r /usr/local/Lidarr/var/.config/Lidarr/Lidarr.db
-   cp -f /tmp/Lidarr_backup/* /usr/local/Lidarr/var/.config/Lidarr/
-   ```
+    ```shell
+    rm -r /usr/local/Lidarr/var/.config/Lidarr/Lidarr.db
+    cp -f /tmp/Lidarr_backup/* /usr/local/Lidarr/var/.config/Lidarr/
+    ```
 
 6. Fix ownership and permissions:
 
-   ```shell
-   cd /usr/local/Lidarr/var/.config/Lidarr/
-   chown -R Lidarr:users *
-   chmod -R 0644 *
-   ```
+    ```shell
+    cd /usr/local/Lidarr/var/.config/Lidarr/
+    chown -R Lidarr:users *
+    chmod -R 0644 *
+    ```
 
-   !!! info
-       On some SynoCommunity versions the user is `sc-Lidarr` rather than `Lidarr` — `chown -R sc-Lidarr:Lidarr *`. Check who owns the existing files before the restore if you aren't sure.
+    !!! info
+        On some SynoCommunity versions the user is `sc-Lidarr` rather than `Lidarr` — `chown -R sc-Lidarr:Lidarr *`. Check who owns the existing files before the restore if you aren't sure.
 
 7. Start Lidarr.
 

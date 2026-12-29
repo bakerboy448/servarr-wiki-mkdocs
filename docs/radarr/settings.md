@@ -168,16 +168,16 @@ Also, note that for each individual settings page, there are some options at the
 
 - Dropdown Box (upper right corner)
     - Left Box - Space Handling
-    Space ( ) - Use spaces in naming (Default)
-    Period (.) - Use periods in lieu of spaces in naming
-    Underscore (_) - Use underscores in lieu of spaces in naming
-    Dash (-) - Use dashes in lieu of spaces in naming
+        Space ( ) - Use spaces in naming (Default)
+        Period (.) - Use periods in lieu of spaces in naming
+        Underscore (_) - Use underscores in lieu of spaces in naming
+        Dash (-) - Use dashes in lieu of spaces in naming
     - Right Box - Case Handling
-    Default Case - Make title uppercase and lowercase (~camel-case) (Default)
-    Uppercase - Make title all uppercase
-    Lowercase - Make title all lowercase
+        Default Case - Make title uppercase and lowercase (~camel-case) (Default)
+        Uppercase - Make title all uppercase
+        Lowercase - Make title all lowercase
 
-### Movie Naming
+### Movie Naming {#movie-naming-1}
 
 - `{Movie Title}` = The Movie's Title!
 - `{Movie Title:DE}` = Titel des Films
@@ -281,7 +281,7 @@ Also, note that for each individual settings page, there are some options at the
 
 Here you will set the naming convention for the folder that contains the season folders or movie files. Click on the `?` to bring up the `Folder Name Tokens` dialog box.
 
-### Movie Naming
+### Movie Naming {#movie-naming-2}
 
 - `{Movie Title}` = Movie Name!
 - `{Movie Title:DE}` = FileTitle
@@ -415,7 +415,7 @@ Here you will set the naming convention for the folder that contains the season 
 - Language - Select your preferred language
 
 - Custom Format - Radarr scores each release using the sum of scores for matching custom formats. If a new release would improve the score, at the same or better quality, then Radarr will grab it.
-See [Custom Formats](#custom-formats) for more details.
+    See [Custom Formats](#custom-formats) for more details.
 
 ## Delay Profiles
 
@@ -486,7 +486,7 @@ The timer period can be different for Usenet and Torrents. Each profile can be a
 - Must Not Contain - Within this field you can tell Radarr that if a release does contain a certain string then Radarr will not grab that release. This is case insensitive by default and regex can be used.
 - Tags - Here you can apply these settings to movies with at least one of the given [tag](#tags).
 
-# Quality
+# Quality {#quality-1}
 
 ## Quality Table Meanings
 
@@ -531,9 +531,9 @@ The timer period can be different for Usenet and Torrents. Each profile can be a
 - BR-DISK - The complete, unmodified Blu-ray disc structure, including the full menu system and extras, rather than an extracted or re-encoded video file.
 - Raw-HD - A raw feed of an HD stream.
 
-# Custom Formats
+<div id="custom-formats-2"></div>
 
-{#custom-formats-2}
+# Custom Formats
 
 - Ensure you get the right release every time! Custom formats allows fine control over release prioritization and selection. As simple as a single preferred word or as complex as you want with multiple criteria and regex.
 - Custom formats are calculated on-the-fly instead of being stored in the database, so they update as soon as you change the definitions.
@@ -591,9 +591,13 @@ Profiles is where Custom Format Scores are configured.
     - Outright rejections should be given a negative score low enough that even if all of the other formats with positive scores were added, the score would still fall below the minimum.
 - [Please see TRaSH's Guides for how to setup and use custom formats](https://trash-guides.info/Radarr/Radarr-setup-custom-formats/)
 
+<div id="importing--exporting-custom-formats"></div>
+
 #### Importing / Exporting Custom Formats
 
 - [Please see TRaSH's Guides for how to import/export custom formats.](https://trash-guides.info/Radarr/Radarr-import-custom-formats/) However, one is able to import and export custom formats.
+
+<div id="importing--updating-existing-custom-formats"></div>
 
 #### Importing / Updating Existing Custom Formats
 
@@ -725,7 +729,7 @@ Profiles is where Custom Format Scores are configured.
 - Hard links are enabled by default. [A hard link will allow not use any additional disk space.](https://trash-guides.info/Hardlinks/Hardlinks-and-Instant-Moves/) The file system and mounts must be the same for your completed download directory and your media library. If the hard link creation fails or your setup does not support hard links then Radarr will fall back and copy the file.
 - If the "Completed Download Handling - Remove" option is enabled in Radarr's settings, Radarr will delete the original file and torrent from your client, but only if the client reports that seeding is complete and torrent is stopped (i.e. paused).
 
-## Download Clients
+## Download Clients {#download-clients-1}
 
 Click on `Settings =>`Download Clients`, and then click the <kb>+</kb> to add a new download client. Your download client should already be configured and running.
 
@@ -866,7 +870,7 @@ Import lists are a part of Radarr that allow you to follow a given list creator.
 - Here you can select the <kb>+</kb> button to open a new pop up window
 - From this new window you are presented with many different options to set up your list from many different list providers. As stated before be careful when doing lists. It is highly recommended to not select the Search on add button before you're absolutely sure the list you select/setup is adding the series that you're looking for.
 - Once you've selected the list provider that you're looking to pull from (such as IMDb or Trakt) You'll be presented with a new window.
-Most of the lists settings are fairly self explanatory, some lists require you to authenticate with the provider such as Trakt (requiring you to have an account with Trakt.tv
+    Most of the lists settings are fairly self explanatory, some lists require you to authenticate with the provider such as Trakt (requiring you to have an account with Trakt.tv
 
 ## List Options
 
@@ -913,7 +917,7 @@ Connections are how you want Radarr to communicate with the outside world.
 
 # Metadata
 
-## Options
+## Options {#options-1}
 
 - Certification Country - Select the country to use for Movie Certifications (e.g. R (US) or 12A (UK))
 

@@ -147,9 +147,9 @@ If Prowlarr is not running on the same machine as your reverse proxy. Replace 12
  }
 ```
 
-#### Failed to resolve the IP Address for the Configured Proxy Host
+<div id="proxy-failed-resolve-ip"></div>
 
-{#proxy-failed-resolve-ip}
+#### Failed to resolve the IP Address for the Configured Proxy Host
 
 - Review your proxy settings and ensure they are accurate
 - Ensure your proxy is up, running, and accessible
@@ -158,9 +158,9 @@ If Prowlarr is not running on the same machine as your reverse proxy. Replace 12
 
 - Your configured proxy failed to test successfully, review the HTTP error provided and/or check logs for more details.
 
-#### System Time is off by more than 1 day
+<div id="system-time-off"></div>
 
-{#system-time-off}
+#### System Time is off by more than 1 day
 
 - System time is off by more than 1 day. Scheduled tasks may not run correctly until the time is corrected
 - Review your system time and ensure it is synced to an authoritative time server and accurate
@@ -170,8 +170,6 @@ If Prowlarr is not running on the same machine as your reverse proxy. Replace 12
 - Your Prowlarr API key is shorter than the required minimum of 20 characters. Update your API key in Settings or the config file to be at least 20 characters long.
 
 #### Allowed Hosts Not Configured
-
-{#allowed-hosts-not-configured}
 
 - Allowed Hosts is not configured, so Prowlarr will accept requests for any hostname. Set [Allowed Hosts](settings.md#host) to a comma-separated list of the hostnames and IP addresses Prowlarr should answer to; use `*.` as a wildcard for subdomains (for example `*.example.com`). When Authentication Required is not `Enabled`, at least one host is required and Prowlarr rejects a blank value on save; a blank value is accepted only when Authentication Required is `Enabled`.
 - This warning only appears when Authentication Required is not set to `Enabled`, because restricting hostnames adds no protection once every request must authenticate. The check runs at startup and whenever the config is saved.
@@ -237,9 +235,9 @@ If Prowlarr is not running on the same machine as your reverse proxy. Replace 12
 
 - Your VIP subscription or benefits to your indexer have expired based on the expiration date you configured into for indexer in Prowlarr.
 
-#### Indexers with invalid download clients
+<div id="invalid-indexer-download-client-setting"></div>
 
-{#invalid-indexer-download-client-setting}
+#### Indexers with invalid download clients
 
 - One or more of your indexers is configured with a download client that is either disabled or no longer exists. Check Settings => Download Clients and update or remove the download client assignment on the affected indexer(s).
 
@@ -334,7 +332,7 @@ Here you will have two options at the top of the screen
 
 - Backup Now - This option will trigger a manual backup of your Prowlarr's database
 - Restore Backup - This will open a new screen to restore from a previous backup
-By selecting Choose File this will prompt your browser to open a dialog box to restore from a Prowlarr Zip backup
+    By selecting Choose File this will prompt your browser to open a dialog box to restore from a Prowlarr Zip backup
 
 Finally if you have any previous backups and would like to download them from Prowlarr to be placed in a non standard location you simply can select one of these files to download them
 Off to the right of each of the previous download you have two options.

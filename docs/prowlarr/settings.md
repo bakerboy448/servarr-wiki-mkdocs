@@ -167,9 +167,9 @@ Configure the sync profiles for to use for (an) application(s)
 - Enable Automatic Search - For Indexers with this profile, Enable Automatic Searches for the \*Arr App
 - Minimum Seeders - For Indexers with this profile, the minimum seeders required for \*Arr to grab a torrent
 
-# Download Clients (Prowlarr Searches)
+<div id="download-clients"></div>
 
-{#download-clients}
+# Download Clients (Prowlarr Searches)
 
 !!! info
     Information on supported download clients can be found at the [More Info (Supported)](supported.md#download-clients) page for this section

@@ -62,8 +62,6 @@ In this guide we will try to explain the basic setup you need to do to get start
 
 After installation and starting up, you open a browser and go to `http://{your_ip_here}:8787`
 
-![qs_startup.png](../assets/readarr/qs_startup.png)
-
 # Media Management
 
 First we’re going to take a look at the `Media Management` settings where we can setup our preferred naming and file management settings.
@@ -124,7 +122,7 @@ First we’re going to take a look at the `Media Management` settings where we c
 - Download Proper & Repacks - Whether or not to automatically upgrade to Propers/Repacks. Use `Do not Prefer` to sort by preferred word score over propers/repacks
     - Prefer and Upgrade - Rank repacks and propers higher than non-repacks and non-propers. Treat new repacks and propers as upgrade to current releases.
     - Do Not Upgrade Automatically - Rank repacks and propers higher than non-repacks and non-propers. Do not treat new repacks and propers as upgrade to current releases.
-    - Do Not Prefer - Effectively this ignores repacks and propers. You'll need to manage any preference for those with [Preferred Words](#release-profiles).
+    - Do Not Prefer - Effectively this ignores repacks and propers. You'll need to manage any preference for those with [Preferred Words](settings.md#release-profiles).
 
 !!! info
     \* `PROPER` - means there was a problem with the previous release. Downloads tagged as PROPER shows that the problems have been fixed in that release. This is done by a Group that did not release the original.
@@ -249,12 +247,14 @@ Downloading and importing is where most people experience issues. From a high le
 !!! info
     See the [settings page](settings.md#download-clients), at the [More Info (Supported)](supported.md#download-clients) page for this section, and [TRaSH's Download Client Guides](https://trash-guides.info/Downloaders/) for more information.
 
+<div id="usenet"></div>
+
+<div id="bittorrent"></div>
+
 === "Usenet"
 
-    {#usenet}
-
     - Readarr will send a download request to your client, and associate it with a label or category name that you have configured in the download client settings.
-      - Examples: movies, tv, series, music, etc.
+        - Examples: movies, tv, series, music, etc.
     - Readarr will monitor your download clients active downloads that use that category name. It monitors this via your download client's API.
     - When the download is completed, Readarr will know the final file location as reported by your download client. This file location can be almost anywhere, as long as it is somewhere separate from your media folder and accessible by Readarr
     - Readarr will scan that completed file location for files that Readarr can use. It will parse the file name to match it against the requested media. If it can do that, it will rename the file according to your specifications, and move it to the specified media location.
@@ -263,10 +263,8 @@ Downloading and importing is where most people experience issues. From a high le
 
 === "BitTorrent"
 
-    {#bittorrent}
-
     - Readarr will send a download request to your client, and associate it with a label or category name that you have configured in the download client settings.
-      - Examples: movies, tv, series, music, etc.
+        - Examples: movies, tv, series, music, etc.
     - Readarr will monitor your download clients active downloads that use that category name. This monitoring occurs via your download client's API.
     - Completed files are left in their original location to allow you to seed the file (ratio or time can be adjusted in the download client or from within Readarr under the specific download client). When files are imported to your media folder Readarr will hardlinkthe file if supported by your setup or copy if not hard links are not supported.
     - Hard links are enabled by default. [A hard link will allow not use any additional disk space.](https://trash-guides.info/Hardlinks/Hardlinks-and-Instant-Moves/) The file system and mounts must be the same for your completed download directory and your media library. If the hard link creation fails or your setup does not support hard links then Readarr will fall back and copy the file.

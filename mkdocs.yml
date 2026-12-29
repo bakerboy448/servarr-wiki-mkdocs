@@ -6,17 +6,7 @@ repo_url: https://github.com/bakerboy448/servarr-wiki-mkdocs
 repo_name: bakerboy448/servarr-wiki-mkdocs
 edit_uri: edit/main/docs/
 
-# TODO: Re-enable strict mode after fixing broken anchors in these high-priority files:
-#   - whisparr/troubleshooting.md (#problem-not-listed-1, #problem-not-listed-2, etc.)
-#   - whisparr/installation/multiple-instances.md (#windows-multi, #linux-multi, etc.)
-#   - readarr/troubleshooting.md (#common-problems-1, #query-successful---, etc.)
-#   - sonarr/settings.md (#series-naming-1, #download-clients-1, etc.)
-#   - sonarr/faq.md (#whats-the-different-series-types, etc.)
-#   - sonarr/xem-guide.md (#-sxxexx-mapping, #-absolute-mapping, etc.)
-#   - useful-tools.md (missing #twitter anchor linked from supported.md in multiple arr)
-#   - readarr/installation/multiple-instances.md (#windows-multi, etc.)
-# Tracking issue: 384 anchor warnings abort --strict CI build; disable temporarily.
-strict: false
+strict: true
 
 validation:
   nav:
@@ -24,7 +14,7 @@ validation:
   links:
     not_found: warn
     anchors: warn
-    absolute_links: ignore
+    absolute_links: relative_to_docs
     unrecognized_links: warn
 
 theme:
@@ -103,6 +93,10 @@ markdown_extensions:
   - pymdownx.tilde
   - attr_list
   - md_in_html
+  # Wiki.js semantics that the pages rely on: a line break in a paragraph is a line
+  # break on the page, and an ordered list keeps the number it starts with.
+  - nl2br
+  - sane_lists
   - tables
   - toc:
       permalink: true

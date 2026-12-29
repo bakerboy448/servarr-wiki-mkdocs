@@ -59,13 +59,13 @@ tags:
     - [Weird UI Issues](#weird-ui-issues)
     - [Web Interface Only Loads at localhost on Windows](#web-interface-only-loads-at-localhost-on-windows)
     - [Permissions](#permissions)
-    - [System \& Logs loads forever](#system-logs-loads-forever)
+    - [System & Logs loads forever](#system-logs-loads-forever)
     - [Unpack Torrents](#unpack-torrents)
     - [I got a pop-up that said config.xml was corrupt, what now?](#i-got-a-pop-up-that-said-configxml-was-corrupt-what-now)
     - [Invalid Certificate and other HTTPS or SSL issues](#invalid-certificate-and-other-https-or-ssl-issues)
     - [VPNs, Jackett, and the \*ARRs](#vpns-jackett-and-the-arrs)
         - [Use of a VPN](#use-of-a-vpn)
-- [Radarr Searching \& Downloading Common Problems](#radarr-searching--downloading-common-problems)
+- [Radarr Searching & Downloading Common Problems](#radarr-searching--downloading-common-problems)
     - [Why can I not add a new movie to Radarr?](#why-can-i-not-add-a-new-movie-to-radarr)
     - [What is this new "*Override and add to download queue*" button?](#what-is-this-new-override-and-add-to-download-queue-button)
     - [Jackett shows more results than when manually searching](#jackett-shows-more-results-than-when-manually-searching)
@@ -350,9 +350,9 @@ If Radarr is exposed so that the UI can be accessed from outside your local netw
     - Sort and find the movie at the noted problematic path.
 - Alternatively, delete the movie using the existing path from Radarr
 
-## How can I rename my movie folders
+<div id="rename-folders"></div>
 
-{#rename-folders}
+## How can I rename my movie folders
 
 !!! info
     The same process applies for moving/changing Movie paths as well. If you're just updating paths in Radarr and do not need to move the files, then do not select "Yes Move files" in Step 5.
@@ -417,7 +417,7 @@ This could be because your indexer poorly matched it, or the uploader didn't nam
 
 ## Help, My Mac says Radarr cannot be opened because the developer cannot be verified
 
-- This is simple, please see this link for more information [in the Mac help documentation](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac) ![Developer Cannot be verified](developer-cannot-be-verified.png "Developer Cannot be verified")
+- This is simple, please see this link for more information [in the Mac help documentation](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac)
 - Alternatively, you may need to self-sign Radarr `codesign --force --deep -s - /Applications/Radarr.app && xattr -rd com.apple.quarantine`
 
 ## Help, My Mac says Radarr.app is damaged and can’t be opened
@@ -511,6 +511,8 @@ After creating the symlink, restart Radarr. It will now use the system's SQLite 
     - If you're using an SMB mount ensure `nobrl` is enabled for your mount.
 - For Windows: In short: the user \*Arr is running as (if service) or under (if tray app) cannot access the file path on the remote server. This can be for various reasons, but the most common is \*Arr  is running as a service, which causes the issues described below.
 
+<div id="radarr-runs-under-the-localservice-account-by-default-which-doesnt-have-access-to-protected-remote-f"></div>
+
 ### Radarr runs under the LocalService account by default which doesn't have access to protected remote file shares
 
 - Run Radarr's service as another user that has access to that share
@@ -532,17 +534,17 @@ After creating the symlink, restart Radarr. It will now use the system's SQLite 
 1. Run `Radarr.exe` as an administrator once to give it proper permissions and open the firewall. Once complete, then you can close it and run it normally.
 1. (Optional) Drop a shortcut to .exe in the startup folder to auto-start on boot.
 
-## Help I have locked myself out
+<div id="help-i-have-forgotten-my-password"></div>
 
-{#help-i-have-forgotten-my-password}
+## Help I have locked myself out
 
 To disable authentication (to reset your forgotten username or password) you will need need to edit `config.xml` which will be inside the [Radarr Appdata Directory](appdata-directory.md)
 
 1. Stop Radarr
 1. Open config.xml in a text editor
 1. Find the authentication method line - will be
-`<AuthenticationMethod>Basic</AuthenticationMethod>` or `<AuthenticationMethod>Forms</AuthenticationMethod>`
-***(Be sure you do not have two AuthenticationMethod entries in your file!)***
+    `<AuthenticationMethod>Basic</AuthenticationMethod>` or `<AuthenticationMethod>Forms</AuthenticationMethod>`
+    ***(Be sure you do not have two AuthenticationMethod entries in your file!)***
 1. Remove the entire `AuthenticationMethod` line
 1. Start Radarr
 1. Radarr will now be accessible without a password. When you open the Web UI, you should be prompted to set a new password and authentication method
@@ -567,6 +569,8 @@ Depending on your OS, there are multiple possible ways.
 
 - Radarr will need to move files away from where the downloader puts them into the final location, so this means that will need to read/write to both the source and the destination directory and files.
 - On Linux, where best practices have services running as their own user, this will probably mean using a shared group and setting folder permissions to `775` and files to `664` both in your downloader and . In umask notation, that would be `002`.
+
+<div id="system--logs-loads-forever"></div>
 
 ## System & Logs loads forever
 
@@ -609,11 +613,13 @@ Depending on your OS, there are multiple possible ways.
     - for Prowlarr configure your vpn client to provide a proxy and add the proxy in Settings => Indexers. Give the proxy a tag and any indexers that need to use it the same tag.
         - If absolutely required and if your vpn does not provide a way to create a proxy you may put Prowlarr behind the VPN and ensure split tunneling allows local access.
 
+<div id="radarr-searching--downloading-common-problems"></div>
+
 # Radarr Searching & Downloading Common Problems
 
-## Why can I not add a new movie to Radarr
+<div id="why-cant-i-add-a-new-movie-to-radarr"></div>
 
-{#why-cant-i-add-a-new-movie-to-radarr}
+## Why can I not add a new movie to Radarr
 
 - Radarr uses [The Movie Database (TMDb)](http://themoviedb.org) for movie information and images like fanart, banners and backgrounds. Generally, there are a few reasons why you may not be able to add a movie:
     - TMDb doesn't like special characters to be used when searching for movies through the API (which Radarr uses), so try searching a translated name, and/or without special characters.
@@ -679,7 +685,7 @@ When doing an interactive search a second download button has been added titled 
 ## How does Radarr handle "multi" in names
 
 - With Radarr v4.1+, Radarr assumes
-`multi` is only the movie's language and **NOT** English as in previous versions.
+    `multi` is only the movie's language and **NOT** English as in previous versions.
     - Users can adjust their Settings per Indexer to define what language(s) `multi` indicates
 - Note that `multi` definitions only help for release parsing and not for foreign titles or movies searches.
 
@@ -689,13 +695,13 @@ When doing an interactive search a second download button has been added titled 
 - If you’re adding a movie that you want now, the best option is to check the “Start search for missing movie” box, to the left of the *Add Movie* (**1**) button. You can also go to the page for a movie you’ve added and click the magnifying glass “Search” (**2**) button or use the Wanted view to search for Missing or Cutoff Unmet movies.
 
     - Add and Search for Movie when adding a movie
-![addmovie-add-and-search.png](../assets/radarr/addmovie-add-and-search.png)
+        ![addmovie-add-and-search.png](../assets/radarr/addmovie-add-and-search.png)
     - Search an existing Movie
-![searchmovie-movie-page.png](../assets/radarr/searchmovie-movie-page.png)
+        ![searchmovie-movie-page.png](../assets/radarr/searchmovie-movie-page.png)
+
+<div id="jackett-all-endpoint"></div>
 
 ## Jackett's /all Endpoint
-
-{#jackett-all-endpoint}
 
 - The Jackett `/all` endpoint is convenient, but that is its only benefit. Everything else is potential problems, so adding each tracker individually is required. Alternatively, you may wish to check out the Jackett & NZBHydra2 alternative [Prowlarr](../prowlarr.md)
 
@@ -716,6 +722,8 @@ When doing an interactive search a second download button has been added titled 
 - Add each tracker in Jackett manually as an indexer in \*Arr
 - Check out [Prowlarr](../prowlarr.md) which can sync indexers to \*Arr and from the Lidarr/Radarr/Readarr development team.
 - Check out [NZBHydra2](https://github.com/theotherp/nzbhydra2) which can sync indexers to \*Arr. But do not use their single aggregate endpoint and use `multi` if sync will be used.
+
+<div id="why-are-there-two-files--why-is-there-a-file-left-in-downloads"></div>
 
 ## Why are there two files? | Why is there a file left in downloads
 

@@ -149,19 +149,19 @@ From Davo's [community guide](community-guide.md). Puts the album folder inside 
 
 Limits folder and file lengths to avoid Windows path-limit issues. **Not recommended for Windows**: the truncated paths can become inaccessible after a Lidarr rename on that OS. See [OS path limits and illegal characters](#os-path-limits-and-illegal-characters) above. Useful for libraries containing artists with notoriously long album titles.
 
-### Standard Track Format
+### Standard Track Format {#standard-track-format-1}
 
 ```jinja
 {Album CleanTitle:100} {(Release Year)}/{Artist CleanName:100} - {Album CleanTitle:100} - {track:00} - {Track Title:100}
 ```
 
-### Multi-Disc Track Format
+### Multi-Disc Track Format {#multi-disc-track-format-1}
 
 ```jinja
 {Album CleanTitle:100} ({Release Year})/{Medium Format} {medium:00}/{Artist CleanName:100} - {Album CleanTitle:100} - {track:00} - {Track Title:100}
 ```
 
-### Artist Folder Format
+### Artist Folder Format {#artist-folder-format-1}
 
 ```jinja
 {Artist Name}
@@ -171,19 +171,19 @@ Limits folder and file lengths to avoid Windows path-limit issues. **Not recomme
 
 Embeds quality and bitrate in the filename, which makes file provenance visible at a glance in any file browser. The `{-Release Group}` token at the end renders as nothing when no group tag is present.
 
-### Standard Track Format
+### Standard Track Format {#standard-track-format-2}
 
 ```jinja
 {Album Title} ({Release Year})/{Artist Name} - {Album Title} - {track:00} - {Track Title} ({Quality Full} {MediaInfo AudioBitRate}) {-Release Group}
 ```
 
-### Multi-Disc Track Format
+### Multi-Disc Track Format {#multi-disc-track-format-2}
 
 ```jinja
 {Album Title} ({Release Year})/{Medium Format} {medium:00}/{Artist Name} - {Album Title} - {medium:00}-{track:00} - {Track Title} ({Quality Full} {MediaInfo AudioBitRate}) {-Release Group}
 ```
 
-### Artist Folder Format
+### Artist Folder Format {#artist-folder-format-2}
 
 ```jinja
 {Artist NameThe} {(Artist Disambiguation)}
@@ -193,19 +193,19 @@ Embeds quality and bitrate in the filename, which makes file provenance visible 
 
 Groups albums by type at the top level, then by year and title. Works well with Plex and avoids collisions when an artist has more than one release group sharing the same name and year. The 150-character cap on most tokens keeps paths safe on Windows. `CleanNameThe` moves "The" to the end for cleaner folder sorting.
 
-### Standard Track Format
+### Standard Track Format {#standard-track-format-3}
 
 ```jinja
 {Album Type}/({Release Year}) {Album Title:150}{ (Album Disambiguation:150)}/{track:00} - {Track ArtistNameThe:150} - {Album Title:150} - {Track Title:150}
 ```
 
-### Multi-Disc Track Format
+### Multi-Disc Track Format {#multi-disc-track-format-3}
 
 ```jinja
 {Album Type}/({Release Year}) {Album Title:150}{ (Album Disambiguation:150)}/{medium:0}{track:00} - {Track ArtistNameThe:150} - {Album Title:150} - {Track Title:150}
 ```
 
-### Artist Folder Format
+### Artist Folder Format {#artist-folder-format-3}
 
 ```jinja
 {Artist CleanNameThe:150} {(Artist Disambiguation:150)}
@@ -215,19 +215,19 @@ Groups albums by type at the top level, then by year and title. Works well with 
 
 Minimal format aligned with [Plex's music folder naming recommendations](https://support.plex.tv/articles/200265296-adding-music-media-from-folders/#toc-0). Relies entirely on tags for metadata. Only the track number and title are in the filename, which keeps names short and readable.
 
-### Standard Track Format
+### Standard Track Format {#standard-track-format-4}
 
 ```jinja
 {Album Title}/{track:00} - {Track Title}
 ```
 
-### Multi-Disc Track Format
+### Multi-Disc Track Format {#multi-disc-track-format-4}
 
 ```jinja
 {Album Title}/{medium:0}{track:00} - {Track Title}
 ```
 
-### Artist Folder Format
+### Artist Folder Format {#artist-folder-format-4}
 
 ```jinja
 {Artist Name}

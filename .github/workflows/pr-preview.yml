@@ -21,7 +21,6 @@ jobs:
         with:
           fetch-depth: 0
 
-      # strict mode remains disabled in mkdocs.yml until upstream anchor debt is cleared (see issue #1)
       - uses: ./.github/actions/build-site
 
       # Previews for different PRs push the same gh-pages ref; a concurrent push

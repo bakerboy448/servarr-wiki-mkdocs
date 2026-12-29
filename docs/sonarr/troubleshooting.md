@@ -16,7 +16,6 @@ Do you need help? That's okay, everyone needs help sometimes. You can get help o
 
 - [:fontawesome-brands-discord:&emsp;Discord *Official Sonarr Discord*](https://discord.sonarr.tv/)
 - [:fontawesome-brands-wpforms:&emsp;Forums *Official Sonarr Forums*](https://forums.sonarr.tv/)
-{.links-list}
 
 But before you go there and post, be sure your request for help is the best it can be. Clearly describe the problem and briefly describe your setup, including things like your OS/distribution, version of .NET, version of Sonarr, download client and its version. **If you are using [Docker](https://www.docker.com/) please run through [Docker Guide](../docker-guide.md) first as that will solve common and frequent path/permissions issues. Otherwise please have a [docker compose](../docker-guide.md#docker-compose) handy. [How to Generate a Docker Compose](https://trash-guides.info/compose)** Tell us about what you've tried already, what you've looked at. Use the [Logging and Log Files section](#logging-and-log-files) to turn your logging up to trace, recreate the issue, pastebin the relevant context and include a link to it in your post. Maybe even include some screen shots to highlight the issue.
 
@@ -31,7 +30,6 @@ It is likely beneficial to also review the Common Troubleshooting problems:
 
 - [Downloads and Importing Common Problems](#common-problems)
 - [Searching Indexers and Trackers Common Problems](#common-problems-1)
-{.links-list}
 
 If you're asked for debug logs your logs will contain `debug` and if you're asked for trace logs your logs will contain `trace`. If the logs you are providing do not contain either then they are not the logs requested.
 
@@ -114,7 +112,7 @@ You can clear log files and the logs database directly from the UI, with the `Cl
 
 # Multiple Log Files
 
- Sonarr uses rolling log files limited to 1MB each by default. The current log file is always ,`sonarr.txt`, for the the other files `sonarr.0.txt` is the next newest (the higher the number the older it is). This log file contains `fatal`, `error`, `warn`, and `info` entries.
+Sonarr uses rolling log files limited to 1MB each by default. The current log file is always ,`sonarr.txt`, for the the other files `sonarr.0.txt` is the next newest (the higher the number the older it is). This log file contains `fatal`, `error`, `warn`, and `info` entries.
 
 When Debug log level is enabled, additional `sonarr.debug.txt` rolling log files will be present. This log files contains `fatal`, `error`, `warn`, `info`, and `debug` entries. It usually covers a 40h period.
 
@@ -362,6 +360,8 @@ For various reasons, releases cannot be parsed once grabbed and sent to the down
 
 This can also occur if you have a release in your download client but that media item (movie/episode/book/song) does not exist in the application.
 
+<div id="found-matching-series-via-grab-history-but-release-was-matched-to-series-by-id-automatic-import-is-n"></div>
+
 #### Found matching series via grab history, but release was matched to series by ID. Automatic import is not possible
 
 Sonarr grabbed the release because the indexer or tracker reported a matching TVDb ID or IMDb ID, but could not match its series title. Automatic import is blocked to avoid importing a different series with the same name. The warning does not necessarily mean the file belongs to the wrong series.
@@ -605,7 +605,7 @@ https://nzbgeek.info/geekseek.php?guid=f7e4ac2875b6a1ce45bae91ab19e9699
 2021-03-20 13:15:24.3|Debug|Api|[GET] /api/v3/release?episodeId=1: 200.OK (775 ms)
 ```
 
-## Common Problems
+## Common Problems {#common-problems-1}
 
 Below are some common problems that are the solution for almost all issues experienced.
 
@@ -718,6 +718,8 @@ The series/season/episode(s) is(are) not monitored. Check the monitoring status 
 !!! info
     Season Packs will only be grabbed if all episodes in the season are monitored and the season pack upgrades all existing episodes or all episodes are missing.
 
+<div id="query-successful---no-results-returned"></div>
+
 ### Query Successful - No Results Returned
 
 You receive a message similar to `Query successful, but no results in the configured categories were returned from your indexer. This may be an issue with the indexer or your indexer category settings.`
@@ -794,7 +796,7 @@ Using NZBHydra2 as a single indexer entry (i.e. 1 NZBHydra2 Entry in Sonarr for 
 
 - [See this FAQ entry](faq.md#jackett-shows-more-results-than-sonarr-when-manually-searching)
 
-### Problem Not Listed
+### Problem Not Listed {#problem-not-listed-1}
 
 You can also review some common permissions and networking troubleshooting commands [in our guide](../permissions-and-networking.md). Otherwise please discuss with the support team on discord. If this is something that may be a common problem, please suggest adding it to the wiki.
 
@@ -802,11 +804,11 @@ You can also review some common permissions and networking troubleshooting comma
 
 These are some of the common errors you may see when adding an indexer
 
-### The underlying connection was closed: An unexpected error occurred on a send
+### The underlying connection was closed: An unexpected error occurred on a send {#the-underlying-connection-was-closed-an-unexpected-error-occurred-on-a-send-1}
 
 This is caused by the indexer using a SSL protocol not supported by the current .NET Version found in [Sonarr => System => Status](system.md#status).
 
-### The request timed out
+### The request timed out {#the-request-timed-out-1}
 
 Sonarr is getting no response from the indexer.
 
@@ -828,6 +830,6 @@ This can also be caused by:
 - local IPv6 issues - typically IPv6 is enabled, but non-functional
 - the use of Privoxy and it being improperly configured
 
-### Problem Not Listed
+### Problem Not Listed {#problem-not-listed-2}
 
 You can also review some common permissions and networking troubleshooting commands [in our guide](../permissions-and-networking.md). Otherwise please discuss with the support team on discord. If this is something that may be a common problem, please suggest adding it to the wiki.

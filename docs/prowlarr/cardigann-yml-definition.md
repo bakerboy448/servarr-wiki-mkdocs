@@ -160,11 +160,15 @@ where `{INDEXER FILE NAME}` supports masking with an asterisk, for example `hd*`
 
 ## Depreciated Versions
 
+<div id="v1-indexers---legacy-beta"></div>
+
 ### V1 Indexers - Legacy Beta
 
 - Prowlarr Cardigann v1 are base level standard YML
 - No new indexers are to be added to v1 as of 2021-10-13
 - No new updates backported to v1 as of 2021-10-17
+
+<div id="v2-indexers---legacy-beta"></div>
 
 ### V2 Indexers - Legacy Beta
 
@@ -178,6 +182,8 @@ where `{INDEXER FILE NAME}` supports masking with an asterisk, for example `hd*`
 - No new indexers are to be added to v2 as of 2022-04-18
 - No new updates backported to v2 as of 2022-04-18
 
+<div id="v3-indexers---legacy-beta"></div>
+
 ### V3 Indexers - Legacy Beta
 
 - Prowlarr Cardigann v3 includes support for APIs and JSON
@@ -185,6 +191,8 @@ where `{INDEXER FILE NAME}` supports masking with an asterisk, for example `hd*`
 - Makes `Description` an optional by default
 - All new Indexers using APIs shall be in v3 as of 2021-10-21
     - Indexers utilizing CategoryDescr or any v4 features MUST be in v4
+
+<div id="v4-indexers---dev-0201678"></div>
 
 ### [V4 Indexers](https://github.com/Prowlarr/Prowlarr/pull/828) - [Dev 0.2.0.1678](https://github.com/Prowlarr/Prowlarr/releases/tag/v0.2.0.1678)
 
@@ -194,10 +202,14 @@ where `{INDEXER FILE NAME}` supports masking with an asterisk, for example `hd*`
     - TraktID
     - CategoryDescr
 
+<div id="v5-indexers---dev-0201678"></div>
+
 ### [V5 Indexers](https://github.com/Prowlarr/Prowlarr/commit/76afb70b01f4a670d8e402d9a3de05c09611b7ab) - [Dev 0.2.0.1678](https://github.com/Prowlarr/Prowlarr/releases/tag/v0.2.0.1678)
 
 - Prowlarr Cardigann v5 includes several changes such as
     - Allow JSON Filters
+
+<div id="v6-indexers---dev-0421879"></div>
 
 ### [V6 Indexers](https://github.com/Prowlarr/Prowlarr/commit/5ee95e3cc29d1307192320eb82b5a8f1287f00d6) - [Dev 0.4.2.1879](https://github.com/Prowlarr/Prowlarr/releases/tag/v0.4.2.1879)
 
@@ -205,15 +217,21 @@ where `{INDEXER FILE NAME}` supports masking with an asterisk, for example `hd*`
     - `doubanid` support
     - `tmdbid` TV Search Support
 
+<div id="v7-indexers---dev-0441947"></div>
+
 ### [V7 Indexers](https://github.com/Prowlarr/Prowlarr/commit/ee6467073f64cfaa5ef0de2225f39f0fd0eb5c05) - [Dev 0.4.4.1947](https://github.com/Prowlarr/Prowlarr/releases/tag/v0.4.4.1947)
 
 - Prowlarr Cardigann v7 includes several changes such as
     - `Publisher`, `Year`, `Genre`, Query support
 
+<div id="v8-indexers---dev-1102322"></div>
+
 ### [V8 Indexers](https://github.com/Prowlarr/Prowlarr/commit/1529527af9d2bf09dcd1b540b4c6f95a7dd00bd1) - [Dev 1.1.0.2322](https://github.com/Prowlarr/Prowlarr/releases/tag/v1.1.0.2322)
 
 - Prowlarr Cardigann v8 includes several changes such as
     - HtmlEncode and HtmlDecode filters
+
+<div id="v9-indexers---dev-1403230"></div>
 
 ### [V9 Indexers](https://github.com/Prowlarr/Prowlarr/commit/bceebc34c134db8140a307e25312cb15e0ff5d63) - [Dev 1.4.0.3230](https://github.com/Prowlarr/Prowlarr/releases/tag/v1.4.0.3230)
 
@@ -1597,7 +1615,9 @@ The template engine is very basic, and supports the following statements.
 
 Prowlarr evaluates them in this order: `re_replace`, `join`, the logic functions (`and`, `or`, `eq`, `ne`), `if ... else ... end`, `range`, and then plain variables. Referencing a variable that does not exist is an error, it does not give an empty value.
 
-## re_replace
+<div id="re_replace"></div>
+
+## re_replace {#rereplace}
 
 A simple regex replace operation.
 
@@ -1609,6 +1629,8 @@ Example:
 # Replace any non alphanumeric character in the keywords with the wildcard character
 "{{ re_replace .Keywords \"[^a-zA-Z0-9]+\" \"*\" }}"
 ```
+
+<div id="if--else--end"></div>
 
 ## if ... else ... end
 
@@ -1628,6 +1650,8 @@ search:
     # otherwise latest.php is used
     - path: "{{ if .Keywords }}search.php{{ else }}latest.php{{ end }}"
 ```
+
+<div id="if-orand--else--end"></div>
 
 ## if or/and ... else ... end
 
@@ -1665,6 +1689,8 @@ Example of: if and ... else ... end
       # then load the value from title_phase1 to the string
       text: "{{ if and (.Config.lang) (.Result.is_polish) }}{{ .Result.title_polish }}{{ else }}{{ .Result.title_phase1 }}{{ end }}"
 ```
+
+<div id="if-eqne--else--end"></div>
 
 ## if eq/ne ... else ... end
 
@@ -2046,7 +2072,9 @@ filters:
   # result: 09-14 02:31
 ```
 
-## re_replace
+<div id="re_replace-1"></div>
+
+## re_replace {#rereplace-1}
 
 Similar to [replace](#replace), but the parameters in the argument are [Regular Expressions](https://docs.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-language-quick-reference). Templates in the replacement are applied, and `$1`, `$2` and so on insert capture groups.
 

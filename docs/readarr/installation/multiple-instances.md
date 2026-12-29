@@ -32,7 +32,6 @@ Note that you can configure Readarr to use a second Readarr as a list. This is h
 - [Linux Multiple Instances](#linux-multi)
 - [MacOS Multiple Instances](#macos-multi)
 - [Docker Multiple Instances](#docker-multi)
-{.links-list}
 
 The following requirements should be noted:
 
@@ -44,9 +43,9 @@ The following requirements should be noted:
 - Different root folders must be used.
 - If non-docker, disable automatic updates on all but 1 instance.
 
-## Windows Multiple Instances
+<div id="windows-multi"></div>
 
-{#windows-multi}
+## Windows Multiple Instances
 
 This guide will show you how to run multiple instances of Readarr on Windows using only one base installation. This guide was put together using Windows 10; if you are using a previous version of Windows (7, 8, etc.) you may need to adjust some things. This guide also assumes that you have installed Readarr to the default directory, and your second instance of Readarr will be called Readarr-audiobooks. Feel free to change things to fit your own installations, though.
 
@@ -83,9 +82,9 @@ may have to change your paths here.
     install Readarr-audiobooks`. A popup window will open where you can type your
     parameters for the new instance. For this example, we will use the
     following:
-      - Path: `C:\ProgramData\Readarr\bin\Readarr.exe`
-      - Startup directory: `C:\ProgramData\Readarr\bin`
-      - Arguments: `-data=C:\ProgramData\Readarr-audiobooks`
+    - Path: `C:\ProgramData\Readarr\bin\Readarr.exe`
+    - Startup directory: `C:\ProgramData\Readarr\bin`
+    - Arguments: `-data=C:\ProgramData\Readarr-audiobooks`
 
 !!! warning
     Note that **Arguments** points to the *new* folder created in step 1.
@@ -126,9 +125,9 @@ may have to change your paths here.
 - Disable automatic updates in one of your instances
 - If one Readarr instance is updated, both instances will shutdown and only the updated one will start again. To fix this, you will have to manually start the other instance, or you may want to look into using the below powershell script to address the problem.
 
-#### Windows Port Checker and Restarter PowerShell Script
+<div id="win-portchecker"></div>
 
-{#win-portchecker}
+#### Windows Port Checker and Restarter PowerShell Script
 
 - When you use two Readarr instances and one of it is updating, it will kill all instances. Only the one which is updating will come back online.
 - The below powershell script should be configured as a scheduled task.
@@ -260,9 +259,9 @@ $instances | ForEach-Object {
 Write-Log 'END ====================='
 ```
 
-## Linux Multiple Instances
+<div id="linux-multi"></div>
 
-{#linux-multi}
+## Linux Multiple Instances
 
 - [Swizzin Users](https://github.com/ComputerByte/readarr-audiobooks)
 - Non-Swizzin Users
@@ -304,9 +303,9 @@ sudo systemctl -q daemon-reload
 sudo systemctl enable --now -q readarr-audiobooks
 ```
 
-## MacOS Multiple Instances
+<div id="macos-multi"></div>
 
-{#macos-multi}
+## MacOS Multiple Instances
 
 This guide was made and tested with macOS 13 (Ventura), but should work on any version that Readarr supports.
 
@@ -429,8 +428,8 @@ launchctl load ~/Library/LaunchAgents/local.readarr.portchecker.plist
 !!! info
     `TODO`: possibly integrate this into a custom script for the update process, or observe file change instead of running every 300 seconds.
 
-## Docker Multiple Instances
+<div id="docker-multi"></div>
 
-{#docker-multi}
+## Docker Multiple Instances
 
 - Simply spin up a second Docker container with a different name, ensuring the above requirements are met.

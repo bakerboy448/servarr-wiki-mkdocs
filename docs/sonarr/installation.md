@@ -17,4 +17,3 @@ tags:
 
 - [Setup Reverse Proxy *Complete guide for reverse proxy setup with Nginx or Apache*](installation/reverse-proxy.md)
 - [Setup Multiple Instances *Setup guide for running multiple instances on various platforms*](installation/multiple-instances.md)
-{.links-list}

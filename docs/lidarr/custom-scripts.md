@@ -87,6 +87,8 @@ Fired when Lidarr sends a release to a download client.
 | `lidarr_download_client_type` | Download client name (for example, `qBittorrent`, `SABnzbd`) |
 | `lidarr_download_id` | Download ID in the download client |
 
+<div id="on-import--on-upgrade"></div>
+
 ### On Import / On Upgrade
 
 Fired after Lidarr has successfully imported a downloaded album into the library. `lidarr_eventtype` is `AlbumDownload` for both initial imports and upgrades.

@@ -11,6 +11,8 @@ tags:
 
 *It is assumed you have a basic knowledge of linux or the ability to google / learn as necessary. Otherwise it is suggested to use an OS you know and understand*
 
+<div id="debian--ubuntu"></div>
+
 ## Debian / Ubuntu
 
 !!! info
@@ -31,6 +33,8 @@ sudo bash install-sonarr.sh
 
 !!! info
     Sonarr uses a bundled version of ffprobe for media file analysis and does not require ffprobe or ffmpeg to be installed on the system. If Sonarr says ffprobe is not found this can typically be fixed with a reinstall.
+
+<div id="debian--ubuntu-hands-on-install"></div>
 
 ### Debian / Ubuntu Hands on Install
 
@@ -175,4 +179,3 @@ Official builds and packages for other platforms are linked from the Sonarr down
 - [Ubuntu](https://sonarr.tv/#downloads-linux-ubuntu)
 - [ArchLinux](https://aur.archlinux.org/packages/sonarr/)
 - [Gentoo](https://sonarr.tv/#downloads-linux-gentoo)
-{.links-list}

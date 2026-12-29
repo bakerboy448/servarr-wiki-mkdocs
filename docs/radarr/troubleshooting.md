@@ -11,7 +11,6 @@ tags:
 Do you need help? That's okay, everyone needs help sometimes. You can get real time help via chat on
 
 - [:fontawesome-brands-discord:&emsp;Discord *Official Radarr Discord*](https://radarr.video/discord)
-{.links-list}
 
 But before you go there and post, be sure your request for help is the best it can be. Clearly describe the problem and briefly describe your setup, including things like your OS/distribution, version of .NET, version of Radarr, download client and its version. **If you are using [Docker](https://www.docker.com/) please run through [Docker Guide](../docker-guide.md) first as that will solve common and frequent path/permissions issues. Otherwise please have a [docker compose](../docker-guide.md#docker-compose) handy. [How to Generate a Docker Compose](https://trash-guides.info/compose)** Tell us about what you've tried already, what you've looked at. Use the [Logging and Log Files section](#logging-and-log-files) to turn your logging up to trace, recreate the issue, pastebin the relevant context and include a link to it in your post. Maybe even include some screen shots to highlight the issue.
 
@@ -26,7 +25,6 @@ It is likely beneficial to also review the Common Troubleshooting problems:
 
 - [Downloads and Importing Common Problems](#common-problems)
 - [Searching Indexers and Trackers Common Problems](#common-problems-1)
-{.links-list}
 
 If you're asked for debug logs your logs will contain `debug` and if you're asked for trace logs your logs will contain `trace`. If the logs you are providing do not contain either then they are not the logs requested.
 
@@ -490,9 +488,6 @@ In this test, you’ll be looking for obvious errors and running some simple tes
 
 ***Images needed***
 
-![searches-indexers-and-trackers1.png](../assets/radarr/searches-indexers-and-trackers1.png)
-![searches-indexers-and-trackers2.png](../assets/radarr/searches-indexers-and-trackers2.png)
-
 - Trace Log Snippet
 
 ```none
@@ -505,7 +500,7 @@ Snippet of Trace Log for a Manual Search Needed
 Full section of Trace Log for a Manual Search Needed
 ```
 
-## Common Problems
+## Common Problems {#common-problems-1}
 
 Below are some common problems.
 
@@ -532,6 +527,8 @@ Incorrect categories is probably the most common cause of results showing in man
 ### Indexer needs year removed in search
 
 Some indexers don't return results with the year for the search.  There is an Indexer Advanced option to remove the year from the search string.  Note that year in the release name is still required for Radarr to parse the title.
+
+<div id="query-successful---no-results-returned"></div>
 
 ### Query Successful - No Results returned
 
@@ -605,7 +602,7 @@ If you are performing a search, and get this error message, please check your lo
 
 3. The Radarr metadata server is temporarily down. It'll be back up shortly.
 
-### Problem Not Listed
+### Problem Not Listed {#problem-not-listed-1}
 
 You can also review some common permissions and networking troubleshooting commands [in our guide](../permissions-and-networking.md). Otherwise please discuss with the support team on discord. If this is something that may be a common problem, please suggest adding it to the wiki.
 
@@ -613,11 +610,11 @@ You can also review some common permissions and networking troubleshooting comma
 
 These are some of the common errors you may see when adding an indexer
 
-### The underlying connection was closed: An unexpected error occurred on a send
+### The underlying connection was closed: An unexpected error occurred on a send {#the-underlying-connection-was-closed-an-unexpected-error-occurred-on-a-send-1}
 
 This is caused by the indexer using a SSL protocol not supported by the current .NET Version found in [Radarr => System => Status](system.md#status).
 
-### The request timed out
+### The request timed out {#the-request-timed-out-1}
 
 Radarr is getting no response from the indexer.
 
@@ -639,6 +636,6 @@ This can also be caused by:
 - local IPv6 issues - typically IPv6 is enabled, but non-functional
 - the use of Privoxy and it being improperly configured
 
-### Problem Not Listed
+### Problem Not Listed {#problem-not-listed-2}
 
 You can also review some common permissions and networking troubleshooting commands [in our guide](../permissions-and-networking.md). Otherwise please discuss with the support team on discord. If this is something that may be a common problem, please suggest adding it to the wiki.

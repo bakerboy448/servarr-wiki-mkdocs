@@ -17,8 +17,6 @@ This page covers all settings available in Lidarr. For field-level detail on a s
 
 # Media Management
 
-{#media-management}
-
 ## Track Naming
 
 ### Rename Tracks
@@ -134,8 +132,6 @@ Click **Add (+)** to add a root folder. The path must exist and Lidarr must have
 
 ## Metadata Profiles
 
-{#metadata-profiles}
-
 Metadata profiles control which release types are visible per artist. Lidarr hides releases whose type isn't in the assigned profile and won't monitor or search for them.
 
 ### Fields
@@ -162,11 +158,9 @@ You can include or exclude secondary types (Compilation, Soundtrack, Spokenword,
 
 ## Release Profiles
 
-{#release-profiles}
-
 Release profiles filter and score releases based on their titles. Use them to require certain terms, reject others, or shift scoring without creating a full custom format.
 
-### Fields
+### Fields {#fields-1}
 
 | Field | Description |
 |---|---|
@@ -180,9 +174,9 @@ Release profiles filter and score releases based on their titles. Use them to re
 !!! info
     Release profiles apply at **grab/download time**: they filter and score releases from indexers before Lidarr sends anything to a download client. They have no effect on which MusicBrainz release (pressing, edition, format) Lidarr matches your already-downloaded files to during import. See [FAQ → Can Lidarr prefer a specific pressing or format during import?](faq.md#can-lidarr-prefer-a-specific-pressing-or-format-during-import) for the import side of this.
 
-## Custom Formats
+<div id="custom-formats-2"></div>
 
-{#custom-formats-2}
+## Custom Formats
 
 Custom formats score releases based on patterns matched against the release title and indexer flags. Unlike release profiles, which require or reject terms absolutely, custom formats assign a numeric score that accumulates across all matched formats. A quality profile can then set a **Minimum Custom Format Score**. Releases below that threshold aren't grabbed.
 
@@ -216,8 +210,6 @@ Two ways to test how Lidarr will parse a release name before committing to a pro
 
 # Quality
 
-{#quality}
-
 The Quality page defines size thresholds for each quality level. Lidarr uses these to check that a release's reported size is consistent with the claimed quality, catching mislabelled releases.
 
 For audio, size limits use **kilobits per second (kbps)**. Lidarr computes a bitrate from the file size and duration and compares it to the configured range.
@@ -232,9 +224,9 @@ For audio, size limits use **kilobits per second (kbps)**. Lidarr computes a bit
 !!! info
     FLAC is lossless and doesn't have a consistent bitrate; its effective bitrate varies by content. The FLAC entry in quality definitions serves primarily as a file-size sanity check rather than strict bitrate enforcement.
 
-# Indexers
+<div id="indexer-settings"></div>
 
-{#indexer-settings}
+# Indexers
 
 !!! info
     Find information on supported indexers at the [Supported](supported.md#indexers) page.
@@ -255,9 +247,9 @@ Indexers are the sources Lidarr searches for releases: Usenet indexers (Newznab-
 
 Most Usenet (Newznab-compatible) indexers additionally need a **URL**, **API Path** (defaults to `/api`), **API Key**, and **Categories**. Torrent indexers vary by type but commonly need a **URL** and either an **API Key** or a cookie/session-based login, plus **Minimum Seeders** and, for private trackers, seed ratio and seed time goals.
 
-## Options
+<div id="indexer-options"></div>
 
-{#indexer-options}
+## Options
 
 Global settings that apply across all indexers, found under **Settings → Indexers → Options**.
 
@@ -269,8 +261,6 @@ Global settings that apply across all indexers, found under **Settings → Index
 | **(Advanced) RSS Sync Interval** | Interval in minutes between automatic RSS syncs. Set to `0` to disable all automatic release grabbing. This applies to every indexer; follow the usage rules each indexer sets for itself. See [FAQ → How does Lidarr work?](faq.md#how-does-lidarr-work) for how RSS sync fits into Lidarr's overall search cycle. |
 
 # Download Clients
-
-{#download-clients}
 
 !!! info
     Find information on supported download clients at the [Supported](supported.md#download-clients) page.
@@ -375,9 +365,9 @@ A mapping translates a remote path (as reported by the download client) to a loc
 !!! info
     If both Lidarr and the download client are in Docker containers on the same host with matching volume mounts, a remote path mapping isn't needed. See [TRaSH's Remote Path Mapping guide](https://trash-guides.info/Radarr/Radarr-remote-path-mapping/) for diagnosis and setup.
 
-# Connect
+<div id="connections"></div>
 
-{#connections}
+# Connect
 
 !!! info
     Find information on supported connection types at the [Supported](supported.md#notifications) page.
@@ -406,11 +396,7 @@ For **Custom Script** connections, see the [Custom Scripts](custom-scripts.md) p
 
 # Metadata
 
-{#metadata}
-
 ## Write Metadata to Audio Files
-
-{#write-metadata-to-audio-files}
 
 | Setting | Description |
 |---|---|
@@ -427,15 +413,13 @@ For **Custom Script** connections, see the [Custom Scripts](custom-scripts.md) p
 !!! danger
     **Writing tags has no hardlink protection.** Renaming a file that a torrent client is still seeding is safe with hardlinks (see the warning under [Track Naming](#track-naming) above), because renaming just relinks a path. Writing tags is different: it rewrites the file's actual content in place, which changes the data at every hardlink to that file, including the copy your torrent client is still seeding. If **Tag Audio Files with Metadata** is enabled and a download is still seeding, retagging it can corrupt the seeding copy the same way editing it directly would.
 
-See [Audio Tags Reference](audio-tags-reference.md) for the complete list of fields Lidarr writes and where each one is stored per file format.
+See [Audio Tags Reference](lidarr-tag-reference.md) for the complete list of fields Lidarr writes and where each one is stored per file format.
 
 ## Metadata Consumers
 
 Below **Write Metadata to Audio Files**, the Metadata page lists external metadata formats Lidarr can write to disk alongside your music: NFO files for media-center software (Kodi/XBMC), and image sidecar formats for Roksbox and WD TV. Enable a consumer and choose which of Artist Metadata, Album Metadata, Artist Images, and Album Images it writes. See [Supported → Metadata](supported.md) for what each consumer generates and which media players read it.
 
 # Tags
-
-{#tags}
 
 Tags link artists, indexers, delay profiles, and release profiles together. A tag on an artist and a matching tag on a delay profile means that delay profile applies to that artist. Without a matching tag, the default (untagged) delay profile applies.
 
@@ -447,8 +431,6 @@ Tags are particularly useful for:
 - Tracking which import list added an artist.
 
 # Host
-
-{#host}
 
 Host settings live under **Settings → General → Host** and control how the Lidarr web server itself is reachable. Most of these require a restart to take effect.
 
@@ -468,8 +450,6 @@ Host settings live under **Settings → General → Host** and control how the L
 
 # Security
 
-{#security}
-
 Security settings live under **Settings → General → Security**.
 
 | Setting | Default | Description |
@@ -482,8 +462,6 @@ Security settings live under **Settings → General → Security**.
 | **Trusted Networks** | (empty) | Comma-separated list of IP addresses or CIDR ranges (for example `172.17.0.1`, `10.0.0.0/8`, `fc00::/7`) for reverse proxies that are configured to forward the real client IP. Only add proxies you control and that send the correct headers; adding an untrusted network here lets it spoof the client IP Lidarr sees. Requires a restart to take effect. |
 
 # Proxy
-
-{#proxy}
 
 Proxy settings live under **Settings → General → Proxy** and route Lidarr's own outgoing connections (indexers, download clients, notifications, metadata server) through a proxy. This doesn't affect how clients reach Lidarr's own web UI.
 
@@ -508,8 +486,6 @@ See [System → Log Files](system.md#log-files) for where log files live on disk
 
 # Analytics
 
-{#analytics}
-
 Analytics settings live under **Settings → General → Analytics**.
 
 | Setting | Default | Description |
@@ -517,8 +493,6 @@ Analytics settings live under **Settings → General → Analytics**.
 | **Send Anonymous Usage Data** | On | Sends anonymous usage and error information (browser type, which UI pages you use, error reports, OS and runtime version) to help prioritize features and bug fixes. Requires a restart to take effect. |
 
 # Updates
-
-{#updates}
 
 Update settings live under **Settings → General → Updates**. This entire section is Advanced-only. When Lidarr was installed through Docker or a package manager that manages its own updates, this section still shows, but Branch becomes read-only and Mechanism shows that external mechanism's name in place of Built-In.
 
@@ -530,8 +504,6 @@ Update settings live under **Settings → General → Updates**. This entire sec
 | **(Advanced) Script Path** | (empty) | Path to a script that takes an extracted update package and completes the update. Only shown when Mechanism is Script. |
 
 # Backup
-
-{#backup}
 
 Backup settings live under **Settings → General → Backup**. This entire section is Advanced-only.
 

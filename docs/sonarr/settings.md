@@ -46,7 +46,7 @@ tags:
     - [Root Folders](#root-folders)
 - [Profiles](#profiles)
     - [Quality Profiles](#quality-profiles)
-    - [Custom Formats](#custom-formats-1)
+    - [Custom Formats](#custom-formats)
     - [Delay Profiles](#delay-profiles)
         - [Uses](#uses)
         - [How Delay Profiles Work](#how-delay-profiles-work)
@@ -306,7 +306,7 @@ See [Standard Episode Format](settings.md#standard-episode-format) for more info
 
 (Advanced Option) - Series Folder - Set the naming convention for the folder. Click on the `?` to bring up the `File Name Tokens` dialog box.
 
-### Series Naming
+### Series Naming {#series-naming-1}
 
 - `{Series Title}` = Series Name!
 - `{Series CleanTitle}` = Series Title
@@ -323,7 +323,7 @@ See [Standard Episode Format](settings.md#standard-episode-format) for more info
 - `{Series TitleFirstCharacter}` = S
 - `{Series Year}` = 2010
 
-### Series IDs
+### Series IDs {#series-ids-1}
 
 - `{ImdbId}` = tt12345
 - `{TvdbId}` = 123456
@@ -332,12 +332,12 @@ See [Standard Episode Format](settings.md#standard-episode-format) for more info
 
 ## Season Folder Format
 
-### Seasons
+### Seasons {#seasons-1}
 
 - `{season:0}` = 1
 - `{season:00}` = 01
 
-## Season Folder Format
+## Season Folder Format {#season-folder-format-1}
 
 ### Specials
 
@@ -382,7 +382,7 @@ Name for the `Specials` (Season) folder
 - Import Using Script - Execute a custom script to import rather than the native import functionality.
     - Import Script Path - Path to executable script.
 - Import Extra Files - Import matching extra files (subtitles, nfo, etc) after importing a file.
-  If a subtitle filename contains additional tags such as `cc` or `forced`, they will be preserved as long as they are recognized.
+    If a subtitle filename contains additional tags such as `cc` or `forced`, they will be preserved as long as they are recognized.
     - (Advanced Option) Extension list - Comma separated list of extra file extensions to import. The default is `srt`. A `.nfo` file is imported as `.nfo-orig`.
 
 ## File Management
@@ -407,8 +407,6 @@ Name for the `Specials` (Season) folder
     - Never - Just as it says, never rescan the series folder.
         - Do not change this to `Never` unless all changes to your library (new episodes, upgrades, deletions etc) are done through Sonarr.
         - If you delete episode files manually or via Plex or another third party program, do not set this to `Never`.
- !!! warning
-
 - Change File Date - Change file date on import/rescan
     - None - Sonarr will not change the date that shows in your given file browser
     - Local Air Date - The date the video was aired locally
@@ -479,9 +477,9 @@ Name for the `Specials` (Season) folder
 !!! info
     By default the qualities are set from lowest (bottom) to highest (top)
 
-# Custom Formats
+<div id="custom-formats-2"></div>
 
-{#custom-formats-2}
+# Custom Formats
 
 - Ensure you get the right release every time! Custom formats allows fine control over release prioritization and selection. As simple as a single preferred word or as complex as you want with multiple criteria and regex.
 - Custom formats are calculated on-the-fly instead of being stored in the database, so they update as soon as you change the definitions.
@@ -535,9 +533,13 @@ Profiles is where Custom Format Scores are configured.
     - Outright rejections should be given a negative score low enough that even if all of the other formats with positive scores were added, the score would still fall below the minimum.
 - [**Please see TRaSH's Guides for how to setup and use custom formats**](https://trash-guides.info/Sonarr/sonarr-setup-custom-formats/)
 
+<div id="importing--exporting-custom-formats"></div>
+
 #### Importing / Exporting Custom Formats
 
 - [Please see TRaSH's Guides for how to import/export custom formats.](https://trash-guides.info/Sonarr/sonarr-import-custom-formats/) However, one is able to import and export custom formats.
+
+<div id="importing--updating-existing-custom-formats"></div>
 
 #### Importing / Updating Existing Custom Formats
 
@@ -627,7 +629,7 @@ The timer period can be different for Usenet and Torrents. Each profile can be a
 
 - Tags - With giving this release profile a tag you will be able to tag a given series to have it play by the rules set here. If you leave this field blank these rules will apply to all series
 
-# Quality
+# Quality {#quality-1}
 
 ## Quality Table Meanings
 
@@ -704,7 +706,7 @@ The timer period can be different for Usenet and Torrents. Each profile can be a
 - (Advanced Option) Maximum Single Episode Age - During a full season search, only season packs are allowed when the season's last episode is older than this many days. Standard series only. Use 0 to disable.
 - (Advanced Option) Download Client - Select and specify which download client is used for grabs from this indexer
 - (Advanced Option) Fail Downloads - Mark the download are failed if the specified file extensions are encountered.
-  {#indexer-fail-extension-details-usenet}
+    <div id="indexer-fail-extension-details-usenet"></div>
     - Dangerous Extensions can be found by searching the [source code](https://github.com/search?q=repo%3ASonarr%2FSonarr%20_dangerousExtensions&type=code). As of v4.0.20 they are: `.arj`,`.lnk`,`.lzh`,`.ps1`,`.scr`,`.vbs`, and `.zipx`
     - Executable Extensions can be found by searching the [source code](https://github.com/search?q=repo%3ASonarr%2FSonarr%20_executableExtensions&type=code). As of 2024-12-07 they are: `.bat`,`.cmd`,`.exe`, and `.sh`
 
@@ -741,7 +743,7 @@ The timer period can be different for Usenet and Torrents. Each profile can be a
 - (Advanced Option) Maximum Single Episode Age - During a full season search, only season packs are allowed when the season's last episode is older than this many days. Standard series only. Use 0 to disable.
 - (Advanced Option) Download Client - Select and specify which download client is used for grabs from this indexer
 - (Advanced Option) Fail Downloads - Mark the download are failed if the specified file extensions are encountered.
-  {#indexer-fail-extension-details-torrent}
+    <div id="indexer-fail-extension-details-torrent"></div>
     - Dangerous Extensions can be found by searching the [source code](https://github.com/search?q=repo%3ASonarr%2FSonarr%20_dangerousExtensions&type=code). As of v4.0.20 they are: `.arj`,`.lnk`,`.lzh`,`.ps1`,`.scr`,`.vbs`, and `.zipx`
     - Executable Extensions can be found by searching the [source code](https://github.com/search?q=repo%3ASonarr%2FSonarr%20_executableExtensions&type=code). As of 2024-12-07 they are: `.bat`,`.cmd`,`.exe`, and `.sh`
 
@@ -791,7 +793,7 @@ The timer period can be different for Usenet and Torrents. Each profile can be a
 - Hard links are enabled by default. [A hard link will allow not use any additional disk space.](https://trash-guides.info/Hardlinks/Hardlinks-and-Instant-Moves/) The file system and mounts must be the same for your completed download directory and your media library. If the hard link creation fails or your setup does not support hard links then Sonarr will fall back and copy the file.
 - If the "Completed Download Handling - Remove" option is enabled in Sonarr's settings, Sonarr will delete the torrent from your client and qsk the client to remove the torrent data, but only if the client reports that seeding is complete and torrent is stopped (paused on completion).
 
-## Download Clients
+## Download Clients {#download-clients-1}
 
 Click on `Settings` =>`Download Clients`, and then click the <kb>+</kb> to add a new download client. Your download client should already be configured and running.
 
@@ -979,7 +981,7 @@ If you download using a BitTorrent client, the process is slightly different:
 
 # Metadata
 
-## Metadata
+## Metadata {#metadata-1}
 
 !!! info
     Information on supported metadata consumers can be found at the [More Info (Supported)](supported.md#metadata) page for this section

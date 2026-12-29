@@ -25,10 +25,10 @@ This guide was created by the amazing [Roxedus](https://github.com/Roxedus).
 
 ## Setting up Postgres
 
- First, we need a Postgres instance. This guide is written for usage of the `postgres:17` Docker image.
+First, we need a Postgres instance. This guide is written for usage of the `postgres:17` Docker image.
 
- !!! danger
-     Do not even think about using the `latest` tag!
+!!! danger
+    Do not even think about using the `latest` tag!
 
 ```bash
 docker create --name=postgres17 \
@@ -56,7 +56,7 @@ You can give the databases any name you want but make sure `config.xml` file has
 
 ### Schema creation
 
- We need to tell Radarr to use Postgres. The `config.xml` should already be populated with the entries we need:
+We need to tell Radarr to use Postgres. The `config.xml` should already be populated with the entries we need:
 
 ```xml
 <PostgresUser>qstick</PostgresUser>
@@ -96,7 +96,7 @@ To migrate data we can use [PGLoader](https://github.com/dimitri/pgloader). It d
 
 - By default transactions are case-insensitive, we use `--with "quote identifiers"` to make them sensitive.
 - The version packaged in Debian and Ubuntu's apt repo are too old for newer versions of Postgres (Roxedus has not tested packages in other distros).
-  Roxedus [built a binary](https://github.com/Roxedus/Pgloader-bin) to enable this support (no code modification was needed, simply had to be built with updated dependencies).
+    Roxedus [built a binary](https://github.com/Roxedus/Pgloader-bin) to enable this support (no code modification was needed, simply had to be built with updated dependencies).
 
 !!! danger
     Do not drop any tables in the Postgres instance
@@ -107,22 +107,22 @@ Before starting a migration please ensure that you have run Radarr against the c
 1. Open your preferred database management tool and connect to the Postgres database instance
 1. Run the following commands:
 
- ```SQL
- DELETE FROM "QualityProfiles";
- DELETE FROM "QualityDefinitions";
- DELETE FROM "DelayProfiles";
- DELETE FROM "Metadata";
- ```
+    ```SQL
+    DELETE FROM "QualityProfiles";
+    DELETE FROM "QualityDefinitions";
+    DELETE FROM "DelayProfiles";
+    DELETE FROM "Metadata";
+    ```
 
 1. Start the migration by using either of these options:
 
-    - ```bash
-      pgloader --with "quote identifiers" --with "data only" radarr.db 'postgresql://qstick:qstick@localhost/radarr-main'
-      ```
+    ```bash
+    pgloader --with "quote identifiers" --with "data only" radarr.db 'postgresql://qstick:qstick@localhost/radarr-main'
+    ```
 
-    - ```bash
-      docker run --rm -v /absolute/path/to/radarr.db:/radarr.db:ro --network=host ghcr.io/roxedus/pgloader --with "quote identifiers" --with "data only" /radarr.db "postgresql://qstick:qstick@localhost/radarr-main"
-      ```
+    ```bash
+    docker run --rm -v /absolute/path/to/radarr.db:/radarr.db:ro --network=host ghcr.io/roxedus/pgloader --with "quote identifiers" --with "data only" /radarr.db "postgresql://qstick:qstick@localhost/radarr-main"
+    ```
 
     !!! warning
         If you experience an error using pgloader it could be due to your DB being too large, to resolve this try adding `--with "prefetch rows = 100" --with "batch size = 1MB"` to the above command
@@ -170,4 +170,4 @@ Before starting a migration please ensure that you have run Radarr against the c
     select setval('public."Users_Id_seq"', (SELECT MAX("Id")+1 FROM "Users"));
     ```
 
-1. Start Radarr
+3. Start Radarr

@@ -17,15 +17,14 @@ tags:
 # Recommended Guides
 
 - [Setup Reverse Proxy *Complete guide for reverse proxy setup with Nginx or Apache*](installation/reverse-proxy.md)
-{.links-list}
 
 # Post-install configuration
 
 Small configuration tweaks that apply regardless of platform. For installation itself, use the platform links above.
 
-## Disable browser-on-startup
+<div id="disable-browser-launch"></div>
 
-{#disable-browser-launch}
+## Disable browser-on-startup
 
 By default Lidarr opens a browser window to its UI when it starts. Three ways to turn that off (pick whichever fits your setup):
 

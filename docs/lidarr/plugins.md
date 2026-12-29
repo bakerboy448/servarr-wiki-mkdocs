@@ -21,6 +21,8 @@ Plug-in capabilities are now part of the main branch of Lidarr, but only in the 
 
 ### How To Install Plugins
 
+<div id="native-installs--windows-mac-and-linux"></div>
+
 ### Native Installs -Windows, Mac, and Linux
 
 - Navigate to `/settings/general`
@@ -101,13 +103,13 @@ Bandcamp indexer and download client for Lidarr nightly. Searches your Bandcamp 
 
 Requires cookie-based auth using the `identity` cookie from your browser.
 
-### Prerequisites
+### Prerequisites {#prerequisites-1}
 
 - Lidarr nightly branch
 - A Bandcamp account with purchased music
 - The `identity` cookie exported from your browser
 
-### Post-Install Configuration
+### Post-Install Configuration {#post-install-configuration-1}
 
 #### Indexer
 
@@ -146,15 +148,15 @@ The cookie expires over time. When downloads fail with auth errors, export a fre
 
 [Slskd (Soulseek) by Allquiet](https://github.com/allquiet-hub/Lidarr.Plugin.Slskd)
 
-### Prerequisites
+### Prerequisites {#prerequisites-2}
 
 This plugin enables Lidarr to search Soulseek using Slskd. You must have a working Lidarr installation from the plugins branch and a working Slskd installation to use this plugin.
 
 To generate the Api Key necessary for the communication to the Slskd app follow the steps [here on the developer's repository](https://github.com/slskd/slskd/blob/master/docs/config.md#authentication)
 
-### Post-Install Configuration
+### Post-Install Configuration {#post-install-configuration-2}
 
-#### Download Client
+#### Download Client {#download-client-1}
 
 Once you install the plugin, you can add Slskd as a download client.
 
@@ -164,7 +166,7 @@ Once you install the plugin, you can add Slskd as a download client.
 - Select the Test button.
 - If the Test returns a green checkmark, select Save.
 
-### Indexer
+### Indexer {#indexer-1}
 
 To search, you must also add Slskd as an Indexer.
 
@@ -176,7 +178,7 @@ To search, you must also add Slskd as an Indexer.
     - The Indexer test will send a test search to slskd for "Silent Partner Chances."
 - If the Test returns a green checkmark, select Save.
 
-### Delay Profile
+### Delay Profile {#delay-profile-1}
 
 - Navigate to `settings/profiles` and scroll down to Delay Profiles
 - Select the wrench icon on the right side of the profile you wish to use slskd with. Most installations will only have a Default profile.
@@ -211,10 +213,10 @@ Slskd is now available for both automatic and interactive searches. During Lidar
 
 - Certain features are only available on specific branches.
 - To install these:
-  1. First ensure you have the stable version installed.
-  2. Then switch to your desired branch using its URL.
+    1. First ensure you have the stable version installed.
+    2. Then switch to your desired branch using its URL.
 - *Example:* Find the development version at:
-  `https://github.com/TypNull/Tubifarry/tree/develop`
+    `https://github.com/TypNull/Tubifarry/tree/develop`
 
 !!! info
     See the [Tubifarry README](https://github.com/TypNull/Tubifarry) for advanced configuration, troubleshooting, and feature deep-dives.
@@ -249,12 +251,12 @@ TrevTV develops specialized Lidarr plugins for direct music platform integration
 
 1. **Delay Profiles**: All plugins require Delay Profile activation
 2. **Lyrics Support**:
-   - Enable `.lrc` file support in:
-     - Each plugin's download client settings
-     - Lidarr's Media Management → "Import Extra Files" (add `lrc`)
+    - Enable `.lrc` file support in:
+        - Each plugin's download client settings
+        - Lidarr's Media Management → "Import Extra Files" (add `lrc`)
 3. **Docker Requirements**:
-   - FFmpeg required for Tidal conversions
-   - Qobuz authentication may require custom app IDs
+    - FFmpeg required for Tidal conversions
+    - Qobuz authentication may require custom app IDs
 
 ## ta264/deemix
 

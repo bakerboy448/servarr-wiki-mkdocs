@@ -22,7 +22,6 @@ tags:
 - [:fontawesome-solid-lightbulb:&emsp;Concepts *How Lidarr models music and why it depends on MusicBrainz*](lidarr/concepts.md)
 - [:fontawesome-solid-cog:&emsp;Environment Variables](lidarr/environment-variables.md)
 - [:fontawesome-regular-question-circle:&emsp;FAQ](lidarr/faq.md)
-{.links-list}
 
 # User Guide
 
@@ -37,7 +36,6 @@ tags:
 - [:fontawesome-solid-database:&emsp;Application Data (AppData) Directory](lidarr/appdata-directory.md)
 - [:fontawesome-solid-server:&emsp;Configure Lidarr with a PostgreSQL Database](lidarr/postgres-setup.md)
 - [:fontawesome-solid-cogs:&emsp;Supported *More Info Disambiguation Page*](lidarr/supported.md)
-{.links-list}
 
 # Troubleshooting
 
@@ -45,24 +43,20 @@ tags:
 - [:fontawesome-solid-tags:&emsp;Metadata Troubleshooting *Missing or incorrect MusicBrainz data*](lidarr/metadata-troubleshooting.md)
 - [:fontawesome-solid-file-download:&emsp;Import Troubleshooting *Downloads that finish but don't import*](lidarr/import-troubleshooting.md)
 - [:fontawesome-solid-shield-alt:&emsp;VPN Guide *When and how to use VPNs properly*](vpn.md)
-{.links-list}
 
 # Development
 
 - [:fontawesome-solid-laptop-code:&emsp;Contributing](https://github.com/Lidarr/Lidarr/blob/develop/CONTRIBUTING.md)
 - [:fontawesome-solid-book:&emsp;API Docs](https://lidarr.audio/docs/api/)
-{.links-list}
 
 # Support
 
 Still having issues? feel free to stop by one of our support sites for extra help
 
 - [:fontawesome-brands-discord:&emsp;Discord *Official Lidarr Discord*](https://lidarr.audio/discord)
-{.links-list}
 
 # Links
 
 - [lidarr.audio *Website*](https://lidarr.audio)
 - [Donate *Donations*](https://lidarr.audio/donate)
 - [GitHub *Source Code*](https://github.com/lidarr/lidarr)
-{.links-list}

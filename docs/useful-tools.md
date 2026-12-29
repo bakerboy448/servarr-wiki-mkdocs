@@ -36,7 +36,7 @@ tags:
     - [Remote Control](#remote-control)
         - [Managarr](#managarr)
         - [LunaSea](#lunasea)
-        - [Radarr \& Sonarr Companion - Android App](#radarr--sonarr-companion---android-app)
+        - [Radarr & Sonarr Companion - Android App](#radarr--sonarr-companion---android-app)
         - [nzb360 - Android App](#nzb360---android-app)
     - [Lidarr](#lidarr)
         - [AMD](#amd)
@@ -75,19 +75,18 @@ Note that the application's database can be found in the Application Data Direct
 - [Radarr Appdata Directory](radarr/appdata-directory.md)
 - [Readarr Appdata Directory](readarr/appdata-directory.md)
 - [Sonarr Appdata Directory](sonarr/appdata-directory.md)
-{.links-list}
 
 !!! info
     There are two options to recover the database which are listed below.
 
 - [Using DB Browser for SQLite and using the UI](#recovering-a-corrupt-db-ui-windows)
 - [Using Sqlite's `.recover` function](#command-line-db-recovery)
-{.links-list}
+
+<div id="windows"></div>
+
+<div id="recovering-a-corrupt-db-ui"></div>
 
 ## Recovering a Corrupt DB (UI) (Windows)
-
-{#windows}
-{#recovering-a-corrupt-db-ui}
 
 !!! info
     Note this effectively does the same as `.recover` which requires Sqlite v3.29 | [Please refer to the Sqlite docs for more details on the `.recover` command](https://www.sqlite.org/cli.html#recover_data_from_a_corrupted_database). The steps to do so are linked below
@@ -120,9 +119,9 @@ Please note that the gif does not cover the `VACUUM;` command
 
 ![dbrecover.gif](dbrecover.gif)
 
-## Command Line DB Recovery
+<div id="nix"></div>
 
-{#nix}
+## Command Line DB Recovery
 
 The below instructions are for \*Nix Operating Systems, but the concept will be similar on Windows Command Line.
 
@@ -193,13 +192,13 @@ The below instructions are for \*Nix Operating Systems, but the concept will be 
 
 # Clearing Cookies and Local Storage
 
-## Chrome
+## Chrome {#chrome-1}
 
 1. Navigate to `chrome://settings/siteData`
 1. Enter the site (or app) name you wish to clear
 1. Click the trash icon for the site
 
-## Firefox
+## Firefox {#firefox-1}
 
 - Please see [Mozilla's Help Article](https://support.mozilla.org/en-US/kb/clear-cookies-and-site-data-firefox)
 
@@ -235,6 +234,8 @@ The config namespaces are currently predictable and shared between all apps. It 
 - SERVER
 - UPDATE
 
+<div id="other-projects-and-programs---request-apps-arrs"></div>
+
 # Other Projects and Programs - Request Apps \*Arrs
 
 ## Notifiarr (fka Discord Notifier)
@@ -267,6 +268,8 @@ Highlights
 
 The app is built to appear instantly familiar and intuitive to even the most tech-agnostic users. Petio will help you manage requests from your users, connect to other third party apps such as Sonarr and Radarr, notify users when content is available and track request progress. Petio also allows users to discover media both on and off your server, quickly and easily find related content and review to leave their opinion for other users.
 
+<div id="other-projects-and-programs---arr-related"></div>
+
 # Other Projects and Programs - \*Arr Related
 
 ## Remote Control
@@ -279,9 +282,13 @@ The app is built to appear instantly familiar and intuitive to even the most tec
 
 [LunaSea](https://www.lunasea.app/) is a fully featured, open source self-hosted controller! Focused on giving you a seamless experience between all of your self-hosted media software. Manage new media content fetched via Lidarr, Radarr, and Sonarr.
 
+<div id="radarr--sonarr-companion---android-app"></div>
+
 ### Radarr & Sonarr Companion - Android App
 
 Add new movies/shows to your system easily with your phone. App available at [Google Play](https://play.google.com/store/apps/details?id=easy.radarr)
+
+<div id="nzb360---android-app"></div>
 
 ### nzb360 - Android App
 
@@ -308,6 +315,8 @@ nzb360 provides management of Sonarr, Radarr, Lidarr, torrents, usenet, and othe
 ## Bazarr
 
 [Bazarr](https://github.com/morpheus65535/bazarr) is a companion application to Sonarr and Radarr that manages and downloads subtitles based on your requirements.
+
+<div id="other-projects-and-programs---torrentsdownloading"></div>
 
 # Other Projects and Programs - Torrents/Downloading
 
@@ -384,7 +393,9 @@ Kometa (formerly known as Plex Meta Manager) is a powerful tool designed to give
 
 [Tdarr](https://tdarr.io) is a closed-source self hosted web-app for automating media library transcode/remux management and making sure your files are exactly how you need them to be in terms of codecs/streams/containers etc. Designed to work alongside [Sonarr](sonarr.md)/[Radarr](radarr.md) and built with the aim of modularization, parallelization and scalability, each library you add has its own transcode settings, filters and schedule. Workers can be fired up and closed down as necessary, and are split into 3 types - 'general', 'transcode' and 'health check'. Worker limits can be managed by the scheduler as well as manually.
 
-## tdarr_inform
+<div id="tdarr_inform"></div>
+
+## tdarr_inform {#tdarrinform}
 
 [tdarr_inform](https://github.com/deathbybandaid/tdarr_inform) is a custom script for Sonarr and Radarr to inform Tdarr of new/changed/deleted files without relying on filesystem events or frequent disk scanning.
 
@@ -394,7 +405,7 @@ Kometa (formerly known as Plex Meta Manager) is a powerful tool designed to give
 
 ## Prunerr
 
-[Prunerr](https://github.com/helliott20/prunerr) is a media library cleanup tool for [Plex](plex.md)/[Sonarr](sonarr.md)/[Radarr](radarr.md) that reclaims disk space by flagging and removing unwanted content based on customisable rules covering watch status, age, file size and resolution. It features a review-and-approve deletion queue, configurable grace periods, a disk-pressure reactive mode that automatically reclaims space when free space drops below a target you set, and outbound webhooks with Home Assistant integration. All service connections are configured through the web UI.
+[Prunerr](https://github.com/helliott20/prunerr) is a media library cleanup tool for [Plex](https://www.plex.tv/)/[Sonarr](sonarr.md)/[Radarr](radarr.md) that reclaims disk space by flagging and removing unwanted content based on customisable rules covering watch status, age, file size and resolution. It features a review-and-approve deletion queue, configurable grace periods, a disk-pressure reactive mode that automatically reclaims space when free space drops below a target you set, and outbound webhooks with Home Assistant integration. All service connections are configured through the web UI.
 
 ## Twitter Connect
 

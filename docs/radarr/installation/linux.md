@@ -9,6 +9,8 @@ tags:
 
 # Linux
 
+<div id="debian--ubuntu"></div>
+
 ## Debian / Ubuntu
 
 !!! info
@@ -26,6 +28,8 @@ If you want an easy life, follow this community provided and maintained `Easy In
 
 !!! info
     Radarr uses a bundled version of ffprobe for media file analysis and does not require ffprobe or ffmpeg to be installed on the system.  If Radarr says ffprobe is not found this can typically be fixed with a reinstall.
+
+<div id="debian--ubuntu-hands-on-install"></div>
 
 ### Debian / Ubuntu Hands on Install
 

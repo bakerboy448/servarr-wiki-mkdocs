@@ -49,7 +49,7 @@ The Cutoff Unmet tab lists albums that have files on disk but haven't yet reache
 
 An album appears here when the file Lidarr has is below the **Cutoff** quality set in the artist's Quality Profile. For example, if you have an MP3 but your profile's cutoff is FLAC. Once a file at or above the cutoff quality is imported, the album drops off this list.
 
-## Toolbar actions
+## Toolbar actions {#toolbar-actions-1}
 
 - **Search Selected**: triggers an upgrade search for the checked albums.
 - **Unmonitor Selected** / **Monitor Selected**: toggles monitoring for the checked albums. The label changes depending on the active filter — when viewing monitored albums it shows **Unmonitor Selected**; when viewing unmonitored albums it shows **Monitor Selected**.
@@ -57,14 +57,14 @@ An album appears here when the file Lidarr has is below the **Cutoff** quality s
 - **Options**: opens Table Options to configure page size and visible columns.
 - **Filter**: narrows the list, including toggling between monitored and unmonitored albums.
 
-## Per-row actions
+## Per-row actions {#per-row-actions-1}
 
 Each row has two action icons on the right:
 
 - **Automatic Search** (magnifying glass): triggers an automatic upgrade search for that album only.
 - **Interactive Search** (interactive icon): opens the interactive search dialog scoped to that album, letting you browse and manually pick a release.
 
-## Options
+## Options {#options-1}
 
 | Option | Default | Description |
 |---|---|---|

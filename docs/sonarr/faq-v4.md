@@ -135,25 +135,25 @@ Due to changes in the backend of Sonarr (migration from mono to donnet) your may
 
 ### Nginx
 
-  Your Nginx conf file will need changing. Replace this line:
+Your Nginx conf file will need changing. Replace this line:
 
-  ```nginx
-     proxy_set_header   Host $proxy_host;
-  ```
+```nginx
+   proxy_set_header   Host $proxy_host;
+```
 
-  with this line:
+with this line:
 
-  ```nginx
-    proxy_set_header   Host $host;
-  ```
+```nginx
+  proxy_set_header   Host $host;
+```
 
 ### Apache
 
-  Your apache virtualhost conf file will need changing. Add this line:
+Your apache virtualhost conf file will need changing. Add this line:
 
- ```apache2
-      ProxyPreserveHost On
- ```
+```apache2
+     ProxyPreserveHost On
+```
 
 ## What is this new "*Override and add to download queue*" button
 

@@ -171,12 +171,14 @@ Downloading and importing is where most people experience issues. From a high le
 
 ## Download Protocols
 
+<div id="usenet"></div>
+
+<div id="bittorrent"></div>
+
 === "Usenet"
 
-    {#usenet}
-
     - Radarr will send a download request to your client, and associate it with a label or category name that you have configured in the download client settings.
-      - Examples: movies, tv, series, music, etc.
+        - Examples: movies, tv, series, music, etc.
     - Radarr will monitor your download clients active downloads that use that category name. It monitors this via your download client's API.
     - When the download is completed, Radarr will know the final file location as reported by your download client. This file location can be almost anywhere, as long as it is somewhere separate from your media folder and accessible by Radarr
     - Radarr will scan that completed file location for files that Radarr can use. It will parse the file name to match it against the requested media. If it can do that, it will rename the file according to your specifications, and move it to the specified media location.
@@ -185,10 +187,8 @@ Downloading and importing is where most people experience issues. From a high le
 
 === "BitTorrent"
 
-    {#bittorrent}
-
     - Radarr will send a download request to your client, and associate it with a label or category name that you have configured in the download client settings.
-      - Examples: movies, tv, series, music, etc.
+        - Examples: movies, tv, series, music, etc.
     - Radarr will monitor your download clients active downloads that use that category name. This monitoring occurs via your download client's API.
     - Completed downloads that are still seeding will have their files left in their original location to allow you to seed the file (ratio or time can be adjusted in the download client or from within Radarr under the specific download client). When files are imported to your media folder Radarr will hardlinkthe file if supported by your setup or copy if not hard links are not supported.  Torrents that are paused and completed seeding will be atomic moved if hard links are supported or copy+delete if they are not.
     - Hard links are enabled by default. [A hard link will allow not use any additional disk space.](https://trash-guides.info/Hardlinks/Hardlinks-and-Instant-Moves/) The file system and mounts must be the same for your completed download directory and your media library. If the hard link creation fails or your setup does not support hard links then Radarr will fall back and copy the file.
@@ -332,7 +332,7 @@ When you see the movie you want click on it.
     - **Announced**: Radarr shall consider movies available as soon as they are added to Radarr. This setting is recommended if you have good private trackers that do not have fakes.
     - **In Cinemas**: Radarr shall consider movies available as soon as movies hit cinemas (Theatrical Date on TMDb) This option is not recommended.
     - **Released**: Radarr shall consider movies available as soon as the Blu-Ray or streaming version is released (Digital and Physical dates on TMDb) This option is recommended and likely should be combined with an Availability Delay of `-14` or `-21` days.
-      - If TMDb is not populated with a date, it is assumed 90 days after `Theatrical Date` (Oldest in theater's date) the movie is available in web or physical services.
+        - If TMDb is not populated with a date, it is assumed 90 days after `Theatrical Date` (Oldest in theater's date) the movie is available in web or physical services.
 
 1. Quality Profile - Select your profile to use for this movie
 1. Tags - Here you can add certain tags for advanced usage.

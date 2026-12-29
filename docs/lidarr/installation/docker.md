@@ -60,4 +60,3 @@ To install and use these Docker images, keep the above in mind while following t
 
 - [hotio/lidarr](https://hotio.dev/containers/lidarr/)
 - [lscr.io/linuxserver/lidarr](https://docs.linuxserver.io/images/docker-lidarr)
-{.links-list}

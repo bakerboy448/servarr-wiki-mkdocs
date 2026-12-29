@@ -15,7 +15,6 @@ tags:
 Need help? That's okay. Everyone needs help sometimes. You can get real-time help via chat on Discord.
 
 - [:fontawesome-brands-discord:&emsp;Discord *Official Lidarr Discord*](https://lidarr.audio/discord)
-{.links-list}
 
 Before posting, make sure your request is clear. Describe the problem and your setup, including your OS/distribution, .NET version, Lidarr version, and download client and its version. **If you are using [Docker](https://www.docker.com/) please run through [Docker Guide](../docker-guide.md) first as that will solve common and frequent path/permissions issues. Otherwise please have a [docker compose](../docker-guide.md#docker-compose) handy. [How to Generate a Docker Compose](https://trash-guides.info/compose)** Describe what you've tried and what you've looked at. Use the [Logging and Log Files section](#logging-and-log-files) to turn your logging up to trace, recreate the issue, pastebin the relevant context and include a link to it in your post. Include screenshots if they help highlight the issue.
 
@@ -30,7 +29,6 @@ It's likely beneficial to also review the Common Troubleshooting problems:
 
 - [Downloads and Importing Common Problems](#common-problems)
 - [Searching Indexers and Trackers Common Problems](#common-problems-1)
-{.links-list}
 
 If you're asked for debug logs your logs will contain `debug` and if you're asked for trace logs your logs will contain `trace`. If the logs you are providing don't contain either then they aren't the logs requested.
 
@@ -425,10 +423,7 @@ Just like the indexer/tracker test above, when you trigger a search while at Deb
 
 In this test, look for obvious errors and run some simple checks. The trace log shows the URL Lidarr used for the query. For a music search, Lidarr uses `t=music` with category codes in the 3000 range and artist/album parameters. Copy that URL from the trace log, replace the key placeholder with your actual API key, and paste it into a browser. If the browser returns results, connectivity is fine. Look at the categories and parameters to see whether the results match what you expect. If the browser returns an error, that's where to start.
 
-![searches-indexers-and-trackers1.png](../assets/lidarr/searches-indexers-and-trackers1.png)
-![searches-indexers-and-trackers2.png](../assets/lidarr/searches-indexers-and-trackers2.png)
-
-## Common Problems
+## Common Problems {#common-problems-1}
 
 Below are some common problems.
 
@@ -455,6 +450,8 @@ Incorrect categories are probably the most common cause of results showing in ma
 ### Wrong results
 
 Sometimes an indexer returns unrelated results despite correct parameters. Or most results are correct but a few mismatches appear. The first type points to an indexer problem. The trace logs will show which one. Disable that indexer and report the problem. The second type covers miscategorized releases. Report those on the indexer/tracker.
+
+<div id="query-successful---no-results-returned"></div>
 
 ### Query Successful - No Results returned
 
@@ -529,10 +526,11 @@ If you run Lidarr through a VPN or proxy, you may be competing with many others 
 
 Similarly to rate limits, certain indexers - such as Nyaa - may outright ban an IP address. This is typically semi-permanent and the solution is to get a new IP from your ISP or VPN provider.
 
-### Using the Jackett /all endpoint
+<div id="jacketts-all-endpoint"></div>
 
-{#jacketts-all-endpoint}
-{#jackett-all-endpoint}
+<div id="jackett-all-endpoint"></div>
+
+### Using the Jackett /all endpoint
 
 The Jackett `/all` endpoint is convenient, but that's its only benefit. Everything else is potential problems, so add each tracker individually. You may also want to check out [Prowlarr](../prowlarr.md) as an alternative to Jackett & NZBHydra2
 
@@ -552,7 +550,7 @@ Adding each indexer individually lets you fine-tune categories per indexer, whic
 
 Using NZBHydra2 as a single indexer entry (one NZBHydra2 entry in Lidarr for many indexers) rather than one entry per indexer has the same problems as Jackett's `/all` endpoint.
 
-### Problem Not Listed
+### Problem Not Listed {#problem-not-listed-1}
 
 You can also review some common permissions and networking troubleshooting commands [in the guide](../permissions-and-networking.md). Otherwise please discuss with the support team on [Discord](https://lidarr.audio/discord). If this is something that may be a common problem, please suggest adding it to the wiki.
 
@@ -560,11 +558,11 @@ You can also review some common permissions and networking troubleshooting comma
 
 These are some common errors you may see when adding an indexer
 
-### The underlying connection was closed: An unexpected error occurred on a send
+### The underlying connection was closed: An unexpected error occurred on a send {#the-underlying-connection-was-closed-an-unexpected-error-occurred-on-a-send-1}
 
 The indexer uses a TLS/SSL protocol that the current .NET Version doesn't support. Check [Lidarr => System => Status](system.md#status) for the installed version.
 
-### The request timed out
+### The request timed out {#the-request-timed-out-1}
 
 Lidarr is getting no response from the indexer.
 
@@ -586,6 +584,6 @@ Other causes include:
 - local IPv6 issues - typically IPv6 is enabled, but non-functional
 - the use of Privoxy and it being improperly configured
 
-### Problem Not Listed
+### Problem Not Listed {#problem-not-listed-2}
 
 You can also review some common permissions and networking troubleshooting commands [in the guide](../permissions-and-networking.md). Otherwise please discuss with the support team on [Discord](https://lidarr.audio/discord). If this is something that may be a common problem, please suggest adding it to the wiki.

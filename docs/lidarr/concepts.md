@@ -45,8 +45,6 @@ Lidarr is audio-only. MusicBrainz marks some recordings as video (music videos, 
 
 ## Release groups and releases
 
-{#release-groups-and-releases}
-
 MusicBrainz distinguishes two levels: the **release group** ("the album") and the **release** ("a specific edition of the album"). The 2005 studio album is a release group. The 2005 CD edition, the 2005 vinyl pressing, and the 2015 remastered reissue are all releases within that release group.
 
 Lidarr's `Album` corresponds to **MusicBrainz's release group**, not its release. When Lidarr adds an album, it's adding the release group and tracking one of its releases as the "active" release for your library.
@@ -92,8 +90,6 @@ Two practical consequences follow.
 If you find that a `Release` or `Release Artist` is missing from MusicBrainz, you can help fix it: see [How To Contribute](https://musicbrainz.org/doc/How_to_Contribute). Creating and editing MusicBrainz records is beyond the scope of this wiki.
 
 ## Hardlinks and completed downloads
-
-{#hardlinks-and-completed-downloads}
 
 Two questions that come up often enough to answer here:
 

@@ -43,9 +43,9 @@ Unless otherwise specified Readarr will store it's application data in the home 
 
 The installation instructions specify `/var/lib/readarr`
 
-# MacOS (OSX)
+<div id="os-x"></div>
 
-{#os-x}
+# MacOS (OSX)
 
 `/Users/$USER/.config/Readarr` or `~/.config/Readarr`
 

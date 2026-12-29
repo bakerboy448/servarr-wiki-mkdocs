@@ -30,7 +30,7 @@ Lidarr uses an automated process to scan a `Root Folder`, match the files it fin
 If one or more of these isn't true today, you have two options: fix it before import, or leave the problematic portion of your library outside Lidarr and import only the parts that conform. Both are legitimate choices; see [Concepts](concepts.md).
 
 !!! info
-    See the FAQ entries [How does Lidarr work?](faq.md#how-does-lidarr-work) and [How does Lidarr find releases?](faq.md#how-does-lidarr-find-releases) for the scheduling model and how Lidarr triggers searches. Lidarr doesn't continuously crawl indexers.
+    See the FAQ entry [How does Lidarr work?](faq.md#how-does-lidarr-work) for the scheduling model and how Lidarr triggers searches. Lidarr doesn't continuously crawl indexers.
 
 ## Preparing your existing files
 
@@ -70,7 +70,7 @@ Most of these tools will rename folders and restructure files at the same time a
 !!! info
     Detailed use of Picard, Beets, and similar tools is beyond the scope of this wiki. See those projects' own documentation.
 
-Once files are imported, Lidarr can take over rewriting these same fields going forward. See the [Audio Tags Reference](audio-tags-reference.md) for the fields it writes and [Write Metadata to Audio Files](settings.md#write-metadata-to-audio-files) to turn it on.
+Once files are imported, Lidarr can take over rewriting these same fields going forward. See the [Audio Tags Reference](lidarr-tag-reference.md) for the fields it writes and [Write Metadata to Audio Files](settings.md#write-metadata-to-audio-files) to turn it on.
 
 ## Pre-import considerations
 
@@ -90,13 +90,13 @@ With files prepared and the pre-import checks done, add the library folder as a 
 
 1. Go to **Settings → Media Management** and click **Add (+)** under **Root Folders**.
 2. Fill in the add-root-folder dialog:
-   - **Name** — a friendly label for this root folder.
-   - **Path** — the filesystem path to the library you prepared. The Lidarr user must have read and write access.
-   - **Monitor*** — the default monitoring option applied once to each imported artist's existing releases (All, Future, Missing, Existing, Latest, First, None). This applies to every artist created by the import; you can change individual artists afterwards. See [Library → Monitor](library.md#monitor) for what each option does.
-   - **Monitor New Items*** — the ongoing rule for albums Lidarr discovers later for an imported artist (All, None, New). **New** monitors a newly discovered album only if its release date is on or after the most recent album already on file, not whether MusicBrainz just added it. See [Library → Monitor New Items](library.md#monitor-new-items).
-   - **Quality Profile*** — the default quality profile assigned to each imported artist. Used later to decide which `Releases` are cutoff-met and what Lidarr will search for.
-   - **Metadata Profile*** — the default metadata profile. Controls which `Release` types (studio albums, EPs, singles, etc.) are visible on each imported artist.
-   - **Tags** — optional tags applied to every artist created by this import, useful for later filtering or automation rules.
+    - **Name** — a friendly label for this root folder.
+    - **Path** — the filesystem path to the library you prepared. The Lidarr user must have read and write access.
+    - **Monitor*** — the default monitoring option applied once to each imported artist's existing releases (All, Future, Missing, Existing, Latest, First, None). This applies to every artist created by the import; you can change individual artists afterwards. See [Library → Monitor](library.md#monitor) for what each option does.
+    - **Monitor New Items*** — the ongoing rule for albums Lidarr discovers later for an imported artist (All, None, New). **New** monitors a newly discovered album only if its release date is on or after the most recent album already on file, not whether MusicBrainz just added it. See [Library → Monitor New Items](library.md#monitor-new-items).
+    - **Quality Profile*** — the default quality profile assigned to each imported artist. Used later to decide which `Releases` are cutoff-met and what Lidarr will search for.
+    - **Metadata Profile*** — the default metadata profile. Controls which `Release` types (studio albums, EPs, singles, etc.) are visible on each imported artist.
+    - **Tags** — optional tags applied to every artist created by this import, useful for later filtering or automation rules.
 3. Save the root folder. Lidarr begins scanning the path immediately.
 
 The asterisked fields above become the defaults for every artist the import creates. You can change them on a per-artist basis later, but it's much less work to pick the right defaults up front than to batch-update hundreds of artists afterwards. In particular, `Metadata Profile` has the biggest downstream effect — a too-narrow profile will silently hide `Releases` that exist on disk.

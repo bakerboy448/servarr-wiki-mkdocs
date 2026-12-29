@@ -17,7 +17,6 @@ It is possible to run multiple instances of Sonarr. This is typically done when 
 - [Windows Multiple Instances](#windows-multi)
 - [Linux Multiple Instances](#linux-multi)
 - [Docker Multiple Instances](#docker-multi)
-{.links-list}
 
 The following requirements should be noted:
 
@@ -29,9 +28,9 @@ The following requirements should be noted:
 - Different root folders must be used.
 - If non-docker, disable automatic updates on all but 1 instance.
 
-## Windows Multiple Instances
+<div id="windows-multi"></div>
 
-{#windows-multi}
+## Windows Multiple Instances
 
 This guide will show you how to run multiple instances of Sonarr on Windows using only one base installation. This guide was put together using Windows 10; if you are using a previous version of Windows (7, 8, etc.) you may need to adjust some things. This guide also assumes that you have installed Sonarr to the default directory, and your second instance of Sonarr will be called Sonarr-4K. Feel free to change things to fit your own installations, though.
 
@@ -68,9 +67,9 @@ may have to change your paths here.
     install Sonarr-4K`. A popup window will open where you can type your
     parameters for the new instance. For this example, we will use the
     following:
-      - Path: `C:\ProgramData\Sonarr\bin\Sonarr.exe`
-      - Startup directory: `C:\ProgramData\Sonarr\bin`
-      - Arguments: `-data=C:\ProgramData\Sonarr-4K`
+    - Path: `C:\ProgramData\Sonarr\bin\Sonarr.exe`
+    - Startup directory: `C:\ProgramData\Sonarr\bin`
+    - Arguments: `-data=C:\ProgramData\Sonarr-4K`
 
 !!! warning
     Note that **Arguments** points to the *new* folder created in step 1.
@@ -243,9 +242,9 @@ $instances | ForEach-Object {
 Write-Log 'END ====================='
 ```
 
-## Linux Multiple Instances
+<div id="linux-multi"></div>
 
-{#linux-multi}
+## Linux Multiple Instances
 
 - [Swizzin Users](https://github.com/ComputerByte/sonarr4k)
 - Non-Swizzin Users
@@ -287,8 +286,8 @@ sudo systemctl -q daemon-reload
 sudo systemctl enable --now -q sonarr4k
 ```
 
-## Docker Multiple Instances
+<div id="docker-multi"></div>
 
-{#docker-multi}
+## Docker Multiple Instances
 
 - Simply spin up a second Docker container with a different name, ensuring the above requirements are met.

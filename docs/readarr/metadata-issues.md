@@ -65,9 +65,9 @@ Due to continuous GoodReads issues - work has begun by a [community member](http
 
 A proof-of-concept container has been created and initial integration is ongoing.  It's been identified the main next outstanding steps are
 
-  1. continuing OL to GR mapping
-  1. updating, enhancing, and cleaning up OpenLibrary Metadata
-  1. Implementing the metadata using the recent changes endpoint and applying them from OL
+1. continuing OL to GR mapping
+1. updating, enhancing, and cleaning up OpenLibrary Metadata
+1. Implementing the metadata using the recent changes endpoint and applying them from OL
 
 ### Why can we not just use OpenLibrary Directly
 
@@ -160,4 +160,3 @@ Text searches seem to be having a bit of a flaky issue, because it does that sea
 
 - [Readarr #2783: Metadata Server Issues (429) & Authors with missing books / Authors not found](https://github.com/Readarr/Readarr/issues/2783)
 - [Readarr #3486: Migrate to OpenLibrary as Metadata Backend](https://github.com/Readarr/Readarr/issues/3486)
-{.links-list}

@@ -55,15 +55,15 @@ Prowlarr is written in C# (backend) and JS (frontend). The backend is built on t
 - Navigate to the cloned directory
 - Install the required Node Packages
 
-     ```bash
-     yarn install
-     ```
+    ```bash
+    yarn install
+    ```
 
 - Start webpack to monitor your development environment for any changes that need post processing using:
 
-     ```bash
-     yarn start
-     ```
+    ```bash
+    yarn start
+    ```
 
 ### Building the Backend
 

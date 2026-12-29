@@ -89,8 +89,6 @@ tags:
 
 #### Invalid API Key
 
-{#invalid-api-key}
-
 - Your API key is invalid or too short. The API key must be at least 20 characters long. You can update your API key in Settings or the config file.
 
 #### Package Maintainer Message
@@ -104,11 +102,11 @@ tags:
 !!! info
     This warning will not appear if your current version is less than 14 days old
 
+<div id="cannot-install-update-because-ui-folder-is-not-writable-by-the-user"></div>
+
+<div id="cannot-install-update-because-startup-folder-is-not-writable-by-the-user"></div>
+
 #### Cannot install update because startup folder and/or UI folder are not writable by the user
-
-{#cannot-install-update-because-ui-folder-is-not-writable-by-the-user}
-
-{#cannot-install-update-because-startup-folder-is-not-writable-by-the-user}
 
 This means Sonarr will be unable to update itself. You'll have to update Sonarr manually or set the permissions on Sonarr's Startup directory (the installation directory) to allow Sonarr to update itself.
 
@@ -124,57 +122,45 @@ Please look at System => Info to see the current AppData & Startup directories.
 This means Sonarr will be unable to update itself without risking data-loss.
 If you're on Linux, you will probably have to change the home directory for the user that is running Sonarr and copy the current contents of the ~/.config/Sonarr directory to preserve your database.
 
-#### Failed to resolve the IP Address for the Configured Proxy Host
+<div id="proxy-failed-resolve-ip"></div>
 
-{#proxy-failed-resolve-ip}
+#### Failed to resolve the IP Address for the Configured Proxy Host
 
 Review your proxy settings and ensure they are accurate
 Ensure your proxy is up, running, and accessible
 
 #### Proxy Failed Test
 
-{#proxy-failed-test}
-
 Your configured proxy failed to test successfully, review the HTTP error provided and/or check logs for more details.
 
-#### System Time is off by more than 1 day
+<div id="system-time-off"></div>
 
-{#system-time-off}
+#### System Time is off by more than 1 day
 
 System time is off by more than 1 day. Scheduled tasks may not run correctly until the time is corrected
 Review your system time and ensure it is synced to an authoritative time server and accurate
 
 #### Allowed Hosts Not Configured
 
-{#allowed-hosts-not-configured}
-
 - Allowed Hosts is not configured, so Sonarr will accept requests for any hostname. Set [Allowed Hosts](settings.md#host) to a comma-separated list of the hostnames and IP addresses Sonarr should answer to; use `*.` as a wildcard for subdomains (for example `*.example.com`). When Authentication Required is not `Enabled`, at least one host is required and Sonarr rejects a blank value on save; a blank value is accepted only when Authentication Required is `Enabled`.
 - This warning only appears when Authentication Required is not set to `Enabled`, because restricting hostnames adds no protection once every request must authenticate. The check runs at startup and whenever the config is saved.
 
 #### OIDC Not Configured
-
-{#oidc-not-configured}
 
 - Added in Sonarr v5.0.0.2569 (pre-release). Authentication is set to OpenID Connect (OIDC), but the Authority, Client ID, Client Secret, User, and Scopes are not all set.
 - Fill in every field under [Settings => General => Security](settings.md#security), or set the `SONARR__AUTH__OIDC*` [environment variables](environment-variables.md). Until then, signing in with your identity provider will not work.
 
 #### OIDC Authority Not Secure
 
-{#oidc-authority-not-secure}
-
 - Added in Sonarr v5.0.0.2569 (pre-release). The OIDC Authority must start with `https://`.
 - Change the Authority to the HTTPS address of your identity provider.
 
 #### OIDC Configuration Unavailable
 
-{#oidc-configuration-unavailable}
-
 - Added in Sonarr v5.0.0.2569 (pre-release). Sonarr could not retrieve the OIDC configuration from the Authority, so signing in with your identity provider fails until it is reachable.
 - Check that the Authority address is correct, that Sonarr can reach it (DNS, firewall, proxy), and that its certificate is valid.
 
 #### Password Reset Token
-
-{#password-reset-token}
 
 - Added in Sonarr v5.0.0.2569 (pre-release). A password reset token is set through the `SONARR__AUTH__RESETTOKEN` environment variable. Remove the variable once you no longer need it.
 - A token shorter than 20 characters is ignored, and Sonarr shows a warning instead of a notice.
@@ -183,13 +169,9 @@ Review your system time and ensure it is synced to an authoritative time server 
 
 #### No download client is available
 
-{#no-download-client-is-available}
-
 A properly configured and enabled download client is required for Sonarr to be able to download media. Since Sonarr supports different download clients, you should determine which best matches your requirements. If you already have a download client installed, you should configure Sonarr to use it and create a category. See Settings => Download Client.
 
 #### Unable to communicate with download client
-
-{#unable-to-communicate-with-download-client}
 
 Sonarr was unable to communicate with the configured download client. Please verify if the download client is operational and double check the url. This could also indicate an authentication error.
 This is typically due to improperly configured download client. Things you can typically check:
@@ -199,8 +181,6 @@ Ensure SSL encryption is not turned on if you're using both your Sonarr instance
 
 #### Download clients are unavailable due to failures
 
-{#download-clients-are-unavailable-due-to-failures}
-
 One or more of your download clients is not responding to requests made by Sonarr. Therefore Sonarr has decided to temporarily stop querying the download client on it's normal 1 minute cycle, which is normally used to track active downloads and import finished ones. However, Sonarr will continue to attempt to send downloads to the client, but will in all likeliness fail.
 You should inspect System => Logs to see what the reason is for the failures.
 If you no longer use this download client, disable it in Sonarr to prevent the errors.
@@ -208,11 +188,9 @@ If you no longer use this download client, disable it in Sonarr to prevent the e
 #### Enable Completed Download Handling
 
 - Sonarr requires Completed Download Handling to be able to import files that were downloaded by the download client. It is recommended to enable Completed Download Handling.
-(Completed Download Handling is enabled by default...)
+    (Completed Download Handling is enabled by default...)
 
 #### Docker bad remote path mapping
-
-{#docker-bad-remote-path-mapping}
 
 - This error is typically associated with bad docker paths within either your download client or Sonarr
 
@@ -231,9 +209,9 @@ If you no longer use this download client, disable it in Sonarr to prevent the e
 
 - See [TRaSH's Remote Path Guide](https://trash-guides.info/Sonarr/Sonarr-remote-path-mapping/) for more information.
 
-#### Downloading into Root Folder
+<div id="downloads-in-root-folder"></div>
 
-{#downloads-in-root-folder}
+#### Downloading into Root Folder
 
 - Within the application, a root folder is defined as the configured media library folder. This is not the root folder of a mount. Your download client has an incomplete or complete (or is moving completed downloads) into your root (library) folder.
 - This frequently causes issues - including data loss - and should not be done. To fix this change your download client so it is not placing downloads within your root folder. Note that 'placing' also includes if your download client category is set to your root folder or if NZBGet/SABnzbd have sort enabled and are sorting to your root folder.
@@ -248,39 +226,31 @@ If you no longer use this download client, disable it in Sonarr to prevent the e
 
 #### Bad Download Client Settings
 
-{#bad-download-client-settings}
-
 - The location your download client is downloading files to is causing problems. Check the logs for further information. This may be permissions or attempting to go from windows to linux or linux to windows without a remote path map.
 
 #### Bad Remote Path Mapping
-
-{#bad-remote-path-mapping}
 
 - The location your download client is downloading files to is causing problems. Check the logs for further information. This may be permissions or attempting to go from windows to linux or linux to windows without a remote path map. See [TRaSH's Remote Path Guide](https://trash-guides.info/Sonarr/Sonarr-remote-path-mapping/) for more information.
 
 #### Permissions Error
 
-{#permissions-error}
-
 - Sonarr or the user sonarr is running as cannot access the location your download client is downloading files to. This is typically a permission issue.
+
+<div id="remote-path-file-removed"></div>
 
 #### Remote File was removed part way through processing
 
-{#remote-path-file-removed}
-
 - A file accessible via a remote path map appears to have been removed prior to processing completing.
+
+<div id="remote-path-import-failed"></div>
 
 #### Remote Path is Used and Import Failed
 
-{#remote-path-import-failed}
-
 - Check your logs for more info; Refer to our Troubleshooting Guides
 
+<div id="completedfailed-download-handling"></div>
+
 #### Completed Download Handling is disabled
-
-{#completedfailed-download-handling}
-
-{#completed-download-handling-is-disabled}
 
 - It's required to use Completed Download Handling since it provides better compatibility for the unpacking and post-processing logic of various download clients. With it, Sonarr will only import a download once the download client reports it as ready.
 - If completed download handling is disabled:
@@ -297,24 +267,24 @@ If you no longer use this download client, disable it in Sonarr to prevent the e
 
 #### Download Client Removes Completed Downloads
 
-{#download-client-removes-completed-downloads}
-
 - It's required that your download client retain its history of completed downloads until Sonarr has imported them. If history retention is disabled then \*Arr may not see the completed download before it is removed from the download client. Your download client should be set to keep (usenet) and pause not remove (torrents) downloads after completion: **either indefinitely or for at least 14 days**.
     - Sabnzbd: Switches => Post Processing => Keep Jobs **must** be set to 14 days or greater OR be set to Keep All History
 - Removing completed downloads from your client can be managed by Sonarr and enabled via the download client settings in \*Arr. Thus \*Arr can ensure that your download client history is cleaned up.
 
-#### Download Client Has Sorting Enabled
+<div id="download-folder-and-library-folder-not-different-folders"></div>
 
-{#download-folder-and-library-folder-not-different-folders}
+#### Download Client Has Sorting Enabled
 
 - One of your download clients has sorting enabled. This causes Sonarr to be unable to find completed downloads because the files are moved or renamed by the download client before Sonarr can import them. Disable sorting in your download client to resolve this.
 
 ### Indexers
 
+<div id="no-indexers-available-with-automatic-search-enabled-sonarr-will-not-provide-any-automatic-search-res"></div>
+
 #### No indexers available with automatic search enabled, Sonarr will not provide any automatic search results
 
 - Simply put you do not have any of your indexers set to allow automatic searches
-Go into Settings > Indexers, select an indexer you'd like to allow Automatic Searches and then click save.
+    Go into Settings > Indexers, select an indexer you'd like to allow Automatic Searches and then click save.
 
 #### No indexers available with RSS sync enabled, Sonarr will not grab new releases automatically
 
@@ -325,11 +295,9 @@ Go into Settings > Indexers, select an indexer you'd like to allow Automatic Sea
 
 - Sonarr requires indexers to be able to discover new releases. All your indexers are disabled or you do not have any indexers added.
 
+<div id="enabled-indexers-do-not-support-searching"></div>
+
 #### All search-capable indexers are temporarily unavailable due to recent indexer errors
-
-{#all-search-capable-indexers-are-temporarily-unavailable-due-to-recent-indexer-errors}
-
-{#enabled-indexers-do-not-support-searching}
 
 - Every indexer capable of searching has recently failed and is in Sonarr's failure backoff, so no indexer is currently available for a search. This is transient, not a sign that your enabled indexers lack search support. Resolve the underlying indexer errors (check System => Logs and the indexer's status) rather than adding another indexer; once an indexer passes its `Test` or the backoff period elapses, it becomes available again.
 
@@ -362,9 +330,9 @@ Go into Settings > Indexers, select an indexer you'd like to allow Automatic Sea
 - Check out [Prowlarr](../prowlarr.md) which can sync indexers to \*Arr and from the Lidarr/Radarr/Readarr development team.
 - Check out [NZBHydra2](https://github.com/theotherp/nzbhydra2) which can sync indexers to \*Arr. But do not use their single aggregate endpoint and use `multi` if sync will be used.
 
-#### Indexer Download Client is Invalid
+<div id="invalid-indexer-download-client-setting"></div>
 
-{#invalid-indexer-download-client-setting}
+#### Indexer Download Client is Invalid
 
 - One or more of your indexers has a download client configured that no longer exists or is disabled in Sonarr. Go to Settings => Indexers and select the affected indexer, then update or remove the download client setting.
 
@@ -372,9 +340,9 @@ Go into Settings > Indexers, select an indexer you'd like to allow Automatic Sea
 
 #### Notifications are unavailable due to failures
 
-{#notifications-are-unavailable-due-to-failures}
-
 - One or more of your notification connections is failing. Sonarr will back off and reduce the frequency of attempts. Review System => Events and check the logs to determine the cause of the failures. If you no longer use this notification, disable it in Sonarr to prevent the errors.
+
+<div id="media--lists"></div>
 
 ### Media & Lists
 
@@ -382,23 +350,19 @@ Go into Settings > Indexers, select an indexer you'd like to allow Automatic Sea
 
 - The affected series was/were removed from [The TVDb](https://thetvdb.com). This usually happens because the series is a duplicate or considered part of a different series. Alternatively, TVDb may treat it as a Series; hopefully TMDb does as well so [Radarr](../radarr.md) can be used instead. To correct this you will need to remove the affected series and add the correct series if applicable.
 
-#### Lists are unavailable due to failures
+<div id="import-lists-are-unavailable-due-to-failures"></div>
 
-{#import-lists-are-unavailable-due-to-failures}
+#### Lists are unavailable due to failures
 
 - Typically this simply means that Sonarr is no longer able to communicate via API or via logging in to your chosen list provider. Your best bet if the problem persists is to contact them in order to rule them out, as their systems maybe overloaded from time to time.
 - Review System => Events filtered for Warning (Warning & Errors) to see the historical failures or check logs for details.
 
 #### Import List Missing Root Folder
 
-{#import-list-missing-root-folder}
-
 - One or more of your import lists are configured to a root folder that is not accessible to Sonarr.
 - This may be permissions issues, a missing mount, or simply needing to update the lists after reorganizing your setup.
 
 #### Missing Root Folder
-
-{#missing-root-folder}
 
 - A root folder is added to Sonarr and does not exist or is not accessible.
 - This check only evaluates the root folders your existing series use, so it fires when a Series is looking for a root folder but that root folder is no longer available. An import list pointed at a missing root folder is a separate check; see [Import List Missing Root Folder](#import-list-missing-root-folder).
@@ -414,14 +378,12 @@ Go into Settings > Indexers, select an indexer you'd like to allow Automatic Sea
 
 #### Empty Root Folder
 
-{#empty-root-folder}
-
 - Added in Sonarr v5.0.0.2569 (pre-release). A root folder that holds series is empty. This usually means the drive or network share is not mounted, so Sonarr sees an empty folder instead of your library.
 - Check that the mount is present and readable by the user Sonarr runs as. If the folder is meant to be empty, add series to it or point your series at a different root folder.
 
-#### Series Path Mount is Read Only
+<div id="series-mount-ro"></div>
 
-{#series-mount-ro}
+#### Series Path Mount is Read Only
 
 A mount containing a series path is read only and is not writable by the user Sonarr is running as.
 
@@ -433,9 +395,9 @@ A mount containing a series path is read only and is not writable by the user So
 
 ### Other
 
-#### Cannot Write to Recycling Bin
+<div id="cannot-write-recycle-bin"></div>
 
-{#cannot-write-recycle-bin}
+#### Cannot Write to Recycling Bin
 
 - Sonarr is unable to write to the configured Recycling Bin path. Check that the path exists and that the user Sonarr is running as has write permissions to it.
 

@@ -7,9 +7,9 @@ tags:
   - macos
 ---
 
-# MacOS (OSX)
+<div id="OSX"></div>
 
-{#OSX}
+# MacOS (OSX)
 
 !!! warning
     Lidarr is not compatible with OSX versions < 10.15 (Catalina) due to .NET incompatibilities.

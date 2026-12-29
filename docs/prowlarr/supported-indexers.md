@@ -83,7 +83,7 @@ tags:
 |[Sexy-Pics](https://www.sexy-pics.us/){#sexypics}|Sexy-Pics is a Public Magnet Links site for 3X MP4|English (United States)|
 |[Shana Project](https://www.shanaproject.com/){#shanaproject}|Shana Project is a Public torrent site for ANIME|English (United States)|
 |[showRSS](https://showrss.info/){#showrss}|showRSS is a service that allows you to keep track of your favorite TV shows|English (United States)|
-|showRSS{#torrent-rss-feed}|showRSS is a service that allows you to keep track of your favorite TV shows|English (United States)|
+|<span id="torrent-rss-feed"></span>showRSS|showRSS is a service that allows you to keep track of your favorite TV shows|English (United States)|
 |[SkidrowRepack](https://skidrowrepack.com/){#skidrowrepack}|SkidrowRepack is a Public Torrent Tracker for GAMES|English (United States)|
 |[sosulki](https://sosulka.bosk.cc/){#sosulki}|sosulki is a RUSSIAN Public Torrent Tracker for 3X|Russian (Russia)|
 |[SubsPlease](https://subsplease.org/){#subsplease}|SubsPlease - A better HorribleSubs/Erai replacement|English (United States)|
@@ -92,7 +92,7 @@ tags:
 |[torrent\.by](https://torrent.by/){#torrentby}|torrent\.by is a BELARUSIAN Public Torrent Tracker|Russian (Russia)|
 |[Torrent Downloads](https://www.torrentdownloads.pro/){#torrentdownloads}|Torrent Downloads (TD) is a Public torrent site for all kinds of content|English (United States)|
 |[torrent-pirat](http://www.torrent-pirat.com/){#torrent-pirat}|torrent-pirat is a RUSSIAN Public Torrent Tracker for 3X|Russian (Russia)|
-|Torrent RSS Feed{#torrent-rss-feed}|Generic RSS Feed containing torrents|English (United States)|
+|Torrent RSS Feed|Generic RSS Feed containing torrents|English (United States)|
 |[Torrent9](https://www7.torrent9.to/){#torrent9}|Torrent9 is a FRENCH Public site for MOVIES / TV / GENERAL|French (France)|
 |[TorrentDownload](https://www.torrentdownload.info/){#torrentdownload}|TorrentDownload is a Public torrent meta-search engine|English (United States)|
 |[TorrentKitty](https://www.torrentkitty.cam/){#torrentkitty}|TorrentKitty is a Public torrent indexer|English (United States)|
@@ -204,10 +204,10 @@ tags:
 |[AnimeBytes](https://animebytes.tv/){#animebytes}|AnimeBytes (AB) is the largest private torrent tracker that specialises in anime and anime-related content|English (United States)|
 |[AnimeCove (API)](https://animecove.moe/){#animecove-api}|AnimeCove (AC) is a Private Torrent Tracker for ANIME|English (United States)|
 |[AnimeTorrents\.ro](https://animetorrents.io/){#animetorrentsro}|AnimeTorrents\.ro (Anime Torrents Romania) is a ROMANIAN Private Torrent Tracker for ANIME / MANGA|Romanian (Romania)|
-|AnimeTosho{#torznab}|Anime NZB/DDL mirror|English (United States)|
+|<span id="torznab"></span>AnimeTosho|Anime NZB/DDL mirror|English (United States)|
 |[AnimeWorld (API)](https://animeworld.cx/){#animeworld-api}|AnimeWorld (AW) is a GERMAN Private Torrent Tracker for ANIME / MANGA / HENTAI|German (Germany)|
 |[AnimeZ](https://animez.to/){#animez}|AnimeZ (ex-AnimeTorrents) is a Private Torrent Tracker for ANIME / MANGA|English (United States)|
-|Anthelion{#torznab}|Anthelion (ANT) is a Private Torrent Tracker for MOVIES|English (United States)|
+|Anthelion|Anthelion (ANT) is a Private Torrent Tracker for MOVIES|English (United States)|
 |[Anthelion (API)](https://anthelion.me/){#anthelion-api}|Anthelion (ANT) is a Private Torrent Tracker for MOVIES|English (United States)|
 |[ArabaFenice](https://www.arabafenice.me/){#arabafenice}|Araba Fenice (Phoenix) is an ITALIAN Private Torrent Tracker for MOVIES / TV / GENERAL|Italian (Italy)|
 |[ArabicSource (API)](https://arabicsource.net/){#arabicsource-api}|ArabicSource is an ARABIC Private Torrent Tracker for MOVIES / TV|Arabic (Saudi Arabia)|
@@ -336,7 +336,7 @@ tags:
 |[GazelleGames](https://gazellegames.net/){#gazellegames}|GazelleGames (GGn) is a Private Torrent Tracker for GAMES|English (United States)|
 |[The Geeks](https://thegeeks.click/){#thegeeks}|The Geeks is a Private Torrent Tracker for Technology E-LEARNING|English (United States)|
 |[Generation-Free (API)](https://generation-free.org/){#generationfree-api}|Generation-Free (GF-Free) is a FRENCH Private Torrent Tracker for MOVIES / TV / GENERAL|French (France)|
-|Generic Torznab{#torznab}|A Newznab-like api for torrents|English (United States)|
+|Generic Torznab|A Newznab-like api for torrents|English (United States)|
 |[GGPT](https://www.gamegamept.com/){#ggpt}|GGPT is a CHINESE Private Torrent Tracker for GAMES|Chinese (China)|
 |[GigaTorrents](https://gigatorrents.ws/){#gigatorrents}|GigaTorrents is a HUNGARIAN Private Torrent Tracker for MOVIES / TV / GENERAL|Hungarian (Hungary)|
 |[Girotorrent](https://girotorrent.org/){#girotorrent}|Girotorrent is an ITALIAN Private Torrent Tracker for MOVIES / TV / GENERAL|Italian (Italy)|
@@ -601,7 +601,7 @@ tags:
 |[Torrent Bytes](https://www.torrentbytes.net/){#torrent-bytes}|A decade of TorrentBytes|English (United States)|
 |[Torrent Heaven](https://www.torrentheaven.org/){#torrent-heaven}|Torrent Heaven is a DUTCH Private Torrent Tracker for MOVIES / TV / GENERAL|Dutch (Netherlands)|
 |[Torrent\.LT](https://torrent.ai/){#torrentlt}|Torrent\.LT is a LITHUANIAN Private Torrent Tracker for 0DAY / GENERAL|Lithuanian (Lithuania)|
-|Torrent Network{#torznab}|Torrent Network (TN) is a GERMAN Private site for TV / MOVIES / GENERAL|German (Germany)|
+|Torrent Network|Torrent Network (TN) is a GERMAN Private site for TV / MOVIES / GENERAL|German (Germany)|
 |[Torrent Trader](https://the-torrent-trader.com/){#torrenttrader}|Torrent Trader is a GERMAN Private Torrent Tracker for MOVIES / TV / GENERAL|German (Germany)|
 |[TOrrent-tuRK](https://torrent-turk.de/){#torrent-turk}|TOrrent-tuRK (TORK) is a TURKISH Private Torrent Tracker for HD MOVIES / TV / GENERAL|Turkish (Turkey)|
 |[TorrentBD](https://www.torrentbd.net/){#torrentbd}|TorrentBD is a BANGLADESH Private Torrent Tracker for MOVIES / TV / GENERAL|English (United States)|
@@ -613,7 +613,7 @@ tags:
 |[TorrentHR (API)](https://www.torrenthr.org/){#torrenthr-api}|TorrentHR is a ratioless CROATIAN Private Torrent Tracker for 0DAY / GENERAL|Croatian (Croatia)|
 |[Torrenting](https://torrenting.com/){#torrenting}|Torrenting (TT) is a Private Torrent Tracker for MOVIES / TV / GENERAL|English (United States)|
 |[TorrentLeech](https://www.torrentleech.org/){#torrentleech}|TorrentLeech (TL) is a Private Torrent Tracker for 0DAY / GENERAL\. not here _ not scene|English (United States)|
-|TorrentPotato{#torrentpotato}|A JSON based torrent provider previously developed for CouchPotato|English (United States)|
+|<span id="torrentpotato"></span>TorrentPotato|A JSON based torrent provider previously developed for CouchPotato|English (United States)|
 |[TorrentSyndikat](https://torrent-syndikat.org/){#torrentsyndikat}|A German general tracker|German (Germany)|
 |[ToTheGlory](https://totheglory.im/){#totheglory}|ToTheGlory (TTG) is a CHINESE Private Torrent Tracker for MOVIES / TV / GENERAL|Chinese (China)|
 |[ToTheGlory2FA](https://totheglory.im/){#totheglory2fa}|ToTheGlory (TTG) is a CHINESE Private Torrent Tracker for MOVIES / TV / GENERAL\. This indexer uses cookie login for 2FA|Chinese (China)|
@@ -688,23 +688,23 @@ tags:
 
 |Indexer|Description|Language|
 |:--|:--|:--|
-|abNZB{#newznab}|Newznab is an API search specification for Usenet|English (United States)|
-|altHUB{#newznab}|Newznab is an API search specification for Usenet|English (United States)|
-|AnimeTosho (Usenet){#newznab}|Newznab is an API search specification for Usenet|English (United States)|
-|DOGnzb{#newznab}|Newznab is an API search specification for Usenet|English (United States)|
-|DrunkenSlug{#newznab}|Newznab is an API search specification for Usenet|English (United States)|
-|Generic Newznab{#newznab}|Newznab is an API search specification for Usenet|English (United States)|
-|GingaDADDY{#newznab}|Newznab is an API search specification for Usenet|English (United States)|
+|<span id="newznab"></span>abNZB|Newznab is an API search specification for Usenet|English (United States)|
+|altHUB|Newznab is an API search specification for Usenet|English (United States)|
+|AnimeTosho (Usenet)|Newznab is an API search specification for Usenet|English (United States)|
+|DOGnzb|Newznab is an API search specification for Usenet|English (United States)|
+|DrunkenSlug|Newznab is an API search specification for Usenet|English (United States)|
+|Generic Newznab|Newznab is an API search specification for Usenet|English (United States)|
+|GingaDADDY|Newznab is an API search specification for Usenet|English (United States)|
 |[Headphones VIP](https://indexer.codeshy.com){#headphones-vip}|A Private Usenet indexer for music|English (United States)|
-|Miatrix{#newznab}|Newznab is an API search specification for Usenet|English (United States)|
-|Newz69{#newznab}|Newznab is an API search specification for Usenet|English (United States)|
-|NinjaCentral{#newznab}|Newznab is an API search specification for Usenet|English (United States)|
-|Nzb\.life{#newznab}|Newznab is an API search specification for Usenet|English (United States)|
-|NZBCat{#newznab}|Newznab is an API search specification for Usenet|English (United States)|
-|NZBFinder{#newznab}|Newznab is an API search specification for Usenet|English (United States)|
-|NZBgeek{#newznab}|Newznab is an API search specification for Usenet|English (United States)|
-|NZBNDX{#newznab}|Newznab is an API search specification for Usenet|English (United States)|
-|NzbNoob{#newznab}|Newznab is an API search specification for Usenet|English (United States)|
-|NzbPlanet{#newznab}|Newznab is an API search specification for Usenet|English (United States)|
-|NZBStars{#newznab}|Newznab is an API search specification for Usenet|English (United States)|
-|Tabula Rasa{#newznab}|Newznab is an API search specification for Usenet|English (United States)|
+|Miatrix|Newznab is an API search specification for Usenet|English (United States)|
+|Newz69|Newznab is an API search specification for Usenet|English (United States)|
+|NinjaCentral|Newznab is an API search specification for Usenet|English (United States)|
+|Nzb\.life|Newznab is an API search specification for Usenet|English (United States)|
+|NZBCat|Newznab is an API search specification for Usenet|English (United States)|
+|NZBFinder|Newznab is an API search specification for Usenet|English (United States)|
+|NZBgeek|Newznab is an API search specification for Usenet|English (United States)|
+|NZBNDX|Newznab is an API search specification for Usenet|English (United States)|
+|NzbNoob|Newznab is an API search specification for Usenet|English (United States)|
+|NzbPlanet|Newznab is an API search specification for Usenet|English (United States)|
+|NZBStars|Newznab is an API search specification for Usenet|English (United States)|
+|Tabula Rasa|Newznab is an API search specification for Usenet|English (United States)|

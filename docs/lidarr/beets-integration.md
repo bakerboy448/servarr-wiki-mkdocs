@@ -15,7 +15,7 @@ This page describes how to run [beets](https://beets.io/) alongside Lidarr to wr
 
 # MusicBrainz fields beets writes that Lidarr doesn't
 
-Both Lidarr and beets pull from MusicBrainz, but beets exposes more of that data as tags. See the [Audio Tags Reference](audio-tags-reference.md) for the full list of what Lidarr already writes; this section covers only the MusicBrainz fields beets adds on top of that.
+Both Lidarr and beets pull from MusicBrainz, but beets exposes more of that data as tags. See the [Audio Tags Reference](lidarr-tag-reference.md) for the full list of what Lidarr already writes; this section covers only the MusicBrainz fields beets adds on top of that.
 
 ## Release and catalog identifiers
 
@@ -136,6 +136,8 @@ plugins:
 
 ## Script examples
 
+<div id="linux--macos-shell"></div>
+
 ### Linux / macOS (shell)
 
 Save as an executable shell script, for example, `/opt/scripts/beets-import.sh`:
@@ -205,7 +207,7 @@ foreach ($dir in $albumDirs) {
 
 In this pattern, beets and Lidarr run concurrently against the same library folder. Lidarr owns file naming, folder structure, and download management. beets owns tag content, using a persistent library database and running on a schedule or on demand.
 
-## How it works
+## How it works {#how-it-works-1}
 
 beets watches or scans the library folder and writes enriched tags to files it finds there. It doesn't move, copy, or rename any files. Lidarr handles both. The two tools have separate duties: Lidarr controls the filesystem, beets controls the tag content.
 
@@ -247,7 +249,7 @@ Two scenarios where the tools can conflict:
 
 **Metadata refresh.** Lidarr periodically refreshes artist metadata from MusicBrainz and can overwrite file tags if Write Tags isn't set to Never. With **Write Tags: Never** set as described above, this doesn't occur.
 
-## Trade-offs
+## Trade-offs {#trade-offs-1}
 
 | | |
 |---|---|
@@ -261,7 +263,7 @@ Two scenarios where the tools can conflict:
 
 Patterns 1 and 2 both work around Lidarr's tag writer by disabling it. This pattern does the opposite: it leaves Lidarr's tag writer on and rides its own MusicBrainz change-detection as the trigger for beets. It's the closest beets equivalent to Lidarr's **All files, keep in sync with MusicBrainz** option, beets only runs against files Lidarr has just decided need rewriting, not the whole library on a blind timer.
 
-## How it works
+## How it works {#how-it-works-2}
 
 Lidarr's periodic artist refresh compares the local library against current MusicBrainz data. With **Tag Audio Files with Metadata** set to **All files, keep in sync with MusicBrainz**, any track whose metadata changed gets its tags rewritten, and Lidarr fires the **On Track Retag** event for that file. A Custom Script registered on **On Track Retag** receives the file's path via `lidarr_trackfile_path` and can invoke beets against it immediately after, layering beets' extra fields (see [MusicBrainz fields beets writes that Lidarr doesn't](#musicbrainz-fields-beets-writes-that-lidarr-doesnt) above) on top of whatever Lidarr just wrote.
 
@@ -274,9 +276,11 @@ The same event also fires on import and on manual retags, not only the periodic 
 
 Same configuration as [Pattern 1](#required-beets-configuration): `move: no`, `copy: no`, `write: yes`, `autotag: yes`.
 
-## Script examples
+## Script examples {#script-examples-1}
 
-### Linux / macOS (shell)
+<div id="linux--macos-shell-1"></div>
+
+### Linux / macOS (shell) {#linux-macos-shell-1}
 
 ```shell
 #!/bin/bash
@@ -288,7 +292,7 @@ dir="$(dirname "$lidarr_trackfile_path")"
 beet --config="$BEETS_CONFIG" import --quiet "$dir"
 ```
 
-### Windows (PowerShell)
+### Windows (PowerShell) {#windows-powershell-1}
 
 ```powershell
 $beetsConfig = "C:\Scripts\beets-import-script.yaml"
@@ -300,7 +304,7 @@ $dir = Split-Path -Parent $env:lidarr_trackfile_path
 !!! info
     **On Track Retag fires once per file, not once per album.** A release-level metadata change can retag every track on an album in quick succession, each one invoking this script separately. If that matters for your library size, add a lock file or debounce so overlapping invocations against the same album directory don't collide.
 
-## Registering the script in Lidarr
+## Registering the script in Lidarr {#registering-the-script-in-lidarr-1}
 
 1. Go to **Settings → Connect → + Add Connection → Custom Script**.
 2. Set **Name** to something descriptive, for example, `beets retag enrichment`.
@@ -308,7 +312,7 @@ $dir = Split-Path -Parent $env:lidarr_trackfile_path
 4. Enable **On Track Retag** only. Leave other triggers disabled unless you specifically want this same script running on those events too.
 5. Click **Test**. The script receives a test event and should exit cleanly without errors.
 
-## Trade-offs
+## Trade-offs {#trade-offs-2}
 
 | | |
 |---|---|

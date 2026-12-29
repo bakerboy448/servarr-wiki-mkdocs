@@ -476,15 +476,15 @@ Prowlarr validates SSL certificates. If there is no SSL certificate set in the d
 
 If your download client and Prowlarr are on the same machine there is no reason to use HTTPS, so the easiest solution is to disable SSL for the connection. Most would agree it's not required on a local network either. It is possible to disable certificate validation in advanced settings if you want to keep an insecure SSL setup.
 
-## Help I have locked myself out
+<div id="help-i-have-forgotten-my-password"></div>
 
-{#help-i-have-forgotten-my-password}
+## Help I have locked myself out
 
 1. Stop Prowlarr
 1. Open config.xml in a text editor
 1. Find the authentication method line - will be
-`<AuthenticationMethod>Basic</AuthenticationMethod>` or `<AuthenticationMethod>Forms</AuthenticationMethod>`
-***(Be sure you do not have two AuthenticationMethod entries in your file!)***
+    `<AuthenticationMethod>Basic</AuthenticationMethod>` or `<AuthenticationMethod>Forms</AuthenticationMethod>`
+    ***(Be sure you do not have two AuthenticationMethod entries in your file!)***
 1. Remove the entire `AuthenticationMethod` line
 1. Start Prowlarr
 1. Prowlarr will now be accessible without a password. When you open the Web UI, you should be prompted to set a new password and authentication method

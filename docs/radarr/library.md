@@ -159,9 +159,9 @@ Discover shows recommended Movies
 ![radarr-discover-empty.png](../assets/radarr/radarr-discover-empty.png)
 
 - Chances are that your Discover recommendations will be sparse if you have a new installation with few or no movies. You will need to add library content to fuel recommendation direction. You have several options:
-  1. Click on the [Add New Movie](library.md#add-new) button to add movies by hand.
-  1. Click on the [Import Existing Library](library.md#library-import) button to import an existing library.
-  1. Click on the [Add Lists](settings.md#lists) button to add a list to Radarr. Additional information about lists can be found at the [More Info (Supported)](faq.md#what-are-lists-and-what-can-they-do-for-me) page for this section.
+    1. Click on the [Add New Movie](library.md#add-new) button to add movies by hand.
+    1. Click on the [Import Existing Library](library.md#library-import) button to import an existing library.
+    1. Click on the [Add Lists](settings.md#lists) button to add a list to Radarr. Additional information about lists can be found at the [More Info (Supported)](faq.md#what-are-lists-and-what-can-they-do-for-me) page for this section.
 
 ![radarr-discover-add-new-movies.png](../assets/radarr/radarr-discover-add-new-movies.png)
 

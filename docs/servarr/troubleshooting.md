@@ -14,4 +14,3 @@ tags:
 - [Prowlarr](../prowlarr/troubleshooting.md#logging-and-log-files)
 - [Radarr](../radarr/troubleshooting.md#logging-and-log-files)
 - [Readarr](../readarr/troubleshooting.md#logging-and-log-files)
-{.links-list}

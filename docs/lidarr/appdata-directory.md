@@ -27,9 +27,9 @@ Unless otherwise specified Lidarr will store it's application data in the home f
 
 The installation instructions specify `/var/lib/lidarr`
 
-# MacOS (OSX)
+<div id="os-x"></div>
 
-{#os-x}
+# MacOS (OSX)
 
 `/Users/$USER/Library/Application Support/Lidarr` or `~/Library/Application Support/Lidarr`
 

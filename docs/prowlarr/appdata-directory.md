@@ -29,9 +29,9 @@ Unless otherwise specified Prowlarr will store it's application data in the home
 
 The installation instructions specify `/var/lib/prowlarr`
 
-# MacOS (OSX)
+<div id="os-x"></div>
 
-{#os-x}
+# MacOS (OSX)
 
 - `~/Library/Application Support/Prowlarr`
 - `/Users/$USER/.config/Prowlarr`

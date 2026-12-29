@@ -23,5 +23,4 @@ Community-maintained wiki for the Servarr apps (lidarr, prowlarr, radarr, readar
 
 ## Gotchas
 
-- **Strict mode disabled** (`strict: false` in mkdocs.yml) — 384 broken anchor warnings (#problem-not-listed-1, #windows-multi, etc. in whisparr, readarr, sonarr docs). Re-enable after fixing.
 - **Material social plugin** enabled but requires `mkdocs-social-plugin` (or similar) to render social cards; verify installed if building for card generation.

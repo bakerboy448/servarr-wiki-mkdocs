@@ -148,10 +148,9 @@ tags:
 - The [Kometa](supported.md#kometametadata) metadata consumer is deprecated. Radarr will stop creating Kometa metadata files, and support will be removed completely in a future v6 release.
 - Disable the Kometa metadata consumer in Settings => Metadata to clear this warning.
 
-#### Reverse Proxy Websocket Configuration
+<div id="could-not-connect-to-signalr"></div>
 
-{#reverse-proxy-websocket-configuration}
-{#could-not-connect-to-signalr}
+#### Reverse Proxy Websocket Configuration
 
 - Radarr uses signalR to drive dynamic UI updates in the browser. If your reverse proxy does not pass websocket connections through, the UI will not receive real-time updates.
 - The most common occurrence of this is use of a reverse proxy or Cloudflare.
@@ -201,9 +200,9 @@ Note: you will also need to add the websocket directive to your radarr configura
  }
 ```
 
-#### Failed to resolve the IP Address for the Configured Proxy Host
+<div id="proxy-failed-resolve-ip"></div>
 
-{#proxy-failed-resolve-ip}
+#### Failed to resolve the IP Address for the Configured Proxy Host
 
 - Review your proxy settings and ensure they are accurate
 - Ensure your proxy is up, running, and accessible
@@ -212,55 +211,43 @@ Note: you will also need to add the websocket directive to your radarr configura
 
 - Your configured proxy failed to test successfully, review the HTTP error provided and/or check logs for more details.
 
-#### System Time is off by more than 1 day
+<div id="system-time-off"></div>
 
-{#system-time-off}
+#### System Time is off by more than 1 day
 
 - System time is off by more than 1 day. Scheduled tasks may not run correctly until the time is corrected
 - Review your system time and ensure it is synced to an authoritative time server and accurate
 
-#### PTP Indexer Settings Out of Date
+<div id="ptp-settings-old"></div>
 
-{#ptp-settings-old}
+#### PTP Indexer Settings Out of Date
 
 - The following PassThePopcorn indexers have deprecated settings and should be updated.
 
 #### Invalid API Key
 
-{#invalid-api-key}
-
 - Your API key is too short. The API key must be at least 20 characters long. You can update it in Settings => General or in the config file.
 
 #### Package Maintainer Message
 
-{#package-maintainer-message}
-
 - Your package maintainer has provided a message. This is typically used to communicate important information about your Radarr installation or package.
 
 #### Allowed Hosts Not Configured
-
-{#allowed-hosts-not-configured}
 
 - Allowed Hosts is not configured, so Radarr will accept requests for any hostname. Set [Allowed Hosts](settings.md#host) to a comma-separated list of the hostnames and IP addresses Radarr should answer to; use `*.` as a wildcard for subdomains (for example `*.example.com`). When Authentication Required is not `Enabled`, at least one host is required and Radarr rejects a blank value on save; a blank value is accepted only when Authentication Required is `Enabled`.
 - This warning only appears when Authentication Required is not set to `Enabled`, because restricting hostnames adds no protection once every request must authenticate. The check runs at startup and whenever the config is saved.
 
 #### OIDC Not Configured
 
-{#oidc-not-configured}
-
 - Added in Radarr v7.0.0.10815 (pre-release; stable since v7.0.3.10918). Authentication is set to OpenID Connect (OIDC), but the Authority, Client ID, Client Secret, User, and Scopes are not all set.
 - Fill in every field under [Settings => General => Security](settings.md#security), or set the `RADARR__AUTH__OIDC*` [environment variables](environment-variables.md). Until then, signing in with your identity provider will not work.
 
 #### OIDC Authority Not Secure
 
-{#oidc-authority-not-secure}
-
 - Added in Radarr v7.0.0.10815 (pre-release; stable since v7.0.3.10918). The OIDC Authority must start with `https://`.
 - Change the Authority to the HTTPS address of your identity provider.
 
 #### OIDC Configuration Unavailable
-
-{#oidc-configuration-unavailable}
 
 - Added in Radarr v7.0.0.10815 (pre-release; stable since v7.0.3.10918). Radarr could not retrieve the OIDC configuration from the Authority, so signing in with your identity provider fails until it is reachable.
 - Check that the Authority address is correct, that Radarr can reach it (DNS, firewall, proxy), and that its certificate is valid.
@@ -281,9 +268,9 @@ Note: you will also need to add the websocket directive to your radarr configura
     - Ensure IPv6 is disabled on the system if it is not functional
     - Ensure a DNS server (e.g. pihole) is not rate limiting queries
 
-#### Download clients are unavailable due to failure
+<div id="download-clients-are-unavailable-due-to-failures"></div>
 
-{#download-clients-are-unavailable-due-to-failures}
+#### Download clients are unavailable due to failure
 
 - One or more of your download clients is not responding to requests made by Radarr. Therefore Radarr has decided to temporarily stop querying the download client on it’s normal 1 minute cycle, which is normally used to track active downloads and import finished ones. However, Radarr will continue to attempt to send downloads to the client, but will in all likeliness fail.
 - You should inspect System=>Logs to see what the reason is for the failures.
@@ -316,9 +303,9 @@ Note: you will also need to add the websocket directive to your radarr configura
     - If you're using an NFS mount ensure `nolock` is enabled for your mount.
     - If you're using an SMB mount ensure `nobrl` is enabled for your mount.
 
-#### Downloading into Root Folder
+<div id="downloads-in-root-folder"></div>
 
-{#downloads-in-root-folder}
+#### Downloading into Root Folder
 
 - Within the application, a root folder is defined as the configured media library folder. This is not the root folder of a mount. Your download client has an incomplete or complete (or is moving completed downloads) into your root (library) folder.
 - This frequently causes issues - including data loss - and should not be done. To fix this change your download client so it is not placing downloads within your root folder. Note that 'placing' also includes if your download client category is set to your root folder or if NZBGet/SABnzbd have sort enabled and are sorting to your root folder.
@@ -343,21 +330,21 @@ Note: you will also need to add the websocket directive to your radarr configura
 
 - Radarr or the user radarr is running as cannot access the location your download client is downloading files to. This is typically a permission issue.
 
-#### Remote File was removed part way through processing
+<div id="remote-path-file-removed"></div>
 
-{#remote-path-file-removed}
+#### Remote File was removed part way through processing
 
 - A file accessible via a remote path map appears to have been removed prior to processing completing.
 
-#### Remote Path is Used and Import Failed
+<div id="remote-path-import-failed"></div>
 
-{#remote-path-import-failed}
+#### Remote Path is Used and Import Failed
 
 - Check your logs for more info; Refer to our Troubleshooting Guides
 
-#### Download Client Sorting Enabled
+<div id="download-folder-and-library-folder-not-different-folders"></div>
 
-{#download-folder-and-library-folder-not-different-folders}
+#### Download Client Sorting Enabled
 
 - Your download client has sorting enabled. Sorting will reorganize downloaded files in ways that may conflict with Radarr's import logic. Disable sorting in your download client settings.
 
@@ -371,13 +358,13 @@ Note: you will also need to add the websocket directive to your radarr configura
 
 #### Download Client Removes Completed Downloads
 
-{#download-client-removes-completed-downloads}
-
 - It's required that your download client retain its history of completed downloads until Radarr has imported them. If history retention is disabled then \*Arr may not see the completed download before it is removed from the download client. Your download client should be set to keep (usenet) and pause not remove (torrents) downloads after completion: **either indefinitely or for at least 14 days**.
     - Sabnzbd: Switches => Post Processing => Keep Jobs **must** be set to 14 days or greater OR be set to Keep All History
 - Removing completed downloads from your client can be managed by Radarr and enabled via the download client settings in \*Arr. Thus \*Arr can ensure that your download client history is cleaned up.
 
 ### Indexers
+
+<div id="no-indexers-available-with-automatic-search-enabled-radarr-will-not-provide-any-automatic-search-res"></div>
 
 #### No indexers available with automatic search enabled, Radarr will not provide any automatic search results
 
@@ -420,15 +407,13 @@ Note: you will also need to add the websocket directive to your radarr configura
 
 #### Invalid Indexer Download Client Setting
 
-{#invalid-indexer-download-client-setting}
-
 - One or more of your indexers has a download client configured that no longer exists or is disabled. Go to Settings => Indexers and update or clear the download client assigned to the affected indexer(s).
 
 ### Movie Folders
 
-#### Missing Root Folder
+<div id="movie-collection-missing-root-folder"></div>
 
-{#movie-collection-missing-root-folder}
+#### Missing Root Folder
 
 - This error is typically identified if a Movie or Collection is assigned a root folder but that root folder is no longer available.
 - This error may also be if a list is still pointed at a root folder and that root folder is no longer available.
@@ -452,9 +437,9 @@ Note: you will also need to add the websocket directive to your radarr configura
 1. Select the collections  and from the Root Paths drop down select the new root path that you want these collections' future movies to be assigned to.
 1. Run the Check Health Task in System => Tasks
 
-#### Movie Path Mount is Read Only
+<div id="movies-mount-ro"></div>
 
-{#movies-mount-ro}
+#### Movie Path Mount is Read Only
 
 A mount containing a movie path is read only and is not writable by the user Radarr is running as.
 
@@ -466,30 +451,26 @@ A mount containing a movie path is read only and is not writable by the user Rad
 
 - You can find and edit deleted movies by creating a custom filter using the following steps:
 
-  1. Click Movies from the left menu
-  1. Click the dropdown on Filter and select “Custom Filter”
-  1. Enter a label, for example “Deleted Movies”
-  1. Make the filter as follows: `Release Status` is `Deleted`
-  1. Click save and select the newly created filter from the filter dropdown menu
+    1. Click Movies from the left menu
+    1. Click the dropdown on Filter and select “Custom Filter”
+    1. Enter a label, for example “Deleted Movies”
+    1. Make the filter as follows: `Release Status` is `Deleted`
+    1. Click save and select the newly created filter from the filter dropdown menu
+
+<div id="import-lists-are-unavailable-due-to-failures"></div>
 
 #### Lists are unavailable due to failures
-
-{#import-lists-are-unavailable-due-to-failures}
 
 - Typically this simply means that Radarr is no longer able to communicate via API or via logging in to your chosen list provider. Your best bet if the problem persists is to contact them in order to rule them out, as their systems maybe overloaded from time to time.
 - Review System => Events filtered for Warning (Warning & Errors) to see the historical failures or check logs for details.
 
 #### Import List Missing Root Folder
 
-{#import-list-missing-root-folder}
-
 - One or more of your import lists is pointing to a root folder that does not exist or is no longer available. Go to Settings => Import Lists and update the root folder path for the affected list(s).
 
 ### Notifications
 
 #### Notifications are unavailable due to failures
-
-{#notifications-are-unavailable-due-to-failures}
 
 - One or more of your configured notifications is unavailable due to failures. Radarr has temporarily stopped sending notifications to the affected provider(s). Review System => Events for details on the failures or check the logs.
 - If you no longer use the notification connection, disable it in Radarr to prevent the errors.
@@ -499,8 +480,6 @@ A mount containing a movie path is read only and is not writable by the user Rad
 - You have Discord configured to use a Slack webhook. This is not advised and the native Discord functionality should be used instead. If you're receiving this that likely means you just configured this by following an outdated guide. Please advise the guide author to update their steps.
 
 ### Cannot Write Recycle Bin
-
-{#cannot-write-recycle-bin}
 
 - The recycle bin path configured in Settings => Media Management is not writable by the user Radarr is running as. Correct the permissions on the recycle bin folder or choose a different path.
 
@@ -616,9 +595,9 @@ A mount containing a movie path is read only and is not writable by the user Rad
 
 These health checks only appear on unsupported, end-of-life builds (legacy Mono, before the switch to .NET) and are not present in current releases. If you see one of them, your install is on an unsupported build. [Update to a supported release](faq.md#how-do-i-update-radarr).
 
-## Update to .NET version
+<div id="update-to-net-core-version"></div>
 
-{#update-to-net-core-version}
+## Update to .NET version
 
 Unsupported legacy mono build. [Update to a supported release](faq.md#how-do-i-update-radarr).
 

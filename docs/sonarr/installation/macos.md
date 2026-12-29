@@ -5,9 +5,9 @@ tags:
   - sonarr
 ---
 
-# MacOS (OSX)
+<div id="OSX"></div>
 
-{#OSX}
+# MacOS (OSX)
 
 !!! warning
     Sonarr is no longer compatible with OSX versions < 10.15 (Catalina) due to .NET incompatibilities.

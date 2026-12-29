@@ -59,9 +59,9 @@ The fix is to update the status at MusicBrainz — typically to `Official`. See 
 
 Lidarr matched the release group to one specific release (one pressing, one format) that doesn't include the tracks you were expecting. The data is fine. The match is wrong. See [Picking the right release](#picking-the-right-release).
 
-## Picking the right release
+<div id="matched-with-too-many-tracks"></div>
 
-{#matched-with-too-many-tracks}
+## Picking the right release
 
 A release group on MusicBrainz can have many releases underneath it: one per pressing, per format (CD, vinyl, digital, cassette), per region, and sometimes per edition (standard, deluxe, remastered). Lidarr tracks *release groups* as albums and only holds **one** release per album at a time. If Lidarr picked a different release than the one you have, the track list won't match.
 
@@ -73,9 +73,9 @@ To switch releases:
 
 If none of the releases match what you have, the release probably doesn't exist at MusicBrainz yet. [Add it upstream](#updating-musicbrainz) rather than trying to work around the gap in Lidarr.
 
-## Meta-artists like Various Artists
+<div id="various-artists"></div>
 
-{#various-artists}
+## Meta-artists like Various Artists
 
 "Various Artists," soundtracks, and similar meta-artists on MusicBrainz have thousands of releases attached because the entity acts as a catch-all. Lidarr doesn't add these by design. Pulling in every compilation ever credited to Various Artists would be a bulk metadata load that punishes both the user and the metadata server.
 
@@ -129,9 +129,9 @@ The Servarr metadata server occasionally holds onto stale data past the normal r
 !!! warning
     **Release ID vs. Release Group ID.** MusicBrainz has two IDs that look similar but point to different things. The *release group* is the album (for example, *Kid A*); the *release* is a specific pressing of it (for example, the 2000 UK CD vs. the 2017 remaster). Lidarr treats albums as release groups — so the ID you want for `!refresh album/…` is the one shown on the MusicBrainz **release group** page, not the individual release page.
 
-## About the refresh releases task
+<div id="refresh-releases-task"></div>
 
-{#refresh-releases-task}
+## About the refresh releases task
 
 Refresh Releases is the task that keeps Lidarr's local view of metadata in sync with the metadata server. You can't disable it, and you shouldn't try through database edits or other workarounds. Lidarr relies on it to catch upstream corrections (ID changes, alt titles, ratings, summaries, translations) that affect matching and organisation.
 
@@ -175,7 +175,7 @@ All edits go through a review window: allow a few days for the change to become 
 
 [Picard](https://picard.musicbrainz.org/) is a tagging application that reads files, identifies releases, and tags against MusicBrainz IDs. For users already tagging a library, Picard is the right tool to keep files in sync with MusicBrainz once the data there is correct. Clean tags also improve matching on import (see [Importing an Existing Library](importing-existing-library.md#tagging)).
 
-Lidarr can also write these fields itself once a file is in the library. See the [Audio Tags Reference](audio-tags-reference.md) for the full field list and the [Write Metadata to Audio Files](settings.md#write-metadata-to-audio-files) setting to enable it.
+Lidarr can also write these fields itself once a file is in the library. See the [Audio Tags Reference](lidarr-tag-reference.md) for the full field list and the [Write Metadata to Audio Files](settings.md#write-metadata-to-audio-files) setting to enable it.
 
 Picard is a *tagging* tool. For adding or editing releases at MusicBrainz, reach for Harmony or the web editor instead.
 
@@ -191,8 +191,6 @@ Cover art **isn't pulled directly by Lidarr** — the Servarr metadata server se
     This page doesn't cover MusicBrainz's style guidelines or the review process. If you have never edited MusicBrainz before, start with [How to Contribute](https://musicbrainz.org/doc/How_to_Contribute) on the MusicBrainz wiki.
 
 ## Spotify import list rate limiting
-
-{#spotify-import-list-rate-limiting}
 
 When Lidarr processes a Spotify import list, it resolves each Spotify track or album ID to a MusicBrainz ID in two stages:
 

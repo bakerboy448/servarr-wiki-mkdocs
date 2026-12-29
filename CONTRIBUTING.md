@@ -41,6 +41,7 @@ mkdocs serve
 - Admonitions use `!!! type` syntax (not WikiJS `{.is-*}` blockquotes).
 - Tabs use `=== "Tab Title"` syntax.
 - Icons use `:fontawesome-solid-icon-name:` syntax.
+- Keep the headings on the `system` pages: the apps link to `/<app>/system/#<heading>`. When you rename one, put `<div id="old-heading"></div>` above it.
 
 ## Syncing upstream
 
@@ -58,7 +59,13 @@ The script merges the upstream changes since `scripts/upstream-ref` into `docs/`
 mkdocs build
 ```
 
-Strict mode is intentionally off in `mkdocs.yml` until remaining broken-anchor debt is cleared.
+Strict mode is on in `mkdocs.yml`: a link to a missing page, image, or heading fails the build. Fix the link or its target. Never lower the `validation` levels to pass.
+
+The converter has tests:
+
+```bash
+python3 -m unittest discover tests
+```
 
 ## Issues and pull requests
 

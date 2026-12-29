@@ -101,7 +101,6 @@ Do you need help? That's okay, everyone needs help sometimes. You can get real t
 
 - [:fontawesome-brands-discord:&emsp;Discord *Official Readarr Discord*](https://readarr.com/discord)
 - [:fontawesome-brands-reddit:&emsp;Reddit *Official Readarr Subreddit*](https://reddit.com/r/readarr)
-{.links-list}
 
 But before you go there and post, be sure your request for help is the best it can be. Clearly describe the problem and briefly describe your setup, including things like your OS/distribution, version of .NET, version of Readarr, download client and its version. **If you are using [Docker](https://www.docker.com/) please run through [Docker Guide](../docker-guide.md) first as that will solve common and frequent path/permissions issues. Otherwise please have a [docker compose](../docker-guide.md#docker-compose) handy. [How to Generate a Docker Compose](https://trash-guides.info/compose)** Tell us about what you've tried already, what you've looked at. Use the [Logging and Log Files section](#logging-and-log-files) to turn your logging up to trace, recreate the issue, pastebin the relevant context and include a link to it in your post. Maybe even include some screen shots to highlight the issue.
 
@@ -113,7 +112,6 @@ It is likely beneficial to also review the Common Troubleshooting problems:
 
 - [Downloads and Importing Common Problems](#common-problems)
 - [Searching Indexers and Trackers Common Problems](#common-problems-1)
-{.links-list}
 
 If you're asked for debug logs your logs will contain `debug` and if you're asked for trace logs your logs will contain `trace`. If the logs you are providing do not contain either then they are not the logs requested.
 
@@ -289,11 +287,11 @@ Readarr talks to you download client via it's API and accesses it via the client
 
 ### SSL in use and incorrectly configured
 
-Ensure SSL encryption is not turned on if you're using both your instance and your download client on a local network. See [the SSL FAQ entry](faq.md#invalid-certificate-and-other-HTTPS-or-SSL-issues) for more information.
+Ensure SSL encryption is not turned on if you're using both your instance and your download client on a local network. See [the SSL FAQ entry](../radarr/faq.md#invalid-certificate-and-other-https-or-ssl-issues) for more information.
 
 ### Can’t see share on Windows
 
-The default user for a Windows service is `LocalService` which typically doesn’t have access to your shares. Edit the service and set it up to run as your own user, see the FAQ entry [why can’t see my files on a remote server](faq.md#why-cant-i-see-my-files-on-a-remote-server) for details.
+The default user for a Windows service is `LocalService` which typically doesn’t have access to your shares. Edit the service and set it up to run as your own user, see the FAQ entry [why can’t see my files on a remote server](faq.md#why-can-readarr-not-see-my-files-on-a-remote-server) for details.
 
 ### Mapped network drives are not reliable
 
@@ -484,9 +482,6 @@ INDEXER SEARCH RESPONSE EXAMPLE NEEDED
 
 ***Images needed***
 
-![searches-indexers-and-trackers1.png](../assets/readarr/searches-indexers-and-trackers1.png)
-![searches-indexers-and-trackers2.png](../assets/readarr/searches-indexers-and-trackers2.png)
-
 - Trace Log Snippet
 
 ```none
@@ -499,7 +494,7 @@ Snippet of Trace Log for a Manual Search Needed
 Full section of Trace Log for a Manual Search Needed
 ```
 
-## Common Problems
+## Common Problems {#common-problems-1}
 
 Below are some common problems.
 
@@ -518,6 +513,8 @@ Incorrect categories is probably the most common cause of results showing in man
 ### Wrong results
 
 Sometimes indexers will return completely unrelated results, Readarr will feed in parameters to limit the search, but the results returned are completely unrelated. Or sometimes, mostly related with a few incorrect results. The first is usually an indexer problem and you’ll be able to tell from the trace logs which is causing it. You can disable that indexer and report the problem. The other is usually categorized releases which should be reportable on the indexer/tracker.
+
+<div id="query-successful---no-results-returned"></div>
 
 ### Query Successful - No Results returned
 
@@ -569,7 +566,7 @@ Using NZBHydra2 as a single indexer entry (i.e. 1 NZBHydra2 Entry in Readarr for
 
 If a book imports with an incorrect edition, or you need to change that edition, you will need to move that book file *entirely* out of Readarr's root folder, then use Wanted/Manual Import to re-import it, choosing the correct edition using the drop-down at the bottom of the screen. This is the only working way to change the edition of a book after it's been imported.
 
-### Problem Not Listed
+### Problem Not Listed {#problem-not-listed-1}
 
 You can also review some common permissions and networking troubleshooting commands [in our guide](../permissions-and-networking.md). Otherwise please discuss with the support team on discord. If this is something that may be a common problem, please suggest adding it to the wiki.
 
@@ -577,11 +574,11 @@ You can also review some common permissions and networking troubleshooting comma
 
 These are some of the common errors you may see when adding an indexer
 
-### The underlying connection was closed: An unexpected error occurred on a send
+### The underlying connection was closed: An unexpected error occurred on a send {#the-underlying-connection-was-closed-an-unexpected-error-occurred-on-a-send-1}
 
 This is caused by the indexer using a SSL protocol not supported by the current .NET Version found in [Readarr => System => Status](system.md#status).
 
-### The request timed out
+### The request timed out {#the-request-timed-out-1}
 
 Readarr is getting no response from the indexer.
 
@@ -603,7 +600,7 @@ This can also be caused by:
 - local IPv6 issues - typically IPv6 is enabled, but non-functional
 - the use of Privoxy and it being improperly configured
 
-### Problem Not Listed
+### Problem Not Listed {#problem-not-listed-2}
 
 You can also review some common permissions and networking troubleshooting commands [in our guide](../permissions-and-networking.md). Otherwise please discuss with the support team on discord. If this is something that may be a common problem, please suggest adding it to the wiki.
 

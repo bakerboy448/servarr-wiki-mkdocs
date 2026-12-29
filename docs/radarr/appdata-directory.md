@@ -27,9 +27,9 @@ Unless otherwise specified Radarr will store it's application data in the home f
 
 The installation instructions specify `/var/lib/radarr`
 
-# MacOS (OSX)
+<div id="os-x"></div>
 
-{#os-x}
+# MacOS (OSX)
 
 `/Users/$USER/Library/Application Support/Radarr` or `~/Library/Application Support/Radarr`
 

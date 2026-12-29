@@ -41,6 +41,8 @@ You can bulk grab results at once by checking the select boxes on the left side 
 
 # API Endpoints
 
+<div id="rss-compatible---single-indexer-feed"></div>
+
 ## RSS Compatible - Single Indexer Feed
 
 - Standard Newznab/Torznab compatible endpoint/parameters. You can adjust the queries accordingly for your needs per the defined standards.
