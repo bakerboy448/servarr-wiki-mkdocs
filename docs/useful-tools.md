@@ -35,14 +35,7 @@ tags:
 - [Other Projects and Programs - \*Arr Related](#other-projects-and-programs---arr-related)
     - [Remote Control](#remote-control)
         - [Managarr](#managarr)
-        - [LunaSea](#lunasea)
-        - [Radarr & Sonarr Companion - Android App](#radarr--sonarr-companion---android-app)
         - [nzb360 - Android App](#nzb360---android-app)
-    - [Lidarr](#lidarr)
-        - [AMD](#amd)
-        - [AMVD](#amvd)
-    - [Radarr](#radarr)
-    - [AMTD](#amtd)
     - [Subtitles](#subtitles)
     - [Bazarr](#bazarr)
 - [Other Projects and Programs - Torrents/Downloading](#other-projects-and-programs---torrentsdownloading)
@@ -284,37 +277,11 @@ The app is built to appear instantly familiar and intuitive to even the most tec
 
 [Managarr](https://github.com/Dark-Alex-17/managarr) is a TUI (Text-based User Interface) and CLI (Command Line Interface) for managing *arr servers from the terminal, built in Rust. It supports Radarr, Sonarr, and Lidarr with an interactive terminal UI and a scriptable CLI for automation. Available on Linux, macOS, and Windows.
 
-### LunaSea
-
-[LunaSea](https://www.lunasea.app/) is a fully featured, open source self-hosted controller! Focused on giving you a seamless experience between all of your self-hosted media software. Manage new media content fetched via Lidarr, Radarr, and Sonarr.
-
-<div id="radarr--sonarr-companion---android-app"></div>
-
-### Radarr & Sonarr Companion - Android App {#radarr-sonarr-companion-android-app}
-
-Add new movies/shows to your system easily with your phone. App available at [Google Play](https://play.google.com/store/apps/details?id=easy.radarr)
-
 <div id="nzb360---android-app"></div>
 
 ### nzb360 - Android App {#nzb360-android-app}
 
 nzb360 provides management of Sonarr, Radarr, Lidarr, torrents, usenet, and other services. App available at [Google Play](https://play.google.com/store/apps/details?id=com.kevinforeman.nzb360) Check [official website](https://nzb360.com/) for more info.
-
-## Lidarr
-
-### AMD
-
-[Automated Music Downloader](https://github.com/RandomNinjaAtk/docker-amd) RandomNinjaAtk/amd is a Lidarr companion script to automatically download music for Lidarr
-
-### AMVD
-
-[Automated Music Video Downloader](https://github.com/RandomNinjaAtk/docker-amvd) RandomNinjaAtk/amvd is a Lidarr companion script to automatically download and tag Music Videos for use in other video applications (plex/kodi/jellyfin/emby)
-
-## Radarr
-
-## AMTD
-
-[Automated Movie Trailer Downloader](https://github.com/RandomNinjaAtk/docker-amtd) RandomNinjaAtk/amtd is a Radarr companion script to automatically download movie trailers and extras for use in other video applications (plex/kodi/jellyfin/emby)
 
 ## Subtitles
 

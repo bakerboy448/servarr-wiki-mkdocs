@@ -145,6 +145,7 @@ Before starting a migration please ensure that you have run Radarr against the c
 
     ```postgres
     select setval('public."AlternativeTitles_Id_seq"', (SELECT MAX("Id")+1 FROM "AlternativeTitles"));
+    select setval('public."AutoTagging_Id_seq"', (SELECT MAX("Id")+1 FROM "AutoTagging"));
     select setval('public."Blacklist_Id_seq"', (SELECT MAX("Id")+1 FROM "Blocklist"));
     select setval('public."Collections_Id_seq"', (SELECT MAX("Id")+1 FROM "Collections"));
     select setval('public."Commands_Id_seq"', (SELECT MAX("Id")+1 FROM "Commands"));
@@ -169,10 +170,14 @@ Before starting a migration please ensure that you have run Radarr against the c
     select setval('public."MovieTranslations_Id_seq"', (SELECT MAX("Id")+1 FROM "MovieTranslations"));
     select setval('public."Movies_Id_seq"', (SELECT MAX("Id")+1 FROM "Movies"));
     select setval('public."NamingConfig_Id_seq"', (SELECT MAX("Id")+1 FROM "NamingConfig"));
+    select setval('public."NetImportStatus_Id_seq"', (SELECT MAX("Id")+1 FROM "ImportListStatus"));
+    select setval('public."NetImport_Id_seq"', (SELECT MAX("Id")+1 FROM "ImportLists"));
+    select setval('public."NotificationStatus_Id_seq"', (SELECT MAX("Id")+1 FROM "NotificationStatus"));
     select setval('public."Notifications_Id_seq"', (SELECT MAX("Id")+1 FROM "Notifications"));
     select setval('public."PendingReleases_Id_seq"', (SELECT MAX("Id")+1 FROM "PendingReleases"));
     select setval('public."Profiles_Id_seq"', (SELECT MAX("Id")+1 FROM "QualityProfiles"));
     select setval('public."QualityDefinitions_Id_seq"', (SELECT MAX("Id")+1 FROM "QualityDefinitions"));
+    select setval('public."RemotePathMappings_Id_seq"', (SELECT MAX("Id")+1 FROM "RemotePathMappings"));
     select setval('public."Restrictions_Id_seq"', (SELECT MAX("Id")+1 FROM "ReleaseProfiles"));
     select setval('public."RootFolders_Id_seq"', (SELECT MAX("Id")+1 FROM "RootFolders"));
     select setval('public."ScheduledTasks_Id_seq"', (SELECT MAX("Id")+1 FROM "ScheduledTasks"));
