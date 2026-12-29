@@ -128,21 +128,21 @@ CAUTION: Restoring on a Synology requires knowledge of Linux and Root SSH access
 - Connect to the Synology NAS through SSH and log in as root
 
 :::note
-On some installations, the user is different than the below commands: `chown -R sc-Sonarr:Sonarr *`
+These commands are for the SynoCommunity package on DSM 7 and volume 1. On DSM 6 the folder is `/usr/local/sonarr/var/.config/Sonarr` and the owner is `sc-sonarr:sc-download`. If yours differs, use the folder shown in Sonarr and the owner of the existing files (`ls -l`).
 :::
 
 - Execute the following commands:
 
 ```shell
-rm -r /usr/local/Sonarr/var/.config/Sonarr/Sonarr.db
-cp -f /tmp/Sonarr_backup/* /usr/local/Sonarr/var/.config/Sonarr/
+rm -r /volume1/@appdata/sonarr/.config/Sonarr/sonarr.db
+cp -f /tmp/Sonarr_backup/* /volume1/@appdata/sonarr/.config/Sonarr/
 ```
 
 - Update permissions on the files:
 
 ```shell
-cd /usr/local/Sonarr/var/.config/Sonarr/
-chown -R Sonarr:users *
+cd /volume1/@appdata/sonarr/.config/Sonarr/
+chown -R sc-sonarr:synocommunity *
 chmod -R 0644 *
 ```
 

@@ -130,7 +130,6 @@ import:
   autotag: yes
 plugins:
   # list your desired plugins here, e.g.:
-  # - acousticbrainz
   # - replaygain
   # - lyrics
 ```

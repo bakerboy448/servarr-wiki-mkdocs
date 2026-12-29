@@ -398,26 +398,26 @@ CAUTION: this procedure requires root SSH access and is unnecessary on most syst
 :::
 
 1. Install Lidarr via the SPK package if it isn't installed.
-2. Find the AppData directory — `/usr/local/Lidarr/var/.config/Lidarr/` by default.
+2. Find the AppData directory — `/volume1/@appdata/lidarr/.config/Lidarr/` on DSM 7, `/usr/local/lidarr/var/.config/Lidarr/` on DSM 6. The commands below use the DSM 7 path on volume 1.
 3. Stop Lidarr.
 4. SSH to the NAS as root.
 5. Replace the database and restore:
 
     ```shell
-    rm -r /usr/local/Lidarr/var/.config/Lidarr/lidarr.db
-    cp -f /tmp/Lidarr_backup/* /usr/local/Lidarr/var/.config/Lidarr/
+    rm -r /volume1/@appdata/lidarr/.config/Lidarr/lidarr.db
+    cp -f /tmp/Lidarr_backup/* /volume1/@appdata/lidarr/.config/Lidarr/
     ```
 
 6. Fix ownership and permissions:
 
     ```shell
-    cd /usr/local/Lidarr/var/.config/Lidarr/
-    chown -R Lidarr:users *
+    cd /volume1/@appdata/lidarr/.config/Lidarr/
+    chown -R sc-lidarr:synocommunity *
     chmod -R u=rwX,go=rX *
     ```
 
     :::note
-    On some SynoCommunity versions the user is `sc-Lidarr` rather than `Lidarr` — `chown -R sc-Lidarr:Lidarr *`. Check who owns the existing files before the restore if you aren't sure.
+    On DSM 6 the SynoCommunity package uses the owner `sc-lidarr:sc-download`. Check who owns the existing files before the restore if you aren't sure.
     :::
 
 7. Start Lidarr.

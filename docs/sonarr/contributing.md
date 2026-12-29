@@ -23,7 +23,7 @@ Sonarr is written in C# (backend) and JS (frontend). The backend is built on the
 
 ## Tools required
 
-- Visual Studio 2022 or higher is recommended (<https://www.visualstudio.com/vs/>). The community version is free and works (<https://www.visualstudio.com/downloads/>).
+- Visual Studio 2022 or higher is recommended for Sonarr v4, and Visual Studio 2026 (18.0) or higher for Sonarr v5, which targets .NET 10 (<https://www.visualstudio.com/vs/>). The community version is free and works (<https://www.visualstudio.com/downloads/>).
 
 :::note
 VS 2022 V17.0 or higher is recommended as it includes the .NET6 SDK (Sonarr v5 needs the .NET10 SDK)

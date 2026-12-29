@@ -13,7 +13,7 @@ tags:
 This document will go over the key points of migrating and setting up Postgres support in Radarr.
 
 :::note
-Radarr v4.1.0.6133 or newer required
+Radarr v4.2.0.6438 or newer required
 :::
 
 This guide was created by the amazing [Roxedus](https://github.com/Roxedus).

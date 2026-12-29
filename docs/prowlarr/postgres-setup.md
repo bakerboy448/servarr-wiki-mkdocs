@@ -54,7 +54,7 @@ Prowlarr will not create the databases for you. Make sure you create them ahead 
 Create the databases mentioned above using your favorite method - for example [pgAdmin](https://www.pgadmin.org/) or [Adminer](https://www.adminer.org/).
 
 :::note
-In order for the `Housekeeping` task to run, this user has to be a superuser, as it performs the vacuum task
+In order for the `Housekeeping` task to run, this user must own both databases, as it performs the vacuum task
 :::
 
 You can give the databases any name you want but make sure `config.xml` file has the correct names. For further information see [schema creation](postgres-setup.md#schema-creation).

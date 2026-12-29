@@ -105,7 +105,7 @@ To install Sonarr
 Install the following libraries to support sonarr
 
 ```shell
-pkg install icu libunwind krb5 libnotify libinotify sqlite3
+pkg install ca_root_nss icu libunwind krb5 libiconv libinotify sqlite3
 ```
 
 Create Sonarr User and Group (If you do not want to use user/group 'sonarr' it can be changed based on preference)

@@ -41,8 +41,8 @@ The installation instructions specify `/var/lib/prowlarr`
 
 # Synology
 
-- `/usr/local/Prowlarr/var/.config/Prowlarr`
-- `/volume1/@appstore/Prowlarr/var/.config/Prowlarr`
+- DSM 7: `/volume1/@appdata/prowlarr/.config/Prowlarr`
+- DSM 6: `/volume1/@appstore/prowlarr/var/.config/Prowlarr`
 
 # QNAP
 

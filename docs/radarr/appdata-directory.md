@@ -37,11 +37,9 @@ The installation instructions specify `/var/lib/radarr`
 
 # Synology
 
-`/usr/local/Radarr/var/.config/Radarr`
+DSM 7: `/volume1/@appdata/radarr/.config/Radarr`
 
-`/volume1/@appstore/Radarr/var/.config/Radarr'
-
-'/volume1/@appdata/radarr/.config/Radarr'
+DSM 6: `/volume1/@appstore/radarr/var/.config/Radarr`
 
 # QNAP
 

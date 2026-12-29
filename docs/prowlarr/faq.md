@@ -96,15 +96,15 @@ Yes. Use the "Torrent RSS Feed" indexer.
 
 The following attributes are mandatory:
 
-- guid
 - title
-- infohash
 - enclosure or link
-
-The following attributes are optional, but recommended:
-
-- size
 - pubDate
+- size, unless you turn on `Allow Zero Size`
+
+The following attributes are optional. If `guid` is present, each item needs its own:
+
+- guid
+- infohash
 
 ## Can I add any (generic) Torznab or Newznab indexer
 
@@ -331,7 +331,7 @@ To request a feature for Prowlarr, first search on GitHub to ensure no similar r
 This workaround is only for older end-of-standard-support systems with outdated GLIBC/SQLite versions. This is not applicable to systems with SQLite corruption issues.
 :::
 
-Prowlarr v2.1.5.5216+ uses SQLite from SourceGear.sqlite3, which requires newer GLIBC versions and may cause compatibility issues on older end-of-standard-support systems including Debian 10, Debian 11, Synology DSM, Ubuntu 18, and Ubuntu 20. If you encounter SQLite-related errors (not corruption) on these platforms, you can force Prowlarr to use your system's native SQLite library instead, which is compatible with your GLIBC version.
+Prowlarr v2.1.3.5208+ uses SQLite from SourceGear.sqlite3, which requires newer GLIBC versions and may cause compatibility issues on older end-of-standard-support systems including Debian 10, Debian 11, Synology DSM, Ubuntu 18, and Ubuntu 20. If you encounter SQLite-related errors (not corruption) on these platforms, you can force Prowlarr to use your system's native SQLite library instead, which is compatible with your GLIBC version.
 
 ### Solution
 
@@ -453,21 +453,21 @@ CAUTION: Restoring on a Synology requires knowledge of Linux and Root SSH access
 - Connect to the Synology NAS through SSH and log in as root
 
 :::note
-On some installations, the user is different than the below commands: `chown -R sc-Prowlarr:Prowlarr *`
+These commands are for the SynoCommunity package on DSM 7 and volume 1. On DSM 6 the folder is `/usr/local/prowlarr/var/.config/Prowlarr` and the owner is `sc-prowlarr:sc-download`. If yours differs, use the folder shown in Prowlarr and the owner of the existing files (`ls -l`).
 :::
 
 - Execute the following commands:
 
     ```shell
-        rm -r /usr/local/Prowlarr/var/.config/Prowlarr/prowlarr.db
-        cp -f /tmp/Prowlarr_backup/* /usr/local/Prowlarr/var/.config/Prowlarr/
+        rm -r /volume1/@appdata/prowlarr/.config/Prowlarr/prowlarr.db
+        cp -f /tmp/Prowlarr_backup/* /volume1/@appdata/prowlarr/.config/Prowlarr/
     ```
 
 - Update permissions on the files:
 
     ```shell
-        cd /usr/local/Prowlarr/var/.config/Prowlarr/
-        chown -R Prowlarr:users *
+        cd /volume1/@appdata/prowlarr/.config/Prowlarr/
+        chown -R sc-prowlarr:synocommunity *
         chmod -R 0644 *
     ```
 

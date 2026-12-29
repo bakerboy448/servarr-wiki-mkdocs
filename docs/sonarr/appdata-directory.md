@@ -43,14 +43,14 @@ If you are using the SynoCommunity package for Sonarr, this is where you should 
 
 ## DSM 7 and above
 
-`/volume1/@appdata/nzbdrone/.config/Sonarr`
+`/volume1/@appdata/sonarr/.config/Sonarr`
 
 ## DSM 6 and below
 
-`/volume1/@appstore/nzbdrone/.config/Sonarr`
+`/volume1/@appstore/sonarr/var/.config/Sonarr`
 
 :::note
-The SynoCommunity still uses the original package name `nzbdrone` for the underlying package name
+The older SynoCommunity "Sonarr v3" package is named `nzbdrone`. If you still run it, use `nzbdrone` in place of `sonarr` in these paths
 :::
 
 # QNAP

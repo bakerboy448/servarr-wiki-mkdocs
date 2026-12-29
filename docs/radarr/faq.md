@@ -313,21 +313,21 @@ CAUTION: Restoring on a Synology requires knowledge of Linux and Root SSH access
 - Connect to the Synology NAS through SSH and log in as root
 
 :::note
-On some installations, the user is different than the below commands: `chown -R sc-Radarr:Radarr *`
+These commands are for the SynoCommunity package on DSM 7 and volume 1. On DSM 6 the folder is `/usr/local/radarr/var/.config/Radarr` and the owner is `sc-radarr:sc-download`. If yours differs, use the folder shown in Radarr and the owner of the existing files (`ls -l`).
 :::
 
 - Execute the following commands:
 
     ```shell
-        rm -r /usr/local/Radarr/var/.config/Radarr/Radarr.db
-        cp -f /tmp/Radarr_backup/* /usr/local/Radarr/var/.config/Radarr/
+        rm -r /volume1/@appdata/radarr/.config/Radarr/radarr.db
+        cp -f /tmp/Radarr_backup/* /volume1/@appdata/radarr/.config/Radarr/
     ```
 
 - Update permissions on the files:
 
     ```shell
-        cd /usr/local/Radarr/var/.config/Radarr/
-        chown -R Radarr:users *
+        cd /volume1/@appdata/radarr/.config/Radarr/
+        chown -R sc-radarr:synocommunity *
         chmod -R 0644 *
     ```
 

@@ -37,9 +37,9 @@ The installation instructions specify `/var/lib/lidarr`
 
 # Synology
 
-`/usr/local/Lidarr/var/.config/Lidarr`
+DSM 7: `/volume1/@appdata/lidarr/.config/Lidarr`
 
-`/volume1/@appstore/Lidarr/var/.config/Lidarr`
+DSM 6: `/volume1/@appstore/lidarr/var/.config/Lidarr`
 
 # QNAP
 
