@@ -77,7 +77,7 @@ SSH in using Putty, mRemoteNG, or any other SSH tool. Note that most tools suppo
 - Once SSHed in type the command below to download the installation script in your current directory
 
 ```bash
-curl -o servarr-uninstall-script.sh https://raw.githubusercontent.com/Servarr/Wiki/master/servarr/servarr-uninstall-script.sh
+curl -o servarr-uninstall-script.sh https://servarrwiki.bakerflix.xyz/servarr/servarr-uninstall-script.sh
 ```
 
 - To run the uninstall script
