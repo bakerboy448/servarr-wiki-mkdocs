@@ -1,2 +1,4 @@
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://servarrwiki.bakerflix.xyz/sitemap.xml

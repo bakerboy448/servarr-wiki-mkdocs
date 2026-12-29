@@ -18,3 +18,8 @@
   vertical-align: middle;
   margin-right: 0.25em;
 }
+
+/* Keep variable names in one piece on phones. Wide tables scroll. */
+.md-typeset td code {
+  word-break: normal;
+}
