@@ -183,7 +183,7 @@ Ensure SSL encryption is not turned on if you're using both your Sonarr instance
 #### Download clients are unavailable due to failures
 
 One or more of your download clients is not responding to requests made by Sonarr. Therefore Sonarr has decided to temporarily stop querying the download client on it's normal 1 minute cycle, which is normally used to track active downloads and import finished ones. However, Sonarr will continue to attempt to send downloads to the client, but will in all likeliness fail.
-You should inspect System => Logs to see what the reason is for the failures.
+You should inspect System => Log Files to see what the reason is for the failures.
 If you no longer use this download client, disable it in Sonarr to prevent the errors.
 
 #### Enable Completed Download Handling
