@@ -92,10 +92,10 @@ Gluetun and similar VPN containers create more problems than they solve:
 Use download clients with built-in VPN support:
 
 - **[Hotio qBittorrent](https://hotio.dev/containers/qbittorrent/)** - Built-in WireGuard VPN support
-- **[Binhex VPN containers](https://github.com/binhex/)** - OpenVPN support (e.g., `binhex/arch-qbittorrentvpn`)
+- **Binhex VPN containers** (e.g., `binhex/arch-qbittorrentvpn`) - [Retired, no more updates, images removed on 1 March 2027](https://github.com/binhex/documentation/blob/master/docker/various/ARCHIVE.md). Move to another option before then
 
 !!! warning
-    **Important**: When using VPN containers, configure other containers to connect using the `.internal` domain suffix (e.g., `qbittorrent.internal` instead of just `qbittorrent`). This ensures reliable DNS resolution through Docker's built-in DNS, especially important with VPN routing. See the [Docker Guide](docker-guide.md#using-internal-domain-for-container-communication) for more details.
+    **Important**: When using VPN containers, configure other containers to connect using the `.internal` domain suffix (e.g., `qbittorrent.internal` instead of just `qbittorrent`). This needs each container's hostname set to `container-name.internal`. It ensures reliable DNS resolution through Docker's built-in DNS, especially important with VPN routing. See the [Docker Guide](docker-guide.md#using-internal-domain-for-container-communication) for more details.
 
 ### Multiple Download Clients
 
@@ -159,7 +159,7 @@ docker network inspect <network_name>
 
 If containers cannot communicate when using VPN:
 
-1. Use `.internal` suffix for all container references (e.g., `qbittorrent.internal`)
+1. Use `.internal` suffix for all container references (e.g., `qbittorrent.internal`), and set each container's hostname to match
 2. Verify DNS configuration in VPN container
 3. Check that containers are on the same Docker network
 4. Test DNS resolution from within the container using the debug commands above

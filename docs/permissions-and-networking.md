@@ -34,7 +34,7 @@ curl -sv -6 "http://<url>:<port>/"
 
 ## Windows Check Ports In Use
 
-- Use netsh to get a list of ports in use and what is using them
+- Use netstat to get a list of ports in use and what is using them
 
 ```bash
 netstat -ab
@@ -53,7 +53,7 @@ netsh http show urlacl
 - Use netsh to create the urlacl - the below example is for radarr which uses port `7878`
 
 ```bash
-http add urlacl http://*:7878/ sddl=D:(A;;GX;;;S-1-1-0)
+netsh http add urlacl http://*:7878/ sddl=D:(A;;GX;;;S-1-1-0)
 ```
 
 ## Linux Check Ports in Use

@@ -77,7 +77,7 @@ compose:
 
     services:
       portainer:
-        image: portainer/portainer
+        image: portainer/portainer-ce:lts
         restart: unless-stopped
         network_mode: host
         volumes:
@@ -94,7 +94,7 @@ Place this in a file called `docker-compose.yml` in an otherwise empty directory
 docker-compose up -d
 ```
 
-Visit [`http://ip:9000`](http://ip:9000) to complete setup (where `ip` is the IP address of your synology).
+Visit [`https://ip:9443`](https://ip:9443) to complete setup (where `ip` is the IP address of your synology).
 
 # Setting up Sonarr/Radarr/Lidarr/Readarr
 

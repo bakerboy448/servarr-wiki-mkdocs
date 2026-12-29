@@ -225,7 +225,7 @@ For detailed environment variable documentation for each app, see:
 
 The app name that should be used is simply the app name that the environment variable is passed to: `RADARR`, `SONARR`, `PROWLARR`, etc.
 
-The config namespaces are currently predictable and shared between all apps. It is simply the option types for the options files in the project, located in the `src/NzbDrone.Common/Options` directory. The namespaces are currently:
+The config namespaces are currently predictable and shared between all apps. It is simply the option types for the options files in the project, located in the `src/NzbDrone.Common/Options` directory (`PostgresOptions` is in `src/NzbDrone.Core/Datastore`). The namespaces are currently:
 
 - APP
 - AUTH
@@ -322,7 +322,7 @@ nzb360 provides management of Sonarr, Radarr, Lidarr, torrents, usenet, and othe
 
 ## Cross-Seed
 
-[Cross-Seed](https://cross-seed.org) is an app designed to help you download torrents that you can cross seed based on your existing torrents. It is designed to match conservatively to minimize manual intervention. It supports Jackett and Qbittorrent/rTorrent at this time.
+[Cross-Seed](https://cross-seed.org) is an app designed to help you download torrents that you can cross seed based on your existing torrents. It is designed to match conservatively to minimize manual intervention. It supports Torznab indexers (through Prowlarr or Jackett) and qBittorrent, rTorrent, Deluge, or Transmission.
 
 ## Toolbarr
 

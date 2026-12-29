@@ -25,6 +25,7 @@ tags:
     These packages can be considered "beta". They are not maintained/developed by the Servarr team. No support is available for the packages. Use at your own risk.
 
 - The Servarr Team now creates and maintains Synology Packages
+- The newest package release is [v78 (July 2022)](https://github.com/Servarr/spksrc/releases). It ships Lidarr 1.0.2, Prowlarr 0.4.2, Radarr 4.1.0, Readarr 0.1.1, and Sonarr 3.0.8
 - Installation instructions are noted below for the specific DSM versions
 
 !!! warning
