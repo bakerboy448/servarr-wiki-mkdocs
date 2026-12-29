@@ -174,7 +174,6 @@ DELETE FROM "ScheduledTasks";
     select setval('public."Series_Id_seq"',(SELECT MAX("Id")+1 FROM "Series"));
     select setval('public."SubtitleFiles_Id_seq"',(SELECT MAX("Id")+1 FROM "SubtitleFiles"));
     select setval('public."Tags_Id_seq"',(SELECT MAX("Id")+1 FROM "Tags"));
-    select setval('public."UpdateHistory_Id_seq"',(SELECT MAX("Id")+1 FROM "UpdateHistory"));
     select setval('public."Users_Id_seq"',(SELECT MAX("Id")+1 FROM "Users"));
     ```
 
