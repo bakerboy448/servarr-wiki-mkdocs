@@ -417,7 +417,7 @@ The Servarr Team</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="other">Other</h3><a class="sl-anchor-link" href="#other"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Other”</span></a></div>
 <ul>
 <li><code dir="auto">{Release Group}</code> = Rls Grp</li>
-<li><code dir="auto">{Preferred Words}</code> = iNTERNAL</li>
+<li><code dir="auto">{Custom Formats}</code> = iNTERNAL</li>
 </ul>
 <div class="sl-heading-wrapper level-h3"><h3 id="original">Original</h3><a class="sl-anchor-link" href="#original"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Original”</span></a></div>
 <ul>
@@ -465,11 +465,11 @@ The Servarr Team</p>
 <p><starlight-image-zoom-zoomable><img src="/assets/readarr/mm_filemgmt.png" alt="mm_filemgmt.png"><button aria-label="Zoom image: mm_filemgmt.png" class="starlight-image-zoom-control"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><use href="#starlight-image-zoom-icon-zoom"></use></svg></button></starlight-image-zoom-zoomable></p>
 <ul>
 <li>Ignore Deleted Books - Check this box to unmonitor books detected as deleted or inaccessible from Readarr's root folder.</li>
-<li>Download Proper &amp; Repacks - Whether or not to automatically upgrade to Propers/Repacks. Use <code dir="auto">Do not Prefer</code> to sort by preferred word score over propers/repacks
+<li>Download Proper &amp; Repacks - Whether or not to automatically upgrade to Propers/Repacks. Use <code dir="auto">Do not Prefer</code> to sort by custom format score over propers/repacks
 <ul>
 <li>Prefer and Upgrade - Rank repacks and propers higher than non-repacks and non-propers. Treat new repacks and propers as upgrade to current releases.</li>
 <li>Do Not Upgrade Automatically - Rank repacks and propers higher than non-repacks and non-propers. Do not treat new repacks and propers as upgrade to current releases.</li>
-<li>Do Not Prefer - Effectively this ignores repacks and propers. You'll need to manage any preference for those with <a href="#release-profiles">Preferred Words</a>.</li>
+<li>Do Not Prefer - Effectively this ignores repacks and propers. You'll need to manage any preference for those with a custom format score.</li>
 </ul>
 </li>
 </ul>
@@ -480,7 +480,7 @@ The Servarr Team</p>
 <li>(Advanced Option) Rescan Author Folder after Refresh -  Choose when to rescan an author folder after refreshing the author.
 <ul>
 <li>Always - This will rescan author folders based upon Tasks Schedule</li>
-<li>After Manual Refresh - You will have to manually rescan the disk</li>
+<li>After Manual Refresh - Rescan only after a refresh that you start yourself</li>
 <li>Never - Just as it says, never rescan the author folders.</li>
 </ul>
 </li>
@@ -581,14 +581,6 @@ Note: The quality which has a blue box is the quality at which any media with th
 <li>Enable Profile - Check the box to enable this profile.</li>
 <li>Must Contain - Add a list of words or phrases that MUST be in the release name in order to be considered valid.</li>
 <li>Must Not Contain - Add a list of words or phrases that MUST NOT be in the release name in order to be considered valid.</li>
-<li>Preferred (Words) - Here you can add terms or regex with scores (positive and negative) to be considered more or less preferable. For example, you may prefer "unabridged" with a positive score.</li>
-</ul>
-<aside aria-label="Note" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"></path></svg>Note</p><div class="starlight-aside__content"><p>Releases with a higher preferred word score than the existing file are ALWAYS an upgrade!</p></div></aside>
-<ul>
-<li>Include Preferred when Renaming Check this box to include your preferred words (or regex matches) in the <code dir="auto">{Preferred Words}</code> file naming assignment token.</li>
-</ul>
-<aside aria-label="Caution" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"></path></svg>Caution</p><div class="starlight-aside__content"><p>You should include <code dir="auto">{Preferred Words}</code> in your file naming, and check this box if you're using them, because otherwise you can end up in a download loop.</p></div></aside>
-<ul>
 <li>Indexer - In this drop-down, you can limit this release profile to a single indexer. This should almost always be left at <code dir="auto">(any)</code></li>
 <li>Tags - Enter a tag here, to be able to apply this tag to authors with the same tag. If you do not apply a tag here, then this profile applies to ALL authors.</li>
 </ul>
@@ -661,10 +653,9 @@ Note: The quality which has a blue box is the quality at which any media with th
 <ul>
 <li>Quality - The scene quality name (hardcoded)</li>
 <li>Title - The name of the Quality in the GUI (configurable)</li>
-<li>Megabytes Per Minute - Self Explanatory</li>
 <li>Size Limit - Self Explanatory</li>
-<li>Min - The minimum Bytes or Kilobytes per Second (b/s|kb/s) a quality can have.</li>
-<li>Max - The maximum Bytes or Kilobytes per Second (b/s|kb/s) a quality can have.</li>
+<li>(Advanced Option) Min - The minimum kilobits per second a quality can have.</li>
+<li>(Advanced Option) Max - The maximum kilobits per second a quality can have.</li>
 </ul>
 <div class="sl-heading-wrapper level-h2"><h2 id="qualities-defined">Qualities Defined</h2><a class="sl-anchor-link" href="#qualities-defined"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Qualities Defined”</span></a></div>
 <ul>
@@ -705,7 +696,6 @@ Note: The quality which has a blue box is the quality at which any media with th
 <li>Enable Interactive Search - If enabled, use this indexer for manual interactive searches.</li>
 <li>URL - The indexer provided URL of the indexer such as <code dir="auto">https://api.nzbgeek.info</code>.</li>
 <li>API Path - The indexer provided path to the api. This is typically <code dir="auto">/api</code></li>
-<li>Multi Languages - Set what languages <code dir="auto">MULTI</code> are for this indexer.</li>
 <li>API Key - The indexer provided key to access the API.</li>
 <li>Categories - Default categories will be used unless edited. It is likely these default categories are suboptimal. Upon editing this setting, Readarr queries the indexer for its available categories and displays them in a selectable a list. The stale defaults will clear as soon as a category is toggled.</li>
 <li>(Advanced Option) Early Download Limit - Time before release date Readarr will download from this indexer, leave blank for no limit. This is similar to availability in Radarr.</li>
@@ -716,9 +706,9 @@ Note: The quality which has a blue box is the quality at which any media with th
 <ul>
 <li>As with Usenet there are an assortment of prefilled out Torrent tracker information. If you are not a member of any of these these specific trackers they will not do you any good.</li>
 <li>One of the simplest ways to utilize Torrent trackers with Readarr is by using a second program such as <a href="/prowlarr/">Prowlarr</a> or <a href="https://github.com/Jackett/Jackett">Jackett</a>. These software pair well with Readarr and act as a search indexer that houses all your information and sends it to Readarr.</li>
-<li>Torznab - This option will set you up with a Jackett preset, if you utilize multiple trackers you will need to have each entry have a unique name</li>
+<li>Torznab - Readarr has no Torznab presets, so enter the URL and API key yourself. If you utilize multiple trackers you will need to have each entry have a unique name</li>
 <li>Torznab Indexer</li>
-<li>Choose from the presets or add a custom indexer (such as Jackett)</li>
+<li>Add a custom indexer (such as Jackett)</li>
 <li>Name - The name of the indexer in Readarr</li>
 <li>Enable RSS - If enabled, use this indexer to watch for files that are wanted and missing or have not yet reached their cutoff.</li>
 <li>Enable Automatic Search - If enabled, use this indexer for automatic searches including Search on Add</li>
@@ -726,7 +716,6 @@ Note: The quality which has a blue box is the quality at which any media with th
 <li>URL - The indexer provided URL such as <code dir="auto">http://localhost:9117/jackett/api/v2.0/indexers/torrentdb/results/torznab/</code>.</li>
 <li>API Path - The indexer provided path to the api. This is typically <code dir="auto">/api</code></li>
 <li>API Key - The indexer provided key to access the API.</li>
-<li>Multi Languages - Set what languages <code dir="auto">MULTI</code> are for this indexer.</li>
 <li>Categories - Default categories will be used unless edited. It is likely these default categories are suboptimal. Upon editing this setting, Readarr queries the indexer for its available categories and displays them in a selectable a list. The stale defaults will clear as soon as a category is toggled.</li>
 <li>(Advanced Option) Early Download Limit - Time before release date Readarr will download from this indexer, leave blank for no limit. This is similar to availability in Radarr.</li>
 <li>(Advanced Option) Additional Parameters - Additional Newznab parameters to add to the query link</li>
@@ -911,10 +900,7 @@ Note: The quality which has a blue box is the quality at which any media with th
 <div class="sl-heading-wrapper level-h3"><h3 id="failed-download-handling">Failed Download Handling</h3><a class="sl-anchor-link" href="#failed-download-handling"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Failed Download Handling”</span></a></div>
 <ul>
 <li>
-<p>Failed Download Handling is only compatible with SABnzbd and NZBGet.</p>
-</li>
-<li>
-<p>Failed Downloading Handling does not apply to Torrents nor are there plans to add such functionality.</p>
+<p>Failed Download Handling works with the clients that report a failed download to Readarr: SABnzbd, NZBGet, NZBVortex, Download Station (Usenet and torrent), and Aria2.</p>
 </li>
 <li>
 <p>There are several components that make up the failed download handling process:</p>
@@ -974,7 +960,7 @@ Note: The quality which has a blue box is the quality at which any media with th
 <p>This is going to add all authors, and ALL BOOKS from that author, to Readarr!</p>
 </blockquote>
 <ul>
-<li>Monitor - Select your monitoring level for things added. Valid options are <code dir="auto">None</code>, <code dir="auto">Selected book</code>, and <code dir="auto">All Author Books</code>. All books are added to Readarr, but will be monitored or unmonitored based on this selection.</li>
+<li>Monitor - Select your monitoring level for things added. Valid options are <code dir="auto">None</code>, <code dir="auto">Specific Book</code>, and <code dir="auto">All Author Books</code>. All books are added to Readarr, but will be monitored or unmonitored based on this selection.</li>
 <li>Search for New Items - If enabled have Readarr initiate a search for missing monitored items when they are added from a list. If you're adding a lot of authors/monitored books, this may overload your system!</li>
 <li>Root Folder - Choose the root folder for authors added from this list</li>
 <li>Quality Profile - Choose your quality profile for authors added from this list</li>
@@ -984,7 +970,7 @@ Note: The quality which has a blue box is the quality at which any media with th
 <blockquote>
 <p>It is highly recommended that you add a descriptive tag here. Otherwise, you will not know what list added these items to Readarr, and once they're added you can never get this information again! This info is not logged!</p>
 </blockquote>
-<p>Lists sync by default every 24 hours, but can be triggered manually from the <code dir="auto">Settings</code> =&gt; <code dir="auto">Tasks</code> page. You cannot automate this process any quicker than that.</p>
+<p>Goodreads lists refresh at most every 12 hours. Readarr and LazyLibrarian lists refresh at most every 15 minutes. You can also start the list sync from the <code dir="auto">System</code> =&gt; <code dir="auto">Tasks</code> page.</p>
 <div class="sl-heading-wrapper level-h1"><h1 id="connect">Connect</h1><a class="sl-anchor-link" href="#connect"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Connect”</span></a></div>
 <aside aria-label="Note" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"></path></svg>Note</p><div class="starlight-aside__content"><p>Information on supported connection types can be found at the <a href="/readarr/supported/#notifications">More Info (Supported)</a> page for this section</p></div></aside>
 <div class="sl-heading-wrapper level-h2"><h2 id="connections">Connections</h2><a class="sl-anchor-link" href="#connections"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Connections”</span></a></div>
@@ -1120,13 +1106,13 @@ Note: The quality which has a blue box is the quality at which any media with th
 <p><starlight-image-zoom-zoomable><img src="/assets/readarr/genproxy.png" alt="genproxy.png"><button aria-label="Zoom image: genproxy.png" class="starlight-image-zoom-control"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><use href="#starlight-image-zoom-icon-zoom"></use></svg></button></starlight-image-zoom-zoomable></p>
 <ul>
 <li>
-<p>Proxy - This option allows you to run the information your Radarr pulls and searches for through a proxy. This can be useful if you're in a country that does not allow the downloading of Torrent files</p>
+<p>Proxy - This option allows you to run the information your Readarr pulls and searches for through a proxy. This can be useful if you're in a country that does not allow the downloading of Torrent files</p>
 </li>
 <li>
 <p>Use Proxy - Enable to use a Proxy</p>
 </li>
 <li>
-<p>Proxy Type - Select your proxy type (HTTPS, Socks4, or Socks5)</p>
+<p>Proxy Type - Select your proxy type (HTTP(S), Socks4, or Socks5)</p>
 </li>
 <li>
 <p>Hostname - Enter your proxy hostname (Do not include http/https or any other protocol)</p>
@@ -1226,6 +1212,6 @@ Note: The quality which has a blue box is the quality at which any media with th
 <div class="sl-heading-wrapper level-h2"><h2 id="language">Language</h2><a class="sl-anchor-link" href="#language"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Language”</span></a></div>
 <p><starlight-image-zoom-zoomable><img src="/assets/readarr/callanguage.png" alt="callanguage.png"><button aria-label="Zoom image: callanguage.png" class="starlight-image-zoom-control"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><use href="#starlight-image-zoom-icon-zoom"></use></svg></button></starlight-image-zoom-zoomable></p>
 <ul>
-<li>UI Language - Select the Language for Radarr to use within the application UI</li>
+<li>UI Language - Select the Language for Readarr to use within the application UI</li>
 </ul>
-</div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k><a href="https://github.com/bakerboy448/servarr-wiki-mkdocs/edit/main/docs/readarr/settings.md" class="sl-flex print:hidden" data-astro-cid-qlekgd3o><svg data-astro-cid-qlekgd3o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-hkc32dio><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a><p>Last updated: <time datetime="2026-12-29T03:46:51.000Z">Dec 29, 2026</time></p></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/readarr/quick-start-guide/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Readarr Quick Start Guide (Retired)</span></span></a><a href="/readarr/status/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Readarr Status (Retired)</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
+</div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k><a href="https://github.com/bakerboy448/servarr-wiki-mkdocs/edit/main/docs/readarr/settings.md" class="sl-flex print:hidden" data-astro-cid-qlekgd3o><svg data-astro-cid-qlekgd3o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-hkc32dio><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a><p>Last updated: <time datetime="2026-12-29T12:57:53.000Z">Dec 29, 2026</time></p></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/readarr/quick-start-guide/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Readarr Quick Start Guide (Retired)</span></span></a><a href="/readarr/status/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Readarr Status (Retired)</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
