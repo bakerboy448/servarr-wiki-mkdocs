@@ -56,10 +56,11 @@ convert_ref() {
     if [[ -f "$src/$rel" ]]; then
       added="$(git log --diff-filter=A --format=%H "$ref" -- "$file" | tail -1)"
       git show "$added^:$rel" >"$WORK/en-base"
-      if ! git merge-file -q "$src/$rel" "$WORK/en-base" "$src/$file"; then
-        echo "ERROR: $file conflicts with $rel" >&2
-        exit 1
+      if ! git merge-file -q -p "$src/$rel" "$WORK/en-base" "$src/$file" >/dev/null; then
+        echo "WARNING: $file and $rel changed the same lines. Review them in docs/$rel:" \
+          "the en/ text is used there, because Wiki.js serves it" >&2
       fi
+      git merge-file -q --theirs "$src/$rel" "$WORK/en-base" "$src/$file"
     else
       mkdir -p "$(dirname "$src/$rel")"
       cp "$src/$file" "$src/$rel"
