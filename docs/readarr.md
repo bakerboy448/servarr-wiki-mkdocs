@@ -1,6 +1,8 @@
 ---
 title: Readarr (Retired)
-description: Ebook and audiobook collection manager - retired application no longer in active development
+description: >-
+  Ebook and audiobook collection manager - retired application no longer in
+  active development
 tags:
   - readarr
 ---
@@ -17,6 +19,8 @@ We would like to announce that the [Readarr project](https://github.com/Readarr/
 Third-party metadata mirrors exist, but as we're not involved with them at all, we cannot provide support for them. Use of them is entirely at your own risk. The most popular mirror appears to be [rreading-glasses](https://github.com/blampe/rreading-glasses).
 
 Without anyone to take over Readarr development, we expect it to wither away, so we still encourage you to seek alternatives to Readarr.
+
+It is entirely dead.
 
 ## Key Points
 

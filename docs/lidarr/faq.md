@@ -1,10 +1,12 @@
 ---
 title: Lidarr FAQ
-description: Frequently asked questions and common issues with solutions for Lidarr music management
+description: >-
+  Frequently asked questions and common issues with solutions for Lidarr music
+  management
 tags:
   - lidarr
-  - troubleshooting
   - faq
+  - troubleshooting
   - questions
   - help
   - common-issues
@@ -31,7 +33,7 @@ If Lidarr has been offline for a while, it pages back through each indexer to fi
 
 - User- or API-triggered search from the album/artist page, or from Wanted → Missing / Cutoff Unmet.
 - Adding an artist or album with *Add and Search*.
-- Albums discovered during an artist metadata refresh (for example, a new album MusicBrainz adds after you've already added the artist).
+- Albums discovered during an artist metadata refresh, if Lidarr monitors them and they came out in the last 180 days. See [Automatic search for newly found albums](library.md#search-newly-found-albums).
 
 ### How do I update Lidarr
 
@@ -76,7 +78,7 @@ A few common causes:
 Lidarr supports three prefixes for direct MBID lookup. All three work the same way and are case-insensitive:
 
 | Prefix | Example |
-| --- | --- |
+|---|---|
 | `lidarr:` | `lidarr:9255f594-b912-4bdf-87a2-ada04502a459` |
 | `lidarrid:` | `lidarrid:9255f594-b912-4bdf-87a2-ada04502a459` |
 | `mbid:` | `mbid:9255f594-b912-4bdf-87a2-ada04502a459` |
@@ -105,7 +107,7 @@ To apply a changed profile to existing artists, go to Library, select the artist
 1. Search the artist, release group, or release on [MusicBrainz](https://musicbrainz.org/search). For albums, set the search type to **Release Group**.
 2. Open the entity page. The MBID appears under the **Details** tab, or at the end of the URL (the UUID after the last slash).
 
-![musicbrainz_id_detail_tab.png](../images/musicbrainz_id_detail_tab.png)
+![musicbrainz_id_detail_tab.png](../images/musicbrainz-id-detail-tab.png)
 
 See [Search by MBID](#search-by-mbid) for how to use the MBID directly in Lidarr's search box.
 
@@ -290,7 +292,7 @@ As of Lidarr v2, **authentication is mandatory.** The config file must include `
 
 #### Authentication Method
 
-- `Basic` - browser-native username/password pop-up. Removed in Lidarr v3.0.0; an existing `Basic` config is converted to `Forms` on load.
+- `Basic` - browser-native username/password pop-up. Removed in Lidarr v3.0.0.4855 (pre-release; stable since v3.0.1.4866); an existing `Basic` config is converted to `Forms` on load.
 - `Forms` — login page. Recommended for all UI-exposed installs.
 - `External` — disables app authentication entirely. Only use this for installs behind an external authentication layer (Authelia, Authentik, nginx auth). Configurable via the config file only. Don't use this unless the external auth is actually enforced on the request path.
 

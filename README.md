@@ -6,7 +6,7 @@ This is an unofficial preview. The official wiki is [wiki.servarr.com](https://w
 
 Upstream WikiJS markdown is converted to MkDocs Material (admonitions, icons, relative links, tabsets) and published from this repository.
 
-> **Upstream sync:** Servarr/Wiki `16017b74` (2026-11-21)
+> **Upstream sync:** Servarr/Wiki `65d6a9a8` (2026-12-28), plus the open corrections in [Servarr/Wiki#492](https://github.com/Servarr/Wiki/pull/492) at `5fd7a6af`
 
 ## Quick start
 

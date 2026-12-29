@@ -4,16 +4,16 @@ description: Community Installation Script for the Servarr Suite of Applications
 tags:
   - installation
   - scripts
-  - sonarr
   - radarr
   - lidarr
   - prowlarr
-  - whisparr
 ---
 
 # Servarr Installation Script
 
-This is a community created and community supported **unofficial** [script to handle installation of Servarr Apps (Lidarr/Prowlarr/Radarr/Whisparr)](https://github.com/Servarr/Wiki/blob/master/servarr/servarr-install-script.sh) on a Linux operating system - commonly targeted towards Debian & Ubuntu or similar distributions.
+This is a community created and community supported **unofficial** [script to handle installation of Servarr Apps (Lidarr/Prowlarr/Radarr)](https://github.com/Servarr/Wiki/blob/master/servarr/servarr-install-script.sh) on a Linux operating system - commonly targeted towards Debian & Ubuntu or similar distributions.
+
+Sonarr has its own [official installation script](sonarr/installation/linux.md#easy-install).
 
 !!! info
     **Note:** Readarr is not included in this script as it is a retired application no longer in active development.
@@ -24,12 +24,12 @@ This is a community created and community supported **unofficial** [script to ha
 
 !!! info
     This will install the selected application to /opt. It will run application as the user and group you configure.
-    For Lidarr/Radarr/Whisparr - you should use a common group that is the same that your download client runs as and media server runs as to ensure ownership and permissions are sane and all files are accessible.
+    For Lidarr/Radarr - you should use a common group that is the same that your download client runs as and media server runs as to ensure ownership and permissions are sane and all files are accessible.
 
 Please be aware of the following common mistake around permissions.
 
 !!! warning
-    Two things to keep in mind are that Lidarr/Radarr/Whisparr require read and write access to your download client's download directory and whatever folder you'll configure as your root (library or media) folder.
+    Two things to keep in mind are that Lidarr/Radarr require read and write access to your download client's download directory and whatever folder you'll configure as your root (library or media) folder.
     Ideally each app is running as its own user and common group of `media` with permissions of `775` and `664` which is a UMask of `002`
     \* Your download clients and media server run as and are a part of the group you input
     \* Your paths used by your download clients and media server are accessible (read/write) to the group you input
@@ -45,7 +45,7 @@ Be aware of the following:
 !!! info
     SSH in using Putty, mRemoteNG, or any other SSH tool. Note that most tools support saving your connection.
 
-- Once SSHead in type the command below to download the installation script in your current directory
+- Once SSHed in type the command below to download the installation script in your current directory
 
 ```bash
 curl -o servarr-install-script.sh https://raw.githubusercontent.com/Servarr/Wiki/master/servarr/servarr-install-script.sh
@@ -67,7 +67,7 @@ SSH into your Debian (Raspbian / Raspberry Pi OS) / Ubuntu box and become or log
 !!! info
     SSH in using Putty, mRemoteNG, or any other SSH tool. Note that most tools support saving your connection.
 
-- Once SSHead in type the command below to download the installation script in your current directory
+- Once SSHed in type the command below to download the installation script in your current directory
 
 ```bash
 curl -o servarr-uninstall-script.sh https://raw.githubusercontent.com/Servarr/Wiki/master/servarr/servarr-uninstall-script.sh

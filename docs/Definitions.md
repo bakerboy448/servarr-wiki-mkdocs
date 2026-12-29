@@ -8,7 +8,6 @@ tags:
   - readarr
   - scripts
   - sonarr
-  - whisparr
 ---
 
 This is a disambiguation redirect page

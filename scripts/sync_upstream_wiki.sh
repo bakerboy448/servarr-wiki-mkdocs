@@ -13,6 +13,30 @@ cd "$ROOT"
 echo "==> Exporting ${UPSTREAM_REF}"
 git archive "$UPSTREAM_REF" | tar -x -C "$TMP"
 
+# Wiki.js saves page edits made since 2026-12-17 under en/ and serves them at the
+# address of the root page. Merge each one into its root page; a plain copy would
+# drop edits that were made to the root file. home.md is left out because docs/index.md
+# is this site's own page.
+echo "==> Merging en/ page edits into their root pages"
+if [[ -d "$TMP/en" ]]; then
+  while IFS= read -r -d '' src; do
+    rel="${src#"$TMP/en/"}"
+    [[ "$rel" == home.md ]] && continue
+    if [[ -f "$TMP/$rel" ]]; then
+      added="$(git log --diff-filter=A --format=%H "$UPSTREAM_REF" -- "en/$rel" | tail -1)"
+      git show "$added^:$rel" >"$TMP/merge-base"
+      git merge-file -q "$TMP/$rel" "$TMP/merge-base" "$src" || {
+        echo "ERROR: en/$rel conflicts with $rel" >&2
+        exit 1
+      }
+    else
+      mkdir -p "$(dirname "$TMP/$rel")"
+      cp -a "$src" "$TMP/$rel"
+    fi
+  done < <(find "$TMP/en" -type f -name '*.md' -print0)
+  rm -rf "$TMP/en" "$TMP/merge-base"
+fi
+
 echo "==> Preserving mkdocs-only paths"
 PRESERVE_LIST=(
   "stylesheets"
@@ -24,7 +48,6 @@ PRESERVE_LIST=(
   "lidarr/.pages"
   "readarr/.pages"
   "prowlarr/.pages"
-  "whisparr/.pages"
   "servarr/.pages"
 )
 for path in "${PRESERVE_LIST[@]}"; do

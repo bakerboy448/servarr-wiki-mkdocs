@@ -68,11 +68,17 @@ def split_frontmatter(text: str) -> tuple[dict[str, str] | None, str]:
     raw = text[4:end]
     body = text[end + 5 :]
     meta: dict[str, str] = {}
+    key = ""
     for line in raw.splitlines():
+        # Indented lines and list items continue the value of the key before them.
+        if key and line.startswith((" ", "- ")):
+            meta[key] += "\n" + line
+            continue
         if not line.strip() or ":" not in line:
             continue
         key, value = line.split(":", 1)
-        meta[key.strip()] = value.strip()
+        key = key.strip()
+        meta[key] = value.strip()
     return meta, body
 
 
@@ -92,6 +98,10 @@ def render_frontmatter(meta: dict[str, str]) -> str:
             if value.startswith("[") and value.endswith("]"):
                 inner = value[1:-1].strip()
                 items = [i.strip().strip("'\"") for i in inner.split(",") if i.strip()]
+            elif value.startswith("\n"):
+                items = [
+                    i.strip()[2:].strip("'\" ") for i in value.splitlines() if i.strip()
+                ]
             else:
                 items = [i.strip().strip("'\"") for i in value.split(",") if i.strip()]
             if not items:

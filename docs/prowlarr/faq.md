@@ -63,7 +63,7 @@ As of Prowlarr v1, Authentication is Mandatory.
 
 ### Authentication Method
 
-- `Basic` (Browser pop-up) - Removed in Prowlarr v2.0.0. From v2.0.1, a `Basic` value left in the config is rewritten to `Forms` on load
+- `Basic` (Browser pop-up) - Removed in Prowlarr v2.0.0.5094 (pre-release; stable since v2.0.5.5160). A `Basic` value left in the config is rewritten to `Forms` on load
 - `Forms` (Login Page) - This option will have a familiar looking login screen much like other websites have to allow you to log onto your Prowlarr. This is recommended.
 - `External` - Configurable via Config File Only
     - Disables app authentication completely. *Use at your own risk especially if exposed to the internet* Suggested only if you use an **external authentication** such as Authelia, Authetik, NGINX Basic auth, etc. you can prevent needing to double authenticate by shutting down the app, setting `<AuthenticationMethod>External</AuthenticationMethod>` in the [config file](appdata-directory.md), and restarting the app. **Note that multiple `AuthenticationMethod` entries in the file are not supported and only the topmost value will be used**
@@ -167,7 +167,7 @@ When Full Sync is enabled, Prowlarr compares the following settings between the 
 ### Sonarr
 
 | Setting | Description | Code Reference |
-| --------- | ------------- | ---------------- |
+|---------|-------------|----------------|
 | **Indexer Name** | The name of the indexer (with "(Prowlarr)" suffix) | `SonarrIndexer.cs:71` |
 | **Enable RSS** | Whether RSS feeds are enabled for the indexer | `SonarrIndexer.cs:68` |
 | **Enable Automatic Search** | Whether automatic searches are enabled | `SonarrIndexer.cs:69` |
@@ -189,7 +189,7 @@ When Full Sync is enabled, Prowlarr compares the following settings between the 
 ### Radarr
 
 | Setting | Description | Code Reference |
-| --------- | ------------- | ---------------- |
+|---------|-------------|----------------|
 | **Indexer Name** | The name of the indexer (with "(Prowlarr)" suffix) | `RadarrIndexer.cs:61` |
 | **Enable RSS** | Whether RSS feeds are enabled for the indexer | `RadarrIndexer.cs:58` |
 | **Enable Automatic Search** | Whether automatic searches are enabled | `RadarrIndexer.cs:59` |
@@ -208,7 +208,7 @@ When Full Sync is enabled, Prowlarr compares the following settings between the 
 ### Lidarr
 
 | Setting | Description | Code Reference |
-| --------- | ------------- | ---------------- |
+|---------|-------------|----------------|
 | **Indexer Name** | The name of the indexer (with "(Prowlarr)" suffix) | `LidarrIndexer.cs:65` |
 | **Enable RSS** | Whether RSS feeds are enabled for the indexer | `LidarrIndexer.cs:62` |
 | **Enable Automatic Search** | Whether automatic searches are enabled | `LidarrIndexer.cs:63` |

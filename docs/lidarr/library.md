@@ -1,6 +1,8 @@
 ---
 title: Lidarr Library
-description: Managing your music library in Lidarr including artist monitoring, album tracking, and metadata management
+description: >-
+  Managing your music library in Lidarr including artist monitoring, album
+  tracking, and metadata management
 tags:
   - lidarr
   - library
@@ -75,7 +77,7 @@ When adding an artist you will set:
 **Monitor** is a one-time action, applied to whatever albums Lidarr already has on file at the moment it runs, whether that's when you first add the artist, or later via the **Update Monitoring** bulk action. It does not reach forward to catch albums added to MusicBrainz afterward; that's what [Monitor New Items](#monitor-new-items) is for.
 
 | Option | Sets monitored to true for |
-| --- | --- |
+|---|---|
 | **All Albums** | Every album. |
 | **Future Albums** | Albums with no file that have a release date in the future. Already-released albums, with or without a file, are unmonitored. |
 | **Missing Albums** | Albums with no file, whether already released or upcoming. |
@@ -94,7 +96,7 @@ When adding an artist you will set:
 **Monitor New Items** is an ongoing, artist-level setting. Unlike **Monitor** above, it doesn't run once — it fires every time a metadata refresh finds an album for this artist that isn't already in Lidarr's database.
 
 | Option | Behavior |
-| --- | --- |
+|---|---|
 | **All Albums** | Monitor every newly discovered album. |
 | **New Albums** | Monitor a newly discovered album only if its release date is on or after the most recent release date Lidarr already has on file for that artist. |
 | **None** | Leave newly discovered albums unmonitored. |
@@ -103,6 +105,20 @@ When adding an artist you will set:
 
 !!! warning
     **Monitor** and **Monitor New Items** are easy to conflate, and setting **Monitor = Future Albums** does not give you the same result as **Monitor New Items = New Albums**. **Monitor** only ever looks at albums Lidarr already knows about at the instant it runs. If MusicBrainz adds a new future release to an artist's discography afterward, **Monitor** won't touch it; only **Monitor New Items** decides what happens to it when Lidarr's next refresh picks it up.
+
+### Automatic search for newly found albums
+
+{#search-newly-found-albums}
+
+When a metadata refresh adds a monitored album to an artist that's already in your library, Lidarr searches for it once the refresh finishes. The search only runs when all the following are true:
+
+- The artist is monitored.
+- **Monitor New Items** monitored the album.
+- The album's release date falls within the last 180 days.
+
+Lidarr doesn't search for a newly found album that's older than 180 days, has no release date, or isn't out yet. An older album stays monitored and missing until you search for it from the album's page or from **Wanted → Missing**. An album that isn't out yet gets picked up from the RSS feed after its release.
+
+The 180-day limit applies from Lidarr 3.2.1.5196. Earlier versions searched for every newly found album that was already out, so an artist merge in MusicBrainz could start searches for a whole back catalog.
 
 # Library Import
 

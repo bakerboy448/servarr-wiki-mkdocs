@@ -39,6 +39,11 @@ The config namespaces are shared between all Servarr apps and correspond to the 
 | `AuthenticationMethod`   | `AUTH`     | `METHOD`             | `RADARR__AUTH__METHOD`            |
 | `AuthenticationRequired` | `AUTH`     | `REQUIRED`           | `RADARR__AUTH__REQUIRED`          |
 | `TrustCgnatIpAddresses`  | `AUTH`     | `TRUSTCGNATIPADDRESSES` | `RADARR__AUTH__TRUSTCGNATIPADDRESSES` |
+| `OidcAuthority` | `AUTH` | `OIDCAUTHORITY` | `RADARR__AUTH__OIDCAUTHORITY` |
+| `OidcClientId` | `AUTH` | `OIDCCLIENTID` | `RADARR__AUTH__OIDCCLIENTID` |
+| `OidcClientSecret` | `AUTH` | `OIDCCLIENTSECRET` | `RADARR__AUTH__OIDCCLIENTSECRET` |
+| `OidcUserIdentifier` | `AUTH` | `OIDCUSERIDENTIFIER` | `RADARR__AUTH__OIDCUSERIDENTIFIER` |
+| `OidcScopes` | `AUTH` | `OIDCSCOPES` | `RADARR__AUTH__OIDCSCOPES` |
 | `LogLevel`               | `LOG`      | `LEVEL`              | `RADARR__LOG__LEVEL`              |
 | `FilterSentryEvents`     | `LOG`      | `FILTERSENTRYEVENTS` | `RADARR__LOG__FILTERSENTRYEVENTS` |
 | `LogRotate`              | `LOG`      | `ROTATE`             | `RADARR__LOG__ROTATE`             |
@@ -66,12 +71,16 @@ The config namespaces are shared between all Servarr apps and correspond to the 
 | `EnableSsl`              | `SERVER`   | `ENABLESSL`          | `RADARR__SERVER__ENABLESSL`       |
 | `SslPort`                | `SERVER`   | `SSLPORT`            | `RADARR__SERVER__SSLPORT`         |
 | `SslCertPath`            | `SERVER`   | `SSLCERTPATH`        | `RADARR__SERVER__SSLCERTPATH`     |
+| `SslKeyPath` | `SERVER` | `SSLKEYPATH` | `RADARR__SERVER__SSLKEYPATH` |
 | `SslCertPassword`        | `SERVER`   | `SSLCERTPASSWORD`    | `RADARR__SERVER__SSLCERTPASSWORD` |
 | `TrustedNetworks`        | `SERVER`   | `TRUSTEDNETWORKS`    | `RADARR__SERVER__TRUSTEDNETWORKS` |
 | `UpdateMechanism`        | `UPDATE`   | `MECHANISM`          | `RADARR__UPDATE__MECHANISM`       |
 | `UpdateAutomatically`    | `UPDATE`   | `AUTOMATICALLY`      | `RADARR__UPDATE__AUTOMATICALLY`   |
 | `UpdateScriptPath`       | `UPDATE`   | `SCRIPTPATH`         | `RADARR__UPDATE__SCRIPTPATH`      |
 | `Branch`                 | `UPDATE`   | `BRANCH`             | `RADARR__UPDATE__BRANCH`          |
+
+!!! info
+    `OIDCAUTHORITY`, `OIDCCLIENTID`, `OIDCCLIENTSECRET`, `OIDCUSERIDENTIFIER`, `OIDCSCOPES`, and `SSLKEYPATH` were added in Radarr v7.0.0.10815 (pre-release; stable since v7.0.3.10918).
 
 ## Usage Examples
 
@@ -149,7 +158,7 @@ Branch=master
 ### Available Keys
 
 | Key | Description | Example |
-| ----- | ------------- | --------- |
+|-----|-------------|---------|
 | `PackageVersion` | Custom package version identifier | `1.0.0-custom` |
 | `PackageAuthor` | Package maintainer name | `Community Package` |
 | `PackageGlobalMessage` | Message displayed in UI | `Custom build for Debian 11` |
@@ -161,7 +170,7 @@ Branch=master
 ### UpdateMethod Values
 
 | Value | Numeric | Description | Use Case |
-| ------- | --------- | ------------- | ---------- |
+|-------|---------|-------------|----------|
 | `BuiltIn` | 0 | Default built-in updater | Standard installations |
 | `Script` | 1 | Updates via custom script | Advanced custom setups |
 | `External` | 10 | Updates managed externally | Package managers, Docker |

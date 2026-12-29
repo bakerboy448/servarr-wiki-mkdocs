@@ -17,6 +17,7 @@ tags:
 - [:fontawesome-solid-cog:&emsp;Environment Variables](sonarr/environment-variables.md)
 - [:fontawesome-regular-question-circle:&emsp;FAQ](sonarr/faq.md)
 - [:fontawesome-regular-question-circle:&emsp;v4 FAQ *FAQ entries specific to v4 changes*](sonarr/faq-v4.md)
+- [:fontawesome-regular-question-circle:&emsp;v5 FAQ *FAQ entries specific to v5 changes*](sonarr/faq-v5.md)
 {.links-list}
 
 # User Guide
@@ -43,7 +44,7 @@ tags:
 # Development
 
 - [:fontawesome-solid-laptop-code:&emsp;Contributing](sonarr/contributing.md)
-- [:fontawesome-solid-book:&emsp; v4 Beta API Docs](https://sonarr.tv/docs/api)
+- [:fontawesome-solid-book:&emsp; v4 API Docs](https://sonarr.tv/docs/api)
 {.links-list}
 
 # Support

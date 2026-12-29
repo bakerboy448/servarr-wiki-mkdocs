@@ -11,7 +11,6 @@ tags:
   - docker
   - synology
   - installation
-  - whisparr
   - scripts
 ---
 

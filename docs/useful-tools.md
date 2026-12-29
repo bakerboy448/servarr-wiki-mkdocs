@@ -9,7 +9,6 @@ tags:
   - readarr
   - scripts
   - sonarr
-  - whisparr
 ---
 
 # Table of Contents
@@ -224,7 +223,6 @@ For detailed environment variable documentation for each app, see:
 - [Lidarr Environment Variables](lidarr/environment-variables.md)
 - [Readarr Environment Variables](readarr/environment-variables.md)
 - [Prowlarr Environment Variables](prowlarr/environment-variables.md)
-- [Whisparr Environment Variables](whisparr/environment-variables.md)
 
 The app name that should be used is simply the app name that the environment variable is passed to: `RADARR`, `SONARR`, `PROWLARR`, etc.
 
