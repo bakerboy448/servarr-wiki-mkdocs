@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import html
 import re
 import sys
 from pathlib import Path, PurePosixPath
@@ -66,6 +67,7 @@ ANCHOR_LINE_RE = re.compile(r"^(?P<indent>\s*)\{#(?P<id>[^}\s]+)\}\s*$")
 LIST_ANCHOR_RE = re.compile(
     r"^(?P<head>\s*(?:[-*+]|\d+[.)])\s+)(?P<text>[^\[].*?)\s*\{#(?P<id>[^}\s]+)\}\s*$"
 )
+TABLE_CODE_RE = re.compile(r"`([^`]*\\\|[^`]*)`")
 CELL_ANCHOR_RE = re.compile(r"\|(?P<text>[^|\[\]{}]+?)\s*\{#(?P<id>[^}\s]+)\}(?=\s*\|)")
 # Wiki.js cuts heading ids at this length.
 MAX_HEADING_ID = 100
@@ -306,6 +308,12 @@ def heading_text(title: str) -> str:
     return re.sub(r"<[^>]+>|&[a-z]+;", "", title).rstrip()
 
 
+def pipe_code(match: re.Match[str]) -> str:
+    """Python-Markdown prints the backslash of an escaped pipe in table code."""
+    code = html.escape(match.group(1).replace("\\|", "|"), quote=False)
+    return f"<code>{code.replace('|', '&#124;')}</code>"
+
+
 def convert_anchors(text: str) -> str:
     """Keep every anchor that wiki.servarr.com serves, because the apps link to them.
 
@@ -353,6 +361,7 @@ def convert_anchors(text: str) -> str:
                 return f"|{element}{match.group('text')}"
 
             line = CELL_ANCHOR_RE.sub(cell, line)
+            line = TABLE_CODE_RE.sub(pipe_code, line)
 
         list_anchor = LIST_ANCHOR_RE.match(line)
         if list_anchor:

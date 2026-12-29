@@ -1592,7 +1592,7 @@ A selector block is used for each field, and for `dateheaders`, `count`, `select
 | `minimumseedtime` | Seconds. |
 | `imdb`, `imdbid`, `tmdbid`, `rageid`, `tvdbid`, `tvmazeid`, `traktid`, `doubanid` | The first number in the value. |
 | `poster` | Poster URL. |
-| `genre` | Split into genres on spaces and on these characters: `,` `/` `(` `)` `.` `;` `[` `]` `"` `\|` `:`. An `_` in a genre becomes a space. |
+| `genre` | Split into genres on spaces and on these characters: `,` `/` `(` `)` `.` `;` `[` `]` `"` <code>&#124;</code> `:`. An `_` in a genre becomes a space. |
 | `year` | Integer. |
 | `author`, `booktitle`, `publisher`, `artist`, `album`, `label`, `track` | Text. |
 | `description` | Release description. |

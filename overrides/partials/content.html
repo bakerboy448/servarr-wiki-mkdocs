@@ -1,0 +1,15 @@
+{#-
+  Copy of the Material partial. Only the title condition differs: Wiki.js prints the
+  page title above the text, so the pages start with a section heading.
+-#}
+{% include "partials/tags.html" %}
+{% include "partials/actions.html" %}
+{% set first = page.toc | first %}
+{% set title = page.meta.title or page.title or config.site_name %}
+{% if not first or first.level != 1 or first.title != title %}
+  <h1>{{ title }}</h1>
+{% endif %}
+{{ page.content }}
+{% include "partials/source-file.html" %}
+{% include "partials/feedback.html" %}
+{% include "partials/comments.html" %}

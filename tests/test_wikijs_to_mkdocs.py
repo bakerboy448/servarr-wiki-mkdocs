@@ -102,6 +102,12 @@ class EscapeTest(unittest.TestCase):
         """Python-Markdown would print the backslash."""
         self.assertEqual(convert("A \\& B\n"), "A & B\n")
 
+    def test_escaped_pipe_in_table_code(self):
+        self.assertEqual(
+            convert("| a |\n|---|\n| `x\\|y` and `<z>` |\n"),
+            "| a |\n|---|\n| <code>x&#124;y</code> and `<z>` |\n",
+        )
+
 
 class ListTest(unittest.TestCase):
     """Python-Markdown nests list content only at four spaces per level."""

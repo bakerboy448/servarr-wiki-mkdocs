@@ -37,9 +37,9 @@ Note that the following will only be logged for custom scripts:
 | `prowlarr_release_title`            | Title of the release                                                  |
 | `prowlarr_release_indexer`          | Indexer the release was grabbed from                                  |
 | `prowlarr_release_size`             | Size of the release in bytes                                          |
-| `prowlarr_release_genres`           | Genres for the release (pipe `\|` separated)                          |
-| `prowlarr_release_categories`       | Categories for the release (pipe `\|` separated)                      |
-| `prowlarr_release_indexerflags`     | Indexer flags for the release (pipe `\|` separated)                   |
+| `prowlarr_release_genres`           | Genres for the release (pipe <code>&#124;</code> separated)                          |
+| `prowlarr_release_categories`       | Categories for the release (pipe <code>&#124;</code> separated)                      |
+| `prowlarr_release_indexerflags`     | Indexer flags for the release (pipe <code>&#124;</code> separated)                   |
 | `prowlarr_release_publishdate`      | Publish date of the release (ISO 8601 UTC)                            |
 | `prowlarr_download_client`          | Download client used for the grab                                     |
 | `prowlarr_download_client_type`     | Type of download client used                                          |
