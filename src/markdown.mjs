@@ -49,4 +49,29 @@ const headingLevels = () => {
   };
 };
 
-export const wikiMarkdown = (base) => [links(base), headingLevels];
+/**
+ * Wiki.js shows "- [VPN Guide *When to use one*](vpn.md)" as a link with a subtitle. Keep the
+ * title as the link, and put the subtitle after it.
+ */
+const linkSubtitles = {
+  name: 'wiki-link-subtitles',
+  link(node, ctx) {
+    const subtitle = node.children.at(-1);
+    const before = node.children.at(-2);
+    if (subtitle?.type !== 'emphasis' || before?.type !== 'text' || !/\s$/.test(before.value)) return;
+    const paragraph = ctx.parent(node);
+    if (paragraph.children.length > 1 || ctx.parent(paragraph)?.type !== 'listItem') return;
+    const title = [...node.children.slice(0, -2), { type: 'text', value: before.value.trimEnd() }];
+    ctx.replaceNode(node, [
+      { type: 'link', url: node.url, title: node.title, children: title },
+      { type: 'text', value: ' ' },
+      {
+        type: 'emphasis',
+        data: { hName: 'span', hProperties: { class: 'link-subtitle' } },
+        children: subtitle.children,
+      },
+    ]);
+  },
+};
+
+export const wikiMarkdown = (base) => [links(base), headingLevels, linkSubtitles];

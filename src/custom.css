@@ -18,3 +18,10 @@
 .sl-markdown-content td code {
   overflow-wrap: normal;
 }
+
+/* "- [Title *subtitle*](page.md)": see linkSubtitles in markdown.mjs. */
+.sl-markdown-content .link-subtitle {
+  display: block;
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-sm);
+}
