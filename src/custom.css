@@ -25,6 +25,9 @@
   display: inline-block;
   vertical-align: middle;
 }
+.sl-markdown-content li > img[data-zoom-off] {
+  margin-block: 0;
+}
 
 /* Keep variable names in one piece on phones. Wide tables scroll. */
 .sl-markdown-content td code {
