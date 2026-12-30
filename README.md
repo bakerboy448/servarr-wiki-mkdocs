@@ -1,30 +1,44 @@
 # servarr-wiki-mkdocs
 
-Community-maintained documentation for Lidarr, Prowlarr, Radarr, and Sonarr, published at <https://servarrwiki.bakerflix.xyz/>.
+This repository holds a community-maintained wiki for Sonarr, Radarr, Lidarr, and Prowlarr.
 
-**This site is not run by the Servarr team.** Their wiki is [wiki.servarr.com](https://wiki.servarr.com), and every page here carries a banner that says so.
+- **This site:** <https://servarrwiki.bakerflix.xyz/>
+- **The Servarr team's wiki:** <https://wiki.servarr.com/>
 
-The pages started as a copy of [Servarr/Wiki](https://github.com/Servarr/Wiki), converted from Wiki.js markdown to [Starlight](https://starlight.astro.build/). Corrections land in this repository first and are also offered to Servarr/Wiki.
+**The Servarr team does not run this site.** Every page says so at the top.
 
-> **Upstream sync:** Servarr/Wiki `65d6a9a8` (2026-12-28), plus the open corrections in [Servarr/Wiki#492](https://github.com/Servarr/Wiki/pull/492) at `5fd7a6af`
+## How it differs from the Servarr team's wiki
 
-## Quick start
+The pages come from [Servarr/Wiki](https://github.com/Servarr/Wiki), which is written for Wiki.js. A script converts them for [Astro Starlight](https://starlight.astro.build/), which builds this site.
+
+- Corrections go live here first. They are then offered to Servarr/Wiki.
+- The front page, the sidebar, and the layout are this site's own.
+- The pages for Readarr, which is retired, are not here.
+
+The pages include every change in Servarr/Wiki up to commit `b9f13210` (2026-12-29). They also hold the corrections from two pull requests that were still open there on that date:
+
+- [Servarr/Wiki#492](https://github.com/Servarr/Wiki/pull/492) at `2c46dd6c`: pages checked against the source code of the apps
+- [Servarr/Wiki#496](https://github.com/Servarr/Wiki/pull/496) at `26ec32b4`: how Sonarr and Radarr handle `Retry-After` from an indexer
+
+## Run it on your computer
+
+You need Node.js 22.23.4 or newer, and Python 3.10 or newer for the scripts.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Open <http://localhost:4321>.
+Open <http://localhost:4321>. To build the site into `site/` and check its links, run:
 
 ```bash
 npm run build
 npm run check-links
 ```
 
-Static output is written to `site/`.
+## Get changes from Servarr/Wiki
 
-## Syncing from Servarr/Wiki
+Commit your work first: the script stops when `docs/` has changes.
 
 ```bash
 git remote add upstream https://github.com/Servarr/Wiki.git   # once
@@ -32,30 +46,21 @@ git fetch upstream master
 bash scripts/sync_upstream_wiki.sh upstream/master
 ```
 
-This converts the upstream changes since the commit in `scripts/upstream-ref` with `scripts/wikijs_to_starlight.py` and merges them into `docs/`. Corrections made here are kept. Commit your work first, because the script needs a clean `docs/`. A page that both sides changed gets normal Git conflict markers.
+The script converts what changed since the commit in `scripts/upstream-ref` and merges it into `docs/`. It keeps the corrections made here. When both sides changed the same lines, it leaves Git conflict markers for you to resolve. Update the commit in this file as well.
 
-## Contributing
+## Contribute
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Fix page content here first, then offer the same fix to [Servarr/Wiki](https://github.com/Servarr/Wiki).
+Open a pull request here. The pages are in `docs/`, and the edit button on each page opens its file. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to write pages, run the checks, and host a fork.
 
-Issue and PR templates live under [`.github/`](.github/). Use **Content bug** vs **Site / tooling bug** so maintainers can route work correctly.
+## Where it is published
 
-## Deployment
+| What | Where |
+|------|-------|
+| A push to `main` | GitHub Pages, at <https://servarrwiki.bakerflix.xyz/> |
+| A pull request | A preview at `https://servarrwiki.bakerflix.xyz/pr-preview/pr-<number>/` |
 
-| Target | Status | Notes |
-|--------|--------|-------|
-| GitHub Pages | Primary, active | `.github/workflows/gh-pages.yml` deploys `main` on every push; `pr-preview.yml` deploys PR previews to `pr-preview/pr-N/` |
-| Cloudflare Pages | Optional, gated | `wrangler.toml` + `.github/workflows/cloudflare-pages.yml`; off by default |
-
-GitHub Pages needs no secrets beyond the default `GITHUB_TOKEN`, so a fork needs no extra secret to host the site. Set `site` in `astro.config.mjs` and `cname` in `gh-pages.yml` to your own address. Cloudflare is opt-in, gated behind repository secrets/`CF_PAGES_DEPLOY`. Setup steps: [CONTRIBUTING.md § Cloudflare Pages deployment](CONTRIBUTING.md#cloudflare-pages-deployment).
+There is also a workflow for Cloudflare Pages. It builds the site but does not publish it.
 
 ## License
 
-Build tooling and repository configuration are MIT — see [LICENSE](LICENSE). Wiki page content is derived from Servarr/Wiki.
-
-## Development
-
-- Run `pre-commit install` once per clone; it installs the commit and push hooks.
-- Commit-stage hooks run the same lint, format, and check hooks CI runs, so a local commit fails the way CI would.
-- Pre-push also builds the site and checks its links, as CI does before deploy.
-- Run everything with `pre-commit run --all-files --hook-stage pre-push`.
+The build tools and settings are under the MIT license in [LICENSE](LICENSE). The text of the pages comes from Servarr/Wiki.

@@ -40,6 +40,10 @@ npm run dev
 - Use [Starlight markdown](https://starlight.astro.build/guides/authoring-content/).
 - Write a note as `:::note`, `:::tip`, `:::caution`, or `:::danger`, then the text, then `:::` (not Wiki.js `{.is-*}` blockquotes).
 - Link to another page by its file, such as `[VPN](../vpn.md#heading)`.
+- Add a new page to `src/sidebar.mjs`. The build stops when a page is missing there.
+- Do not write a table of contents. The site builds "On this page" from the headings.
+- Start a page at any heading level. The site shows the page title as the only level 1 heading and moves the rest below it.
+- For a short description under a link in a list, write `[Name *description*](page.md)`.
 - A line break in a paragraph shows as a line break on the site.
 - When a commit changes only the markdown syntax of pages, put a line that starts with `Keep-Page-Dates` in its message. The "Last updated" dates then stay as they are.
 - Keep the headings on the `system` pages: the apps link to `/<app>/system/#<heading>`. When you rename one, put `<div id="old-heading"></div>` above it.
