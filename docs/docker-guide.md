@@ -22,7 +22,7 @@ tags:
 **TL;DR**: An [eponymous](https://www.dictionary.com/browse/eponymous) user per daemon and a shared group with a umask of `002`. Consistent path definitions between *all* containers that maintains the folder structure. Using one volume (so the download folder and library folder are on the same file system)  makes [hardlinks](https://trash-guides.info/Hardlinks/Hardlinks-and-Instant-Moves/#what-are-hardlinks) and [instant moves (atomic moves)](https://trash-guides.info/Hardlinks/Hardlinks-and-Instant-Moves/#what-are-instant-moves-atomic-moves) possible for Sonarr, Radarr, and Lidarr. And most of all, ignore *most* of the Docker image’s path documentation!
 
 :::note
-Note: Many folks find [TRaSH's Hardlink Tutorial](https://trash-guides.info/hardlinks/) helpful and easier to understand than this guide. This guide is more conceptual in nature while TRaSH's tutorial walks you through the process.
+Many folks find [TRaSH's Hardlink Tutorial](https://trash-guides.info/hardlinks/) helpful and easier to understand than this guide. This guide is more conceptual in nature while TRaSH's tutorial walks you through the process.
 :::
 
 # Portainer
@@ -524,7 +524,7 @@ QBITTORRENT_HOST=qbittorrent.internal
 This works with any container in your Docker setup. If your qBittorrent container has `hostname: qbittorrent.internal`, other containers can reach it at `qbittorrent.internal`.
 
 :::note
-**Note**: This is especially important when using [Hotio's VPN feature](https://hotio.dev/containers/qbittorrent/) or any VPN container setup, as it ensures reliable DNS resolution even when routing traffic through VPN tunnels.
+This is especially important when using [Hotio's VPN feature](https://hotio.dev/containers/qbittorrent/) or any VPN container setup, as it ensures reliable DNS resolution even when routing traffic through VPN tunnels.
 :::
 
 # Common Problems

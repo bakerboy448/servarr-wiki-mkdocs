@@ -180,12 +180,37 @@ class CalloutTest(unittest.TestCase):
             ("info", "note"),
             ("warning", "caution"),
             ("danger", "danger"),
-            ("success", "tip[Success]"),
+            ("success", "tip"),
             ("whisparr", "note"),
         ):
             self.assertEqual(
                 convert(f"> Text\n{{.is-{kind}}}\n"), f":::{aside}\nText\n:::\n"
             )
+
+    def test_label_that_the_title_covers_is_dropped(self):
+        for kind, text, body in (
+            ("info", "Note: Text", "Text"),
+            ("info", "**Note:** `x` is", "`x` is"),
+            ("info", "**Note**: these", "These"),
+            ("warning", "WARNING: a\n> Note: b", "A\nNote: b"),
+            ("danger", "Note: text", "Text"),
+            ("danger", "**Warning: You may not.** Text", "**You may not.** Text"),
+        ):
+            aside = {"info": "note", "warning": "caution"}.get(kind, kind)
+            self.assertEqual(convert(f"> {text}\n{{.is-{kind}}}\n"), f":::{aside}\n{body}\n:::\n")
+
+    def test_label_that_says_more_than_the_title_is_kept(self):
+        for text in ("Warning: a", "Tip: a", "Note that a", "Notes: a", "**Important**: a"):
+            self.assertEqual(convert(f"> {text}\n{{.is-info}}\n"), f":::note\n{text}\n:::\n")
+
+    def test_escaped_bullets_become_a_list(self):
+        self.assertEqual(
+            convert("> Text\n> \\* a\n> \\* b\n> More\n{.is-info}\n"),
+            ":::note\nText\n\n- a\n- b\n\nMore\n:::\n",
+        )
+
+    def test_footnote_with_one_asterisk_is_kept(self):
+        self.assertEqual(convert("> \\* a\n{.is-info}\n"), ":::note\n\\* a\n:::\n")
 
     def test_callout_in_a_list_stays_in_the_list(self):
         self.assertEqual(
@@ -212,8 +237,8 @@ class ListTest(unittest.TestCase):
 
     def test_list_in_callout(self):
         self.assertEqual(
-            convert("> Note:\n> - a\n>   - b\n{.is-info}\n"),
-            ":::note\nNote:\n\n- a\n    - b\n:::\n",
+            convert("> Text:\n> - a\n>   - b\n{.is-info}\n"),
+            ":::note\nText:\n\n- a\n    - b\n:::\n",
         )
 
     def test_tab_indented_content_stays_in_the_list(self):

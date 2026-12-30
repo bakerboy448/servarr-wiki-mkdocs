@@ -96,7 +96,7 @@ If Prowlarr is not running on the same machine as your reverse proxy. Replace 12
 - For Caddy (V1) use this:
 
 :::note
-Note: you will also need to add the websocket directive to your prowlarr configuration
+You will also need to add the websocket directive to your prowlarr configuration
 :::
 
 ```none
@@ -265,7 +265,7 @@ This page lists all scheduled tasks that Prowlarr runs
 - Application Update Check - This will run every on the displayed schedule in the UI, checking to see if Prowlarr is on the most current version. If Automatic updates are enabled, it then installs the update. Settings => General => Updates
 
 :::caution
-Note: If on Docker this will not update your container as a new image will need to be downloaded.
+If on Docker this will not update your container as a new image will need to be downloaded.
 :::
 
 - Backup - This will run a backup of your Prowlarr's database on a set schedule more details on this can be found here. More information about backups can be found System => Backups.

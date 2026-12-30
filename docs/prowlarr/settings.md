@@ -53,9 +53,11 @@ Each indexer uses at most one HTTP or SOCKS proxy and one FlareSolverr proxy, ev
 - (Advanced Setting) Request Timeout (seconds) - the [FlareSolver Request `maxTimeout` value](https://github.com/FlareSolverr/FlareSolverr#-requestget) Prowlarr should use for FlareSolverr requests. Must be between `1` second and `180` seconds (Default: `60` seconds)
 
 :::note
-\* A FlareSolverr Proxy will only be used for requests if and only if Cloudflare is detected by Prowlarr
-\* A FlareSolverr Proxy will only be used for requests if and only if the Proxy and the Indexer have matching tags
-\* **A Flaresolverr Proxy configured without any tags or has no indexers with matching tags it will be disabled.**
+
+- A FlareSolverr Proxy will only be used for requests if and only if Cloudflare is detected by Prowlarr
+- A FlareSolverr Proxy will only be used for requests if and only if the Proxy and the Indexer have matching tags
+- **A Flaresolverr Proxy configured without any tags or has no indexers with matching tags it will be disabled.**
+
 :::
 
 ## HTTP Proxy Settings
@@ -98,7 +100,7 @@ All programs you can add are listed. You should only add programs you currently 
 ![addlidarr.png](../assets/prowlarr/addlidarr.png)
 
 :::note
-Note: Indexers are synced based on the capabilities/categories they claim to support. If an indexer supports only `tv` categories it will not be synced to Lidarr or Radarr. It will only be synced to Sonarr "Supported" Categories can be selected as an advanced setting on a per app basis. **Also note that the \*Arrs only accept indexers whose test queries return results containing at least one of the configured categories.**
+Indexers are synced based on the capabilities/categories they claim to support. If an indexer supports only `tv` categories it will not be synced to Lidarr or Radarr. It will only be synced to Sonarr "Supported" Categories can be selected as an advanced setting on a per app basis. **Also note that the \*Arrs only accept indexers whose test queries return results containing at least one of the configured categories.**
 :::
 
 ## Application Settings

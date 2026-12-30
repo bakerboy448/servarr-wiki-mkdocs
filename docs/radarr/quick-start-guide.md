@@ -76,8 +76,10 @@ If you want a recommended naming scheme and examples take a look [TRaSH's Recomm
 Here we will add the root folder that Radarr will be using to import your existing organized media library and where Radarr will be importing (copy/hardlink/move) your media after your download client has downloaded it.
 
 :::caution
-\* Non-Windows: If you're using an NFS mount ensure `nolock` is enabled.
-\* If you're using an SMB mount ensure `nobrl` is enabled.
+
+- Non-Windows: If you're using an NFS mount ensure `nolock` is enabled.
+- If you're using an SMB mount ensure `nobrl` is enabled.
+
 :::
 
 :::note

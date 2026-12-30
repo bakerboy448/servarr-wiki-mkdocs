@@ -12,12 +12,21 @@ CALLOUT_TYPES = {
     "info": "note",
     "warning": "caution",
     "danger": "danger",
-    "success": "tip[Success]",
+    "success": "tip",
 }
 # WikiJS authors occasionally hand-roll a one-off ".is-<word>" class outside the
 # four standard callout kinds (e.g. ".is-whisparr"). Fall back to a plain "note"
 # rather than leaving the raw {.is-*} marker unconverted in the output.
 DEFAULT_CALLOUT_TYPE = "note"
+
+# A label at the start of a callout goes when the title of the box says the same or more.
+COVERED_LABELS = {
+    "note": "note|info",
+    "tip": "note|info|tip",
+    "caution": "note|info|warning|caution",
+    "danger": "note|info|warning|caution|danger",
+}
+ESCAPED_BULLET_RE = re.compile(r"^\\\* +")
 
 # The platform icons on the installation pages are links without text.
 ICON_NAMES = {"apple": "macOS", "freebsd": "FreeBSD"}
@@ -418,8 +427,33 @@ def indent_block(body: str, indent: str) -> str:
     return "\n".join(out)
 
 
+def tidy_callout(aside: str, body: str) -> str:
+    """Drop a label that the title of the box covers, and make lists of literal "\\*" bullets."""
+    label = re.match(
+        rf"(?P<open>\**)(?:{COVERED_LABELS[aside]})(?P<close>\**):(?P<end>\**)\s*(?P<text>\S.*)",
+        body,
+        re.IGNORECASE | re.DOTALL,
+    )
+    if label:
+        stars = "" if label["close"] or label["end"] else label["open"]
+        text = label["text"]
+        body = stars + text[0].upper() + text[1:]
+
+    lines = body.split("\n")
+    if sum(bool(ESCAPED_BULLET_RE.match(line)) for line in lines) < 2:
+        return body  # one asterisk is a footnote
+    out: list[str] = []
+    for line in lines:
+        bullet = ESCAPED_BULLET_RE.sub("- ", line)
+        if out and out[-1] and out[-1].startswith("- ") != bullet.startswith("- "):
+            out.append("")
+        out.append(bullet)
+    return "\n".join(out)
+
+
 def render_aside(kind: str, body: str, indent: str) -> str:
     aside = CALLOUT_TYPES.get(kind, DEFAULT_CALLOUT_TYPE)
+    body = tidy_callout(aside, body)
     return f"{indent}:::{aside}\n{indent_block(body, indent)}\n{indent}:::"
 
 

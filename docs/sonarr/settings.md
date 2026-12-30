@@ -39,7 +39,7 @@ Below are some Community Naming Suggestions from [TRaSH's Guides](https://trash-
 :::
 
 :::caution
-Warning: Starting from v3.0.6.1431, Sonarr now supports recognizing Dolby Vision (DV) and High Dynamic Range (HDR) types. If you're using a lower version replace: `{[MediaInfo VideoDynamicRangeType]}` with `{[MediaInfoVideoDynamicRange]}`
+Starting from v3.0.6.1431, Sonarr now supports recognizing Dolby Vision (DV) and High Dynamic Range (HDR) types. If you're using a lower version replace: `{[MediaInfo VideoDynamicRangeType]}` with `{[MediaInfoVideoDynamicRange]}`
 :::
 
 - Standard Series: `{Series TitleYear} - S{season:00}E{episode:00} - {Episode CleanTitle} [{Custom Formats}{Quality Full}]{[MediaInfo VideoDynamicRangeType]}{[Mediainfo AudioCodec}{ Mediainfo AudioChannels]}{MediaInfo AudioLanguages}{[MediaInfo VideoCodec]}{-Release Group}`
@@ -377,8 +377,10 @@ This only works if the user running `Sonarr` is the owner of the file. It's bett
 
 :::caution
 Non-Windows Users:
-\* If you're using an NFS mount ensure `nolock` is enabled.
-\* If you're using an SMB mount ensure `nobrl` is enabled.
+
+- If you're using an NFS mount ensure `nolock` is enabled.
+- If you're using an SMB mount ensure `nobrl` is enabled.
+
 :::
 
 # Profiles
@@ -392,7 +394,7 @@ When selecting an existing profile or adding an additional profile a new window 
 :::
 
 :::note
-Note: The quality which has a blue box is the quality at which any media with this profile will continue to be upgraded to.
+The quality which has a blue box is the quality at which any media with this profile will continue to be upgraded to.
 :::
 
 - Name - Select a **UNIQUE** name for the quality profile you are creating
@@ -403,7 +405,7 @@ Note: The quality which has a blue box is the quality at which any media with th
 - Minimum Custom Format Score Increment - Minimum improvement in custom format score before Sonarr considers a new release an upgrade
 
 :::caution
-Note: This is only applicable if you have `Bluray-1080`p higher than `WEB 1080p` within the `Qualities` section
+This is only applicable if you have `Bluray-1080`p higher than `WEB 1080p` within the `Qualities` section
 :::
 
 - Qualities - Qualities higher in the list are more preferred even if not checked. Qualities within the same group are equal. Only checked qualities are wanted.
@@ -969,7 +971,7 @@ A Series will use both indexers that have matching tags and indexers that have h
 :::
 
 :::note
-Note: Tags do not influence “Must Contain”, “Must Not Contain”, “Preferred” words or any other aspect not mentioned above.
+Tags do not influence “Must Contain”, “Must Not Contain”, “Preferred” words or any other aspect not mentioned above.
 :::
 
 # General
@@ -983,13 +985,13 @@ Note: Tags do not influence “Must Contain”, “Must Not Contain”, “Prefe
 - Port Number - The port number that you are wanting to use to access the webUI for Sonarr
 
 :::caution
-Note: If using Docker do not touch this setting.
+If using Docker do not touch this setting.
 :::
 
 - URL Base - For reverse proxy support, default is empty
 
 :::note
-Note: If using a reverse proxy (example: mydomain.com/sonarr) you would enter '/sonarr' for URL Base.
+If using a reverse proxy (example: mydomain.com/sonarr) you would enter '/sonarr' for URL Base.
 :::
 
 - Allowed Hosts - Which hostnames (including FQDN, Fully Qualified Domain Names) or IP Addresses Sonarr will accept as a valid host. This setting is required if Authentication Required is not set to `Enabled`. This is the host portion of the address you enter in your address bar of your browser to access Sonarr.
@@ -1010,7 +1012,7 @@ If you are running multiple instances, this will add the instance name to the we
 - (Advanced Option) Enable SSL - If you have SSL credentials and would like to secure communication to and from your Sonarr enable this option.
 
 :::caution
-Note: Do not use this unless you know what you're doing.
+Do not use this unless you know what you're doing.
 :::
 
 - (Advanced Option) SSL Port, SSL Cert Path, and SSL Cert Password - Shown when Enable SSL is on. The default port is `9898`. The certificate path points to a `pfx` file

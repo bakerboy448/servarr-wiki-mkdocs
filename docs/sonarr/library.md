@@ -54,8 +54,10 @@ Library Import allows you to import existing, organized series and episode files
     - Any other uses that are not adding a series or episode to Sonarr and importing the series and its file(s) from the root (library) folder that was input to Library Import
 
 :::caution
-\* Non-Windows: If you're using an NFS mount ensure `nolock` is enabled.
-\* If you're using an SMB mount ensure `nobrl` is enabled.
+
+- Non-Windows: If you're using an NFS mount ensure `nolock` is enabled.
+- If you're using an SMB mount ensure `nobrl` is enabled.
+
 :::
 
 :::note

@@ -394,7 +394,7 @@ As long as the root folder paths in the backup are still valid on the destinatio
 ### Restore on Synology NAS
 
 :::caution
-CAUTION: this procedure requires root SSH access and is unnecessary on most systems. Use it only if the standard filesystem restore fails due to Synology's package-user permissions model.
+This procedure requires root SSH access and is unnecessary on most systems. Use it only if the standard filesystem restore fails due to Synology's package-user permissions model.
 :::
 
 1. Install Lidarr via the SPK package if it isn't installed.

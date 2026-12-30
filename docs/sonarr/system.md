@@ -195,8 +195,10 @@ Your download folder where your download client places the downloads and your ro
     - FlexGet is likely a better tools for one's usecase if they do not wish to use Sonarr's media library management functionalities and simply require something to parse rss feeds and send releases to the download client
 
 :::caution
-\* Completed Download Handling only works properly if the download client and Sonarr are on the same machine since it gets the path to be imported directly from the download client otherwise a remote map is needed.
-\* Completed Download Handling requires Sonarr has read and write access to the completed download directory
+
+- Completed Download Handling only works properly if the download client and Sonarr are on the same machine since it gets the path to be imported directly from the download client otherwise a remote map is needed.
+- Completed Download Handling requires Sonarr has read and write access to the completed download directory
+
 :::
 
 #### Download Client Removes Completed Downloads
@@ -364,7 +366,7 @@ A mount containing a series path is read only and is not writable by the user So
 - Application Update Check - This will run every on the displayed schedule in the UI, checking to see if Sonarr is on the most current version. If automatic updates are enabled, or you run the task manually, it then updates Sonarr with the configured update mechanism. Settings => General => Updates
 
 :::caution
-Note: If on Docker this will not update your container as a new image will need to be downloaded.
+If on Docker this will not update your container as a new image will need to be downloaded.
 :::
 
 - Backup - This will run a backup of your Sonarr's database on a set schedule more details on this can be found here. More information about backups can be found System => Backups.

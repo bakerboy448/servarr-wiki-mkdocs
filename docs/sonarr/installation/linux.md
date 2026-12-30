@@ -16,7 +16,7 @@ tags:
 ## Debian / Ubuntu {#debian-ubuntu}
 
 :::note
-Note: Raspberry Pi OS and Raspbian are both flavors of Debian
+Raspberry Pi OS and Raspbian are both flavors of Debian
 :::
 
 ### Easy Install
@@ -42,7 +42,7 @@ Sonarr uses a bundled version of ffprobe for media file analysis and does not re
 
 You'll need to install the binaries using the below commands.
 
-:::tip[Success]
+:::tip
 The steps below will download the stable version (`main` release branch) of Sonarr and install it into `/opt`
 Sonarr will run under the user `sonarr` and group `media`; `media` is the commonly suggested group to run the \*Arrs, download clients, and media server under.
 Sonarr's configuration files will be stored in `/var/lib/sonarr`
@@ -57,14 +57,16 @@ sudo apt install curl sqlite3 wget
 :::danger
 **Installation Prerequisites**
 The below instructions are based on the following prerequisites. Change the instructions as needed to suit your specific needs if necessary.
-\* The user `sonarr` is created
-\* The user `sonarr` is part of the group `media`
-\* Your download clients and media server run as and are a part of the group `media`
-\* Your paths used by your download clients and media server are accessible (read/write) to the group `media`
-\* You created the directory `/var/lib/sonarr` and ensured the user `sonarr` has read/write permissions for it
+
+- The user `sonarr` is created
+- The user `sonarr` is part of the group `media`
+- Your download clients and media server run as and are a part of the group `media`
+- Your paths used by your download clients and media server are accessible (read/write) to the group `media`
+- You created the directory `/var/lib/sonarr` and ensured the user `sonarr` has read/write permissions for it
+
 :::
 
-:::tip[Success]
+:::tip
 By continuing below, you acknowledge that you have read and met the above requirements.
 :::
 
@@ -91,7 +93,7 @@ sudo mv Sonarr /opt/
 ```
 
 :::danger
-Note: This assumes you will run as the user `sonarr` and group `media`. You may change this to fit your usecase. It's important to choose these correctly to avoid permission issues with your media files. We suggest you keep at least the group name identical between your download client(s) and Sonarr.
+This assumes you will run as the user `sonarr` and group `media`. You may change this to fit your usecase. It's important to choose these correctly to avoid permission issues with your media files. We suggest you keep at least the group name identical between your download client(s) and Sonarr.
 :::
 
 - Ensure ownership of the binary directory.
@@ -157,7 +159,7 @@ sudo journalctl --since today -u sonarr
 
 To uninstall and purge:
 :::danger
-Warning: This will destroy your application data.
+This will destroy your application data.
 :::
 
 ```bash

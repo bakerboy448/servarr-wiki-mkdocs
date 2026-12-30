@@ -57,7 +57,7 @@ For enhanced privacy and encrypted DNS queries:
 For Docker containers, see the [Docker DNS documentation](https://docs.docker.com/config/containers/container-networking/#dns-services) for configuration instructions.
 
 :::note
-**Note**: These providers offer comprehensive setup instructions for browsers, operating systems, routers, and mobile devices.
+These providers offer comprehensive setup instructions for browsers, operating systems, routers, and mobile devices.
 :::
 
 ## Why Gluetun is Usually NOT Needed
@@ -161,6 +161,6 @@ If containers cannot communicate when using VPN:
 
 ---
 
-:::tip[Success]
+:::tip
 **Remember**: The best VPN setup is often no VPN at all. Only use VPNs when you have specific requirements, and always prefer simple, tested solutions over complex setups.
 :::

@@ -109,8 +109,10 @@ It is required that movie folders and files have the year in their name to be im
 :::
 
 :::caution
-\* Non-Windows: If you're using an NFS mount ensure `nolock` is enabled.
-\* If you're using an SMB mount ensure `nobrl` is enabled.
+
+- Non-Windows: If you're using an NFS mount ensure `nolock` is enabled.
+- If you're using an SMB mount ensure `nobrl` is enabled.
+
 :::
 
 :::note
