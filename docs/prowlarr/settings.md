@@ -16,11 +16,11 @@ This page will go through all the settings available in Prowlarr and how they wo
 
 To get to the Settings page, please choose Settings from the left menu. The following sub-menu options will be available:
 
-![settings_1_menu.png](../assets/prowlarr/settings_1_menu.png)
+![Prowlarr Settings menu](../assets/prowlarr/settings_1_menu.png)
 
 Also, note that for each individual settings page, there are some options at the top of the menu:
 
-![settings_2_topmenu.png](../assets/prowlarr/settings_2_topmenu.png)
+![Hide Advanced and No Changes buttons](../assets/prowlarr/settings_2_topmenu.png)
 
 - Hide/Show advanced is important for any items that are marked below as `(Advanced Option)`, otherwise they will not show up. These menu items are shown in orange in the screenshots.
 
@@ -36,7 +36,7 @@ Here is where you can add proxies or Flaresolverr configurations for those index
 
 Navigate to `Settings` => `Indexers`, and then click the <kb>+</kb> to add a proxy.
 
-![proxies.png](../assets/prowlarr/proxies.png)
+![Add IndexerProxy window with FlareSolverr, Http, Socks4, and Socks5](../assets/prowlarr/proxies.png)
 
 ## Proxy Settings
 
@@ -93,11 +93,11 @@ Here is where you will add the applications that use Prowlarr (Radarr, Sonarr, L
 - Sync App Indexers - Trigger a sync of all indexers to all applications
 - Test All Apps - Trigger a test of all applications
 
-![addapps.png](../assets/prowlarr/addapps.png)
+![Prowlarr Apps settings with Lidarr and the add button](../assets/prowlarr/addapps.png)
 
 All programs you can add are listed. You should only add programs you currently have installed, and if you have multiple instances of them, you should add each of them separately.
 
-![addlidarr.png](../assets/prowlarr/addlidarr.png)
+![Add Application window for Lidarr](../assets/prowlarr/addlidarr.png)
 
 :::note
 Indexers are synced based on the capabilities/categories they claim to support. If an indexer supports only `tv` categories it will not be synced to Lidarr or Radarr. It will only be synced to Sonarr "Supported" Categories can be selected as an advanced setting on a per app basis. **Also note that the \*Arrs only accept indexers whose test queries return results containing at least one of the configured categories.**
@@ -165,7 +165,7 @@ Prowlarr does not sync Download Clients to the Applications.
 
 Click on `Settings` => `Download Clients`, and then click the <kb>+</kb> to add a new download client. Your download client should already be configured to follow this guide.
 
-![downloadclients.png](../assets/prowlarr/downloadclients.png)
+![Prowlarr Download Clients settings with NZBGet and qBittorrent](../assets/prowlarr/downloadclients.png)
 
 Select the download client you wish to add, and there will be a pop-up box to enter connection details. These details are similar for most clients. Some will ask for a username or password, some will ask for whether to add new downloads in a paused/start state, etc.
 
@@ -252,7 +252,7 @@ A lot of the options here can only be seen by clicking "Show Advanced" at the to
 
 ## Host
 
-![general_host.png](../assets/prowlarr/general_host.png)
+![Host settings: bind address, port, URL base, and SSL](../assets/prowlarr/general_host.png)
 
 - (Advanced Option) Bind Address - Leave this as `*` unless you need to change it. The IP address (or `localhost`) on the system Prowlarr will listen on. (default: `*`)
     - Note that `*` is any/all addresses
@@ -269,7 +269,7 @@ A lot of the options here can only be seen by clicking "Show Advanced" at the to
 
 ## Security
 
-![general_security.png](../assets/prowlarr/general_security.png)
+![Security settings: authentication, API key, and certificate validation](../assets/prowlarr/general_security.png)
 
 - Authentication - How would you like to authenticate to access your Prowlarr instance
     - None - Cannot be selected. [Authentication is mandatory](faq.md#forced-authentication)
@@ -297,7 +297,7 @@ Trust CGNAT IP Addresses - Not exposed in the UI. Set via `config.xml` or the `P
 
 ## Proxy
 
-![general_proxy.png](../assets/prowlarr/general_proxy.png)
+![Proxy settings](../assets/prowlarr/general_proxy.png)
 
 Proxy - This option allows you to run the information your Prowlarr pulls and searches for through a proxy. This can be useful if you're in a country that does not allow the downloading of Torrent files
 
@@ -312,7 +312,7 @@ Proxy - This option allows you to run the information your Prowlarr pulls and se
 
 ## Logging
 
-![general_logging.png](../assets/prowlarr/general_logging.png)
+![Log Level setting](../assets/prowlarr/general_logging.png)
 
 The default log level is `Debug`. This is very basic logging. You can change it here for more detailed logging. Log files will rotate, so there is no danger of taking up too much space.
 
@@ -324,13 +324,13 @@ The default log level is `Debug`. This is very basic logging. You can change it 
 
 ## Analytics
 
-![general_analytics.png](../assets/prowlarr/general_analytics.png)
+![Analytics setting](../assets/prowlarr/general_analytics.png)
 
 - Analytics - Send anonymous usage and error information to Prowlarr's servers (Servarr). This includes information on your browser, which Prowlarr WebUI pages you use, error reporting as well as OS, runtime version, and related information. We will use this information to prioritize features and bug fixes.
 
 ## Updates
 
-![general_updates.png](../assets/prowlarr/general_updates.png)
+![Update branch setting](../assets/prowlarr/general_updates.png)
 
 - (Advanced Option) Branch - This is the branch of Prowlarr that you are running on.
     - [Please see this FAQ entry for more information](faq.md#how-do-i-update-prowlarr)
@@ -346,7 +346,7 @@ The default log level is `Debug`. This is very basic logging. You can change it 
 
 ## Backups
 
-![general_backups.png](../assets/prowlarr/general_backups.png)
+![Backups settings: folder, interval, and retention](../assets/prowlarr/general_backups.png)
 
 - (Advanced Option) Folder - This allows you to select the backup location. In docker you will be limited to what you allow the container to see. Paths are relative to the appdata folder; if necessary, you can set an absolute path to backup outside of the appdata folder.
 - (Advanced Option) Interval - How often would you like Prowlarr to make a backup (default: every 7 days)

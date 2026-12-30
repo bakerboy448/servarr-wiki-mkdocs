@@ -65,7 +65,7 @@ Note this effectively does the same as `.recover` which requires Sqlite v3.29 | 
 
 Please note that the gif does not cover the `VACUUM;` command
 
-![dbrecover.gif](dbrecover.gif)
+![Database recovery steps in DB Browser for SQLite](dbrecover.gif)
 
 <div id="nix"></div>
 
@@ -131,7 +131,7 @@ If user agent is required for your tracker, it can be found in the Request Heade
 
     - If the string looks similar to `cid=cid-that-you-got-from-the-browser; sid=sid-that-you-got-from-the-browser` then the entire entry should be used.
 
-![cookie_chrome.png](assets/prowlarr/cookie_chrome.png)
+![Chrome Application tab with the cookie name and value circled](assets/prowlarr/cookie_chrome.png)
 
 - You may also reference Chrome's documents [Chrome cookies](https://developer.chrome.com/docs/devtools/storage/cookies/)
 
@@ -139,7 +139,7 @@ If user agent is required for your tracker, it can be found in the Request Heade
 
 - [Please see Mozilla's documentation](https://developer.mozilla.org/en-US/docs/Tools/Storage_Inspector/Cookies)
 
-![faq_3_cookies.png](assets/general/faq_3_cookies.png)
+![Firefox Network tab with the Cookie value in the request headers](assets/general/faq_3_cookies.png)
 
 # Clearing Cookies and Local Storage
 

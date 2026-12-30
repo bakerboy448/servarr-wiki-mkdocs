@@ -276,7 +276,7 @@ These commands are for the SynoCommunity package on DSM 7 and volume 1. On DSM 6
 
 ## Path is Already Configured for an Existing Movie
 
-![existing-movie.png](../assets/radarr/existing-movie.png)
+![Path is already configured for an existing movie error](../assets/radarr/existing-movie.png)
 
 - Library Import shows "Existing" or you get an error of "Path is configured for an existing movie"
 - This occurs when trying to add a movie or edit an existing movie's path that already is assigned to a different movie.
@@ -642,9 +642,9 @@ Radarr's metadata cache considers a Movie's Original Language to be the TMDb Spo
 - If you’re adding a movie that you want now, the best option is to check the “Start search for missing movie” box, to the left of the *Add Movie* (**1**) button. You can also go to the page for a movie you’ve added and click the magnifying glass “Search” (**2**) button or use the Wanted view to search for Missing or Cutoff Unmet movies.
 
     - Add and Search for Movie when adding a movie
-        ![addmovie-add-and-search.png](../assets/radarr/addmovie-add-and-search.png)
+        ![Add movie window with an arrow to Start search for missing movie](../assets/radarr/addmovie-add-and-search.png)
     - Search an existing Movie
-        ![searchmovie-movie-page.png](../assets/radarr/searchmovie-movie-page.png)
+        ![Movie page with an arrow to the Search Movie button](../assets/radarr/searchmovie-movie-page.png)
 
 <div id="jackett-all-endpoint"></div>
 

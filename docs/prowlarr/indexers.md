@@ -17,7 +17,7 @@ This page will describe how to add and configure indexers in Prowlarr.
 
 To add an indexer, first click on `Indexers` on the left, then <kb>+</kb> `Add Indexer` at the top of the page.
 
-![ind_1_addindexer.png](../assets/prowlarr/ind_1_addindexer.png)
+![Add Indexer button on the Prowlarr Indexers page](../assets/prowlarr/ind_1_addindexer.png)
 
 Choose your indexer from the list, or type a partial name in the box to find your indexer. If your indexer is not listed, you may be able to use "Generic Newznab" (for Usenet) or "Generic Torznab" (for torrents). Otherwise visit our [Indexer Request site](https://requests.prowlarr.com/).
 
@@ -55,7 +55,7 @@ Details available may include:
 
 Once you've selected your indexer, there will be a pop-up containing further information you will need to configure it. Note that the specific settings will change slightly for each indexer based on their required fields and the type of indexer you're configuring.
 
-![ind_3_indexer2.png](../assets/prowlarr/ind_3_indexer2.png)
+![Edit Indexer window for 1337x](../assets/prowlarr/ind_3_indexer2.png)
 
 - Name - Select a name for this indexer. When it syncs to your apps, it will add `(Prowlarr)` behind it.
 - Enable - Check the box to enable this indexer.
@@ -71,7 +71,7 @@ Redirect is mandatory for all Usenet indexers. Attempting to save a Usenet index
 You can have different settings per app by creating multiple instances of the indexer
 :::
 
-![ind_3_settingsapps.png](../assets/prowlarr/ind_3_settingsapps.png)
+![Add App Sync Profile window](../assets/prowlarr/ind_3_settingsapps.png)
 
 - URL - Select the URL for Prowlarr to use. If blank, the default/first url is used.
 - Download Link - If you're adding a torrent indexer, you may need to choose what kind of download link to use.

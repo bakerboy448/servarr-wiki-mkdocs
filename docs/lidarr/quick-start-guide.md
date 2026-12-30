@@ -32,7 +32,7 @@ If any of the following describes you, read the linked page instead — the quic
 
 After installation, open Lidarr in a browser at `http://<your-ip>:8686`.
 
-![lidarr_qs_startup.png](../assets/lidarr/quick-start-guide/lidarr_qs_startup.png)
+![Lidarr on first start with no artists](../assets/lidarr/quick-start-guide/lidarr_qs_startup.png)
 
 Ignore the two options on the startup screen for now; you'll configure everything manually through Settings.
 
@@ -46,9 +46,9 @@ Set a `Root Folder` — this is where imported music will live.
 
 Click **Settings → Media Management**, then under **Root Folders** click **Add (+)**.
 
-![lidarr_qs_mediamanagement.png](../assets/lidarr/quick-start-guide/lidarr_qs_mediamanagement.png)
+![Lidarr Media Management settings](../assets/lidarr/quick-start-guide/lidarr_qs_mediamanagement.png)
 
-![lidarr_qs_rootfolder.png](../assets/lidarr/quick-start-guide/lidarr_qs_rootfolder.png)
+![Add Root Folder window in Lidarr](../assets/lidarr/quick-start-guide/lidarr_qs_rootfolder.png)
 
 Fill in:
 
@@ -87,7 +87,7 @@ Click **Add (+)** and pick one you have access to. Choosing and configuring an i
 
 `Settings → Download Clients` — add at least one.
 
-![lidarr-settings-download-clients.png](./images/lidarr-settings-download-clients.png)
+![Lidarr Download Clients settings with qBittorrent](./images/lidarr-settings-download-clients.png)
 
 Lidarr sends downloads to your client with a label/category (for example, `music`), watches the client's API for completion, then imports finished files into your root folder. The client and Lidarr must both be able to read the same filesystem path, and that path must be on the same mount as your root folder for hardlinks and atomic moves to work.
 
@@ -101,11 +101,11 @@ For field-level detail see [Settings → Download Clients](settings.md#download-
 
 With settings done, add an artist. `Library → Add New`.
 
-![lidarr_qs_addnew.png](../assets/lidarr/quick-start-guide/lidarr_qs_addnew.png)
+![Lidarr Add New page with the search box](../assets/lidarr/quick-start-guide/lidarr_qs_addnew.png)
 
 Search for the artist you want — Lidarr looks them up in MusicBrainz. Select the result and the **Add new Artist** dialog opens.
 
-![lidarr_qs_addnewdylan.png](../assets/lidarr/quick-start-guide/lidarr_qs_addnewdylan.png)
+![Add new Artist window for Bob Dylan](../assets/lidarr/quick-start-guide/lidarr_qs_addnewdylan.png)
 
 Use these settings:
 
@@ -119,7 +119,7 @@ Save. Lidarr fetches the artist's metadata from MusicBrainz; this takes a few se
 
 Click the new artist when it appears.
 
-![lidarr_qs_dylan.png](../assets/lidarr/quick-start-guide/lidarr_qs_dylan.png)
+![Bob Dylan artist page with the album list](../assets/lidarr/quick-start-guide/lidarr_qs_dylan.png)
 
 :::note
 With the default `Metadata Profile`, Lidarr shows only `Releases` of type **Studio Album**. See [Concepts](concepts.md) for why the metadata profile matters.
@@ -129,11 +129,11 @@ With the default `Metadata Profile`, Lidarr shows only `Releases` of type **Stud
 
 On the artist page, pick a `Release` to download and click the **Interactive Search** (person) icon next to it.
 
-![lidarr_qs_dylanrelease.png](../assets/lidarr/quick-start-guide/lidarr_qs_dylanrelease.png)
+![Album row with the interactive search icon circled](../assets/lidarr/quick-start-guide/lidarr_qs_dylanrelease.png)
 
 Lidarr queries your indexers and shows available results.
 
-![lidarr_qs_dylandownload.png](../assets/lidarr/quick-start-guide/lidarr_qs_dylandownload.png)
+![Interactive Search results with the title, quality, rejection reason, and download button numbered](../assets/lidarr/quick-start-guide/lidarr_qs_dylandownload.png)
 
 Each row shows:
 
@@ -144,11 +144,11 @@ Each row shows:
 
 Pick a clean result and click the download icon. Lidarr hands the download off to your client, watches the queue, and imports the finished files into your root folder when the client reports completion.
 
-![lidarr_qs_dylansuccess.png](../assets/lidarr/quick-start-guide/lidarr_qs_dylansuccess.png)
+![Album row that shows 13 of 13 tracks](../assets/lidarr/quick-start-guide/lidarr_qs_dylansuccess.png)
 
 Your imported files will be in the root folder, organized as `<Root Folder>/<Artist>/<Release>/<Track>`.
 
-![lidarr_qs_dylanfolder.png](../assets/lidarr/quick-start-guide/lidarr_qs_dylanfolder.png)
+![Bob Dylan folder with the 13 imported tracks](../assets/lidarr/quick-start-guide/lidarr_qs_dylanfolder.png)
 
 That's the full loop — settings, artist, release, download, import.
 

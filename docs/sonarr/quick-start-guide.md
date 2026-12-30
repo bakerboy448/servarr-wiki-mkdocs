@@ -28,7 +28,7 @@ Please note that within the screenshots and GUI settings in `orange` are advance
 
 After installation and starting up, you open a browser and go to `http://{your_ip_here}:8989`
 
-![qs_startup.png](../assets/sonarr/qs_startup.png)
+![Sonarr on first start with no series](../assets/sonarr/qs_startup.png)
 
 # Media Management
 
@@ -38,7 +38,7 @@ Click on `Settings` => `Media Management` on the left menu.
 
 ## Episode Naming
 
-![qs_episodenaming.png](../assets/sonarr/qs_episodenaming.png)
+![Sonarr Episode Naming settings](../assets/sonarr/qs_episodenaming.png)
 
 - Check the box to enable Rename Episodes.
 - Decide on your Standard, Daily, and Anime episode naming conventions. You should review the recommended naming conventions [in the TRaSH Guides documentation](https://trash-guides.info/Sonarr/Sonarr-recommended-naming-scheme/).
@@ -49,7 +49,7 @@ If you choose not to include quality/resolution or release group, this is inform
 
 ## Importing
 
-![mm_importing.png](../assets/sonarr/mm_importing.png)
+![Sonarr Importing settings](../assets/sonarr/mm_importing.png)
 
 - (Advanced Option) If you want TBA episodes to be imported immediately, change Episode Title Required to "Never".
 - (Advanced Option) Enable `Use Hardlinks instead of Copy` more info how and why with examples [TRaSH's Hard links Guide](https://trash-guides.info/hardlinks).

@@ -29,7 +29,7 @@ Please note that within the screenshots and GUI settings in `orange` are advance
 
 After installation and starting up, you open a browser and go to `http://{your_ip_here}:7878`
 
-![Radarr-start.png](../assets/radarr/Radarr-start.png)
+![Radarr on first start with no movies](../assets/radarr/Radarr-start.png)
 
 # Media Management
 
@@ -37,11 +37,11 @@ First we’re going to take a look at the `Media Management` settings where we c
 
 `Settings` => `Media Management`
 
-![Radarr-settings-mm.png](../assets/radarr/Radarr-settings-mm.png)
+![Radarr menu with Settings and Media Management numbered](../assets/radarr/Radarr-settings-mm.png)
 
 ## Movie Naming
 
-![Radarr-settings-mm-movie-naming.png](../assets/radarr/Radarr-settings-mm-movie-naming.png)
+![Movie Naming settings with the options numbered](../assets/radarr/Radarr-settings-mm-movie-naming.png)
 
 1. Enable/Disable Renaming of your movies (as opposed to leaving the names that are currently there or as they were when you downloaded them).
 2. If you want illegal characters replaced or removed (`\ / < > ? * | "`).
@@ -55,14 +55,14 @@ If you want a recommended naming scheme and examples take a look [TRaSH's Recomm
 
 ## Importing
 
-![Radarr-settings-mm-importing.png](../assets/radarr/Radarr-settings-mm-importing.png)
+![Importing settings with the options numbered](../assets/radarr/Radarr-settings-mm-importing.png)
 
 1. *(Advanced Option) Enable `Use Hardlinks instead of Copy` more info how and why with examples [TRaSH's Hard links Guide](https://trash-guides.info/hardlinks).*
 1. *(Advanced Option) Import matching extra files (subtitles, nfo, etc) after importing a file.*
 
 ## File Management
 
-![Radarr-settings-mm-fm.png](../assets/radarr/Radarr-settings-mm-fm.png)
+![File Management settings with the options numbered](../assets/radarr/Radarr-settings-mm-fm.png)
 
 1. Movies deleted from disk are automatically unmonitored in Radarr.
     - You may want to delete a movie but do not want Radarr to re-download the movie. You would use this option.
@@ -71,7 +71,7 @@ If you want a recommended naming scheme and examples take a look [TRaSH's Recomm
 
 ## Root Folders
 
-![Radarr-settings-mm-root-folder.png](../assets/radarr/Radarr-settings-mm-root-folder.png)
+![Root Folders settings with the Add Root Folder button](../assets/radarr/Radarr-settings-mm-root-folder.png)
 
 Here we will add the root folder that Radarr will be using to import your existing organized media library and where Radarr will be importing (copy/hardlink/move) your media after your download client has downloaded it.
 
@@ -100,7 +100,7 @@ Don’t forget to save your changes
 
 `Settings` => `Profiles`
 
-![Radarr-settings-profiles.png](../assets/radarr/Radarr-settings-profiles.png)
+![Radarr Profiles settings](../assets/radarr/Radarr-settings-profiles.png)
 
 Here you’ll be allowed to configure profiles for which you can have for the quality, preferred language, and custom format scoring of a movie you’re looking to download.
 
@@ -124,7 +124,7 @@ To see what the difference is between the Quality Sources look [at our Quality D
 
 `Settings` => `Quality`
 
-![Radarr-settings-quality.png](../assets/radarr/Radarr-settings-quality.png)
+![Radarr Quality settings](../assets/radarr/Radarr-settings-quality.png)
 
 Here you’re able to change/fine tune the min and max size of your wanted media files (when using Usenet keep in mind the RAR/PAR2 files)
 
@@ -136,7 +136,7 @@ If you need some help with what to use for a Quality Settings check [TRaSH's siz
 
 `Settings` => `Indexers`
 
-![Radarr-settings-indexers.png](../assets/radarr/Radarr-settings-indexers.png)
+![Radarr Indexers settings](../assets/radarr/Radarr-settings-indexers.png)
 
 Here you’ll be adding the indexer/tracker that you’ll be using to actually download any of your files.
 
@@ -150,7 +150,7 @@ For torrent trackers - almost all require the use of [Prowlarr](../prowlarr.md) 
 
 `Settings` => `Download Clients`
 
-![Radarr-settings-download-clients.png](../assets/radarr/Radarr-settings-download-clients.png)
+![Radarr Download Clients settings](../assets/radarr/Radarr-settings-download-clients.png)
 
 Downloading and importing is where most people experience issues. From a high level perspective, the software needs to be able to communicate with your download client and to have read & write access to the location the download client reports files the client downloads. There is a large variety of supported download clients and an even bigger variety of setups. This means that while there are some common setups there isn’t one right setup and everyone’s setup can be a little different. But there are many wrong setups.
 
@@ -189,19 +189,19 @@ After setting up your profiles/quality sizes and added your indexers and downloa
 
 `Movies`
 
-![Radarr-movies.png](../assets/radarr/Radarr-movies.png)
+![Empty Movies page with an arrow to Import Existing Movies](../assets/radarr/Radarr-movies.png)
 
 Select `Import Existing Movies` or select `Library Import` from the sidebar.
 
 ## Import movies
 
-![Radarr-movies-import.png](../assets/radarr/Radarr-movies-import.png)
+![Import page with an arrow to a recent folder](../assets/radarr/Radarr-movies-import.png)
 
 Select the root path you added earlier [in the root folders section.](#root-folders)
 
 ## Importing Existing Media
 
-![Radarr-importing-existing.png](../assets/radarr/Radarr-importing-existing.png)
+![Import list of movie folders with the options numbered](../assets/radarr/Radarr-importing-existing.png)
 
 Depending how well you got your existing movie folders named Radarr will try to match it with the correct movie as seen at Nr.5 If all your movies are in a single directory follow this [guide](tips-and-tricks.md#creating-a-folder-for-each-movie)
 
@@ -231,7 +231,7 @@ Once a movie is added to Radarr, Radarr will scan the movie's folder and attempt
 
 If you’re getting a error like this
 
-![Radarr-importing-existing-no-match.png](../assets/radarr/Radarr-importing-existing-no-match.png)
+![Import row with No match found](../assets/radarr/Radarr-importing-existing-no-match.png)
 
 Then you probably made a mistake with your movie folder naming.
 
@@ -239,21 +239,21 @@ To fix this issue you can try the following
 
 Expand the error message
 
-![Radarr-importing-existing-no-match-expand.png](../assets/radarr/Radarr-importing-existing-no-match-expand.png)
+![No match found, opened to show the search box](../assets/radarr/Radarr-importing-existing-no-match-expand.png)
 
 and check on the [themoviedb](https://www.themoviedb.org/) if the year or title matches. in this example you will notice that the year is wrong and you can fix it by changing the year and click on the refresh icon.
 
-![radarr-importing-existing-no-match-expand-refresh.png](../assets/radarr/radarr-importing-existing-no-match-expand-refresh.png)
+![Corrected search with an arrow to the refresh button](../assets/radarr/radarr-importing-existing-no-match-expand-refresh.png)
 
 Or you can just use the tmdb:id or imdb:id (if tmdb is linked to imdb) and then select the found movie if matched.
 
-![Radarr-importing-existing-no-match-expand-tmdb.png](../assets/radarr/Radarr-importing-existing-no-match-expand-tmdb.png)
+![Search by TMDb ID that finds the movie](../assets/radarr/Radarr-importing-existing-no-match-expand-tmdb.png)
 
-![Radarr-importing-existing-no-match-expand-imdb.png](../assets/radarr/Radarr-importing-existing-no-match-expand-imdb.png)
+![Search by IMDb ID that finds the movie](../assets/radarr/Radarr-importing-existing-no-match-expand-imdb.png)
 
 ### Fix faulty folder name after import
 
-![Radarr-wrong-folder-name.png](../assets/radarr/Radarr-wrong-folder-name.png)
+![Movie page with the wrong year in the folder name](../assets/radarr/Radarr-wrong-folder-name.png)
 
 You will notice after the fix we did during the import that the folder name still has the wrong year in it. To fix this we’re going to do a little magic trick.
 
@@ -263,11 +263,11 @@ Go to you movie overview
 
 On the top click on `Edit Movies`
 
-![Radarr-movie-editor.png](../assets/radarr/Radarr-movie-editor.png)
+![Movie Editor button on the Radarr toolbar](../assets/radarr/Radarr-movie-editor.png)
 
 After activating it you select the movie(s) from where you want to have the folder(s) to be renamed.
 
-![Radarr-movie-editor-select.png](../assets/radarr/Radarr-movie-editor-select.png)
+![Movie Editor with a movie selected and the root folder list open](../assets/radarr/Radarr-movie-editor-select.png)
 
 1. If you want all your movie folders renamed to your folder naming scheme you set earlier [movie naming section](#movie-naming).
 2. Select the movie(s) from where you want to have the folder(s) to be renamed.
@@ -275,13 +275,13 @@ After activating it you select the movie(s) from where you want to have the fold
 
 A new popup will be shown
 
-![Radarr-movie-editor-move-files-yes.png](../assets/radarr/Radarr-movie-editor-move-files-yes.png)
+![Move Files question with an arrow to Yes, Move the Files](../assets/radarr/Radarr-movie-editor-move-files-yes.png)
 
 Select `Yes, Move the files`
 
 Then Magic
 
-![Radarr-correct-folder-name.png](../assets/radarr/Radarr-correct-folder-name.png)
+![Movie page with the corrected folder name in the path](../assets/radarr/Radarr-correct-folder-name.png)
 
 As you can see the folder has been renamed to the correct year following your naming scheme.
 
@@ -291,17 +291,17 @@ After you imported your existing well organized media library it’s time to add
 
 `Movies` => `Add New`
 
-![Radarr-add-new.png](../assets/radarr/Radarr-add-new.png)
+![Radarr Add New page with an arrow to the search box](../assets/radarr/Radarr-add-new.png)
 
 Type in the box the movie you want or use the tmdb:id or imdb:id.
 
 When typing out the movie name you will see it will start showing you results.
 
-![Radarr-movie-search.png](../assets/radarr/Radarr-movie-search.png)
+![Search result for Avatar (2009)](../assets/radarr/Radarr-movie-search.png)
 
 When you see the movie you want click on it.
 
-![Radarr-movie-add.png](../assets/radarr/Radarr-movie-add.png)
+![Add movie window for Avatar with the options numbered](../assets/radarr/Radarr-movie-add.png)
 
 1. Root Folder - Radarr will add the movie to the Root Folder you’ve setup [in the root folders section](#root-folders)
 1. Monitor - How you want the movie to be added to Radarr.
