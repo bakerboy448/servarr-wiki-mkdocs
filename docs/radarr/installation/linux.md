@@ -14,7 +14,7 @@ tags:
 ## Debian / Ubuntu {#debian-ubuntu}
 
 :::note
-Note: Raspberry Pi OS and Raspbian are both flavors of Debian
+Raspberry Pi OS and Raspbian are both flavors of Debian
 :::
 
 ### Easy Install
@@ -39,7 +39,7 @@ Radarr uses a bundled version of ffprobe for media file analysis and does not re
 
 You'll need to install the binaries using the below commands.
 
-:::tip[Success]
+:::tip
 The steps below will download the stable version (`master` release branch) Radarr and install it into `/opt`
 Radarr will run under the user `radarr` and group `media`; `media` is the commonly suggested group to run the \*Arrs, download clients, and media server under.
 Radarr's configuration files will be stored in `/var/lib/radarr`
@@ -54,15 +54,17 @@ sudo apt install curl sqlite3
 :::danger
 **Installation Prerequisites**
 The below instructions are based on the following prerequisites. Change the instructions as needed to suit your specific needs if necessary.
-\* The user `radarr` is created
-\* The user `radarr` is part of the group `media`
-\* Your download clients and media server run as and are a part of the group `media`
-\* Your paths used by your download clients and media server are accessible (read/write) to the group `media`
-\* You created the directory `/var/lib/radarr` and ensured the user `radarr` has read/write permissions for it for it
-\* Previous/existing installations were using the `master` release branch noted on the [FAQ](../faq.md) or you update `master` in the download URL
+
+- The user `radarr` is created
+- The user `radarr` is part of the group `media`
+- Your download clients and media server run as and are a part of the group `media`
+- Your paths used by your download clients and media server are accessible (read/write) to the group `media`
+- You created the directory `/var/lib/radarr` and ensured the user `radarr` has read/write permissions for it for it
+- Previous/existing installations were using the `master` release branch noted on the [FAQ](../faq.md) or you update `master` in the download URL
+
 :::
 
-:::tip[Success]
+:::tip
 By continuing below, you acknowledge that you have read and met the above requirements.
 :::
 
@@ -89,7 +91,7 @@ sudo mv Radarr /opt/
 ```
 
 :::danger
-Note: This assumes you will run as the user `radarr` and group `media`. You may change this to fit your usecase. It's important to choose these correctly to avoid permission issues with your media files. We suggest you keep at least the group name identical between your download client(s) and Radarr.
+This assumes you will run as the user `radarr` and group `media`. You may change this to fit your usecase. It's important to choose these correctly to avoid permission issues with your media files. We suggest you keep at least the group name identical between your download client(s) and Radarr.
 :::
 
 - Ensure ownership of the binary directory.
@@ -163,7 +165,7 @@ If Radarr v6+ fails to start on older end-of-life systems (Debian 10, Debian 11,
 
 To uninstall and purge:
 :::danger
-Warning: This will destroy your application data.
+This will destroy your application data.
 :::
 
 ```bash

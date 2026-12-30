@@ -99,7 +99,7 @@ This ranking applies to both releases that would be Quality and/or Custom  Forma
 - Lists can also be used to sync Radarr to another Radarr instance or to import your users' Plex watchlist(s)
 
 :::caution
-**CAUTION:** If done improperly lists can wreak havoc on your library by adding many movies you have no intention of watching. Make certain you are familiar with the list before you click save.
+If done improperly lists can wreak havoc on your library by adding many movies you have no intention of watching. Make certain you are familiar with the list before you click save.
 :::
 
 - It's suggested that you physically look at the list before you even go to Radarr.
@@ -136,13 +136,13 @@ This ranking applies to both releases that would be Quality and/or Custom  Forma
 - ![Current Develop/Beta](https://img.shields.io/badge/dynamic/json?color=f5f5f5&style=flat-square&label=Develop&query=%24%5B0%5D.version&url=https://radarr.servarr.com/v1/update/develop/changes) - (Beta): This is the testing edge. Released after tested in nightly to ensure no immediate issues. New features and bug fixes released here first after nightly. It can be considered semi-stable, but is still `beta`. This version will receive updates either weekly or biweekly depending on development and will be tagged as `pre-release`.
 
 :::caution
-**Warning: You may not be able to go back to `master` after switching to this branch.** On GitHub, this is a snapshot of the `develop` branch at a specific point in time and is tagged as pre-release.
+**You may not be able to go back to `master` after switching to this branch.** On GitHub, this is a snapshot of the `develop` branch at a specific point in time and is tagged as pre-release.
 :::
 
 - ![Current Nightly/Unstable](https://img.shields.io/badge/dynamic/json?color=f5f5f5&style=flat-square&label=Nightly&query=%24%5B0%5D.version&url=https://radarr.servarr.com/v1/update/nightly/changes) - (Alpha/Unstable) : This is the bleeding edge. It is released as soon as code is committed and passes all automated tests. This build may have not been used by us or other users yet. There is no guarantee that it will even run in some cases. This branch is only recommended for advanced users. Issues and self investigation are expected in this branch.  ***Use this branch only if you know what you are doing and are willing to get your hands dirty to recover a failed update.*** This version is updated immediately.
 
 :::danger
-**Warning: You may not be able to go back to `master` after switching to this branch.** On GitHub, this is the `develop` branch.
+**You may not be able to go back to `master` after switching to this branch.** On GitHub, this is the `develop` branch.
 :::
 
 - Note: If your install is through Docker append `:release`, `:latest`, `:testing`, or `:develop` to the end of your container tag depending on who makes your builds.
@@ -228,7 +228,7 @@ Restoring to an OS that uses different paths will not work (Windows to Linux, Li
 #### File System Restore on Synology NAS
 
 :::caution
-CAUTION: Restoring on a Synology requires knowledge of Linux and Root SSH access to the Synology Device.
+Restoring on a Synology requires knowledge of Linux and Root SSH access to the Synology Device.
 :::
 
 - Re-install Radarr (if applicable / not already installed)
@@ -430,7 +430,7 @@ ls -la libe_sqlite3.so
 After creating the symlink, restart Radarr. It will now use the system's SQLite library which is compatible with your GLIBC version.
 
 :::note
-**Note:** You will need to recreate this symlink after each Radarr update, as updates replace the application directory contents.
+You will need to recreate this symlink after each Radarr update, as updates replace the application directory contents.
 :::
 
 ### When to use this workaround

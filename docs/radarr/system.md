@@ -442,7 +442,7 @@ A mount containing a movie path is read only and is not writable by the user Rad
 - Application Check Update - This will run every on the displayed schedule in the UI, checking to see if Radarr is on the most current version. It installs an update only if automatic updates are enabled or you run the task manually. Settings => General => Updates
 
 :::caution
-Note: If on Docker this will not update your container as a new image will need to be downloaded.
+If on Docker this will not update your container as a new image will need to be downloaded.
 :::
 
 - Backup - This will run a backup of your Radarr's database on a set schedule more details on this can be found here. More information about backups can be found System => Backup.

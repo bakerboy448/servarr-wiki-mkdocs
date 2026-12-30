@@ -84,7 +84,7 @@ Ensure a spammy task is NOT running such as an RSS refresh
 The log files are located in Sonarr's [Appdata Directory](appdata-directory.md), inside the logs/ folder. You can also access the log files from the UI at System => Log Files.
 
 :::note
-Note: The Logs ("Events") Table in the UI is not the same as the log files and isn't as useful. If you're asked for logs, please copy/paste from the log files and not the table.
+The Logs ("Events") Table in the UI is not the same as the log files and isn't as useful. If you're asked for logs, please copy/paste from the log files and not the table.
 :::
 
 ## Update Logs Location

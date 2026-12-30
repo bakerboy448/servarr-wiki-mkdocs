@@ -253,8 +253,10 @@ Rarely - but possibly -, file locks may prevent renaming files that are being se
     - Do Not Prefer - Effectively this ignores repacks and propers. You'll need to manage any preference for those with [Custom Formats](#custom-formats).
 
 :::note
-\* `PROPER` - means there was a problem with the previous release. Downloads tagged as PROPER shows that the problems have been fixed in that release. This is done by a Group that did not release the original.
-\* `REPACK` - means there was a problem with the previous release and is corrected by the original Group. Downloads tagged as REPACK shows that the problems have been fixed in that release. This is done by a Group that did release the original.
+
+- `PROPER` - means there was a problem with the previous release. Downloads tagged as PROPER shows that the problems have been fixed in that release. This is done by a Group that did not release the original.
+- `REPACK` - means there was a problem with the previous release and is corrected by the original Group. Downloads tagged as REPACK shows that the problems have been fixed in that release. This is done by a Group that did release the original.
+
 :::
 
 :::note
@@ -310,8 +312,10 @@ The `X` at the end will remove this root path
 
 :::caution
 Non-Windows Users:
-\* If you're using an NFS mount ensure `nolock` is enabled.
-\* If you're using an SMB mount ensure `nobrl` is enabled.
+
+- If you're using an NFS mount ensure `nolock` is enabled.
+- If you're using an SMB mount ensure `nobrl` is enabled.
+
 :::
 
 # Profiles
@@ -325,7 +329,7 @@ When selecting an existing profile or adding an additional profile a new window 
 :::
 
 :::note
-Note: The quality which has a blue box is the quality at which any media with this profile will continue to be upgraded to.
+The quality which has a blue box is the quality at which any media with this profile will continue to be upgraded to.
 :::
 
 - Plus icon (<kb>+</kb>) - Create a new quality profile
@@ -335,7 +339,7 @@ Note: The quality which has a blue box is the quality at which any media with th
 - Upgrade Until - Once this quality is reached Radarr will no longer download movies after the custom format cutoff score is met or exceeded
 
 :::caution
-Note: This is only applicable if you have `Bluray-1080p` higher than `WEB 1080p` within the `Qualities` section
+This is only applicable if you have `Bluray-1080p` higher than `WEB 1080p` within the `Qualities` section
 :::
 
 - Qualities - Qualities higher in the list are more preferred even if not checked. Qualities within the same group are equal. Only checked qualities are wanted.
@@ -918,7 +922,7 @@ A Movie will use both indexers that have matching tags and indexers that have ha
 :::
 
 :::note
-Note: Tags do not influence any "Custom Formats", "Quality Profiles" or any other aspect not mentioned above.
+Tags do not influence any "Custom Formats", "Quality Profiles" or any other aspect not mentioned above.
 :::
 
 # General
@@ -932,13 +936,13 @@ Note: Tags do not influence any "Custom Formats", "Quality Profiles" or any othe
 - Port Number - The port number that you are wanting to use to access the webUI for Radarr (default `7878`)
 
 :::caution
-Note: If using Docker do not touch this setting.
+If using Docker do not touch this setting.
 :::
 
 - URL Base - For reverse proxy support, default is empty
 
 :::note
-Note: If using a reverse proxy (example: mydomain.com/radarr) you would enter '/radarr' for URL Base.
+If using a reverse proxy (example: mydomain.com/radarr) you would enter '/radarr' for URL Base.
 :::
 
 - Allowed Hosts - Which hostnames (including FQDN, Fully Qualified Domain Names) or IP Addresses Radarr will accept as a valid host. This setting is required if Authentication Required is not set to `Enabled`. This is the host portion of the address you enter in your address bar of your browser to access Radarr.
@@ -954,7 +958,7 @@ Note: If using a reverse proxy (example: mydomain.com/radarr) you would enter '/
 - (Advanced Option) Enable SSL - If you have SSL credentials and would like to secure communication to and from your Radarr enable this option.
 
 :::caution
-Note: Do not use this unless you know what you're doing.
+Do not use this unless you know what you're doing.
 :::
 
 - (Advanced Option) SSL Port - Port for HTTPS (default `9898`). Shown when Enable SSL is on.

@@ -14,7 +14,7 @@ tags:
 ## Debian / Ubuntu {#debian-ubuntu}
 
 :::note
-Note: Raspberry Pi OS and Raspbian are both flavors of Debian
+Raspberry Pi OS and Raspbian are both flavors of Debian
 :::
 
 ### Easy Install
@@ -35,7 +35,7 @@ If you want an easy life, follow this community provided and maintained `Easy In
 
 You'll need to install the binaries using the below commands.
 
-:::tip[Success]
+:::tip
 The steps below will download Lidarr and install it into `/opt`
 Lidarr will run under the user `lidarr` and group `media`
 Lidarr's configuration files will be stored in `/var/lib/lidarr`
@@ -48,17 +48,19 @@ sudo apt install curl mediainfo sqlite3 libchromaprint-tools wget
 ```
 
 :::caution
-Warning: Ignoring the below prerequisites will result in a failed installation and non-functional application.
+Ignoring the below prerequisites will result in a failed installation and non-functional application.
 :::
 
-:::tip[Success]
+:::tip
 **Installation Prerequisites**
 The below instructions are based on the following prerequisites. Change the instructions as needed to suit your specific needs if necessary.
-\* The user `lidarr` is created
-\* The user `lidarr` is part of the group `media`
-\* Your download clients and media server run as and are a part of the group `media`
-\* Your paths used by your download clients and media server are accessible (read/write) to the group `media`
-\* You created the directory `/var/lib/lidarr` and ensured the user `lidarr` has read/write permissions for it
+
+- The user `lidarr` is created
+- The user `lidarr` is part of the group `media`
+- Your download clients and media server run as and are a part of the group `media`
+- Your paths used by your download clients and media server are accessible (read/write) to the group `media`
+- You created the directory `/var/lib/lidarr` and ensured the user `lidarr` has read/write permissions for it
+
 :::
 
 :::caution
@@ -159,7 +161,7 @@ If Lidarr v3+ fails to start on older end-of-life systems (Debian 10, Debian 11,
 
 To uninstall and purge:
 :::danger
-Warning: This will destroy your application data.
+This will destroy your application data.
 :::
 
 ```bash

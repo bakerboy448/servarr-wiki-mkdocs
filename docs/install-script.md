@@ -29,8 +29,10 @@ Please be aware of the following common mistake around permissions.
 :::caution
 Two things to keep in mind are that Lidarr/Radarr require read and write access to your download client's download directory and whatever folder you'll configure as your root (library or media) folder.
 Ideally each app is running as its own user and common group of `media` with permissions of `775` and `664` which is a UMask of `002`
-\* Your download clients and media server run as and are a part of the group you input
-\* Your paths used by your download clients and media server are accessible (read/write) to the group you input
+
+- Your download clients and media server run as and are a part of the group you input
+- Your paths used by your download clients and media server are accessible (read/write) to the group you input
+
 :::
 
 Be aware of the following:

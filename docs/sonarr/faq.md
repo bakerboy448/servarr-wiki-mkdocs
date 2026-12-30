@@ -117,7 +117,7 @@ Restoring to an OS that uses different paths will not work (Windows to Linux, Li
 #### File System Restore on Synology NAS
 
 :::caution
-CAUTION: Restoring on a Synology requires knowledge of Linux and Root SSH access to the Synology Device.
+Restoring on a Synology requires knowledge of Linux and Root SSH access to the Synology Device.
 :::
 
 - Re-install Sonarr (if applicable / not already installed)
@@ -308,7 +308,7 @@ If you are using Plex or Emby, this will trigger re-detection of intros, thumbna
 - develop - ![Current v4 Develop/Nightly](https://img.shields.io/badge/dynamic/json?color=f5f5f5&label=Develop&query=%24%5B%27v4-nightly%27%5D.version&url=https%3A%2F%2Fservices.sonarr.tv%2Fv1%2Freleases) -  (Beta/Unstable) : This is the bleeding edge. It is released as soon as code is committed and passes all automated tests. This build may have not been used by us or other users yet. There is no guarantee that it will even run in some cases. This branch is only recommended for advanced users. Issues and self investigation are expected in this branch. **Use this branch only if you know what you are doing and are willing to get your hands dirty to recover a failed update.** This version is updated immediately.
 
 :::danger
-**Warning: You may not be able to go back to `main` after switching to this branch.** On GitHub, this is the `develop` branch.
+**You may not be able to go back to `main` after switching to this branch.** On GitHub, this is the `develop` branch.
 :::
 
 :::note

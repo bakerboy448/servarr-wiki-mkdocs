@@ -14,7 +14,7 @@ tags:
 ## Debian / Ubuntu {#debian-ubuntu}
 
 :::note
-Note: Raspberry Pi OS and Raspbian are both flavors of Debian
+Raspberry Pi OS and Raspbian are both flavors of Debian
 :::
 
 ### Easy Install
@@ -48,14 +48,16 @@ sudo apt install curl sqlite3
 ```
 
 :::caution
-Warning: Ignoring the below prerequisites will result in a failed installation and non-functional application.
+Ignoring the below prerequisites will result in a failed installation and non-functional application.
 :::
 
-:::tip[Success]
+:::tip
 **Installation Prerequisites**
 The below instructions are based on the following prerequisites. Change the instructions as needed to suit your specific needs if necessary.
-\* The user `prowlarr` is created
-\* You created the directory `/var/lib/prowlarr` and ensured the user `prowlarr` has read/write permissions for it
+
+- The user `prowlarr` is created
+- You created the directory `/var/lib/prowlarr` and ensured the user `prowlarr` has read/write permissions for it
+
 :::
 
 :::caution
@@ -156,7 +158,7 @@ If Prowlarr v2.1.5.5216+ fails to start on older end-of-life systems (Debian 10,
 To uninstall and purge:
 
 :::danger
-Warning: This will destroy your application data.
+This will destroy your application data.
 :::
 
 ```bash

@@ -26,7 +26,7 @@ Using `Generic Newznab` or `Generic Torznab` assumes your indexer supports stand
 :::
 
 :::caution
-Note: almost every Usenet site is compatible with Generic Newznab.
+Almost every Usenet site is compatible with Generic Newznab.
 :::
 
 :::note
