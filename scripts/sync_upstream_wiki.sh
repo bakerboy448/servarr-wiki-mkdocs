@@ -52,7 +52,7 @@ convert_ref() {
   # docs/index.md is this site's own page.
   while IFS= read -r file; do
     rel="${file#en/}"
-    [[ "$rel" == home.md ]] && continue
+    case "$rel" in home.md | readarr.md | readarr/*) continue ;; esac
     if [[ -f "$src/$rel" ]]; then
       added="$(git log --diff-filter=A --format=%H "$ref" -- "$file" | tail -1)"
       git show "$added^:$rel" >"$WORK/en-base"
@@ -71,6 +71,7 @@ convert_ref() {
     rel="${file#"$src/"}"
     case "$rel" in
       .git | .git/* | .github/* | .vscode/* | scripts/* | en/* | README.md | CONTRIBUTING.md) continue ;;
+      readarr.md | readarr/* | assets/readarr/*) continue ;; # retired app, not on this site
       home.md) dest="$docs/index.md" ;;
       *.md | */* | dbrecover.gif) dest="$docs/$rel" ;;
       *) continue ;; # repository settings
