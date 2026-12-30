@@ -9,7 +9,7 @@ tags:
 
 - Supported Trackers and Indexers as of
     - Prowlarr Build `3.3.0.5898` / [Commit: 0317c7b22fd784744c7663fdbaaa629a0cd316d3](https://github.com/Prowlarr/Prowlarr/commit/0317c7b22fd784744c7663fdbaaa629a0cd316d3)
-    - [Prowlarr Indexers Commit: 3672a5a3f0536404e7346878cb7a982fe5be3964](https://github.com/Prowlarr/Indexers/commit/3672a5a3f0536404e7346878cb7a982fe5be3964)
+    - [Prowlarr Indexers Commit: 230d753a51a3a3766d2a3aca20d8359511626aea](https://github.com/Prowlarr/Indexers/commit/230d753a51a3a3766d2a3aca20d8359511626aea)
 
 ---
 
@@ -27,7 +27,7 @@ tags:
 |:--|:--|:--|
 |<span id="0magnet"></span>[0Magnet](https://16mag.net/)|ØMagnet is a CHINESE Public tracker for Asian 3X (JAV)|Chinese (China)|
 |<span id="1337x"></span>[1337x](https://1337x.to/)|1337x is a Public torrent site that offers verified torrent downloads|English (United States)|
-|<span id="52bt"></span>[52BT](https://ofp2vaxq.529075.xyz/)|52BT is a Public tracker for MOVIES / TV / MUSIC / GENERAL|English (United States)|
+|<span id="52bt"></span>[52BT](https://t1csr304.529075.xyz/)|52BT is a Public tracker for MOVIES / TV / MUSIC / GENERAL|English (United States)|
 |<span id="97d"></span>[97D](https://97d.org/)|97D is a Public BitTorrent index for 3X Asian and international media|English (United States)|
 |<span id="acgrip"></span>[ACG\.RIP](https://acg.rip/)|ACG\.RIP is a CHINESE Public torrent tracker for the latest anime and Japanese related torrents|Chinese (China)|
 |<span id="anibt"></span>[Anibt](https://anibt.net/)|Anibt is a CHINESE Public aggregate indexer for ANIME"|Chinese (China)|
@@ -97,8 +97,8 @@ tags:
 |<span id="torrentdownload"></span>[TorrentDownload](https://www.torrentdownload.info/)|TorrentDownload is a Public torrent meta-search engine|English (United States)|
 |<span id="torrentkitty"></span>[TorrentKitty](https://www.torrentkitty.cam/)|TorrentKitty is a Public torrent indexer|English (United States)|
 |<span id="torrentscsv"></span>[TorrentsCSV](https://torrents-csv.com/)|Torrents\.csv is a self-hostable open source torrent search engine and database|English (United States)|
-|<span id="torrentsome"></span>[Torrentsome](https://torrentsome278.com/)|Torrentsome is a KOREAN Public tracker for Korean media|Korean (Korea)|
-|<span id="torrenttip"></span>[Torrenttip](https://torrenttip258.top/)|Torrenttip (토렌트팁) is a Public KOREAN tracker for Korean media|Korean (Korea)|
+|<span id="torrentsome"></span>[Torrentsome](https://torrentsome279.com/)|Torrentsome is a KOREAN Public tracker for Korean media|Korean (Korea)|
+|<span id="torrenttip"></span>[Torrenttip](https://torrenttip259.top/)|Torrenttip (토렌트팁) is a Public KOREAN tracker for Korean media|Korean (Korea)|
 |<span id="u3c3"></span>[U3C3](https://u3c3.com/)|U3C3 is a CHINESE Public tracker focused on 3X Eastern Asian media|Chinese (China)|
 |<span id="uindex"></span>[Uindex](https://uindex.org/)|Uindex is a Public Torrent Tracker for MOVIES / TV / MUSIC / GENERAL|English (United States)|
 |<span id="vsttorrents"></span>[VST Torrentz](https://vsttorrentz.net/)|VST Torrentz is a Public site for AUDIO apps, plugins and samples|English (United States)|
@@ -451,6 +451,7 @@ tags:
 |<span id="muxuege"></span>[Muxuege](https://pt.muxuege.org/)|Muxuege is a CHINESE Private Torrent Tracker for MOVIES / TV / GENERAL|Chinese (China)|
 |<span id="myanonamouse"></span>[MyAnonamouse](https://www.myanonamouse.net/)|MyAnonaMouse (MAM) is a large ebook and audiobook tracker|English (United States)|
 |<span id="myspleen"></span>[MySpleen](https://www.myspleen.org/)|MySpleen is a Private Torrent Tracker for TV / COMEDY / ANIMATION / 80-90’S VHS NOSTALGIA|English (United States)|
+|<span id="myspleen-api"></span>[MySpleen (API)](https://www.myspleen.org/)|MySpleen is a Private Torrent Tracker for TV / COMEDY / ANIMATION / 80-90’S VHS NOSTALGIA|English (United States)|
 |<span id="nanyangpt"></span>[NanyangPT (南洋)](https://nanyangpt.com/)|NanyangPT (南洋) is a CHINESE Private Torrent Tracker for MOVIES / TV / GENERAL|Chinese (China)|
 |<span id="ncore"></span>[nCore](https://ncore.pro/)|nCore is a HUNGARIAN Private Torrent Tracker for MOVIES / TV / GENERAL|Hungarian (Hungary)|
 |<span id="nebulance"></span>[Nebulance](https://nebulance.io/)|Nebulance (NBL) is a ratioless Private Torrent Tracker for TV|English (United States)|
@@ -561,7 +562,7 @@ tags:
 |<span id="seedpool-api"></span>[seedpool (API)](https://seedpool.org/)|seedpool is a Private Torrent Tracker for 0-DAY MOVIES / TV / GENERAL|English (United States)|
 |<span id="sewerpt"></span>[SewerPT](https://sewerpt.com/)|SewerPT (下水道) is a CHINESE Private Torrent Tracker for MOVIES / TV / GENERAL|Chinese (China)|
 |<span id="sextorrent-api"></span>[SexTorrent (API)](https://sextorrent.myds.me/)|SexTorrent is a Private Torrent Tracker for 3X / MOVIES / TV|English (United States)|
-|<span id="shadow-api"></span>[Shadow (API)](https://shadow.vip3ra.org/)|Shadow is a ROMANIAN Private Torrent Tracker for MOVIES / TV / GENERAL|Romanian (Romania)|
+|<span id="shadow-api"></span>[Shadow (API)](https://shadow-hd.org/)|Shadow is a ROMANIAN Private Torrent Tracker for MOVIES / TV / GENERAL|Romanian (Romania)|
 |<span id="shadowbit"></span>[Shadowbit](https://shadowbit.cc/)|Shadowbit is a ratioless ROMANIAN Private Torrent Tracker for MOVIES / TV / GENERAL|Romanian (Romania)|
 |<span id="shakaw"></span>[ShaKaw](https://tracker.shakaw.com.br/)|ShaKaw is a BRAZILIAN Private Torrent Tracker for ANIME|Portuguese (Brazil)|
 |<span id="shareisland-api"></span>[Shareisland (API)](https://shareisland.org/)|Shareisland is a ITALIAN Private Torrent Tracker for MOVIES / TV / GENERAL|Italian (Italy)|
@@ -624,7 +625,7 @@ tags:
 |<span id="trezzor"></span>[TreZzoR](https://tracker.czech-server.com/)|TreZzoR is a CZECH Private Torrent Tracker for MOVIES / TV / GENERAL|Czech (Czech Republic)|
 |<span id="trezzorcookie"></span>[TreZzoRCookie](https://tracker.czech-server.com/)|TreZzoR is a CZECH Private Torrent Tracker for MOVIES / TV / GENERAL\. This uses the cookie method for access|Czech (Czech Republic)|
 |<span id="turkseed-api"></span>[TurkSeed (API)](https://turkseed.com/)|TurkSeed (Aturk) is a TURKISH Private Torrent Tracker for MOVIES / TV / GENERAL|Turkish (Turkey)|
-|<span id="turktorrent"></span>[TurkTorrent](https://turktorrent.us/)|TurkTorrent (TT) is a TURKISH Private PAY2DL Torrent Tracker for MOVIES / TV / GENERAL|Turkish (Turkey)|
+|<span id="turktorrent"></span>[TurkTorrent](https://turktorrent.net/)|TurkTorrent (TT) is a TURKISH Private PAY2DL Torrent Tracker for MOVIES / TV / GENERAL|Turkish (Turkey)|
 |<span id="u2"></span>[U2](https://u2.dmhy.org/)|U2 (U2分享園@動漫花園) is a CHINESE Private Torrent Tracker for ANIME|Chinese (China)|
 |<span id="ubits"></span>[UBits](https://ubits.club/)|UBits is a CHINESE Private Torrent Tracker for MOVIES / TV / GENERAL|Chinese (China)|
 |<span id="ultrabits-api"></span>[Ultrabits (API)](https://ultrabits.org/)|Ultrabits is a NORDIC Private Torrent Tracker for MOVIES / TV / GENERAL|Swedish (Sweden)|
