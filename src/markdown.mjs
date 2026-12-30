@@ -74,4 +74,13 @@ const linkSubtitles = {
   },
 };
 
-export const wikiMarkdown = (base) => [links(base), headingLevels, linkSubtitles];
+/** Badges, logos, and icons belong in the line of text: the zoom wrapper would break the line. */
+const inlineImages = {
+  name: 'wiki-inline-images',
+  image(node, ctx) {
+    if (!/img\.shields\.io|\/logos\/|\.svg$/.test(node.url)) return;
+    ctx.setProperty(node, 'data', { hProperties: { dataZoomOff: '' } });
+  },
+};
+
+export const wikiMarkdown = (base) => [links(base), headingLevels, linkSubtitles, inlineImages];

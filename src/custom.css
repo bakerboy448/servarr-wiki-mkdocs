@@ -25,3 +25,77 @@
   color: var(--sl-color-gray-3);
   font-size: var(--sl-text-sm);
 }
+
+/* The first image on the page of an app is its logo. Set it beside the introduction. */
+.sl-markdown-content > p:first-child:has(> img[src*='/logos/'][src$='128.png']:only-child) {
+  float: inline-start;
+  margin-inline-end: 1.25rem;
+}
+.sl-markdown-content > p:first-child > img[src*='/logos/'][src$='128.png'] {
+  width: 4.5rem;
+}
+.sl-markdown-content > p:first-child:has(> img[src*='/logos/'][src$='128.png']:only-child) + p {
+  margin-top: 0;
+  min-height: 4.5rem;
+}
+@media (min-width: 50rem) {
+  /* Keep every line of the introduction beside the logo. */
+  .sl-markdown-content > p:first-child:has(> img[src*='/logos/'][src$='128.png']:only-child) + p {
+    display: flow-root;
+  }
+}
+
+/* Home page */
+.app-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+}
+.sl-markdown-content .app-cards > .app-card {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  column-gap: 1rem;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.5rem;
+  background-color: var(--sl-color-bg-nav);
+}
+.sl-markdown-content .app-card > * {
+  grid-column: 2;
+  margin: 0;
+}
+.sl-markdown-content .app-card > p:first-child {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  align-self: center;
+}
+.sl-markdown-content .app-card > p:last-child {
+  grid-column: 1 / -1;
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+.app-card > p:last-child > br {
+  display: none;
+}
+.sl-markdown-content .guide-groups > *,
+.sl-markdown-content .guide-groups > * > [id]:empty + * {
+  margin-top: 0;
+}
+.guide-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem 2rem;
+}
+
+/* Groups inside an app are as large as the links around them. */
+.sidebar-content ul ul .group-label > .large {
+  font-size: inherit;
+}
+@media (min-width: 50rem) {
+  .sidebar-content ul ul .group-label > .large {
+    font-size: var(--sl-text-sm);
+  }
+}
