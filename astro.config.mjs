@@ -41,6 +41,8 @@ export default defineConfig({
       editLink: { baseUrl: 'https://github.com/bakerboy448/servarr-wiki-mkdocs/edit/main/' },
       markdown: { processedDirs: ['./docs'] },
       expressiveCode: {
+        // No window title bar above shell commands.
+        defaultProps: { frame: 'none' },
         // Keep a first line such as "# /etc/systemd/system/x.service" in the code.
         frames: { extractFileNameFromCode: false },
         shiki: {
