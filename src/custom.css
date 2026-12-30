@@ -20,6 +20,17 @@
   font-size: var(--sl-text-xs);
 }
 
+/* Show the full name of the site on phones, on two lines when it needs them. */
+@media (max-width: 49.99rem) {
+  .site-title {
+    font-size: var(--sl-text-sm);
+    line-height: 1.25;
+  }
+  .site-title > span {
+    white-space: normal;
+  }
+}
+
 /* Small logos and badges stay in the line of text. */
 .sl-markdown-content img:not(:where(.not-content *)) {
   display: inline-block;
