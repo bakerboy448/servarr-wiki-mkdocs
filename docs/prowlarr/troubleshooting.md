@@ -10,35 +10,6 @@ tags:
   - debugging
 ---
 
-# Table of Contents
-
-- [Table of Contents](#table-of-contents)
-- [Asking for Help](#asking-for-help)
-- [Logging and Log Files](#logging-and-log-files)
-    - [Standard Logs Location](#standard-logs-location)
-    - [Update Logs Location](#update-logs-location)
-    - [Sharing Logs](#sharing-logs)
-    - [Trace/Debug Logs](#tracedebug-logs)
-    - [Clearing Logs](#clearing-logs)
-- [Multiple Log Files](#multiple-log-files)
-- [Recovering from a Failed Update](#recovering-from-a-failed-update)
-    - [Determine the issue](#determine-the-issue)
-        - [Migration Issue](#migration-issue)
-        - [Permission Issue](#permission-issue)
-    - [Resolving the issue](#resolving-the-issue)
-        - [Permissions Issues](#permissions-issues)
-        - [Manually upgrading](#manually-upgrading)
-- [NGINX errors](#nginx-errors)
-- [Indexer, Application, and Download Client Issues](#indexer-application-and-download-client-issues)
-    - [DNS & SSL Connection Issues](#dns-ssl-connection-issues)
-    - [Cannot determine the frame size or a corrupted frame was received](#cannot-determine-the-frame-size-or-a-corrupted-frame-was-received)
-    - [Connection Timed Out](#connection-timed-out)
-    - [Sonarr HTTP 404 Errors](#sonarr-http-404-errors)
-    - [\*Arr HTTP 400 Errors](#arr-http-400-errors)
-    - [503 HTTP Service Unavailable](#503-http-service-unavailable)
-    - [Invalid Torrents](#invalid-torrents)
-    - [Searches Indexers and Trackers](#searches-indexers-and-trackers)
-
 # Asking for Help
 
 Do you need help? That's okay, everyone needs help sometimes. You can get real time help via chat on

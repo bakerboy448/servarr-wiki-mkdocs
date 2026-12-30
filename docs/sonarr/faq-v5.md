@@ -14,14 +14,6 @@ tags:
 Sonarr v5 is a pre-release. The first build is v5.0.0.2569, and every v5 build so far is a GitHub pre-release (`5.0.0.x`) from the `develop` branch. Take a backup before you upgrade from v4. For v4 entries, see the [Sonarr v4 FAQ](faq-v4.md).
 :::
 
-- [Sonarr v5 FAQ](#sonarr-v5-faq)
-    - [How do I get Sonarr v5?](#how-do-i-get-sonarr-v5)
-    - [How does authentication work in v5?](#how-does-authentication-work-in-v5)
-    - [I forgot my password. How do I reset it?](#i-forgot-my-password-how-do-i-reset-it)
-    - [What was removed in v5?](#what-was-removed-in-v5)
-    - [What is new in v5?](#what-is-new-in-v5)
-    - [How does anime search work in v5?](#how-does-anime-search-work-in-v5)
-
 ## How do I get Sonarr v5
 
 - Native installs: set the update branch to `develop` under Settings => General => Updates (show advanced settings first). See [How do I update Sonarr](faq.md#how-do-i-update-sonarr).

@@ -51,6 +51,10 @@ LIST_ANCHOR_RE = re.compile(
     r"^(?P<head>\s*(?:[-*+]|\d+[.)])\s+)(?P<text>.+?)\s*\{#(?P<id>[^}\s]+)\}\s*$"
 )
 CELL_ANCHOR_RE = re.compile(r"\|(?P<text>(?:\\\||[^|{}])+?)\s*\{#(?P<id>[^}\s]+)\}(?=\s*\|)")
+CONTENTS_HEADING_RE = re.compile(r"^#{1,6} (?:table of )?contents(?:\s*\{#[^}]*\})?\s*$", re.IGNORECASE)
+CONTENTS_ITEM_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+\[.*\]\(#[^)]*\)\s*$")
+# A list of this many links into its own page is a table of contents, even without a heading.
+MIN_CONTENTS_ITEMS = 5
 # Wiki.js cuts heading ids at this length.
 MAX_HEADING_ID = 100
 
@@ -271,6 +275,42 @@ def normalize_lists(text: str) -> str:
         out.append(" " * indent + line[column:])
         after_blank = False
     return "\n".join(out) + ("\n" if text.endswith("\n") else "")
+
+
+def drop_contents_lists(text: str) -> str:
+    """Drop a table of contents written by hand: Starlight shows one beside every page.
+
+    Without a heading, a list goes only when all of it is a table of contents and no
+    sentence with a colon introduces it.
+    """
+    lines = text.split("\n")
+    out: list[str] = []
+    fence = FenceTracker()
+    at = 0
+    while at < len(lines):
+        if fence.is_code(lines[at]):
+            out.append(lines[at])
+            at += 1
+            continue
+        has_heading = bool(CONTENTS_HEADING_RE.match(lines[at]))
+        end = at + has_heading
+        while has_heading and end < len(lines) and not lines[end].strip():
+            end += 1
+        first = end
+        while end < len(lines) and CONTENTS_ITEM_RE.match(lines[end]):
+            end += 1
+        before = next((line for line in reversed(out) if line.strip()), "")
+        whole_list = (not out or not out[-1].strip()) and (end == len(lines) or not lines[end].strip())
+        if not has_heading and not (
+            end - first >= MIN_CONTENTS_ITEMS and whole_list and not before.endswith(":")
+        ):
+            out.append(lines[at])
+            at += 1
+            continue
+        while end < len(lines) and not lines[end].strip():
+            end += 1
+        at = end
+    return "\n".join(out)
 
 
 def heading_text(title: str) -> str:
@@ -542,6 +582,7 @@ def convert_file(content: str, source_rel: PurePosixPath) -> str:
     # Drop TOC placeholder entries for tabsets
     body = "\n".join(ln for ln in body.split("\n") if not TABSET_TOC_RE.match(ln))
     body = LIST_CLASS_RE.sub("\n", body)
+    body = drop_contents_lists(body)
     body = TABSET_RE.sub(tabs_to_headings, body)
     body = convert_icons(body)
     body = normalize_lists(body)

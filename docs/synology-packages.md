@@ -11,13 +11,6 @@ tags:
   - synology
 ---
 
-- [Servarr Synology Packages](#servarr-synology-packages)
-- [DSM 6.x](#dsm-6x)
-- [DSM 7.x](#dsm-7x)
-    - [Bubblewrap Installation on DSM 7.X](#bubblewrap-installation-on-dsm-7x)
-        - [Simple Bubblewrap Installation](#simple-bubblewrap-installation)
-        - [Manual Bubblewrap Installation](#manual-bubblewrap-installation)
-
 # Servarr Synology Packages
 
 :::danger
