@@ -17,7 +17,7 @@ function address(base) {
 }
 
 /** What the pages need on top of Starlight: links between .md files, and Wiki.js line breaks. */
-export const wikiMarkdown = (base) => ({
+const links = (base) => ({
   name: 'wiki-markdown',
   link: address(base),
   image: address(base),
@@ -32,3 +32,21 @@ export const wikiMarkdown = (base) => ({
     );
   },
 });
+
+/**
+ * Starlight prints the title as the only level 1 heading. Many Servarr/Wiki pages use level 1 for
+ * their sections too. On such a page, every heading from the first of those on moves one level down.
+ * docs/ keeps the levels of Servarr/Wiki, so that a sync does not conflict.
+ */
+const headingLevels = () => {
+  let shift = 0;
+  return {
+    name: 'wiki-heading-levels',
+    heading(node, ctx) {
+      if (node.depth === 1) shift = 1;
+      if (shift) ctx.setProperty(node, 'depth', Math.min(node.depth + shift, 6));
+    },
+  };
+};
+
+export const wikiMarkdown = (base) => [links(base), headingLevels];
