@@ -10,19 +10,6 @@ tags:
   - prowlarr
 ---
 
-# Table of Contents
-
-- [Table of Contents](#table-of-contents)
-- [Indexers](#indexers)
-- [Apps](#apps)
-    - [Application Settings](#application-settings)
-    - [Sync Profiles](#sync-profiles)
-- [Download Clients (Prowlarr Searches)](#download-clients-prowlarr-searches)
-    - [Usenet Client Settings](#usenet-client-settings)
-    - [Torrent Client Settings](#torrent-client-settings)
-    - [Testing the Download Client](#testing-the-download-client)
-- [Setup Complete](#setup-complete)
-
 > This page is still in progress and not complete.
 
 > For a more detailed breakdown of all the settings, check [Prowlarr =>Settings](settings.md)

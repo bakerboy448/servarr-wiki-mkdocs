@@ -10,8 +10,6 @@ tags:
   - compatibility
 ---
 
-# Table of Contents
-
 :::caution
 This page is a work in progress and requires additional effort.
 :::

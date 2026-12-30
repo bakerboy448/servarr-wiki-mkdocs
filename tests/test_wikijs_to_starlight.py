@@ -144,6 +144,36 @@ class InlineTest(unittest.TestCase):
         self.assertEqual(convert("| :x: |\n"), "| ❌ |\n")
 
 
+class ContentsListTest(unittest.TestCase):
+    """Starlight lists the headings beside each page."""
+
+    def test_section_is_dropped(self):
+        for heading in ("# Table of Contents", "## Contents", "# Table Of Contents {#toc}"):
+            self.assertEqual(
+                convert(f"Intro\n\n{heading}\n\n- [A](#a)\n  - [B *x*](#b)\n\n# A\n\n## B\n"),
+                "Intro\n\n# A\n\n## B\n",
+            )
+
+    def test_text_under_the_heading_is_kept(self):
+        self.assertEqual(
+            convert("Intro\n\n# Table of Contents\n\n> Text\n{.is-info}\n\n# A\n"),
+            "Intro\n\n:::note\nText\n:::\n\n# A\n",
+        )
+
+    def test_long_list_without_a_heading_is_dropped(self):
+        items = "".join(f"- [{n}](#{n})\n" for n in range(5))
+        self.assertEqual(convert(f"{items}\n# A\n"), "# A\n")
+
+    def test_list_that_belongs_to_the_text_is_kept(self):
+        items = "".join(f"- [{n}](#{n})\n" for n in range(5))
+        for text in (f"The changes:\n\n{items}", "- [A](#a)\n- [B](#b)\n", f"{items}- [C](c.md)\n"):
+            self.assertEqual(convert(text), text)
+
+    def test_code_is_left_alone(self):
+        text = "```md\n# Contents\n\n- [A](#a)\n```\n"
+        self.assertEqual(convert(text), text)
+
+
 class CalloutTest(unittest.TestCase):
     def test_each_type(self):
         for kind, aside in (
