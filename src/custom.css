@@ -1,3 +1,13 @@
+/* Sections start at level 2, so the default sizes are too large for these long pages. */
+:root {
+  --sl-text-h1: 2.125rem;
+  --sl-text-h2: 1.625rem;
+  --sl-text-h3: 1.3125rem;
+  --sl-text-h4: 1.125rem;
+  --sl-text-h5: 1rem;
+  --sl-text-h6: 1rem;
+}
+
 /* Small logos and badges stay in the line of text. */
 .sl-markdown-content img:not(:where(.not-content *)) {
   display: inline-block;

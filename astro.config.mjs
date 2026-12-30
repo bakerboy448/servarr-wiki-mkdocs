@@ -27,7 +27,7 @@ export default defineConfig({
   markdown: {
     processor: satteri({
       features: { headingAttributes: true, smartPunctuation: false },
-      mdastPlugins: [wikiMarkdown(base)],
+      mdastPlugins: wikiMarkdown(base),
     }),
   },
   integrations: [
@@ -45,8 +45,6 @@ export default defineConfig({
         },
       ],
       editLink: { baseUrl: 'https://github.com/bakerboy448/servarr-wiki-mkdocs/edit/main/' },
-      // The pages use level 1 headings for their sections.
-      tableOfContents: { minHeadingLevel: 1, maxHeadingLevel: 3 },
       markdown: { processedDirs: ['./docs'] },
       expressiveCode: {
         // Keep a first line such as "# /etc/systemd/system/x.service" in the code.
