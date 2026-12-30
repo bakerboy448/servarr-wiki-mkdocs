@@ -18,8 +18,3 @@
 .sl-markdown-content td code {
   overflow-wrap: normal;
 }
-
-/* Folder names are the labels of the inner groups: "installation". */
-.sidebar-content .group-label {
-  text-transform: capitalize;
-}

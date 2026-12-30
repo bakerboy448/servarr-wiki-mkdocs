@@ -6,16 +6,10 @@ import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 import starlightImageZoom from 'starlight-image-zoom';
 import { wikiMarkdown } from './src/markdown.mjs';
+import { sidebar } from './src/sidebar.mjs';
 
 // A pull request preview is served under a sub-path.
 const base = process.env.BASE_PATH || '/';
-
-/** The page of an app, then every page in its folder. */
-const app = (label, slug) => ({
-  label,
-  collapsed: true,
-  items: [slug, { autogenerate: { directory: `docs/${slug}`, collapsed: true } }],
-});
 
 export default defineConfig({
   site: 'https://servarrwiki.bakerflix.xyz',
@@ -72,29 +66,7 @@ export default defineConfig({
         },
       ],
       plugins: [starlightImageZoom()],
-      sidebar: [
-        { label: 'Home', link: '/' },
-        app('Sonarr', 'sonarr'),
-        app('Radarr', 'radarr'),
-        app('Lidarr', 'lidarr'),
-        app('Prowlarr', 'prowlarr'),
-        {
-          label: 'Shared guides',
-          items: [
-            'servarr/troubleshooting',
-            'definitions',
-            'useful-tools',
-            'permissions-and-networking',
-            'docker-guide',
-            'docker-arm-synology',
-            'synology-packages',
-            'install-script',
-            'vpn',
-            'donate',
-            'bug-report',
-          ],
-        },
-      ],
+      sidebar,
     }),
     sitemap({ filter: (page) => !page.includes('/en/') }),
     {
