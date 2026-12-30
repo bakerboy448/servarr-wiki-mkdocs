@@ -97,18 +97,18 @@ Indexers
 
 ### General Troubleshooting
 
-- [General Permissions & Network Troubleshooting](permissions-and-networking.md)
-- [VPN Guide *When and how to use VPNs properly*](vpn.md)
-- [Logs and troubleshooting for each app](servarr/troubleshooting.md)
+- [<i class="far fa-life-ring"></i> General Permissions & Network Troubleshooting](permissions-and-networking.md)
+- [<i class="fas fa-shield-alt"></i> VPN Guide *When and how to use VPNs properly*](vpn.md)
+- [<i class="fas fa-scroll"></i> Logs and troubleshooting for each app](servarr/troubleshooting.md)
 
 ### Docker
 
-- [Docker Guide](docker-guide.md)
-- [Installing Docker on an ARM-based Synology NAS](docker-arm-synology.md)
+- [<i class="fab fa-docker"></i> Docker Guide](docker-guide.md)
+- [<i class="fas fa-box-open"></i> Installing Docker on an ARM-based Synology NAS](docker-arm-synology.md)
 
 ### XEM
 
-- [XEM Moderation Guide *Guide for how to map various scenarios in XEM*](sonarr/xem-guide.md)
+- [<i class="fab fa-xing"></i> XEM Moderation Guide *Guide for how to map various scenarios in XEM*](sonarr/xem-guide.md)
 
 </div>
 <div>
@@ -116,12 +116,12 @@ Indexers
 
 ### Guides & Tools {#guides-tools}
 
-- [Useful Tools *Servarr list of related apps and tools*](useful-tools.md)
-- [Definitions](definitions.md)
-- [Synology Packages](synology-packages.md)
-- [TRaSH's Guides *Tutorials and Guides for Radarr, Sonarr, Docker, and Download Clients*](https://trash-guides.info/)
-- [Lidarr Community Guide *Davo's TRaSH Guide for Lidarr*](lidarr/community-guide.md)
-- [Community \*Arr Install Script *Unofficial Community Script for Servarr Apps*](install-script.md)
+- [<i class="fas fa-tools"></i> Useful Tools *Servarr list of related apps and tools*](useful-tools.md)
+- [<i class="fas fa-book"></i> Definitions](definitions.md)
+- [<i class="fas fa-box-open"></i> Synology Packages](synology-packages.md)
+- [<i class="fas fa-trash-alt"></i> TRaSH's Guides *Tutorials and Guides for Radarr, Sonarr, Docker, and Download Clients*](https://trash-guides.info/)
+- [<i class="fas fa-swatchbook"></i> Lidarr Community Guide *Davo's TRaSH Guide for Lidarr*](lidarr/community-guide.md)
+- [<i class="fas fa-file-download"></i> Community \*Arr Install Script *Unofficial Community Script for Servarr Apps*](install-script.md)
 
 </div>
 </div>

@@ -12,7 +12,7 @@ tags:
 
 # By Platform
 
-[Windows](installation/windows.md)&nbsp;&nbsp;&nbsp;&nbsp;[Linux](installation/linux.md)&nbsp;&nbsp;&nbsp;&nbsp;[macOS](installation/macos.md)&nbsp;&nbsp;&nbsp;&nbsp;[FreeBSD](installation/freebsd.md)&nbsp;&nbsp;&nbsp;&nbsp;[Docker](installation/docker.md)
+[<i class="fab fa-windows"></i> Windows](installation/windows.md)&nbsp;&nbsp;&nbsp;&nbsp;[<i class="fab fa-linux"></i> Linux](installation/linux.md)&nbsp;&nbsp;&nbsp;&nbsp;[<i class="fab fa-apple"></i> macOS](installation/macos.md)&nbsp;&nbsp;&nbsp;&nbsp;[<i class="fab fa-freebsd"></i> FreeBSD](installation/freebsd.md)&nbsp;&nbsp;&nbsp;&nbsp;[<i class="fab fa-docker"></i> Docker](installation/docker.md)
 
 # Recommended Guides
 

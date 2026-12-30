@@ -15,39 +15,39 @@ Radarr is a movie collection manager for Usenet and BitTorrent users. It can mon
 
 # Getting Started
 
-- [Installation Guide](radarr/installation.md)
-- [Quick Start Guide](radarr/quick-start-guide.md)
-- [Environment Variables](radarr/environment-variables.md)
-- [FAQ](radarr/faq.md)
+- [<i class="fas fa-plus-square"></i> Installation Guide](radarr/installation.md)
+- [<i class="fas fa-book-open"></i> Quick Start Guide](radarr/quick-start-guide.md)
+- [<i class="fas fa-cog"></i> Environment Variables](radarr/environment-variables.md)
+- [<i class="far fa-question-circle"></i> FAQ](radarr/faq.md)
 
 # User Guide
 
-- [Library](radarr/library.md)
-- [Calendar](radarr/calendar.md)
-- [Activity](radarr/activity.md)
-- [Settings](radarr/settings.md)
-- [System](radarr/system.md)
-- [Custom Scripts](radarr/custom-scripts.md)
-- [Tips and Tricks](radarr/tips-and-tricks.md)
-- [Application Data Directory](radarr/appdata-directory.md)
-- [Configure Radarr with a PostgreSQL Database](radarr/postgres-setup.md)
-- [Supported *More Info Disambiguation Page*](radarr/supported.md)
+- [<i class="fas fa-play"></i> Library](radarr/library.md)
+- [<i class="fas fa-calendar-alt"></i> Calendar](radarr/calendar.md)
+- [<i class="fas fa-clock"></i> Activity](radarr/activity.md)
+- [<i class="fas fa-cogs"></i> Settings](radarr/settings.md)
+- [<i class="fas fa-laptop"></i> System](radarr/system.md)
+- [<i class="fas fa-scroll"></i> Custom Scripts](radarr/custom-scripts.md)
+- [<i class="fas fa-gifts"></i> Tips and Tricks](radarr/tips-and-tricks.md)
+- [<i class="fas fa-database"></i> Application Data Directory](radarr/appdata-directory.md)
+- [<i class="fas fa-server"></i> Configure Radarr with a PostgreSQL Database](radarr/postgres-setup.md)
+- [<i class="fas fa-cogs"></i> Supported *More Info Disambiguation Page*](radarr/supported.md)
 
 # Troubleshooting
 
-- [General Troubleshooting](radarr/troubleshooting.md)
-- [VPN Guide *When and how to use VPNs properly*](vpn.md)
+- [<i class="far fa-life-ring"></i> General Troubleshooting](radarr/troubleshooting.md)
+- [<i class="fas fa-shield-alt"></i> VPN Guide *When and how to use VPNs properly*](vpn.md)
 
 # Development
 
-- [Contributing](radarr/contributing.md)
-- [API Docs](https://radarr.video/docs/api/#/)
+- [<i class="fas fa-laptop-code"></i> Contributing](radarr/contributing.md)
+- [<i class="fas fa-book"></i> API Docs](https://radarr.video/docs/api/#/)
 
 # Support
 
 Still having issues? feel free to stop by one of our support sites for extra help
 
-- [Discord *Official Radarr Discord*](https://radarr.video/discord)
+- [<i class="fab fa-discord"></i> Discord *Official Radarr Discord*](https://radarr.video/discord)
 
 # Links
 

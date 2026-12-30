@@ -14,7 +14,7 @@ tags:
 
 Need help? That's okay. Everyone needs help sometimes. You can get real-time help via chat on Discord.
 
-- [Discord *Official Lidarr Discord*](https://lidarr.audio/discord)
+- [<i class="fab fa-discord"></i> Discord *Official Lidarr Discord*](https://lidarr.audio/discord)
 
 Before posting, make sure your request is clear. Describe the problem and your setup, including your OS/distribution, .NET version, Lidarr version, and download client and its version. **If you are using [Docker](https://www.docker.com/) please run through [Docker Guide](../docker-guide.md) first as that will solve common and frequent path/permissions issues. Otherwise please have a [docker compose](../docker-guide.md#docker-compose) handy. [How to Generate a Docker Compose](https://trash-guides.info/compose)** Describe what you've tried and what you've looked at. Use the [Logging and Log Files section](#logging-and-log-files) to turn your logging up to trace, recreate the issue, pastebin the relevant context and include a link to it in your post. Include screenshots if they help highlight the issue.
 
@@ -52,7 +52,7 @@ Ensure a spammy task isn't running, such as an RSS refresh
 
 **Warnings:**
 
-- **Don't use [pastebin.com](https://pastebin.com) as their filters often block logs.
+- **Don't use [pastebin.com](https://pastebin.com) as their filters often block logs.**
 - Don't use [pastebin.pl](https://pastebin.pl) as their site is frequently inaccessible.
 - Don't use [JustPasteIt](https://justpaste.it/) as their site doesn't support reviewing logs.
 - Don't upload your log as a file

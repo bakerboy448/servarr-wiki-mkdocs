@@ -18,41 +18,41 @@ Prowlarr is an indexer manager/proxy built on the popular arr .net/reactjs base 
 
 # Getting Started
 
-- [Installation Guide](prowlarr/installation.md)
-- [Quick Start Guide](prowlarr/quick-start-guide.md)
-- [Environment Variables](prowlarr/environment-variables.md)
-- [FAQ](prowlarr/faq.md)
+- [<i class="fas fa-plus-square"></i> Installation Guide](prowlarr/installation.md)
+- [<i class="fas fa-book-open"></i> Quick Start Guide](prowlarr/quick-start-guide.md)
+- [<i class="fas fa-cog"></i> Environment Variables](prowlarr/environment-variables.md)
+- [<i class="far fa-question-circle"></i> FAQ](prowlarr/faq.md)
 
 # User Guide
 
-- [Indexers](prowlarr/indexers.md)
-- [Custom Cardigann Indexer Definition](prowlarr/indexers.md#adding-a-custom-yml-definition)
-- [Search](prowlarr/search.md)
-- [History](prowlarr/history.md)
-- [Settings](prowlarr/settings.md)
-- [System](prowlarr/system.md)
-- [Supported Indexers](prowlarr/supported-indexers.md)
-- [Custom Scripts](prowlarr/custom-scripts.md)
-- [Application Data (AppData) Directory](prowlarr/appdata-directory.md)
-- [Configure Prowlarr with a PostgreSQL Database](prowlarr/postgres-setup.md)
-- [Supported *More Info Disambiguation Page*](prowlarr/supported.md)
+- [<i class="fas fa-play"></i> Indexers](prowlarr/indexers.md)
+- [<i class="fas fa-book"></i> Custom Cardigann Indexer Definition](prowlarr/indexers.md#adding-a-custom-yml-definition)
+- [<i class="fas fa-search"></i> Search](prowlarr/search.md)
+- [<i class="fas fa-clock"></i> History](prowlarr/history.md)
+- [<i class="fas fa-cogs"></i> Settings](prowlarr/settings.md)
+- [<i class="fas fa-laptop"></i> System](prowlarr/system.md)
+- [<i class="fas fa-info-circle"></i> Supported Indexers](prowlarr/supported-indexers.md)
+- [<i class="fas fa-scroll"></i> Custom Scripts](prowlarr/custom-scripts.md)
+- [<i class="fas fa-database"></i> Application Data (AppData) Directory](prowlarr/appdata-directory.md)
+- [<i class="fas fa-server"></i> Configure Prowlarr with a PostgreSQL Database](prowlarr/postgres-setup.md)
+- [<i class="fas fa-cogs"></i> Supported *More Info Disambiguation Page*](prowlarr/supported.md)
 
 # Troubleshooting
 
-- [General Troubleshooting](prowlarr/troubleshooting.md)
-- [VPN Guide *When and how to use VPNs properly*](vpn.md)
+- [<i class="far fa-life-ring"></i> General Troubleshooting](prowlarr/troubleshooting.md)
+- [<i class="fas fa-shield-alt"></i> VPN Guide *When and how to use VPNs properly*](vpn.md)
 
 # Development
 
-- [Contributing](prowlarr/contributing.md)
-- [Prowlarr (Cardigann) YAML Indexer Definition](prowlarr/cardigann-yml-definition.md)
-- [API Docs](https://prowlarr.com/docs/api/#/)
+- [<i class="fas fa-laptop-code"></i> Contributing](prowlarr/contributing.md)
+- [<i class="fas fa-book-reader"></i> Prowlarr (Cardigann) YAML Indexer Definition](prowlarr/cardigann-yml-definition.md)
+- [<i class="fas fa-book"></i> API Docs](https://prowlarr.com/docs/api/#/)
 
 # Support
 
 Still having issues? feel free to stop by one of our support sites for extra help
 
-- [Discord *Official Prowlarr Discord*](https://prowlarr.com/discord)
+- [<i class="fab fa-discord"></i> Discord *Official Prowlarr Discord*](https://prowlarr.com/discord)
 
 # Links
 
