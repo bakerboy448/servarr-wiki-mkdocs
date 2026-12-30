@@ -250,7 +250,7 @@ On GitHub, this is a snapshot of the `develop` branch at a specific point in tim
 - This is simple, please see the [Mac help documentation](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac) for more information
 - Alternatively, you may need to self-sign Prowlarr `codesign --force --deep -s - /Applications/Prowlarr.app && xattr -rd com.apple.quarantine`
 
-![faq_1_mac.png](../assets/general/faq_1_mac.png)
+![macOS warning that Radarr cannot be opened because the developer cannot be verified](../assets/general/faq_1_mac.png)
 
 ## Help, my Mac says Prowlarr.app is damaged and can’t be opened
 

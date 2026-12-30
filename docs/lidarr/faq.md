@@ -110,7 +110,7 @@ To apply a changed profile to existing artists, go to Library, select the artist
 1. Search the artist, release group, or release on [MusicBrainz](https://musicbrainz.org/search). For albums, set the search type to **Release Group**.
 2. Open the entity page. The MBID appears under the **Details** tab, or at the end of the URL (the UUID after the last slash).
 
-![musicbrainz_id_detail_tab.png](../images/musicbrainz_id_detail_tab.png)
+![MusicBrainz Details tab with the MBID](../images/musicbrainz_id_detail_tab.png)
 
 See [Search by MBID](#search-by-mbid) for how to use the MBID directly in Lidarr's search box.
 

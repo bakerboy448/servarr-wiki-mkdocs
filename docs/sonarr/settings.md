@@ -16,11 +16,11 @@ This page will go through all the settings available in Sonarr and how they work
 
 To get to the Settings page, please choose Settings from the left menu. The following sub-menu options will be available:
 
-![settings_1_menu.png](../assets/sonarr/settings_1_menu.png)
+![Sonarr Settings menu](../assets/sonarr/settings_1_menu.png)
 
 Also, note that for each individual settings page, there are some options at the top of the menu:
 
-![settings_2_topmenu.png](../assets/sonarr/settings_2_topmenu.png)
+![Hide Advanced and No Changes buttons](../assets/sonarr/settings_2_topmenu.png)
 
 - Hide/Show advanced is important for any items that are marked below as `(Advanced Option)`, otherwise they will not show up. These menu items are shown in orange in the screenshots.
 

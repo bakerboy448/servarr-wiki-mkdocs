@@ -5,11 +5,9 @@ tags:
   - sonarr
 ---
 
-![128.png](assets/sonarr/logos/128.png)
+![Sonarr logo](assets/sonarr/logos/128.png)
 
-:::note
 Sonarr is a PVR for Usenet and BitTorrent users. It can monitor multiple RSS feeds for new episodes of your favorite shows and will grab, sort and rename them. It can also be configured to automatically upgrade the quality of files already downloaded when a better quality format becomes available.
-:::
 
 # Getting Started
 

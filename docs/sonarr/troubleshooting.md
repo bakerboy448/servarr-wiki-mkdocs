@@ -519,8 +519,8 @@ https://nzbgeek.info/geekseek.php?guid=f7e4ac2875b6a1ce45bae91ab19e9699
 </rss>
 ```
 
-![searches-indexers-and-trackers1.png](../assets/sonarr/searches-indexers-and-trackers1.png)
-![searches-indexers-and-trackers2.png](../assets/sonarr/searches-indexers-and-trackers2.png)
+![Episode row with the search icons](../assets/sonarr/searches-indexers-and-trackers1.png)
+![Search tab of an episode with two results](../assets/sonarr/searches-indexers-and-trackers2.png)
 
 - Trace Log Snippet
 

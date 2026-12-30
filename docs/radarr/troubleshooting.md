@@ -147,7 +147,7 @@ While Processing: "ALTER TABLE "QualityProfiles" ADD COLUMN "Items" TEXT"
 
 - If you switch between [unsupported versions/branches](faq.md#can-i-switch-between-branches) then you may experience a migration issue that looks like the below.  The solution is to [go back to the branch or higher version you were on previously](faq.md#how-do-i-update-radarr), or [restore a back-up](faq.md#how-do-i-backuprestore-radarr) for your current version.
 
-![radarr-migration-error-ui.png](../assets/radarr/radarr-migration-error-ui.png)
+![Error parsing column message in the Radarr UI](../assets/radarr/radarr-migration-error-ui.png)
 
 ### Permission Issue
 

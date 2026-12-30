@@ -25,4 +25,4 @@ We currently use OpenCollective, GitHub Sponsors (not for Sonarr), or Bitcoin to
 
 ## Donate Buttons
 
-[![Lidarr.png](assets/lidarr/logos/48.png)](https://lidarr.audio/donate)&emsp;[![Prowlarr.png](assets/prowlarr/logos/48.png)](https://prowlarr.com/donate)&emsp;[![Radarr.png](assets/radarr/logos/48.png)](https://radarr.video/donate)&emsp;[![Sonarr.png](assets/sonarr/logos/48.png)](https://sonarr.tv/donate)
+[![Lidarr](assets/lidarr/logos/48.png)](https://lidarr.audio/donate)&emsp;[![Prowlarr](assets/prowlarr/logos/48.png)](https://prowlarr.com/donate)&emsp;[![Radarr](assets/radarr/logos/48.png)](https://radarr.video/donate)&emsp;[![Sonarr](assets/sonarr/logos/48.png)](https://sonarr.tv/donate)

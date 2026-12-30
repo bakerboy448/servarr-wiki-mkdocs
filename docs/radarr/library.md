@@ -86,7 +86,7 @@ tags:
 
 # Add New
 
-![radarr-add-new-empty.png](../assets/radarr/radarr-add-new-empty.png)
+![Radarr Add New page with the search box](../assets/radarr/radarr-add-new-empty.png)
 
 - If you're looking to add a new movie, this is the page that you will be wanting to do that from.
     - You'll find the how-to in our [Quick Start Guide](quick-start-guide.md).
@@ -167,14 +167,14 @@ Tip: You can disable Radarr recommended movies and view only movies from your li
 Tip: Change the `Filter` to `New Non-Excluded` to only show movies that are not in your library.
 :::
 
-![radarr-discover-empty.png](../assets/radarr/radarr-discover-empty.png)
+![Empty Discover page with its three buttons numbered](../assets/radarr/radarr-discover-empty.png)
 
 - Chances are that your Discover recommendations will be sparse if you have a new installation with few or no movies. You will need to add library content to fuel recommendation direction. You have several options:
     1. Click on the [Add New Movie](library.md#add-new) button to add movies by hand.
     1. Click on the [Import Existing Library](library.md#library-import) button to import an existing library.
     1. Click on the [Add Lists](settings.md#lists) button to add a list to Radarr. Additional information about lists can be found at the [More Info (Supported)](faq.md#what-are-lists-and-what-can-they-do-for-me) page for this section.
 
-![radarr-discover-add-new-movies.png](../assets/radarr/radarr-discover-add-new-movies.png)
+![Discover page with the options numbered](../assets/radarr/radarr-discover-add-new-movies.png)
 
 - Once you've added a movie by one of the three options listed above, you will be presented with different movies to discover.
     1. Here you can select what movies you want to add to your library

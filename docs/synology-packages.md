@@ -74,13 +74,13 @@ chmod u+s /volume1/@appstore/bubblewrap/bin/bwrap
 
 1. Save triggered task, and run it once.
 
-![triggered_task.png](assets/synology/triggered_task.png)
+![Task Scheduler menu: Create, Triggered Task, User-defined script](assets/synology/triggered_task.png)
 
-![create_task1.png](assets/synology/create_task1.png)
+![Create task window, General tab: Bubblewrap install, user root, event Boot-up](assets/synology/create_task1.png)
 
-![create_task2.png](assets/synology/create_task2.png)
+![Create task window, Task Settings tab, with the script](assets/synology/create_task2.png)
 
-![run_task.png](assets/synology/run_task.png)
+![Task menu with Run selected](assets/synology/run_task.png)
 
 ### Manual Bubblewrap Installation
 

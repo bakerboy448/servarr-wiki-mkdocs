@@ -44,7 +44,7 @@ The Wanted => Cutoff Unmet section contains a list of the episodes that have not
 The cut off is where you essentially tell Sonarr that the quality of the video file is good enough for you and you no longer wish for Sonarr to keep searching for better.
 
 There are a couple of options available to you on this page
-![wanted-cut-off-unmet.png](../assets/sonarr/wanted-cut-off-unmet.png)
+![Cutoff Unmet page with the buttons numbered](../assets/sonarr/wanted-cut-off-unmet.png)
 
 1. Search Selected / Search All - When episodes are selected, this button performs an automatic search for upgrades to only the selected files. When no episodes are selected, it searches all cutoff unmet episodes. This can be resource-intensive depending on the size of your list.
 1. Unmonitor Selected / Monitor Selected - When viewing monitored episodes, selecting certain episodes and clicking this button will unmonitor them so Sonarr no longer looks for upgrades. When viewing unmonitored episodes, this button will re-monitor the selected episodes.
