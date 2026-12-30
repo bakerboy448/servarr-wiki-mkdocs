@@ -28,14 +28,15 @@ COVERED_LABELS = {
 }
 ESCAPED_BULLET_RE = re.compile(r"^\\\* +")
 
-# The platform icons on the installation pages are links without text.
+# The platform icons on the installation pages are links without text, so each gets a name.
 ICON_NAMES = {"apple": "macOS", "freebsd": "FreeBSD"}
 
 FRONTMATTER_DROP = {"published", "date", "editor", "dateCreated"}
-# Icons are decoration: Starlight has no icon shortcode for plain markdown.
-ICON = r'<i\s+class="fa[^"]*\bfa-([a-z0-9-]+)"[^>]*>\s*</i>'
+# Font Awesome draws these (astro.config.mjs). custom.css sets the size and the space after them.
+ICON = r'<i\s+class="(?P<icon>fa[^"]*\bfa-(?P<name>[a-z0-9-]+))"[^>]*>\s*</i>'
 ICON_LINK_RE = re.compile(rf"\[{ICON}\]\(", re.IGNORECASE)
-ICON_RE = re.compile(rf"\s*\*{ICON}\*|{ICON}(?:&emsp;)?\s*", re.IGNORECASE)
+ICON_SUBTITLE_RE = re.compile(rf"\*{ICON}\*", re.IGNORECASE)
+ICON_RE = re.compile(rf"{ICON}(?:&emsp;)?\s*(?=[^\s\]])", re.IGNORECASE)
 # Absolute wiki/internal links or image targets: ](/path) or ](/path#frag)
 ABS_LINK_RE = re.compile(r"\]\((/(?!/)[^)]*)\)")
 # Any ".is-<word>" class is treated as a callout marker, not just the four
@@ -136,10 +137,12 @@ def tabs_to_headings(match: re.Match[str]) -> str:
 
 def convert_icons(text: str) -> str:
     def name(match: re.Match[str]) -> str:
-        icon = match.group(1).lower()
-        return f"[{ICON_NAMES.get(icon, icon.capitalize())}]("
+        icon = match["name"].lower()
+        return f'[<i class="{match["icon"]}"></i> {ICON_NAMES.get(icon, icon.capitalize())}]('
 
-    text = ICON_RE.sub("", ICON_LINK_RE.sub(name, text))
+    text = ICON_LINK_RE.sub(name, text)
+    text = ICON_SUBTITLE_RE.sub(r'<i class="\g<icon>"></i>', text)
+    text = ICON_RE.sub(r'<i class="\g<icon>"></i> ', text)
     return text.replace(":white_check_mark:", "✅").replace(":x:", "❌")
 
 

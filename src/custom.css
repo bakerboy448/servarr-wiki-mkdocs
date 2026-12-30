@@ -52,6 +52,30 @@
   font-size: var(--sl-text-sm);
 }
 
+/* Links that start with a Font Awesome icon, which is 1.25em wide: see iconLinks in markdown.mjs. */
+.sl-markdown-content .icon-link > i:first-child {
+  margin-inline-end: 0.5em;
+}
+/* In a list, a long title and the subtitle start below the title, not below the icon. */
+.sl-markdown-content li .icon-link {
+  display: inline-block;
+  padding-inline-start: 1.75em;
+}
+.sl-markdown-content li .icon-link > i:first-child {
+  margin-inline-start: -1.75em;
+}
+.sl-markdown-content .icon-link + .link-subtitle {
+  padding-inline-start: calc(1.75 * var(--sl-text-body));
+}
+.sl-markdown-content .link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+.sl-markdown-content .link-row > a {
+  white-space: nowrap;
+}
+
 /* The first image on the page of an app is its logo. Set it beside the introduction. */
 .sl-markdown-content > p:first-child:has(> img[src*='/logos/'][src$='128.png']:only-child) {
   float: inline-start;

@@ -107,7 +107,7 @@ base="$(snapshot base HEAD "sync base")"
 echo "==> Converting ${NEW_REF}"
 convert_ref "$NEW_REF" new "$ROOT/scripts/wikijs_to_starlight.py"
 leaks="$(rg -n --glob '*.md' \
-  '\{\.(is-|links-list|tabset)|<i class="fa|^(published|dateCreated|editor):' \
+  '\{\.(is-|links-list|tabset)|^(published|dateCreated|editor):' \
   "$WORK/site-new/docs" || true)"
 if [[ -n "$leaks" ]]; then
   echo "$leaks" >&2

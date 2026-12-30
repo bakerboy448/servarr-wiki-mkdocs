@@ -135,11 +135,14 @@ class InlineTest(unittest.TestCase):
 
     def test_icons(self):
         icon = '<i class="fas fa-book"></i>'
-        self.assertEqual(convert(f"- [{icon}&emsp; Docs](https://a.b)\n"), "- [Docs](https://a.b)\n")
-        self.assertEqual(convert(f"- [Docs *{icon}*](https://a.b)\n"), "- [Docs](https://a.b)\n")
+        self.assertEqual(convert(f"- [{icon}&emsp; Docs](https://a.b)\n"), f"- [{icon} Docs](https://a.b)\n")
+        self.assertEqual(
+            convert(f"- [{icon}&emsp;Docs *More*](https://a.b)\n"), f"- [{icon} Docs *More*](https://a.b)\n"
+        )
+        self.assertEqual(convert(f"- [Docs *{icon}*](https://a.b)\n"), f"- [Docs {icon}](https://a.b)\n")
         self.assertEqual(
             convert('[<i class="fab fa-apple" style="font-size: 3em;"></i>](https://a.b)\n'),
-            "[macOS](https://a.b)\n",
+            '[<i class="fab fa-apple"></i> macOS](https://a.b)\n',
         )
         self.assertEqual(convert("| :x: |\n"), "| ❌ |\n")
 

@@ -50,6 +50,37 @@ const headingLevels = () => {
 };
 
 /**
+ * '[<i class="fas fa-book"></i> Docs](x.md)' is a link that starts with an icon. The styles set the
+ * space after the icon, because a space inside the link is underlined.
+ */
+const iconLinks = {
+  name: 'wiki-icon-links',
+  link(node, ctx) {
+    const [icon, close, title] = node.children;
+    if (icon?.type !== 'html' || !/^<i\s/.test(icon.value) || close?.value !== '</i>') return;
+    if (title?.type !== 'text') return;
+    ctx.setProperty(node, 'data', { hProperties: { class: 'icon-link' } });
+    ctx.replaceNode(title, { type: 'text', value: title.value.replace(/^\s+/, '') });
+  },
+};
+
+/**
+ * Servarr/Wiki puts "&nbsp;" between the links to the platforms. Make such a paragraph a row that
+ * wraps between two links, never between an icon and its name.
+ */
+const linkRows = {
+  name: 'wiki-link-rows',
+  paragraph(node, ctx) {
+    const items = node.children.filter(({ type }) => type === 'link');
+    const between = node.children.filter(({ type }) => type !== 'link');
+    if (items.length < 2 || !between.some(({ value }) => value?.includes('\u00a0'))) return;
+    if (between.some(({ type, value }) => type !== 'text' || value.trim())) return;
+    ctx.setProperty(node, 'data', { hProperties: { class: 'link-row' } });
+    for (const space of between) ctx.removeNode(space);
+  },
+};
+
+/**
  * Wiki.js shows "- [VPN Guide *When to use one*](vpn.md)" as a link with a subtitle. Keep the
  * title as the link, and put the subtitle after it.
  */
@@ -63,7 +94,7 @@ const linkSubtitles = {
     if (paragraph.children.length > 1 || ctx.parent(paragraph)?.type !== 'listItem') return;
     const title = [...node.children.slice(0, -2), { type: 'text', value: before.value.trimEnd() }];
     ctx.replaceNode(node, [
-      { type: 'link', url: node.url, title: node.title, children: title },
+      { type: 'link', url: node.url, title: node.title, data: node.data, children: title },
       { type: 'text', value: ' ' },
       {
         type: 'emphasis',
@@ -83,4 +114,11 @@ const inlineImages = {
   },
 };
 
-export const wikiMarkdown = (base) => [links(base), headingLevels, linkSubtitles, inlineImages];
+export const wikiMarkdown = (base) => [
+  links(base),
+  headingLevels,
+  iconLinks,
+  linkRows,
+  linkSubtitles,
+  inlineImages,
+];

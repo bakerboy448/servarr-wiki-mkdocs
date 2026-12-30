@@ -7,7 +7,7 @@ Community-maintained wiki for the Servarr apps (lidarr, prowlarr, radarr, sonarr
 ## Key Files / Layout
 
 - `astro.config.mjs`: site settings
-- `src/`: `sidebar.mjs` (sidebar order and labels), `markdown.mjs` (links between `.md` files, heading levels, link subtitles, inline images), `route-middleware.ts` (banner, page dates, previous and next links), `pages/en/` (redirects for wiki.servarr.com `/en/` links), `custom.css`
+- `src/`: `sidebar.mjs` (sidebar order and labels), `markdown.mjs` (links between `.md` files, heading levels, icon links, rows of links, link subtitles, inline images), `route-middleware.ts` (banner, page dates, previous and next links), `pages/en/` (redirects for wiki.servarr.com `/en/` links), `custom.css`. Font Awesome comes from npm and is loaded in `astro.config.mjs`
 - `docs/`: pages by app, and the images and scripts that they link to
 - `scripts/sync_upstream_wiki.sh`: merges Servarr/Wiki changes since `scripts/upstream-ref` into `docs/` and keeps local corrections
 - `scripts/wikijs_to_starlight.py`: Wiki.js to Starlight converter; tests in `tests/`

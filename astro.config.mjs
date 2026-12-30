@@ -57,7 +57,14 @@ export default defineConfig({
           },
         },
       },
-      customCss: ['./src/custom.css'],
+      // The upstream wiki writes its icons as Font Awesome tags.
+      customCss: [
+        '@fortawesome/fontawesome-free/css/fontawesome.min.css',
+        '@fortawesome/fontawesome-free/css/solid.min.css',
+        '@fortawesome/fontawesome-free/css/regular.min.css',
+        '@fortawesome/fontawesome-free/css/brands.min.css',
+        './src/custom.css',
+      ],
       routeMiddleware: './src/route-middleware.ts',
       head: [
         {
