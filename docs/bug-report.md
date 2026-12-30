@@ -22,7 +22,7 @@ When reporting a bug, please be prepared to supply the following information
 - Expected Behavior
 - Steps needed to report the issue (be as thorough as possible)
 - Information about your system and the application version you are running
-- Trace Logs (if unsure how to provide these, please checkout [this page](https://wiki.servarr.com/radarr/troubleshooting#logging-and-log-files)
+- Trace Logs (if unsure how to provide these, please checkout [this page](radarr/troubleshooting.md#logging-and-log-files))
 
 ## Bug Reporting Links
 
