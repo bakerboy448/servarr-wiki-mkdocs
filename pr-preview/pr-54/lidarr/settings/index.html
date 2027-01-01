@@ -1,0 +1,1204 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Lidarr Settings | Community Wiki for Servarr Apps</title><link rel="canonical" href="https://servarrwiki.bakerflix.xyz/pr-preview/pr-54/lidarr/settings/"/><link rel="sitemap" href="/pr-preview/pr-54/sitemap-index.xml"/><script>try { if (localStorage.getItem('starlight-theme') === null) localStorage.setItem('starlight-theme', 'dark'); } catch {}</script><link rel="shortcut icon" href="/pr-preview/pr-54/images/export/servarr_dark_favicon.ico" type="image/x-icon"/><meta name="generator" content="Astro v7.5.4"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="Lidarr Settings"/><meta property="og:type" content="article"/><meta property="og:url" content="https://servarrwiki.bakerflix.xyz/pr-preview/pr-54/lidarr/settings/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Complete configuration guide for Lidarr settings including media management, profiles, quality definitions, and metadata preferences"/><meta property="og:site_name" content="Community Wiki for Servarr Apps"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Complete configuration guide for Lidarr settings including media management, profiles, quality definitions, and metadata preferences"/><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/pr-preview/pr-54/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/pr-preview/pr-54/_astro/common.CXfvXOIn.css"><script type="module" src="/pr-preview/pr-54/_astro/page.Bqi_3Aqh.js"></script></head><body data-astro-cid-g5ptsecz><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-by6fddyj><div class="title-wrapper sl-flex" data-astro-cid-by6fddyj><a href="/pr-preview/pr-54/" class="site-title sl-flex" data-astro-cid-6rvad3va><img alt src="/pr-preview/pr-54/_astro/servarr_dark_icon_135.VeMZH17r.png" width="135" height="136" data-astro-cid-6rvad3va><span translate="no" data-astro-cid-6rvad3va>Community Wiki for Servarr Apps</span></a></div><div class="sl-flex print:hidden" data-astro-cid-by6fddyj><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Cancel</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/pr-preview/pr-54/_astro/Search.astro_astro_type_script_index_0_lang.BdZzI5jz.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-by6fddyj><div class="sl-flex social-icons" data-astro-cid-by6fddyj><a href="https://github.com/bakerboy448/servarr-wiki-mkdocs" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e)),r=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function i(t){document.querySelectorAll(`starlight-theme-select select`).forEach(e=>{e.value=t}),document.documentElement.dataset.theme=t===`auto`?r():t,function(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}(t)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&i(`auto`)});var a=class extends HTMLElement{constructor(){super(),i(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&i(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,a);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="1nmboys" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Home</span></a></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Sonarr</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/sonarr/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Overview</span></a></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Installation</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/sonarr/installation/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Choose a platform</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/sonarr/installation/windows/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Windows</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/sonarr/installation/linux/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Linux</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/sonarr/installation/macos/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>macOS</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/sonarr/installation/freebsd/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>FreeBSD</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/sonarr/installation/docker/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Docker</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/sonarr/installation/synology/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Synology</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/sonarr/installation/multiple-instances/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Multiple instances</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/sonarr/installation/reverse-proxy/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Reverse proxy</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/sonarr/quick-start-guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Quick start</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/sonarr/library/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Library</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/sonarr/calendar/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Calendar</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/sonarr/activity/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Activity</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/sonarr/wanted/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Wanted</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/sonarr/settings/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Settings</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/sonarr/system/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>System</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/sonarr/faq/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>FAQ</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/sonarr/faq-v4/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>FAQ for v4</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/sonarr/faq-v5/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>FAQ for v5</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/sonarr/troubleshooting/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Troubleshooting</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/sonarr/tips-and-tricks/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Tips and tricks</span></a></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Advanced</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/sonarr/xem-guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>TheXEM mapping</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/sonarr/custom-scripts/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Custom scripts</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/sonarr/environment-variables/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Environment variables</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/sonarr/postgres-setup/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>PostgreSQL</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/sonarr/appdata-directory/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>AppData folder</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/sonarr/supported/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Supported services</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/sonarr/contributing/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Contributing</span></a></li></ul></details></li></ul></details></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Radarr</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/radarr/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Overview</span></a></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Installation</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/radarr/installation/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Choose a platform</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/radarr/installation/windows/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Windows</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/radarr/installation/linux/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Linux</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/radarr/installation/macos/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>macOS</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/radarr/installation/freebsd/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>FreeBSD</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/radarr/installation/docker/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Docker</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/radarr/installation/multiple-instances/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Multiple instances</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/radarr/installation/reverse-proxy/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Reverse proxy</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/radarr/quick-start-guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Quick start</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/radarr/library/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Library</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/radarr/calendar/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Calendar</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/radarr/activity/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Activity</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/radarr/settings/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Settings</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/radarr/system/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>System</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/radarr/faq/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>FAQ</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/radarr/troubleshooting/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Troubleshooting</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/radarr/tips-and-tricks/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Tips and tricks</span></a></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Advanced</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/radarr/custom-scripts/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Custom scripts</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/radarr/environment-variables/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Environment variables</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/radarr/postgres-setup/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>PostgreSQL</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/radarr/appdata-directory/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>AppData folder</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/radarr/supported/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Supported services</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/radarr/contributing/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Contributing</span></a></li></ul></details></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Lidarr</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="6"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Overview</span></a></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Installation</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="7"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/installation/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Choose a platform</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/installation/windows/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Windows</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/installation/linux/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Linux</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/installation/macos/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>macOS</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/installation/freebsd/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>FreeBSD</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/installation/docker/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Docker</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/installation/reverse-proxy/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Reverse proxy</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/quick-start-guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Quick start</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/concepts/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Concepts</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/importing-existing-library/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Import an existing library</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/library/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Library</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/calendar/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Calendar</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/activity/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Activity</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/wanted/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Wanted</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/settings/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Settings</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/system/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>System</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/faq/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>FAQ</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/troubleshooting/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Troubleshooting</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/import-troubleshooting/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Import troubleshooting</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/metadata-troubleshooting/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Metadata troubleshooting</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/tips-and-tricks/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Tips and tricks</span></a></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Advanced</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="8"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/naming-guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>File naming</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/lidarr-tag-reference/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Audio tags</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/beets-integration/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>beets</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/plugins/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Plugins</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/plugins-install/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Install plugins</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/community-guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Community guide</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/custom-scripts/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Custom scripts</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/environment-variables/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Environment variables</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/postgres-setup/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>PostgreSQL</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/appdata-directory/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>AppData folder</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/supported/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Supported services</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/lidarr/contributing/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Contributing</span></a></li></ul></details></li></ul></details></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Prowlarr</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="9"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/prowlarr/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Overview</span></a></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Installation</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="10"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/prowlarr/installation/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Choose a platform</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/prowlarr/installation/windows/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Windows</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/prowlarr/installation/linux/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Linux</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/prowlarr/installation/macos/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>macOS</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/prowlarr/installation/freebsd/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>FreeBSD</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/prowlarr/installation/docker/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Docker</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/prowlarr/installation/reverse-proxy/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Reverse proxy</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/prowlarr/quick-start-guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Quick start</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/prowlarr/indexers/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Indexers</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/prowlarr/supported-indexers/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Supported indexers</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/prowlarr/search/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Search</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/prowlarr/history/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>History</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/prowlarr/settings/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Settings</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/prowlarr/system/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>System</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/prowlarr/faq/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>FAQ</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/prowlarr/troubleshooting/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Troubleshooting</span></a></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Advanced</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="11"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/prowlarr/cardigann-yml-definition/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Cardigann definitions</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/prowlarr/custom-scripts/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Custom scripts</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/prowlarr/environment-variables/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Environment variables</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/prowlarr/postgres-setup/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>PostgreSQL</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/prowlarr/appdata-directory/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>AppData folder</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/prowlarr/supported/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Supported services</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/prowlarr/contributing/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Contributing</span></a></li></ul></details></li></ul></details></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Shared guides</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="12"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/docker-guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Docker</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/permissions-and-networking/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Permissions and networking</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/vpn/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>VPN</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/servarr/troubleshooting/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Logs for each app</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/useful-tools/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Useful tools</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/install-script/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Linux install script</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/synology-packages/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Synology packages</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/docker-arm-synology/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Docker on ARM Synology</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/definitions/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Indexer flags</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/bug-report/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Report a bug</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-54/donate/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Donate</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh><a href="https://github.com/bakerboy448/servarr-wiki-mkdocs" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>On this page<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#media-management" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Media Management</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#track-naming" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Track Naming</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#naming-format" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Naming Format</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#folders" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Folders</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#importing" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Importing</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#file-management" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>File Management</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#permissions" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Permissions</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#recycling-bin" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Recycling Bin</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#root-folders" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Root Folders</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#metadata-profiles" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Metadata Profiles</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#quality-profiles" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Quality Profiles</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#delay-profiles" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Delay Profiles</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#release-profiles" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Release Profiles</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#custom-formats" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Custom Formats</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#quality" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Quality</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#indexers" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Indexers</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#common-fields-all-indexers" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Common Fields (all indexers)</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#options" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Options</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#download-clients" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Download Clients</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#overview" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#how-downloading-works" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>How Downloading Works</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#download-client-settings" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Download Client Settings</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#completed-download-handling" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Completed Download Handling</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#remote-path-mappings" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Remote Path Mappings</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#import-lists" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Import Lists</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#connect" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Connect</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#metadata" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Metadata</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#write-metadata-to-audio-files" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Write Metadata to Audio Files</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#metadata-consumers" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Metadata Consumers</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#tags" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Tags</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#host" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Host</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#security" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Security</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#proxy" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Proxy</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#logging" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Logging</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#analytics" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Analytics</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#updates" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Updates</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#ui" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>UI</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#backup" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Backup</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/pr-preview/pr-54/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.Dzdv2VBQ.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#media-management" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Media Management</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#track-naming" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Track Naming</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#naming-format" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Naming Format</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#folders" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Folders</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#importing" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Importing</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#file-management" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>File Management</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#permissions" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Permissions</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#recycling-bin" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Recycling Bin</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#root-folders" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Root Folders</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#metadata-profiles" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Metadata Profiles</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#quality-profiles" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Quality Profiles</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#delay-profiles" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Delay Profiles</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#release-profiles" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Release Profiles</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#custom-formats" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Custom Formats</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#quality" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Quality</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#indexers" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Indexers</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#common-fields-all-indexers" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Common Fields (all indexers)</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#options" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Options</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#download-clients" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Download Clients</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#overview" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#how-downloading-works" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>How Downloading Works</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#download-client-settings" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Download Client Settings</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#completed-download-handling" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Completed Download Handling</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#remote-path-mappings" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Remote Path Mappings</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#import-lists" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Import Lists</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#connect" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Connect</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#metadata" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Metadata</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#write-metadata-to-audio-files" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Write Metadata to Audio Files</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#metadata-consumers" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Metadata Consumers</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#tags" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Tags</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#host" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Host</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#security" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Security</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#proxy" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Proxy</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#logging" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Logging</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#analytics" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Analytics</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#updates" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Updates</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#ui" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>UI</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#backup" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Backup</span></a></li></ul></nav></starlight-toc><script type="module" src="/pr-preview/pr-54/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz><div class="sl-banner" data-pagefind-ignore data-astro-cid-ofbg3qve>Not run by the Servarr team. Their wiki is <a href="https://wiki.servarr.com/">wiki.servarr.com</a>.</div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><h1 id="_top" data-astro-cid-bebwqqxs>Lidarr Settings</h1></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><starlight-image-zoom data-astro-cid-uhbei7rv="true"><template data-astro-cid-uhbei7rv><dialog class="starlight-image-zoom-dialog" data-astro-cid-uhbei7rv><button aria-label="Unzoom image" class="starlight-image-zoom-control" data-astro-cid-uhbei7rv><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" data-astro-cid-uhbei7rv><use href="#starlight-image-zoom-icon-unzoom" data-astro-cid-uhbei7rv></use></svg></button><figure data-astro-cid-uhbei7rv></figure></dialog></template><svg xmlns="http://www.w3.org/2000/svg" style="display:none" data-astro-cid-uhbei7rv><symbol id="starlight-image-zoom-icon-zoom" viewBox="0 0 24 24" data-astro-cid-uhbei7rv><path d="M9.79 12.79 4 18.59V17a1 1 0 0 0-2 0v4a1 1 0 0 0 .08.38 1 1 0 0 0 .54.54A1 1 0 0 0 3 22h4a1 1 0 0 0 0-2H5.41l5.8-5.79a1 1 0 0 0-1.42-1.42ZM21.92 2.62a1 1 0 0 0-.54-.54A1 1 0 0 0 21 2h-4a1 1 0 0 0 0 2h1.59l-5.8 5.79a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0L20 5.41V7a1 1 0 0 0 2 0V3a1 1 0 0 0-.08-.38Z" data-astro-cid-uhbei7rv></path></symbol><symbol id="starlight-image-zoom-icon-unzoom" viewBox="0 0 24 24" data-astro-cid-uhbei7rv><path d="M21.71 2.29a1 1 0 0 0-1.42 0l-5.79 5.8V6.5a1 1 0 0 0-2 0v4a1 1 0 0 0 .08.38 1 1 0 0 0 .54.54 1 1 0 0 0 .38.08h4a1 1 0 0 0 0-2h-1.59l5.8-5.79a1 1 0 0 0 0-1.42ZM10.88 12.58a1 1 0 0 0-.38-.08h-4a1 1 0 0 0 0 2h1.59l-5.8 5.79a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l5.79-5.8v1.59a1 1 0 0 0 2 0v-4a1 1 0 0 0-.08-.38 1 1 0 0 0-.54-.54Z" data-astro-cid-uhbei7rv></path></symbol></svg></starlight-image-zoom><script type="module" src="/pr-preview/pr-54/_astro/ImageZoom.astro_astro_type_script_index_0_lang.B9UTi2aA.js"></script><div class="sl-markdown-content"><div id="lidarr-settings"></div>
+<p>This page covers the settings available in Lidarr. For field-level detail on a specific area, jump directly to the relevant section below.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="media-management">Media Management</h2><a class="sl-anchor-link" href="#media-management"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Media Management”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="track-naming">Track Naming</h3><a class="sl-anchor-link" href="#track-naming"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Track Naming”</span></a></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="rename-tracks">Rename Tracks</h4><a class="sl-anchor-link" href="#rename-tracks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Rename Tracks”</span></a></div>
+<p>When enabled, Lidarr renames imported track files according to the format strings below, and reveals the <a href="#naming-format">Standard Track Format and Multi Disc Track Format</a> fields. When disabled, Lidarr keeps the original filename (or the release name, when it has one) and places the file directly in the artist folder, without an album folder.</p>
+<aside aria-label="Caution" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"></path></svg>Caution</p><div class="starlight-aside__content"><p>Renaming files that a torrent client is currently seeding will break seeding unless you are using hardlinks. See <a href="/pr-preview/pr-54/lidarr/concepts/#hardlinks-and-completed-downloads">Hardlinks and Completed Downloads</a> before enabling this.</p></div></aside>
+<div class="sl-heading-wrapper level-h4"><h4 id="replace-illegal-characters">Replace Illegal Characters</h4><a class="sl-anchor-link" href="#replace-illegal-characters"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Replace Illegal Characters”</span></a></div>
+<p>Replaces characters in filenames that aren't valid on the target filesystem (for example, <code dir="auto">: / \ * ? " &lt; &gt; |</code> on Windows). When disabled, Lidarr removes these characters instead of replacing them.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="colon-replacement">Colon Replacement</h4><a class="sl-anchor-link" href="#colon-replacement"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Colon Replacement”</span></a></div>
+<p>Shown when <strong>Replace Illegal Characters</strong> is enabled. Sets how Lidarr replaces a colon (<code dir="auto">:</code>) in filenames: <strong>Delete</strong>, <strong>Replace with Dash</strong>, <strong>Replace with Space Dash</strong>, <strong>Replace with Space Dash Space</strong>, or <strong>Smart Replace</strong> (default), which uses a dash or a space dash depending on the name.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="naming-format">Naming Format</h3><a class="sl-anchor-link" href="#naming-format"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Naming Format”</span></a></div>
+<p>The format strings below use tokens to build file and folder names. For a full token reference, see the <a href="/pr-preview/pr-54/lidarr/naming-guide/">Naming Guide</a>.</p>
+<aside aria-label="Note" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"></path></svg>Note</p><div class="starlight-aside__content"><p><strong>Standard Track Format</strong> and <strong>Multi Disc Track Format</strong> are hidden until you enable <strong>Rename Tracks</strong> under <a href="#track-naming">Track Naming</a> above.</p></div></aside>
+<div class="sl-heading-wrapper level-h4"><h4 id="standard-track-format">Standard Track Format</h4><a class="sl-anchor-link" href="#standard-track-format"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Standard Track Format”</span></a></div>
+<p>The filename template for regular single-disc track files. Lidarr appends the file extension automatically.</p>
+<p>Example: <code dir="auto">{Album Title}/{track:00} {Track Title}</code> → <code dir="auto">Blood on the Tracks/01 Tangled Up in Blue.flac</code></p>
+<div class="sl-heading-wrapper level-h4"><h4 id="multi-disc-track-format">Multi Disc Track Format</h4><a class="sl-anchor-link" href="#multi-disc-track-format"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Multi Disc Track Format”</span></a></div>
+<p>The filename template for tracks on releases with more than one disc. Use <code dir="auto">{medium:00}</code> to include the disc number.</p>
+<p>Example: <code dir="auto">{Album Title}/{medium:00}-{track:00} {Track Title}</code> → <code dir="auto">Mellon Collie/01-01 Mellon Collie and the Infinite Sadness.flac</code></p>
+<aside aria-label="Note" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"></path></svg>Note</p><div class="starlight-aside__content"><p>Enable <strong>Settings → Show Advanced</strong> to reveal <strong>Artist Folder Format</strong>, and the <strong>Folders</strong>, <strong>Importing</strong>, <strong>File Management</strong>, and <strong>Permissions</strong> settings below.</p></div></aside>
+<div class="sl-heading-wrapper level-h4"><h4 id="artist-folder-format">Artist Folder Format</h4><a class="sl-anchor-link" href="#artist-folder-format"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Artist Folder Format”</span></a></div>
+<p>The folder name template for each artist at the root folder level. Only artist-level tokens work here.</p>
+<p>Example: <code dir="auto">{Artist Name}</code> → <code dir="auto">/music/The Beatles/</code></p>
+<div class="sl-heading-wrapper level-h3"><h3 id="folders">Folders</h3><a class="sl-anchor-link" href="#folders"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Folders”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Create Empty Artist Folders</strong></td>
+<td>Off</td>
+<td>Lidarr creates missing artist folders during a disk scan. It doesn't create them while <strong>Delete Empty Folders</strong> is on.</td>
+</tr>
+<tr>
+<td><strong>Delete Empty Folders</strong></td>
+<td>Off</td>
+<td>Lidarr removes empty artist and album folders during a disk scan and when it deletes track files.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="importing">Importing</h3><a class="sl-anchor-link" href="#importing"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Importing”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Skip Free Space Check</strong></td>
+<td>Off</td>
+<td>Skip the available disk space check before importing. Only enable this if Lidarr can't correctly detect free space (some network shares and unusual storage setups).</td>
+</tr>
+<tr>
+<td><strong>Minimum Free Space</strong></td>
+<td>100 MB</td>
+<td>Lidarr will refuse to import if available space in the root folder falls below this value.</td>
+</tr>
+<tr>
+<td><strong>Use Hardlinks Instead of Copy</strong></td>
+<td>On</td>
+<td>Use hardlinks when the source and destination are on the same filesystem. Hardlinks avoid copying data and allow seeding to continue. Falls back to copy if hardlinks aren't supported.</td>
+</tr>
+<tr>
+<td><strong>Import Using Script</strong></td>
+<td>Off</td>
+<td>Copy files for import with your own script (for example, to transcode). Enabling it shows <strong>Import Script Path</strong>.</td>
+</tr>
+<tr>
+<td><strong>Import Extra Files</strong></td>
+<td>Off</td>
+<td>Import sidecar files with the same base name alongside audio files at import time (for example, lyric files, NFO files, cover images). See below.</td>
+</tr>
+<tr>
+<td><strong>Extra File Extensions</strong></td>
+<td><code dir="auto">srt</code></td>
+<td>Comma-separated list of file extensions to import when you enable <strong>Import Extra Files</strong>. The UI labels this text box <strong>Import Extra Files</strong> too. Example: <code dir="auto">lrc,nfo,jpg,png</code>. Don't use <code dir="auto">*</code>; the code treats it as a literal character, not a wildcard, and it matches nothing.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h4"><h4 id="how-import-extra-files-works">How Import Extra Files works</h4><a class="sl-anchor-link" href="#how-import-extra-files-works"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “How Import Extra Files works”</span></a></div>
+<p>When enabled, Lidarr scans the <strong>same directory as each downloaded track file</strong> immediately after that track imports. It looks for sidecar files: files whose name (without extension) starts with the track's name (without extension). For example, when importing <code dir="auto">01 Song.flac</code>, Lidarr will consider <code dir="auto">01 Song.lrc</code>, <code dir="auto">01 Song.nfo</code>, and <code dir="auto">01 Song.jpg</code> as candidates. Lidarr ignores files like <code dir="auto">cover.jpg</code> or <code dir="auto">album.nfo</code> whose name doesn't start with the track's filename.</p>
+<p>Matching files are then filtered against the configured extension list. Files that pass are:</p>
+<ol>
+<li>Moved into the <strong>library folder</strong> alongside the imported track (or hardlinked/copied if the download is seeding and is read-only).</li>
+<li>Renamed to match the track filename, preserving the extension.</li>
+<li>Recorded in Lidarr's database and associated with the track file.</li>
+</ol>
+<p><strong>NFO files:</strong> Lidarr imports only the first matching NFO file for each track. Lidarr skips later matching NFO files to prevent duplicates.</p>
+<p><strong>Lyric files</strong> (<code dir="auto">.lrc</code>, <code dir="auto">.txt</code>, <code dir="auto">.utf</code>, <code dir="auto">.utf8</code>, <code dir="auto">.utf-8</code>): a separate lyric manager handles these with priority over the general extra-file handler. The extension must still be in the extension list. Lidarr imports them with the same base name as the track and renames them alongside it.</p>
+<p><strong>When you move an artist to a new root folder</strong>, all files in the artist directory move together at the filesystem level, including extra files Lidarr isn't tracking. Lidarr tracks extra files relative to the artist folder, so stored paths update correctly during the move.</p>
+<aside aria-label="Caution" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"></path></svg>Caution</p><div class="starlight-aside__content"><p>The <code dir="auto">*</code> wildcard isn't supported in the extension list. The code matches by <code dir="auto">filename.EndsWith(extension)</code>; a file never literally ends in <code dir="auto">*</code>. List explicit extensions only.</p></div></aside>
+<div class="sl-heading-wrapper level-h3"><h3 id="file-management">File Management</h3><a class="sl-anchor-link" href="#file-management"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “File Management”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Propers and Repacks</strong></td>
+<td>Prefer and Upgrade</td>
+<td>How to handle proper/repack releases. <strong>Prefer and Upgrade</strong> grabs and upgrades to propers when found. <strong>Do not Upgrade Automatically</strong> includes them in scores but won't autograb. <strong>Do Not Prefer</strong> treats them as equal to the original release.</td>
+</tr>
+<tr>
+<td><strong>Rescan Artist Folder after Refresh</strong></td>
+<td>Always</td>
+<td>When to rescan after a metadata refresh. Despite the name, this doesn't scope the rescan to just that artist: refreshing an existing artist rescans every configured root folder, not only the refreshed artist's own folder (a newly-added artist is the one exception, whose first scan is scoped to its own folder). <strong>Always</strong> rescans after a manual refresh, and after a scheduled refresh that changed the artist's information. <strong>After Manual Refresh</strong> only rescans when triggered manually. <strong>Never</strong> disables rescanning.</td>
+</tr>
+<tr>
+<td><strong>Watch Root Folders for file changes</strong></td>
+<td>On</td>
+<td>Rescan automatically when files change in a root folder (additions, deletions, renames). Disabling this means Lidarr only discovers changes during scheduled rescans.</td>
+</tr>
+<tr>
+<td><strong>Allow Fingerprinting</strong></td>
+<td>For new imports only</td>
+<td>Use audio fingerprinting to match tracks more accurately. <strong>Always</strong> also fingerprints files already on disk, which slows scans. <strong>Never</strong> turns it off.</td>
+</tr>
+<tr>
+<td><strong>Change File Date</strong></td>
+<td>None</td>
+<td>Set the file date on import and rescan. <strong>Album Release Date</strong> uses the album's release date.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="permissions">Permissions</h3><a class="sl-anchor-link" href="#permissions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Permissions”</span></a></div>
+<p>These settings apply to Linux and macOS only. Leave disabled on Windows.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Set Permissions</strong></td>
+<td>Off</td>
+<td>Set file and folder permissions on imported files.</td>
+</tr>
+<tr>
+<td><strong>chmod Folder</strong></td>
+<td>755</td>
+<td>Octal permission mode applied to folders on import (for example, <code dir="auto">755</code> = rwxr-xr-x).</td>
+</tr>
+<tr>
+<td><strong>chown Group</strong></td>
+<td>(empty)</td>
+<td>Group to assign to imported files and folders. The Lidarr process user must be a member of this group.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="recycling-bin">Recycling Bin</h3><a class="sl-anchor-link" href="#recycling-bin"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Recycling Bin”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Recycling Bin</strong></td>
+<td>(empty)</td>
+<td>Path to a recycling bin folder. When Lidarr deletes files, they're moved here rather than permanently deleted. Leave empty to skip the recycle bin.</td>
+</tr>
+<tr>
+<td><strong>Recycling Bin Cleanup</strong></td>
+<td>7 days</td>
+<td>Number of days before files in the recycle bin are permanently deleted. Set to <code dir="auto">0</code> to disable automatic cleanup.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="root-folders">Root Folders</h3><a class="sl-anchor-link" href="#root-folders"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Root Folders”</span></a></div>
+<p>Root folders are the top-level directories where Lidarr stores your library. Each imported artist gets a subfolder inside a root folder.</p>
+<p>Click <strong>Add (+)</strong> to add a root folder. The path must exist and Lidarr must have read and write access to it. A root folder must not overlap with your download client's output directory.</p>
+<aside aria-label="Caution" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"></path></svg>Caution</p><div class="starlight-aside__content"><p>Don't point a root folder at a cloud storage mount (Dropbox, OneDrive, Google Drive). Lidarr writes audio tags and metadata frequently; cloud storage APIs have rate limits that will cause failures.</p></div></aside>
+<div class="sl-heading-wrapper level-h3"><h3 id="metadata-profiles">Metadata Profiles</h3><a class="sl-anchor-link" href="#metadata-profiles"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Metadata Profiles”</span></a></div>
+<p>Metadata profiles control which release types are visible per artist. Lidarr hides releases whose types or status aren't in the assigned profile and won't monitor or search for them.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="fields">Fields</h4><a class="sl-anchor-link" href="#fields"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Fields”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name</strong></td>
+<td>Profile name.</td>
+</tr>
+<tr>
+<td><strong>Primary Album Types</strong></td>
+<td>Checkboxes for each MusicBrainz primary type.</td>
+</tr>
+<tr>
+<td><strong>Secondary Album Types</strong></td>
+<td>Checkboxes for each MusicBrainz secondary type.</td>
+</tr>
+<tr>
+<td><strong>Release Statuses</strong></td>
+<td>Checkboxes for <strong>Official</strong>, <strong>Promotion</strong>, <strong>Bootleg</strong>, and <strong>Pseudo-Release</strong>.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h4"><h4 id="primary-album-types">Primary Album Types</h4><a class="sl-anchor-link" href="#primary-album-types"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Primary Album Types”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Album</strong></td>
+<td>Standard studio albums.</td>
+</tr>
+<tr>
+<td><strong>Single</strong></td>
+<td>Single releases (one or a few tracks).</td>
+</tr>
+<tr>
+<td><strong>EP</strong></td>
+<td>Extended plays, longer than a single but shorter than an album.</td>
+</tr>
+<tr>
+<td><strong>Broadcast</strong></td>
+<td>Live broadcasts, radio sessions, and similar.</td>
+</tr>
+<tr>
+<td><strong>Other</strong></td>
+<td>Release types not covered by the above categories.</td>
+</tr>
+</tbody>
+</table>
+<p>Secondary types (Studio, Compilation, Soundtrack, Spokenword, Interview, Audiobook, Live, Remix, DJ-mix, Mixtape/Street, Demo, Audio drama) filter on top of the primary type selection. A new install has a <strong>Standard</strong> profile that allows only Album, Studio, and Official, and a <strong>None</strong> profile that allows nothing.</p>
+<aside aria-label="Note" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"></path></svg>Note</p><div class="starlight-aside__content"><p>MusicBrainz determines release types. If a release you expect to see is missing, check its entry on MusicBrainz: the type may be <code dir="auto">Unknown</code>, which Lidarr can't filter on, or the primary type may be one you have unchecked in your profile.</p></div></aside>
+<div class="sl-heading-wrapper level-h3"><h3 id="quality-profiles">Quality Profiles</h3><a class="sl-anchor-link" href="#quality-profiles"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Quality Profiles”</span></a></div>
+<p>Quality profiles set which qualities Lidarr may download for an artist and how it ranks them. Find them under <strong>Settings → Profiles</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name</strong></td>
+<td>Profile name.</td>
+</tr>
+<tr>
+<td><strong>Upgrades Allowed</strong></td>
+<td>If disabled, Lidarr doesn't upgrade qualities.</td>
+</tr>
+<tr>
+<td><strong>Upgrade Until</strong></td>
+<td>Once this quality is reached, Lidarr no longer downloads the album. Shown when upgrades are allowed.</td>
+</tr>
+<tr>
+<td><strong>Minimum Custom Format Score</strong></td>
+<td>Lowest custom format score Lidarr may download. Shown when custom formats exist.</td>
+</tr>
+<tr>
+<td><strong>Upgrade Until Custom Format Score</strong></td>
+<td>Once this score is reached, Lidarr no longer grabs album releases. Shown when upgrades are allowed and custom formats exist.</td>
+</tr>
+<tr>
+<td><strong>Qualities</strong></td>
+<td>Qualities higher in the list are more preferred. Only checked qualities are wanted.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="delay-profiles">Delay Profiles</h3><a class="sl-anchor-link" href="#delay-profiles"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Delay Profiles”</span></a></div>
+<p>Delay profiles make Lidarr wait before it grabs a release, so that a better one can appear. Each profile sets the protocol order (Usenet, torrent) and a delay for each. <strong>Bypass if Highest Quality</strong> and <strong>Bypass if Above Custom Format Score</strong> skip the delay for the preferred protocol. A search you start yourself ignores the delay. The default profile applies to all artists without a tagged profile.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="release-profiles">Release Profiles</h3><a class="sl-anchor-link" href="#release-profiles"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Release Profiles”</span></a></div>
+<p>Release profiles filter releases based on their titles. Use them to require certain terms or reject others. To score releases, use <a href="#custom-formats-2">Custom Formats</a>.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="fields-1">Fields</h4><a class="sl-anchor-link" href="#fields-1"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Fields”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Enable Profile</strong></td>
+<td>Turns the profile on or off.</td>
+</tr>
+<tr>
+<td><strong>Must Contain</strong></td>
+<td>List of terms (or regex patterns). A release title must include at least one of them, or Lidarr rejects it.</td>
+</tr>
+<tr>
+<td><strong>Must Not Contain</strong></td>
+<td>Comma-separated list of terms a release title must not include. Lidarr rejects releases that match any term.</td>
+</tr>
+<tr>
+<td><strong>Indexer</strong></td>
+<td>Restrict this profile to one indexer. Leave on <strong>Any</strong> to apply to all indexers.</td>
+</tr>
+<tr>
+<td><strong>Tags</strong></td>
+<td>Restrict this profile to artists with matching tags. Leave empty to apply to all artists.</td>
+</tr>
+</tbody>
+</table>
+<aside aria-label="Note" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"></path></svg>Note</p><div class="starlight-aside__content"><p>Release profiles apply at <strong>grab/download time</strong>: they filter releases from indexers before Lidarr sends anything to a download client. They have no effect on which MusicBrainz release (pressing, edition, format) Lidarr matches your already-downloaded files to during import. See <a href="/pr-preview/pr-54/lidarr/faq/#can-lidarr-prefer-a-specific-pressing-or-format-during-import">FAQ → Can Lidarr prefer a specific pressing or format during import?</a> for the import side of this.</p></div></aside>
+<div id="custom-formats-2"></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="custom-formats">Custom Formats</h3><a class="sl-anchor-link" href="#custom-formats"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Custom Formats”</span></a></div>
+<p>Custom formats score releases based on patterns matched against the release title and indexer flags. Unlike release profiles, which require or reject terms absolutely, custom formats assign a numeric score that accumulates across all matched formats. A quality profile can then set a <strong>Minimum Custom Format Score</strong>. Releases below that threshold aren't grabbed.</p>
+<p>Click <strong>Add (+)</strong> to create a format, or <strong>Import</strong> to paste a JSON definition.</p>
+<aside aria-label="Note" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"></path></svg>Note</p><div class="starlight-aside__content"><p>Like release profiles, custom formats apply at <strong>grab/download time</strong>: Lidarr computes scores against indexer release titles before sending anything to a download client. They don't influence which MusicBrainz release Lidarr matches an already-downloaded file to during import.</p></div></aside>
+<div class="sl-heading-wrapper level-h4"><h4 id="specifications">Specifications</h4><a class="sl-anchor-link" href="#specifications"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Specifications”</span></a></div>
+<p>Each custom format contains one or more specifications. A specification defines a single matching rule, for example "release title contains <code dir="auto">\bFLAC\b</code>" or "release is larger than 1 GB." Specifications of the same type combine with OR logic. Different types combine with AND logic. A specification marked <strong>Required</strong> must match, and <strong>Negate</strong> inverts a match.</p>
+<p>Specification types:</p>
+<table>
+<thead>
+<tr>
+<th>Specification</th>
+<th>Matches against</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Release Title</strong></td>
+<td>The full release title string from the indexer. Supports regex.</td>
+</tr>
+<tr>
+<td><strong>Release Group</strong></td>
+<td>The release group part of the title, if parseable.</td>
+</tr>
+<tr>
+<td><strong>Indexer Flag</strong></td>
+<td>Indexer-specific flags (Freeleech, Halfleech, etc.) where the indexer supports them.</td>
+</tr>
+<tr>
+<td><strong>Size</strong></td>
+<td>The release size in GB, between a minimum and a maximum.</td>
+</tr>
+</tbody>
+</table>
+<p>For worked examples and suggested scoring values for a FLAC-focused library, see <a href="/pr-preview/pr-54/lidarr/tips-and-tricks/#custom-formats">Tips and Tricks → Custom Formats</a>.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="testing-release-title-parsing">Testing release title parsing</h4><a class="sl-anchor-link" href="#testing-release-title-parsing"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Testing release title parsing”</span></a></div>
+<p>Two ways to test how Lidarr will parse a release name before committing to a profile:</p>
+<p><strong>In Lidarr:</strong> Use the <strong>Test Parsing</strong> button on the Settings → Custom Formats page. Enter a release title and Lidarr shows the parsed fields (source, quality, release group, etc.) alongside which custom formats match and their combined score. This is the fastest way to confirm a specification fires as expected.</p>
+<p><strong>Via the Servarr Discord bot:</strong> In the <code dir="auto">#bot-spam</code> channel, run <code dir="auto">/parser lidarr &lt;release title&gt;</code> (for example, <code dir="auto">/parser lidarr Artist.Album.2022.FLAC-GROUP</code>). The bot replies with the same parsed breakdown. Useful for quick spot-checks without opening the UI.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="quality">Quality</h2><a class="sl-anchor-link" href="#quality"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Quality”</span></a></div>
+<p>The Quality page defines size thresholds for each quality level. Lidarr uses these to check that a release's reported size is consistent with the claimed quality, catching mislabelled releases.</p>
+<p>For audio, size limits use <strong>kilobits per second (kbps)</strong>. Lidarr computes a bitrate from the file size and duration and compares it to the configured range.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Quality</strong></td>
+<td>The quality name (for example, FLAC, MP3-320, MP3-256).</td>
+</tr>
+<tr>
+<td><strong>Title</strong></td>
+<td>The display name of the quality. You can edit it.</td>
+</tr>
+<tr>
+<td><strong>Min</strong></td>
+<td>Minimum acceptable bitrate in kbps. Lidarr rejects releases below this. Set to <code dir="auto">0</code> to disable the lower bound.</td>
+</tr>
+<tr>
+<td><strong>Preferred</strong></td>
+<td>The bitrate Lidarr aims for when scoring releases. Releases at this level receive a higher score than those at the minimum.</td>
+</tr>
+<tr>
+<td><strong>Max</strong></td>
+<td>Maximum acceptable bitrate in kbps. Lidarr rejects releases above this. Set to <code dir="auto">0</code> for no upper limit.</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>Size Limit</strong> column is a slider. Enable <strong>Show Advanced</strong> to type the <strong>Min</strong>, <strong>Preferred</strong>, and <strong>Max</strong> values.</p>
+<aside aria-label="Note" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"></path></svg>Note</p><div class="starlight-aside__content"><p>FLAC is lossless and doesn't have a consistent bitrate; its effective bitrate varies by content. The FLAC entry in quality definitions serves primarily as a file-size sanity check rather than strict bitrate enforcement.</p></div></aside>
+<div id="indexer-settings"></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="indexers">Indexers</h2><a class="sl-anchor-link" href="#indexers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Indexers”</span></a></div>
+<aside aria-label="Note" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"></path></svg>Note</p><div class="starlight-aside__content"><p>Find information on supported indexers at the <a href="/pr-preview/pr-54/lidarr/supported/#indexers">Supported</a> page.</p></div></aside>
+<p>Indexers are the sources Lidarr searches for releases: Usenet indexers (Newznab-compatible) or torrent trackers. Click <strong>Add (+)</strong>, choose an indexer type, and fill in its connection details.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="common-fields-all-indexers">Common Fields (all indexers)</h3><a class="sl-anchor-link" href="#common-fields-all-indexers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Common Fields (all indexers)”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name</strong></td>
+<td>Label for this indexer, shown in activity and logs.</td>
+</tr>
+<tr>
+<td><strong>Enable RSS</strong></td>
+<td>Whether Lidarr includes this indexer in periodic RSS sync (the automatic background search for new releases).</td>
+</tr>
+<tr>
+<td><strong>Enable Automatic Search</strong></td>
+<td>Whether Lidarr uses this indexer for automatic searches, triggered from the UI or by Lidarr itself (for example, on a missing-album search).</td>
+</tr>
+<tr>
+<td><strong>Enable Interactive Search</strong></td>
+<td>Whether this indexer's results appear when you manually search for a release from the UI.</td>
+</tr>
+<tr>
+<td><strong>(Advanced) Indexer Priority</strong></td>
+<td>1 (highest) to 50 (lowest). Default: 25. Used as a tiebreaker when grabbing between otherwise-equal releases from different indexers. All enabled indexers are still used for RSS sync and searching regardless of priority.</td>
+</tr>
+<tr>
+<td><strong>(Advanced) Download Client</strong></td>
+<td>Pin this indexer's grabs to a specific download client instead of Lidarr's normal client-selection logic.</td>
+</tr>
+<tr>
+<td><strong>Tags</strong></td>
+<td>Restrict this indexer to artists with at least one matching tag. Leave empty to use it for all artists.</td>
+</tr>
+</tbody>
+</table>
+<p>Most Usenet (Newznab-compatible) indexers additionally need a <strong>URL</strong>, <strong>API Path</strong> (advanced, defaults to <code dir="auto">/api</code>), <strong>API Key</strong>, and <strong>Categories</strong>. Torrent indexers vary by type but commonly need a <strong>URL</strong> and either an <strong>API Key</strong> or a cookie/session-based login, plus <strong>Minimum Seeders</strong> and, for private trackers, seed ratio and seed time goals.</p>
+<div id="indexer-options"></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="options">Options</h3><a class="sl-anchor-link" href="#options"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Options”</span></a></div>
+<p>Global settings that apply across all indexers, found under <strong>Settings → Indexers → Options</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Minimum Age</strong></td>
+<td>Usenet only. Minimum age in minutes of an NZB before Lidarr will grab it. Gives new releases time to propagate across Usenet providers.</td>
+</tr>
+<tr>
+<td><strong>Maximum Size</strong></td>
+<td>Maximum release size in MB. Lidarr rejects releases larger than this. Set to <code dir="auto">0</code> for unlimited.</td>
+</tr>
+<tr>
+<td><strong>Retention</strong></td>
+<td>Usenet only. Set to <code dir="auto">0</code> for unlimited retention.</td>
+</tr>
+<tr>
+<td><strong>(Advanced) RSS Sync Interval</strong></td>
+<td>Interval in minutes between automatic RSS syncs. Set to <code dir="auto">0</code> to disable all automatic release grabbing. This applies to every indexer; follow the usage rules each indexer sets for itself. See <a href="/pr-preview/pr-54/lidarr/faq/#how-does-lidarr-work">FAQ → How does Lidarr work?</a> for how RSS sync fits into Lidarr's overall search cycle.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="download-clients">Download Clients</h2><a class="sl-anchor-link" href="#download-clients"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Download Clients”</span></a></div>
+<aside aria-label="Note" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"></path></svg>Note</p><div class="starlight-aside__content"><p>Find information on supported download clients at the <a href="/pr-preview/pr-54/lidarr/supported/#download-clients">Supported</a> page.</p></div></aside>
+<div class="sl-heading-wrapper level-h3"><h3 id="overview">Overview</h3><a class="sl-anchor-link" href="#overview"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Overview”</span></a></div>
+<p>Lidarr sends download requests to a configured client, monitors the client's queue via its API, and imports finished files into the library. The download client and Lidarr must both be able to read and write to the same filesystem path. Mismatched paths are the most common cause of import failures.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="how-downloading-works">How Downloading Works</h3><a class="sl-anchor-link" href="#how-downloading-works"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “How Downloading Works”</span></a></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="usenet">Usenet</h4><a class="sl-anchor-link" href="#usenet"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Usenet”</span></a></div>
+<ol>
+<li>Lidarr sends a download request to the Usenet client with a configured category label.</li>
+<li>Lidarr monitors the client's queue via its API for items in that category.</li>
+<li>When the download completes, Lidarr reads the reported file path, scans it for audio files, and imports them into the library.</li>
+<li>Lidarr uses atomic moves (instantaneous moves within the same filesystem) by default. If the download folder and library folder are on different filesystems, Lidarr falls back to copy + delete, which uses more I/O and temporary disk space.</li>
+</ol>
+<div class="sl-heading-wrapper level-h4"><h4 id="bittorrent">BitTorrent</h4><a class="sl-anchor-link" href="#bittorrent"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “BitTorrent”</span></a></div>
+<ol>
+<li>Lidarr sends a download request to the torrent client with a category label.</li>
+<li>Lidarr monitors the client's queue for items in that category.</li>
+<li>When the download completes, Lidarr imports the files. If the download folder and library folder are on the same filesystem, Lidarr creates a <strong>hardlink</strong>: the file appears in both locations without using extra disk space, and seeding continues uninterrupted.</li>
+<li>The torrent client retains the original files so seeding can continue. Lidarr requests removal only after seeding finishes (when you enable <strong>Remove Completed</strong> and the client reaches its seed goal).</li>
+</ol>
+<aside aria-label="Note" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"></path></svg>Note</p><div class="starlight-aside__content"><p>The download folder and library root folder must be on the <strong>same filesystem</strong> for hardlinks to work. In Docker, both must be mounted through the same volume or bind mount. See <a href="/pr-preview/pr-54/lidarr/concepts/#hardlinks-and-completed-downloads">Hardlinks and Completed Downloads</a> and <a href="https://trash-guides.info/hardlinks">TRaSH's Hardlink Guide</a> for setup details.</p></div></aside>
+<div class="sl-heading-wrapper level-h3"><h3 id="download-client-settings">Download Client Settings</h3><a class="sl-anchor-link" href="#download-client-settings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Download Client Settings”</span></a></div>
+<p>Click <strong>Add (+)</strong>, choose a client type, and fill in the connection details.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="common-fields-all-clients">Common Fields (all clients)</h4><a class="sl-anchor-link" href="#common-fields-all-clients"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Common Fields (all clients)”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name</strong></td>
+<td>Label for this client, shown in activity and logs.</td>
+</tr>
+<tr>
+<td><strong>Enable</strong></td>
+<td>Whether Lidarr actively monitors this client.</td>
+</tr>
+<tr>
+<td><strong>Host</strong></td>
+<td>Hostname or IP of the download client.</td>
+</tr>
+<tr>
+<td><strong>Port</strong></td>
+<td>Port the client's web UI or API listens on.</td>
+</tr>
+<tr>
+<td><strong>Use SSL</strong></td>
+<td>Connect to the client over HTTPS.</td>
+</tr>
+<tr>
+<td><strong>(Advanced) URL Base</strong></td>
+<td>Path prefix for the client, needed when behind a reverse proxy (for example, <code dir="auto">/sabnzbd</code>).</td>
+</tr>
+<tr>
+<td><strong>Username / Password</strong></td>
+<td>Credentials if the client requires authentication.</td>
+</tr>
+<tr>
+<td><strong>Category</strong></td>
+<td>Category or label to apply to Lidarr's downloads. Lidarr only monitors items in this category; setting one is strongly recommended to avoid conflicts with other applications sharing the same client.</td>
+</tr>
+<tr>
+<td><strong>Recent Priority</strong></td>
+<td>Priority level for recently released music.</td>
+</tr>
+<tr>
+<td><strong>Older Priority</strong></td>
+<td>Priority level for back-catalogue music.</td>
+</tr>
+<tr>
+<td><strong>(Advanced) Client Priority</strong></td>
+<td>Order among clients of the same type. <code dir="auto">1</code> = highest priority; <code dir="auto">50</code> = lowest. Lidarr uses round-robin among equal-priority clients.</td>
+</tr>
+<tr>
+<td><strong>Tags</strong></td>
+<td>Use this client only for artists with at least one matching tag. Leave empty to use it for all artists.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h4"><h4 id="api-key-fields">API Key Fields</h4><a class="sl-anchor-link" href="#api-key-fields"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “API Key Fields”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>API Key</strong></td>
+<td>API key to authenticate with the client. SABnzbd and NZBVortex use one. qBittorrent also accepts one.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h4"><h4 id="torrent-only-fields">Torrent-Only Fields</h4><a class="sl-anchor-link" href="#torrent-only-fields"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Torrent-Only Fields”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>(Advanced) Post-Import Category</strong></td>
+<td>Category to assign after import. Note: setting this disables completed-download removal, since Lidarr can no longer identify the torrent as one it manages.</td>
+</tr>
+<tr>
+<td><strong>Initial State</strong> / <strong>Add Paused</strong></td>
+<td>Whether new torrents start paused or downloading immediately.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h4"><h4 id="torrent-client-seed-goal-compatibility">Torrent Client Seed Goal Compatibility</h4><a class="sl-anchor-link" href="#torrent-client-seed-goal-compatibility"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Torrent Client Seed Goal Compatibility”</span></a></div>
+<p>Lidarr can set seed ratio and time goals via the torrent client's API when you add a torrent, but not all clients support this.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center">Client</th>
+<th style="text-align: center">Seed Ratio</th>
+<th style="text-align: center">Seed Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center">Aria2</td>
+<td style="text-align: center">✗</td>
+<td style="text-align: center">✗</td>
+</tr>
+<tr>
+<td style="text-align: center">Deluge</td>
+<td style="text-align: center">✓</td>
+<td style="text-align: center">✗</td>
+</tr>
+<tr>
+<td style="text-align: center">Download Station</td>
+<td style="text-align: center">✗</td>
+<td style="text-align: center">✗</td>
+</tr>
+<tr>
+<td style="text-align: center">Flood</td>
+<td style="text-align: center">✓</td>
+<td style="text-align: center">✓</td>
+</tr>
+<tr>
+<td style="text-align: center">Freebox Download</td>
+<td style="text-align: center">✓</td>
+<td style="text-align: center">✗</td>
+</tr>
+<tr>
+<td style="text-align: center">Hadouken</td>
+<td style="text-align: center">✗</td>
+<td style="text-align: center">✗</td>
+</tr>
+<tr>
+<td style="text-align: center">qBittorrent</td>
+<td style="text-align: center">✓</td>
+<td style="text-align: center">✓</td>
+</tr>
+<tr>
+<td style="text-align: center">rTorrent</td>
+<td style="text-align: center">✓</td>
+<td style="text-align: center">✓</td>
+</tr>
+<tr>
+<td style="text-align: center">Torrent Blackhole</td>
+<td style="text-align: center">✗</td>
+<td style="text-align: center">✗</td>
+</tr>
+<tr>
+<td style="text-align: center">Transmission</td>
+<td style="text-align: center">✓</td>
+<td style="text-align: center">Idle Limit only</td>
+</tr>
+<tr>
+<td style="text-align: center">uTorrent</td>
+<td style="text-align: center">✓</td>
+<td style="text-align: center">✓</td>
+</tr>
+<tr>
+<td style="text-align: center">Vuze</td>
+<td style="text-align: center">✓</td>
+<td style="text-align: center">✓</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="completed-download-handling">Completed Download Handling</h3><a class="sl-anchor-link" href="#completed-download-handling"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Completed Download Handling”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Enable</strong> (Advanced, global)</td>
+<td>Automatically import completed downloads from the download client. Disabling this means Lidarr will never import anything, so leave it enabled unless you have a specific reason to disable it.</td>
+</tr>
+<tr>
+<td><strong>Remove Completed</strong> (per-client)</td>
+<td>After import, ask the download client to remove the completed item. For torrents, removal only occurs when the client reports seeding is complete and the torrent is paused/stopped.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h4"><h4 id="failed-download-handling">Failed Download Handling</h4><a class="sl-anchor-link" href="#failed-download-handling"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Failed Download Handling”</span></a></div>
+<p>Failed download handling works with clients that report failed downloads: SABnzbd, NZBGet, NZBVortex, Download Station, and Aria2.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>(Advanced) Redownload Failed</strong></td>
+<td>When a download fails, automatically search for a replacement. On by default.</td>
+</tr>
+<tr>
+<td><strong>(Advanced) Redownload Failed from Interactive Search</strong></td>
+<td>Also search for a replacement when you grabbed the failed release from interactive search. On by default.</td>
+</tr>
+<tr>
+<td><strong>Remove Failed</strong> (per-client, Usenet clients)</td>
+<td>Remove the failed download from the client when Lidarr detects the failure.</td>
+</tr>
+</tbody>
+</table>
+<p>When Lidarr detects a failure, it logs it, optionally removes the failed item, searches for a replacement, and blocklists the failed release so it isn't grabbed again automatically.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="remote-path-mappings">Remote Path Mappings</h3><a class="sl-anchor-link" href="#remote-path-mappings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Remote Path Mappings”</span></a></div>
+<p>You need remote path mappings when Lidarr and the download client see the same files at different paths. This happens when they run on separate machines or in separate Docker containers with different volume mount paths.</p>
+<p>A mapping translates a remote path (as reported by the download client) to a local path (as Lidarr accesses it). Add a mapping per client under <strong>Settings → Download Clients → Remote Path Mappings</strong>.</p>
+<aside aria-label="Note" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"></path></svg>Note</p><div class="starlight-aside__content"><p>If both Lidarr and the download client are in Docker containers on the same host with matching volume mounts, a remote path mapping isn't needed. See <a href="https://trash-guides.info/Radarr/Radarr-remote-path-mapping/">TRaSH's Remote Path Mapping guide</a> for diagnosis and setup.</p></div></aside>
+<div class="sl-heading-wrapper level-h2"><h2 id="import-lists">Import Lists</h2><a class="sl-anchor-link" href="#import-lists"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Import Lists”</span></a></div>
+<p>Import lists add artists and albums to Lidarr from an outside source. Find them under <strong>Settings → Import Lists</strong>. For the list types, see <a href="/pr-preview/pr-54/lidarr/supported/#importlist">Supported → Lists</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name</strong></td>
+<td>Label for this list.</td>
+</tr>
+<tr>
+<td><strong>Enable Automatic Add</strong></td>
+<td>Add artists and albums to Lidarr when the list syncs.</td>
+</tr>
+<tr>
+<td><strong>Monitor</strong></td>
+<td><strong>None</strong>, <strong>Specific Album</strong>, or <strong>All Artist Albums</strong>.</td>
+</tr>
+<tr>
+<td><strong>Monitor existing albums</strong></td>
+<td>Also monitor albums on the list that are already in Lidarr.</td>
+</tr>
+<tr>
+<td><strong>Search for New Items</strong></td>
+<td>Search indexers for newly added items. Use with caution for large lists.</td>
+</tr>
+<tr>
+<td><strong>Root Folder</strong>, <strong>Monitor New Albums</strong>, <strong>Quality Profile</strong>, <strong>Metadata Profile</strong>, <strong>Lidarr Tags</strong></td>
+<td>Settings applied to artists the list adds.</td>
+</tr>
+</tbody>
+</table>
+<p>Lidarr sets the refresh interval for each list type. <strong>Import List Exclusions</strong>, at the bottom of the page, holds items that lists must not add again.</p>
+<div id="connections"></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="connect">Connect</h2><a class="sl-anchor-link" href="#connect"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Connect”</span></a></div>
+<aside aria-label="Note" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"></path></svg>Note</p><div class="starlight-aside__content"><p>Find information on supported connection types at the <a href="/pr-preview/pr-54/lidarr/supported/#notifications">Supported</a> page.</p></div></aside>
+<p>Connections send notifications or trigger actions when events occur in Lidarr. Common uses include Discord or Slack notifications on import, Plex library updates, and custom scripts.</p>
+<p>Click <strong>Add (+)</strong> and select a connection type. Most connections share these fields:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name</strong></td>
+<td>Label for this connection.</td>
+</tr>
+<tr>
+<td><strong>On Grab</strong></td>
+<td>Trigger when Lidarr sends a release to a download client.</td>
+</tr>
+<tr>
+<td><strong>On Release Import</strong></td>
+<td>Trigger when a downloaded release is successfully imported.</td>
+</tr>
+<tr>
+<td><strong>On Upgrade</strong></td>
+<td>Trigger when Lidarr upgrades a file to better quality.</td>
+</tr>
+<tr>
+<td><strong>On Download Failure</strong></td>
+<td>Trigger when a download fails.</td>
+</tr>
+<tr>
+<td><strong>On Import Failure</strong></td>
+<td>Trigger when an import fails.</td>
+</tr>
+<tr>
+<td><strong>On Rename</strong></td>
+<td>Trigger when Lidarr renames files.</td>
+</tr>
+<tr>
+<td><strong>On Artist Add</strong></td>
+<td>Trigger when you add an artist to Lidarr.</td>
+</tr>
+<tr>
+<td><strong>On Artist Delete</strong></td>
+<td>Trigger when you remove an artist.</td>
+</tr>
+<tr>
+<td><strong>On Album Delete</strong></td>
+<td>Trigger when Lidarr deletes an album.</td>
+</tr>
+<tr>
+<td><strong>On Track Retag</strong></td>
+<td>Trigger when audio tags are rewritten.</td>
+</tr>
+<tr>
+<td><strong>On Health Issue</strong></td>
+<td>Trigger when a health check fails.</td>
+</tr>
+<tr>
+<td><strong>On Health Restored</strong></td>
+<td>Trigger when a health check recovers.</td>
+</tr>
+<tr>
+<td><strong>On Application Update</strong></td>
+<td>Trigger when Lidarr updates to a new version.</td>
+</tr>
+<tr>
+<td><strong>Include Health Warnings</strong></td>
+<td>Include <code dir="auto">Warning</code>-level health issues in health notifications (not just <code dir="auto">Error</code>).</td>
+</tr>
+</tbody>
+</table>
+<p>For <strong>Custom Script</strong> connections, see the <a href="/pr-preview/pr-54/lidarr/custom-scripts/">Custom Scripts</a> page for the full list of environment variables available per event.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="metadata">Metadata</h2><a class="sl-anchor-link" href="#metadata"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Metadata”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="write-metadata-to-audio-files">Write Metadata to Audio Files</h3><a class="sl-anchor-link" href="#write-metadata-to-audio-files"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Write Metadata to Audio Files”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tag Audio Files with Metadata</strong></td>
+<td><strong>All files, keep in sync with MusicBrainz</strong>: writes tags on import and rewrites them whenever the MusicBrainz data changes. <strong>All files, initial import only</strong>: writes tags once, on import. <strong>For new downloads only</strong>: tags are written when a file comes in through a download client import or the Manual Import screen; files picked up by Lidarr's library scan are left alone. <strong>Never</strong>: Lidarr never writes audio tags.</td>
+</tr>
+<tr>
+<td><strong>Embed Cover Art in Audio Files</strong></td>
+<td>Embeds Lidarr's album art into the audio file itself when writing tags. Only shown when tag writing is enabled.</td>
+</tr>
+<tr>
+<td><strong>Scrub Existing Tags</strong></td>
+<td>Removes existing tags from a file before writing, leaving only the tags Lidarr itself adds.</td>
+</tr>
+</tbody>
+</table>
+<aside aria-label="Caution" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"></path></svg>Caution</p><div class="starlight-aside__content"><p>Choosing <strong>All files, keep in sync with MusicBrainz</strong> or <strong>All files, initial import only</strong> alters existing files the first time they're imported or re-synced, not just new downloads.</p></div></aside>
+<aside aria-label="Caution" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"></path></svg>Caution</p><div class="starlight-aside__content"><p><strong>For new downloads only</strong> is keyed to how a file enters the library, not whether it is actually new. Pointing Lidarr at an existing collection and letting the library scan match it leaves those files untagged. Bringing the same collection in through Manual Import does not: Manual Import always counts as a new download, so those files get tagged even though nothing was downloaded.</p></div></aside>
+<aside aria-label="Danger" class="starlight-aside starlight-aside--danger"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 7a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V8a1 1 0 0 0-1-1Zm0 8a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm9.71-7.44-5.27-5.27a1.05 1.05 0 0 0-.71-.29H8.27a1.05 1.05 0 0 0-.71.29L2.29 7.56a1.05 1.05 0 0 0-.29.71v7.46c.004.265.107.518.29.71l5.27 5.27c.192.183.445.286.71.29h7.46a1.05 1.05 0 0 0 .71-.29l5.27-5.27a1.05 1.05 0 0 0 .29-.71V8.27a1.05 1.05 0 0 0-.29-.71ZM20 15.31 15.31 20H8.69L4 15.31V8.69L8.69 4h6.62L20 8.69v6.62Z"></path></svg>Danger</p><div class="starlight-aside__content"><p><strong>Writing tags has no hardlink protection.</strong> Renaming a file that a torrent client is still seeding is safe with hardlinks (see the warning under <a href="#track-naming">Track Naming</a> above), because renaming just relinks a path. Writing tags is different: it rewrites the file's actual content in place, which changes the data at every hardlink to that file, including the copy your torrent client is still seeding. If <strong>Tag Audio Files with Metadata</strong> is enabled and a download is still seeding, retagging it can corrupt the seeding copy the same way editing it directly would.</p></div></aside>
+<p>See <a href="/pr-preview/pr-54/lidarr/lidarr-tag-reference/">Audio Tags Reference</a> for the complete list of fields Lidarr writes and where each one is stored per file format.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="metadata-consumers">Metadata Consumers</h3><a class="sl-anchor-link" href="#metadata-consumers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Metadata Consumers”</span></a></div>
+<p>Below <strong>Write Metadata to Audio Files</strong>, the Metadata page lists external metadata formats Lidarr can write to disk alongside your music: NFO files and images for Kodi (XBMC), XML files and images for Roksbox, and XML track metadata for WD TV. Enable a consumer and choose which of its metadata and image options it writes. See <a href="/pr-preview/pr-54/lidarr/supported/">Supported → Metadata</a> for what each consumer generates and which media players read it.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="tags">Tags</h2><a class="sl-anchor-link" href="#tags"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Tags”</span></a></div>
+<p>Tags link artists to indexers, download clients, connections, import lists, delay profiles, release profiles, and auto tagging rules. A tag on an artist and a matching tag on a delay profile means that delay profile applies to that artist. Without a matching tag, the default (untagged) delay profile applies.</p>
+<p>Tags are particularly useful for:</p>
+<ul>
+<li>Assigning a specific indexer to specific artists (for example, a private tracker that only carries jazz: tag it <code dir="auto">jazz</code> and tag the relevant artists <code dir="auto">jazz</code>).</li>
+<li>Assigning a non-default delay profile to a subset of artists.</li>
+<li>Restricting a release profile to certain artists.</li>
+<li>Tracking which import list added an artist.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="host">Host</h2><a class="sl-anchor-link" href="#host"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Host”</span></a></div>
+<p>Host settings live under <strong>Settings → General → Host</strong> and control how the Lidarr web server itself is reachable. Most of these require a restart to take effect.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>(Advanced) Bind Address</strong></td>
+<td><code dir="auto">*</code></td>
+<td>Network interface to listen on: a specific IP address, <code dir="auto">localhost</code>, or <code dir="auto">*</code> for all interfaces.</td>
+</tr>
+<tr>
+<td><strong>Port</strong></td>
+<td>8686</td>
+<td>The port Lidarr's web server listens on.</td>
+</tr>
+<tr>
+<td><strong>URL Base</strong></td>
+<td>(empty)</td>
+<td>Path prefix for reverse proxy setups, for example <code dir="auto">/lidarr</code>. Leave empty unless your reverse proxy needs one.</td>
+</tr>
+<tr>
+<td><strong>Allowed Hosts</strong></td>
+<td>(empty)</td>
+<td>Comma-separated list of hostnames and IP addresses Lidarr will answer to. <code dir="auto">*.</code> works as a subdomain wildcard (for example <code dir="auto">*.example.com</code>). Leave empty to accept any host. See <a href="/pr-preview/pr-54/lidarr/system/#allowed-hosts-not-configured">System → Allowed Hosts Not Configured</a> for when Lidarr warns about this setting. A bare <code dir="auto">*</code> entry accepts any host and counts as not configured.</td>
+</tr>
+<tr>
+<td><strong>(Advanced) Instance Name</strong></td>
+<td>Lidarr</td>
+<td>Shown in the browser tab and used as the Syslog application name.</td>
+</tr>
+<tr>
+<td><strong>(Advanced) Application URL</strong></td>
+<td>(empty)</td>
+<td>This instance's full external URL, including scheme, port, and URL base. Used to build links back to Lidarr (for example in notifications).</td>
+</tr>
+<tr>
+<td><strong>(Advanced) Enable SSL</strong></td>
+<td>Off</td>
+<td>Serve the UI over HTTPS. Requires restarting Lidarr as an administrator to take effect.</td>
+</tr>
+<tr>
+<td><strong>(Advanced) SSL Port</strong></td>
+<td>6868</td>
+<td>Only shown when Enable SSL is on.</td>
+</tr>
+<tr>
+<td><strong>(Advanced) SSL Cert Path</strong></td>
+<td>(empty)</td>
+<td>Path to a <code dir="auto">.pfx</code> certificate file. Only shown when Enable SSL is on.</td>
+</tr>
+<tr>
+<td><strong>(Advanced) SSL Cert Password</strong></td>
+<td>(empty)</td>
+<td>Password for the <code dir="auto">.pfx</code> file. Only shown when Enable SSL is on.</td>
+</tr>
+<tr>
+<td><strong>Open Browser on Start</strong></td>
+<td>On</td>
+<td>Windows only, and not shown when running as a service. Opens Lidarr's homepage in a browser on launch.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="security">Security</h2><a class="sl-anchor-link" href="#security"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Security”</span></a></div>
+<p>Security settings live under <strong>Settings → General → Security</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Authentication</strong></td>
+<td>Forms</td>
+<td><strong>Forms</strong> shows a username/password login page. <strong>External</strong> hands authentication to a reverse proxy in front of Lidarr and isn't selectable directly from this dropdown. Lidarr requires authentication to be enabled by default; disabling it entirely isn't offered as a supported option from the UI.</td>
+</tr>
+<tr>
+<td><strong>Authentication Required</strong></td>
+<td>Enabled</td>
+<td>Only shown once Authentication is on. <strong>Enabled</strong> requires login for every request. <strong>Disabled for Local Addresses</strong> skips login for requests from local/private IP ranges.</td>
+</tr>
+<tr>
+<td><strong>Username</strong> / <strong>Password</strong> / <strong>Confirm Password</strong></td>
+<td></td>
+<td>Only shown once Authentication is on.</td>
+</tr>
+<tr>
+<td><strong>API Key</strong></td>
+<td>Randomly generated</td>
+<td>Read-only. Copy it with the clipboard button, or generate a new one with the reset button, which immediately invalidates the old key everywhere it's used (custom scripts, other *arr apps, third-party tools). Resetting requires a restart to take effect.</td>
+</tr>
+<tr>
+<td><strong>Certificate Validation</strong></td>
+<td>Enabled</td>
+<td>How strictly Lidarr validates HTTPS certificates on outgoing connections (to indexers, download clients, notifications, etc.). <strong>Disabled for Local Addresses</strong> and <strong>Disabled</strong> exist for troubleshooting self-signed certificates; don't change this unless you understand the risk of doing so.</td>
+</tr>
+<tr>
+<td><strong>Trusted Networks</strong></td>
+<td>(empty)</td>
+<td>Comma-separated list of IP addresses or CIDR ranges (for example <code dir="auto">172.17.0.1</code>, <code dir="auto">10.0.0.0/8</code>, <code dir="auto">fc00::/7</code>) for reverse proxies that are configured to forward the real client IP. Only add proxies you control and that send the correct headers; adding an untrusted network here lets it spoof the client IP Lidarr sees. Requires a restart to take effect.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="proxy">Proxy</h2><a class="sl-anchor-link" href="#proxy"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Proxy”</span></a></div>
+<p>Proxy settings live under <strong>Settings → General → Proxy</strong> and route Lidarr's own outgoing connections (indexers, download clients, notifications, metadata server) through a proxy. This doesn't affect how clients reach Lidarr's own web UI.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Use Proxy</strong></td>
+<td>Off</td>
+<td>Enables the rest of this section.</td>
+</tr>
+<tr>
+<td><strong>Proxy Type</strong></td>
+<td>HTTP(S)</td>
+<td>HTTP(S), Socks4, or Socks5 (Socks5 supports routing through Tor).</td>
+</tr>
+<tr>
+<td><strong>Hostname</strong> / <strong>Port</strong></td>
+<td>/ 8080</td>
+<td>Proxy server address.</td>
+</tr>
+<tr>
+<td><strong>Username</strong> / <strong>Password</strong></td>
+<td>(empty)</td>
+<td>Only needed if the proxy requires authentication.</td>
+</tr>
+<tr>
+<td><strong>Ignored Addresses</strong></td>
+<td>(empty)</td>
+<td>Comma-separated hosts that bypass the proxy. <code dir="auto">*.</code> works as a subdomain wildcard.</td>
+</tr>
+<tr>
+<td><strong>Bypass Proxy for Local Addresses</strong></td>
+<td>On</td>
+<td>Skips the proxy for local/private network destinations.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="logging">Logging</h2><a class="sl-anchor-link" href="#logging"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Logging”</span></a></div>
+<p>Logging settings live under <strong>Settings → General → Logging</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Log Level</strong></td>
+<td>Debug</td>
+<td><code dir="auto">Info</code>, <code dir="auto">Debug</code>, or <code dir="auto">Trace</code>. Debug and Trace produce substantially more output; use them for diagnosing a specific problem, not as a permanent setting.</td>
+</tr>
+<tr>
+<td><strong>(Advanced) Log Size Limit</strong></td>
+<td>1 MB</td>
+<td>Maximum size of a single log file before Lidarr archives it and starts a new one, in MB (1 to 10).</td>
+</tr>
+</tbody>
+</table>
+<aside aria-label="Caution" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"></path></svg>Caution</p><div class="starlight-aside__content"><p>Trace logging should only be enabled temporarily. Leaving it on generates large log files and can itself affect performance on slower systems.</p></div></aside>
+<p>See <a href="/pr-preview/pr-54/lidarr/system/#log-files">System → Log Files</a> for where log files live on disk and how log rotation works.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="analytics">Analytics</h2><a class="sl-anchor-link" href="#analytics"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Analytics”</span></a></div>
+<p>Analytics settings live under <strong>Settings → General → Analytics</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Send Anonymous Usage Data</strong></td>
+<td>On</td>
+<td>Sends anonymous usage and error information (browser type, which UI pages you use, error reports, OS and runtime version) to help prioritize features and bug fixes. Requires a restart to take effect.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="updates">Updates</h2><a class="sl-anchor-link" href="#updates"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Updates”</span></a></div>
+<p>Update settings live under <strong>Settings → General → Updates</strong>. This entire section is Advanced-only. When Lidarr was installed through Docker or a package manager that manages its own updates, this section still shows, but Branch becomes read-only and Mechanism shows that external mechanism's name in place of Built-In.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>(Advanced) Branch</strong></td>
+<td>master</td>
+<td><code dir="auto">master</code>, <code dir="auto">develop</code>, or <code dir="auto">nightly</code>. Read-only when an external update mechanism (Docker, a package manager) manages updates instead of Lidarr's built-in updater; in that case this only controls which branch's Docker tag or package you should be pulling, not what Lidarr updates itself to. See <a href="/pr-preview/pr-54/lidarr/faq/#how-do-i-update-lidarr">FAQ → How do I update Lidarr?</a>.</td>
+</tr>
+<tr>
+<td><strong>(Advanced) Automatic</strong></td>
+<td>On (Windows), Off (other platforms)</td>
+<td>Automatically downloads and installs updates. Not functional under the Docker update mechanism, since the container image needs to be updated from outside Lidarr (or via a script); Lidarr warns about this on the setting itself rather than hiding it. You can still update manually from System → Updates regardless of this setting.</td>
+</tr>
+<tr>
+<td><strong>(Advanced) Mechanism</strong></td>
+<td>Built-In</td>
+<td><strong>Built-In</strong> uses Lidarr's own updater. <strong>Script</strong> runs a custom script you provide instead. When an external update mechanism manages this install, that mechanism's name shows in place of Built-In.</td>
+</tr>
+<tr>
+<td><strong>(Advanced) Script Path</strong></td>
+<td>(empty)</td>
+<td>Path to a script that takes an extracted update package and completes the update. Only shown when Mechanism is Script.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="ui">UI</h2><a class="sl-anchor-link" href="#ui"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “UI”</span></a></div>
+<p>UI settings live under <strong>Settings → UI</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Calendar</strong></td>
+<td>First Day of Week, Week Column Header.</td>
+</tr>
+<tr>
+<td><strong>Dates</strong></td>
+<td>Short Date Format, Long Date Format, Time Format, Show Relative Dates.</td>
+</tr>
+<tr>
+<td><strong>Style</strong></td>
+<td>Theme, Enable Color-Impaired Mode, and which release types (albums, EPs, singles, broadcasts, others) are expanded by default on the artist page.</td>
+</tr>
+<tr>
+<td><strong>Language</strong></td>
+<td>UI Language.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="backup">Backup</h2><a class="sl-anchor-link" href="#backup"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Backup”</span></a></div>
+<p>Backup settings live under <strong>Settings → General → Backup</strong>. This entire section is Advanced-only.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>(Advanced) Folder</strong></td>
+<td><code dir="auto">Backups</code></td>
+<td>Where scheduled backups are written. A relative path resolves under Lidarr's AppData directory.</td>
+</tr>
+<tr>
+<td><strong>(Advanced) Interval</strong></td>
+<td>7 days</td>
+<td>How often Lidarr backs up its database and settings automatically.</td>
+</tr>
+<tr>
+<td><strong>(Advanced) Retention</strong></td>
+<td>28 days</td>
+<td>Automatic backups older than this are cleaned up automatically. Manually-triggered backups aren't affected.</td>
+</tr>
+</tbody>
+</table>
+</div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k><a href="https://github.com/bakerboy448/servarr-wiki-mkdocs/edit/main/docs/lidarr/settings.md" class="sl-flex print:hidden" data-astro-cid-qlekgd3o><svg data-astro-cid-qlekgd3o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-hkc32dio><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a><p>Last updated: <time datetime="2026-12-29T04:11:57.000Z">Dec 29, 2026</time></p></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/pr-preview/pr-54/lidarr/wanted/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Lidarr Wanted</span></span></a><a href="/pr-preview/pr-54/lidarr/system/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Lidarr System</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
