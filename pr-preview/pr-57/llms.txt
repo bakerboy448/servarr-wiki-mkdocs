@@ -1,0 +1,21 @@
+# Community Wiki for Servarr Apps
+
+> Community-maintained documentation for Lidarr, Prowlarr, Radarr, and Sonarr. Not run by the Servarr team.
+
+These apps monitor, download, sort, and organize media libraries. The pages started as a copy of
+the [Servarr/Wiki](https://github.com/Servarr/Wiki) repository, and corrections land here first.
+The Servarr team's own wiki is [wiki.servarr.com](https://wiki.servarr.com/).
+
+## Main Sections
+
+- [Sonarr](/sonarr/) — TV series management
+- [Radarr](/radarr/) — Movie management
+- [Lidarr](/lidarr/) — Music management
+- [Prowlarr](/prowlarr/) — Indexer management
+
+## Common Topics
+
+- [Docker Guide](/docker-guide/)
+- [Permissions and Networking](/permissions-and-networking/)
+- [Useful Tools](/useful-tools/)
+- [Definitions](/definitions/)
